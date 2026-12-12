@@ -24,21 +24,21 @@ export function TurnPanel({ state, className = "" }: TurnPanelProps): JSX.Elemen
         ) : null}
         {state.kind === "drawing" ? (
           <>
-            <p className="turn-panel__lead">Draw one more card.</p>
+            <p className="turn-panel__lead">{words.reword("Draw one more card.")}</p>
             <p className="turn-panel__note">{words.reword("A face-up locomotive cannot be your second card.")}</p>
           </>
         ) : null}
-        {state.kind === "waiting" ? <p className="turn-panel__note">{state.activePlayerName} is playing. The board updates as they move.</p> : null}
+        {state.kind === "waiting" ? <p className="turn-panel__note">{words.reword(`${state.activePlayerName} is playing. The board updates as they move.`)}</p> : null}
         {state.kind === "finished" ? (
           <>
-            <p className="turn-panel__lead">{state.summary ?? "Your action is locked in."}</p>
-            <p className="turn-panel__note">Check your hand, then hand the screen over.</p>
+            <p className="turn-panel__lead">{words.reword(state.summary ?? "Your action is locked in.")}</p>
+            <p className="turn-panel__note">{words.reword("Check your hand, then hand the screen over.")}</p>
           </>
         ) : null}
       </div>
       {state.kind === "finished" ? (
         <Button variant="primary" className="turn-panel__pass" onClick={state.onPass}>
-          End turn — pass to {state.nextPlayerName}
+          {words.reword(`End turn — pass to ${state.nextPlayerName}`)}
         </Button>
       ) : null}
     </div>
