@@ -99,7 +99,6 @@ export const routeTable = [
   R("lanzhou", "liangzhou"),
   R("lingzhou", "liangzhou"),
   R("lanzhou", "shanzhou"),
-  R("changan", "shanzhou", "normal", { via: [[105.9, 34.2], [103.9, 34.9]] }),
   // 河西走廊、居延、青海道
   R("liangzhou", "ganzhou", "normal", { twin: "liangzhou-ganzhou", bend: 9, suffix: "a" }),
   R("liangzhou", "ganzhou", "normal", { twin: "liangzhou-ganzhou", bend: -9, suffix: "b" }),
@@ -117,7 +116,7 @@ export const routeTable = [
   R("shazhou", "shicheng", "ferry"),
   R("yizhou", "xizhou", "normal", { twin: "yizhou-xizhou", bend: 9, suffix: "a" }),
   R("yizhou", "xizhou", "normal", { twin: "yizhou-xizhou", bend: -9, suffix: "b" }),
-  R("yizhou", "tingzhou"),
+  R("yizhou", "tingzhou", "tunnel"),
   R("xizhou", "tingzhou", "tunnel"),
   // 塔里木
   R("xizhou", "qiuci", "normal", { bend: -10 }),
@@ -139,7 +138,7 @@ export const routeTable = [
   R("shiguo", "kangguo", "normal", { twin: "shiguo-kangguo", bend: -9, suffix: "b" }),
   R("shiguo", "bahanna"),
   R("shule", "bahanna", "tunnel"),
-  R("bahanna", "kangguo"),
+  R("bahanna", "kangguo", "ferry"),
   R("kangguo", "anguo", "normal", { twin: "kangguo-anguo", bend: 9, suffix: "a" }),
   R("kangguo", "anguo", "normal", { twin: "kangguo-anguo", bend: -9, suffix: "b" }),
   R("anguo", "mulu", "ferry", { bend: 22, len: 2 }),
@@ -148,7 +147,7 @@ export const routeTable = [
   R("congling", "fuhe", "tunnel"),
   // 天竺的门口
   R("fuhe", "jiantuoluo", "tunnel"),
-  R("jiantuoluo", "geshimi"),
+  R("jiantuoluo", "geshimi", "tunnel"),
   R("congling", "geshimi", "tunnel")
 ];
 
@@ -343,7 +342,8 @@ export function buildTickets() {
     if (hops[ticket.from][ticket.to] < 2) {
       throw new Error(`ticket ${ticket.from}-${ticket.to} joins two stations that share a route`);
     }
-    return { id: `t-${ticket.from}-${ticket.to}`, from: ticket.from, to: ticket.to, points: spaces[ticket.from][ticket.to], notes: [] };
+    const story = stories.tickets?.[`${ticket.from}-${ticket.to}`]?.story;
+    return { id: `t-${ticket.from}-${ticket.to}`, from: ticket.from, to: ticket.to, points: spaces[ticket.from][ticket.to], ...(story ? { story } : { notes: [] }) };
   };
   return { schemaVersion: 1, ticketSetId: "western-regions-v1-tickets", long: longTickets.map(build), regular: regularTickets.map(build) };
 }

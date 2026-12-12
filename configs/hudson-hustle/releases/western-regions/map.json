@@ -52,7 +52,7 @@
         },
         {
           "label": "当地语言",
-          "text": "粟特语叫 Khumdān，转写 ʾxwmt(ʾ)n，见约313年的粟特文古信札。阿拉伯语写作 خمدان，见9世纪的《道里邦国志》。"
+          "text": "粟特语叫 Khumdān（转写 ʾxwmtʾn），见约313年的古信札。叙利亚文写作 ܟܘܡܕܐܢ，见781年的景教碑。阿拉伯语写作 خمدان。"
         },
         {
           "label": "今天",
@@ -392,7 +392,7 @@
         },
         {
           "label": "当地语言",
-          "text": "古回鹘语叫 beş balık，意思是五城。这个名字只有转写，古突厥如尼文和回鹘文的原文字未能确认。"
+          "text": "古突厥语叫 Beš Balïq（五城），碑上写作 𐰋𐰾 𐰉𐰞𐰶，见735年立的毗伽可汗碑。"
         },
         {
           "label": "今天",
@@ -732,7 +732,7 @@
         },
         {
           "label": "当地语言",
-          "text": "阿拉伯语写作 سمرقند，见塔巴里《历史》（约915年成书）。粟特语转写 smʾrknδc 见穆格山文书，粟特文原字形未能确认。"
+          "text": "阿拉伯语写作 سمرقند，见塔巴里《历史》（约915年成书）。732年的阙特勤碑称粟特地方为 𐰽𐰆𐰍𐰑（Soγd）。粟特文原字形未能确认。"
         },
         {
           "label": "今天",
@@ -766,7 +766,7 @@
         },
         {
           "label": "当地语言",
-          "text": "阿拉伯语写作 بخارى，见塔巴里《历史》（约915年成书）。粟特语钱币铭文转写 βwγʾr γwβ，原字形未能确认。"
+          "text": "古突厥语 𐰉𐰆𐰴𐰺𐰴 𐰆𐰞𐰾（Buqaraq uluš，布哈拉国）见732年立的阙特勤碑。阿拉伯语写作 بخارى，见塔巴里《历史》（约915年成书）。"
         },
         {
           "label": "今天",
@@ -834,7 +834,7 @@
         },
         {
           "label": "当地语言",
-          "text": "阿拉伯语写作 بلخ（Balkh），见塔巴里《历史》（约915年成书）。巴克特里亚语 βαχλο 只见于二手来源，没有查到出自哪件文书。"
+          "text": "叙利亚文写作 ܒܠܚ，见781年的景教碑。阿拉伯语写作 بلخ，见塔巴里《历史》（约915年成书）。巴克特里亚语 βαχλο 没有查到文书出处。"
         },
         {
           "label": "今天",
@@ -936,7 +936,7 @@
         },
         {
           "label": "当地语言",
-          "text": "古藏文写作 ར་ས（Ra-sa），见敦煌写本《吐蕃大事纪年》710年条。8世纪还不写作 Lha-sa。"
+          "text": "古藏文写作 ར་ས（Ra-sa），见《吐蕃大事纪年》710年条。732年的阙特勤碑称吐蕃为 𐱅𐰇𐰯𐰇𐱅（Tüpüt）。"
         },
         {
           "label": "今天",
@@ -955,9 +955,10 @@
       "from": "changan",
       "to": "lanzhou",
       "length": 2,
-      "color": "emerald",
+      "color": "amber",
       "type": "normal",
-      "waypoints": []
+      "waypoints": [],
+      "story": "《元和郡县图志》记兰州“东南至上都一千四百六十里”。上都就是长安。"
     },
     {
       "id": "changan-lingzhou",
@@ -966,7 +967,8 @@
       "length": 3,
       "color": "violet",
       "type": "normal",
-      "waypoints": []
+      "waypoints": [],
+      "story": "《元和郡县图志》记灵州“东南至上都一千二百五十里”。"
     },
     {
       "id": "changan-liangzhou",
@@ -980,16 +982,18 @@
           "x": 1035,
           "y": 500
         }
-      ]
+      ],
+      "story": "《元和郡县图志》记凉州到上都“取秦州路二千里”。《通典》记武威郡去西京二千一十里。"
     },
     {
       "id": "lanzhou-liangzhou",
       "from": "lanzhou",
       "to": "liangzhou",
       "length": 1,
-      "color": "amber",
+      "color": "ivory",
       "type": "normal",
-      "waypoints": []
+      "waypoints": [],
+      "story": "《通典》记武威郡“东南到金城郡五百四十里”。武威郡即凉州，金城郡即兰州。"
     },
     {
       "id": "lingzhou-liangzhou",
@@ -998,41 +1002,25 @@
       "length": 1,
       "color": "obsidian",
       "type": "normal",
-      "waypoints": []
+      "waypoints": [],
+      "story": "《元和郡县图志》记灵州“西南至凉州九百里”。"
     },
     {
       "id": "lanzhou-shanzhou",
       "from": "lanzhou",
       "to": "shanzhou",
       "length": 1,
-      "color": "violet",
+      "color": "rose",
       "type": "normal",
-      "waypoints": []
-    },
-    {
-      "id": "changan-shanzhou",
-      "from": "changan",
-      "to": "shanzhou",
-      "length": 3,
-      "color": "obsidian",
-      "type": "normal",
-      "waypoints": [
-        {
-          "x": 1027,
-          "y": 585
-        },
-        {
-          "x": 985,
-          "y": 552
-        }
-      ]
+      "waypoints": [],
+      "story": "《元和郡县图志》记兰州“西北至鄯州四百里”。同卷记湟水东南流到兰州西南入黄河，路沿湟水走是据此推出的。"
     },
     {
       "id": "liangzhou-ganzhou-a",
       "from": "liangzhou",
       "to": "ganzhou",
       "length": 1,
-      "color": "ivory",
+      "color": "crimson",
       "type": "normal",
       "twinGroup": "liangzhou-ganzhou",
       "waypoints": [
@@ -1048,14 +1036,15 @@
           "x": 905,
           "y": 366
         }
-      ]
+      ],
+      "story": "《元和郡县图志》记甘州“东至凉州五百里”。《通典》武威郡条有两个数：西至张掖郡五百里，西北到张掖郡六百里。"
     },
     {
       "id": "liangzhou-ganzhou-b",
       "from": "liangzhou",
       "to": "ganzhou",
       "length": 1,
-      "color": "crimson",
+      "color": "amber",
       "type": "normal",
       "twinGroup": "liangzhou-ganzhou",
       "waypoints": [
@@ -1071,14 +1060,15 @@
           "x": 915,
           "y": 354
         }
-      ]
+      ],
+      "story": "《元和郡县图志》记甘州“东至凉州五百里”。《通典》武威郡条有两个数：西至张掖郡五百里，西北到张掖郡六百里。"
     },
     {
       "id": "ganzhou-shazhou",
       "from": "ganzhou",
       "to": "shazhou",
       "length": 2,
-      "color": "obsidian",
+      "color": "violet",
       "type": "normal",
       "waypoints": [
         {
@@ -1093,32 +1083,35 @@
           "x": 824,
           "y": 295
         }
-      ]
+      ],
+      "story": "《元和郡县图志》分三段记：甘州到肃州四百里，肃州到瓜州四百八十里，瓜州到沙州三百里。"
     },
     {
       "id": "shanzhou-ganzhou",
       "from": "shanzhou",
       "to": "ganzhou",
       "length": 2,
-      "color": "rose",
+      "color": "obsidian",
       "type": "tunnel",
-      "waypoints": []
+      "waypoints": [],
+      "story": "这条路翻大斗拔谷。《元和郡县图志》记609年隋炀帝征吐谷浑后由此回师，遇大雨，士卒冻饿死者十之六七。"
     },
     {
       "id": "ganzhou-juyan",
       "from": "ganzhou",
       "to": "juyan",
       "length": 2,
-      "color": "violet",
+      "color": "rose",
       "type": "normal",
-      "waypoints": []
+      "waypoints": [],
+      "story": "《新唐书》在甘州删丹县下记，从删丹算起：北渡张掖河，出合黎山峡口，沿河东岸曲折向东北走千里到同城守捉，东北有居延海。"
     },
     {
       "id": "lingzhou-juyan",
       "from": "lingzhou",
       "to": "juyan",
       "length": 3,
-      "color": "cobalt",
+      "color": "emerald",
       "type": "ferry",
       "locomotiveCost": 0,
       "waypoints": []
@@ -1128,7 +1121,7 @@
       "from": "juyan",
       "to": "yizhou",
       "length": 2,
-      "color": "ivory",
+      "color": "cobalt",
       "type": "ferry",
       "locomotiveCost": 0,
       "waypoints": []
@@ -1154,7 +1147,8 @@
           "x": 729,
           "y": 375
         }
-      ]
+      ],
+      "story": "北魏宋云没有提鄯州。他记从赤岭西行二十三日，渡流沙到吐谷浑，再西行三千五百里到鄯善城，就是后来的石城镇。"
     },
     {
       "id": "shanzhou-luoxie",
@@ -1171,7 +1165,7 @@
       "from": "shazhou",
       "to": "yizhou",
       "length": 2,
-      "color": "crimson",
+      "color": "ivory",
       "type": "ferry",
       "locomotiveCost": 0,
       "twinGroup": "shazhou-yizhou",
@@ -1196,7 +1190,7 @@
       "from": "shazhou",
       "to": "yizhou",
       "length": 2,
-      "color": "cobalt",
+      "color": "rose",
       "type": "ferry",
       "locomotiveCost": 0,
       "twinGroup": "shazhou-yizhou",
@@ -1221,7 +1215,7 @@
       "from": "shazhou",
       "to": "xizhou",
       "length": 3,
-      "color": "violet",
+      "color": "cobalt",
       "type": "ferry",
       "locomotiveCost": 0,
       "waypoints": [],
@@ -1232,10 +1226,11 @@
       "from": "shazhou",
       "to": "shicheng",
       "length": 2,
-      "color": "emerald",
+      "color": "amber",
       "type": "ferry",
       "locomotiveCost": 0,
-      "waypoints": []
+      "waypoints": [],
+      "story": "《元和郡县图志》记沙州“西至石城镇一千五百里”。贾耽记出阳关、沿蒲昌海南岸、过七屯城到石城镇，各段相加只约一千一百里。"
     },
     {
       "id": "yizhou-xizhou-a",
@@ -1258,7 +1253,8 @@
           "x": 704,
           "y": 191
         }
-      ]
+      ],
+      "story": "《元和郡县图志》记伊州“西南至西州七百三十里”。《新唐书》称这条路为伊西路，途中有赤亭守捉。"
     },
     {
       "id": "yizhou-xizhou-b",
@@ -1281,16 +1277,18 @@
           "x": 702,
           "y": 176
         }
-      ]
+      ],
+      "story": "《元和郡县图志》记伊州“西南至西州七百三十里”。《新唐书》称这条路为伊西路，途中有赤亭守捉。"
     },
     {
       "id": "yizhou-tingzhou",
       "from": "yizhou",
       "to": "tingzhou",
       "length": 2,
-      "color": "rose",
-      "type": "normal",
-      "waypoints": []
+      "color": "obsidian",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "《元和郡县图志》记庭州“东南至伊州九百七十里”。《新唐书》记这条路过罗护守捉，翻乏驴岭，经独山守捉、蒲类到北庭。"
     },
     {
       "id": "xizhou-tingzhou",
@@ -1307,7 +1305,7 @@
       "from": "xizhou",
       "to": "qiuci",
       "length": 2,
-      "color": "obsidian",
+      "color": "violet",
       "type": "normal",
       "waypoints": [
         {
@@ -1330,17 +1328,18 @@
       "from": "xizhou",
       "to": "shicheng",
       "length": 3,
-      "color": "ivory",
+      "color": "obsidian",
       "type": "ferry",
       "locomotiveCost": 0,
-      "waypoints": []
+      "waypoints": [],
+      "story": "《元和郡县图志》记西州“南至楼兰国一千二百里，并沙碛，难行”。贾耽说石城镇就是汉代的楼兰国。"
     },
     {
       "id": "qiuci-bohuan-a",
       "from": "qiuci",
       "to": "bohuan",
       "length": 1,
-      "color": "cobalt",
+      "color": "rose",
       "type": "normal",
       "twinGroup": "qiuci-bohuan",
       "waypoints": [
@@ -1356,14 +1355,15 @@
           "x": 495,
           "y": 260
         }
-      ]
+      ],
+      "story": "贾耽记从安西西出柘厥关，渡白马河，进俱毗罗碛，过苦井、俱毗罗城、阿悉言城到拨换城，各段相加四百二十里。"
     },
     {
       "id": "qiuci-bohuan-b",
       "from": "qiuci",
       "to": "bohuan",
       "length": 1,
-      "color": "violet",
+      "color": "cobalt",
       "type": "normal",
       "twinGroup": "qiuci-bohuan",
       "waypoints": [
@@ -1379,14 +1379,15 @@
           "x": 488,
           "y": 247
         }
-      ]
+      ],
+      "story": "贾耽记从安西西出柘厥关，渡白马河，进俱毗罗碛，过苦井、俱毗罗城、阿悉言城到拨换城，各段相加四百二十里。"
     },
     {
       "id": "bohuan-shule",
       "from": "bohuan",
       "to": "shule",
       "length": 2,
-      "color": "amber",
+      "color": "crimson",
       "type": "normal",
       "waypoints": [
         {
@@ -1412,14 +1413,15 @@
       "color": "emerald",
       "type": "ferry",
       "locomotiveCost": 0,
-      "waypoints": []
+      "waypoints": [],
+      "story": "贾耽记从拨换向南再向东，过昆岗，渡赤河，经神山、睢阳、咸泊、疏树，九百三十里到于阗镇城。"
     },
     {
       "id": "shicheng-yutian",
       "from": "shicheng",
       "to": "yutian",
       "length": 3,
-      "color": "obsidian",
+      "color": "violet",
       "type": "ferry",
       "locomotiveCost": 0,
       "waypoints": [
@@ -1435,23 +1437,25 @@
           "x": 529,
           "y": 433
         }
-      ]
+      ],
+      "story": "贾耽记从石城镇西行二百里到弩支城，五百里到播仙镇，五百里到兰城守捉，再三百里到于阗。同卷另记于阗东距且末镇千六百里，不合。"
     },
     {
       "id": "yutian-shule",
       "from": "yutian",
       "to": "shule",
       "length": 2,
-      "color": "ivory",
+      "color": "amber",
       "type": "normal",
-      "waypoints": []
+      "waypoints": [],
+      "story": "贾耽记于阗西五十里有苇关，再经郅支满城、双渠、演渡州到疏勒镇，后四段相加一千一百八十里。"
     },
     {
       "id": "shule-congling",
       "from": "shule",
       "to": "congling",
       "length": 1,
-      "color": "cobalt",
+      "color": "violet",
       "type": "tunnel",
       "waypoints": [],
       "story": "贾耽记从疏勒到葱岭守捉六百里。《新唐书》说这段路向西南走剑末谷、不忍岭。慧超约727年反方向步行，用了一个月。"
@@ -1461,7 +1465,7 @@
       "from": "yutian",
       "to": "congling",
       "length": 2,
-      "color": "crimson",
+      "color": "cobalt",
       "type": "normal",
       "waypoints": [
         {
@@ -1476,7 +1480,8 @@
           "x": 408,
           "y": 405
         }
-      ]
+      ],
+      "story": "隋代裴矩记南道从于阗经朱俱波到喝槃陀再过葱岭。北魏宋云519年七月底到朱驹波，八月初进汉盘陀国界。"
     },
     {
       "id": "tingzhou-suiye",
@@ -1506,7 +1511,7 @@
       "from": "bohuan",
       "to": "suiye",
       "length": 2,
-      "color": "rose",
+      "color": "ivory",
       "type": "tunnel",
       "waypoints": [],
       "story": "贾耽记从拨换向西北翻拔达岭，到热海。玄奘走这段路时翻越凌山，山行四百余里到大清池，再向西北五百余里到素叶水城。"
@@ -1516,7 +1521,7 @@
       "from": "suiye",
       "to": "shiguo",
       "length": 2,
-      "color": "violet",
+      "color": "emerald",
       "type": "normal",
       "waypoints": [
         {
@@ -1539,7 +1544,7 @@
       "from": "shiguo",
       "to": "kangguo",
       "length": 1,
-      "color": "obsidian",
+      "color": "ivory",
       "type": "normal",
       "twinGroup": "shiguo-kangguo",
       "waypoints": [
@@ -1555,14 +1560,15 @@
           "x": 226,
           "y": 308
         }
-      ]
+      ],
+      "story": "《新唐书》记石国“西南五百里康也”。《大唐西域记》所记绕远：赭时到㤄捍，西到窣堵利瑟那，再穿大沙碛五百多里到飒秣建。"
     },
     {
       "id": "shiguo-kangguo-b",
       "from": "shiguo",
       "to": "kangguo",
       "length": 1,
-      "color": "ivory",
+      "color": "obsidian",
       "type": "normal",
       "twinGroup": "shiguo-kangguo",
       "waypoints": [
@@ -1578,16 +1584,18 @@
           "x": 212,
           "y": 301
         }
-      ]
+      ],
+      "story": "《新唐书》记石国“西南五百里康也”。《大唐西域记》所记绕远：赭时到㤄捍，西到窣堵利瑟那，再穿大沙碛五百多里到飒秣建。"
     },
     {
       "id": "shiguo-bahanna",
       "from": "shiguo",
       "to": "bahanna",
       "length": 1,
-      "color": "amber",
+      "color": "violet",
       "type": "normal",
-      "waypoints": []
+      "waypoints": [],
+      "story": "《大唐西域记》记从赭时国“东南千余里”到㤄捍国。赭时即石国，㤄捍即拔汗那，四面环山。"
     },
     {
       "id": "shule-bahanna",
@@ -1596,16 +1604,19 @@
       "length": 1,
       "color": "emerald",
       "type": "tunnel",
-      "waypoints": []
+      "waypoints": [],
+      "story": "隋代裴矩记西域中道从疏勒过葱岭，经钹汗、苏对沙那国到康国。《新唐书》说拔汗那又叫鏺汗，钹汗当即此。"
     },
     {
       "id": "bahanna-kangguo",
       "from": "bahanna",
       "to": "kangguo",
       "length": 2,
-      "color": "crimson",
-      "type": "normal",
-      "waypoints": []
+      "color": "rose",
+      "type": "ferry",
+      "locomotiveCost": 0,
+      "waypoints": [],
+      "story": "《大唐西域记》记从㤄捍国西行千余里到窣堵利瑟那国，再向西北进大沙碛，没有水草，走五百多里到飒秣建国。"
     },
     {
       "id": "kangguo-anguo-a",
@@ -1628,7 +1639,8 @@
           "x": 153,
           "y": 324
         }
-      ]
+      ],
+      "story": "《大唐西域记》从劫布呾那国算起，不从飒秣建：西经屈霜尔迦国、喝捍国到捕喝国，三段相加九百多里。捕喝就是安国。"
     },
     {
       "id": "kangguo-anguo-b",
@@ -1651,14 +1663,15 @@
           "x": 156,
           "y": 308
         }
-      ]
+      ],
+      "story": "《大唐西域记》从劫布呾那国算起，不从飒秣建：西经屈霜尔迦国、喝捍国到捕喝国，三段相加九百多里。捕喝就是安国。"
     },
     {
       "id": "anguo-mulu",
       "from": "anguo",
       "to": "mulu",
       "length": 2,
-      "color": "rose",
+      "color": "ivory",
       "type": "ferry",
       "locomotiveCost": 0,
       "waypoints": [
@@ -1682,7 +1695,7 @@
       "from": "kangguo",
       "to": "fuhe",
       "length": 2,
-      "color": "amber",
+      "color": "crimson",
       "type": "tunnel",
       "waypoints": [],
       "story": "玄奘从飒秣建向西南走三百余里到史国，再走三百余里进铁门。铁门两旁石壁色如铁，装着铁锢的门扉，出门就是睹货逻。"
@@ -1692,7 +1705,7 @@
       "from": "fuhe",
       "to": "mulu",
       "length": 2,
-      "color": "cobalt",
+      "color": "emerald",
       "type": "normal",
       "waypoints": [
         {
@@ -1707,14 +1720,15 @@
           "x": 134,
           "y": 414
         }
-      ]
+      ],
+      "story": "据英文维基一家之说，709年屈底波调木鹿驻军约一万二千人开往缚喝。慧超约726年记缚喝王城有大寔兵马镇守。"
     },
     {
       "id": "congling-fuhe",
       "from": "congling",
       "to": "fuhe",
       "length": 3,
-      "color": "ivory",
+      "color": "obsidian",
       "type": "tunnel",
       "waypoints": [],
       "story": "慧超约727年走过这段路。他从吐火罗东行七日到胡蜜王住城，再东行十五日，过播蜜川，到达葱岭镇。"
@@ -1724,7 +1738,7 @@
       "from": "fuhe",
       "to": "jiantuoluo",
       "length": 3,
-      "color": "emerald",
+      "color": "rose",
       "type": "tunnel",
       "waypoints": [],
       "story": "这段路穿过雪山。玄奘记梵衍那国在雪山之中，从那里向东入雪山、翻黑岭到迦毕试。慧超约727年说梵衍那王不属别国。"
@@ -1734,16 +1748,17 @@
       "from": "jiantuoluo",
       "to": "geshimi",
       "length": 1,
-      "color": "amber",
-      "type": "normal",
-      "waypoints": []
+      "color": "crimson",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "慧超在727年以前走过这一段，他记“从迦叶弥罗国西北隔山一月程至建驮罗”。迦叶弥罗就是个失蜜。"
     },
     {
       "id": "congling-geshimi",
       "from": "congling",
       "to": "geshimi",
       "length": 3,
-      "color": "rose",
+      "color": "ivory",
       "type": "tunnel",
       "waypoints": [],
       "story": "这段路经过小勃律。《新唐书》记小勃律南五百里是个失蜜，北五百里到护密的娑勒城。慧超约726年说它属汉国所管。"

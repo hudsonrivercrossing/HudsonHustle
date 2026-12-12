@@ -9,7 +9,7 @@
       "caveats": "汉文名高；粟特转写中；粟特字形低。“西京”之名天宝元年（742）才有，732年不应使用。Khumdan 语源有争议。《旧唐书·玄宗纪上》记开元二十年四、五月玄宗在东都，十二月壬申才“至京師”。",
       "card": {
         "name": "732年的正式名称是京兆府，通称京师。《旧唐书·地理志一》记「開元元年，改雍州為京兆府」。西京这个名字742年才有，732年还不用。",
-        "local": "粟特语叫 Khumdān，转写 ʾxwmt(ʾ)n，见约313年的粟特文古信札。阿拉伯语写作 خمدان，见9世纪的《道里邦国志》。",
+        "local": "粟特语叫 Khumdān（转写 ʾxwmtʾn），见约313年的古信札。叙利亚文写作 ܟܘܡܕܐܢ，见781年的景教碑。阿拉伯语写作 خمدان。",
         "today": "今中国陕西省西安市，唐城遗址在今城区之下。大明宫遗址在东经 108.96°，北纬 34.29°。",
         "doubt": "Khumdān 一名的语源有争议。另外732年四、五月玄宗在东都，十二月才回到京师。"
       }
@@ -149,7 +149,7 @@
       "caveats": "732年的建置是北庭都护府（兼庭州）。汉文“别失八里”是高昌回鹘时期以后的称呼，不是732年的名字。“后庭县”是宝应元年才改的县名。735年突骑施攻北庭一事只有一个来源，且在732年之后。",
       "card": {
         "name": "唐称庭州，702年在这里设北庭都护府。《新唐书》卷四十记「長安二年為北庭都護府」。732年的建置是北庭都护府，兼庭州。",
-        "local": "古回鹘语叫 beş balık，意思是五城。这个名字只有转写，古突厥如尼文和回鹘文的原文字未能确认。",
+        "local": "古突厥语叫 Beš Balïq（五城），碑上写作 𐰋𐰾 𐰉𐰞𐰶，见735年立的毗伽可汗碑。",
         "today": "今中国新疆吉木萨尔县北庭镇的北庭故城遗址，俗称破城子，在县城北12公里。遗址在东经 89.19°，北纬 44.10°。",
         "doubt": "汉文的别失八里是高昌回鹘时期以后的称呼，不是732年的名字。后庭县也是762年才改的县名。"
       }
@@ -289,7 +289,7 @@
       "caveats": "地名高；732年归属中。732年城内究竟是阿拉伯驻军还是乌勒伽（Ghurak），来源不一致，建议标为“粟特王乌勒伽（名义）加倭马亚驻军”。米国与片治肯特的比定有分歧（置信度低），不要并入康国节点或当作定论。",
       "card": {
         "name": "唐称康国，玄奘写作飒秣建。《大唐西域记》卷一记「行五百餘里至颯秣建國」。《新唐书》又作萨末鞬。",
-        "local": "阿拉伯语写作 سمرقند，见塔巴里《历史》（约915年成书）。粟特语转写 smʾrknδc 见穆格山文书，粟特文原字形未能确认。",
+        "local": "阿拉伯语写作 سمرقند，见塔巴里《历史》（约915年成书）。732年的阙特勤碑称粟特地方为 𐰽𐰆𐰍𐰑（Soγd）。粟特文原字形未能确认。",
         "today": "今乌兹别克斯坦撒马尔罕，古城就是阿弗拉西阿卜遗址。遗址在东经 66.99°，北纬 39.67°。",
         "doubt": "732年城里是阿拉伯驻军做主，还是粟特王乌勒伽做主，各家说法不一。米国是否就是片治肯特也有分歧。"
       }
@@ -303,7 +303,7 @@
       "caveats": "安国即布哈拉，高；毕国即 Paikend 的比定及其坐标低，不要标。《大唐西域记》维基文库本夹注作“守安國”，通行说法为“中安国”。《新唐书》安国条里的“木鹿州”是设在安国境内的羁縻州，不是木鹿（Merv）。728年突骑施一度夺取布哈拉，到732年苏禄已放弃布哈拉北撤。",
       "card": {
         "name": "唐称安国，玄奘写作捕喝。《大唐西域记》卷一记「從此國西四百餘里至捕喝國」。《新唐书》又作布豁，说它西临乌浒河，治阿滥谧城。",
-        "local": "阿拉伯语写作 بخارى，见塔巴里《历史》（约915年成书）。粟特语钱币铭文转写 βwγʾr γwβ，原字形未能确认。",
+        "local": "古突厥语 𐰉𐰆𐰴𐰺𐰴 𐰆𐰞𐰾（Buqaraq uluš，布哈拉国）见732年立的阙特勤碑。阿拉伯语写作 بخارى，见塔巴里《历史》（约915年成书）。",
         "today": "今乌兹别克斯坦布哈拉。东经 64.42°，北纬 39.77° 是今城的坐标。",
         "doubt": "《新唐书》安国条里的木鹿州是设在安国境内的羁縻州，不是木鹿。728年突骑施一度夺取这里，732年已北撤。"
       }
@@ -331,7 +331,7 @@
       "caveats": "732年是倭马亚呼罗珊省辖下的驻军城市，吐火罗叶护已东避并受大食节制。总督 Asad 重建巴尔赫的年份有725年与726年一年之差。慧超所记王城名维基文库本作“縛底那”，通行本作“缚底耶”。英文维基把玄奘的僧数写成30,000，以原文“三千餘人”为准。",
       "card": {
         "name": "唐称缚喝，属吐火罗。《大唐西域记》卷一记「人皆謂之小王舍城也」，说有佛寺百余所。慧超约726年记王城名为缚底那。",
-        "local": "阿拉伯语写作 بلخ（Balkh），见塔巴里《历史》（约915年成书）。巴克特里亚语 βαχλο 只见于二手来源，没有查到出自哪件文书。",
+        "local": "叙利亚文写作 ܒܠܚ，见781年的景教碑。阿拉伯语写作 بلخ，见塔巴里《历史》（约915年成书）。巴克特里亚语 βαχλο 没有查到文书出处。",
         "today": "今阿富汗巴尔赫省巴尔赫镇。东经 66.90°，北纬 36.76° 是今镇的坐标。",
         "doubt": "慧超所记的王城名有缚底那、缚底耶两种写法。玄奘记僧人三千多，有的资料误作三万。总督重建此城的年份有725、726两说。"
       }
@@ -373,7 +373,7 @@
       "caveats": "逻些即 Ra-sa 即拉萨，四方一致。8世纪的写法是 Ra-sa，不是 Lha-sa。《古藏文编年史》猴年（732至733年）条记赞普夏居 Ba-chos 的 Ding-ding-tang，冬居 Brag-mar，732年赞普不在 Ra-sa。732年赞普为赤德祖赞。",
       "card": {
         "name": "唐称逻些，又作逻娑，是吐蕃都城。《旧唐书·吐蕃传上》记「其國都城號為邏些城」。",
-        "local": "古藏文写作 ར་ས（Ra-sa），见敦煌写本《吐蕃大事纪年》710年条。8世纪还不写作 Lha-sa。",
+        "local": "古藏文写作 ར་ས（Ra-sa），见《吐蕃大事纪年》710年条。732年的阙特勤碑称吐蕃为 𐱅𐰇𐰯𐰇𐱅（Tüpüt）。",
         "today": "今中国西藏拉萨市城关区。大昭寺在东经 91.05°，北纬 29.65°，是今存寺院的坐标。",
         "doubt": "8世纪的写法是 Ra-sa，不是 Lha-sa。732年赞普赤德祖赞不住在这里，《古藏文编年史》记他夏冬各居别处。"
       }
@@ -439,6 +439,208 @@
     "xizhou-tingzhou": {
       "story": "《新唐书》记从西州交河县向北，翻越金沙岭，到北庭都护府城。",
       "basis": "《新唐书》卷四十：自西州交河县北行越金沙岭“至北庭都護府城”。交河故城坐标 (89.06, 42.95)，北庭故城 (89.19, 44.10)。"
+    },
+    "changan-lanzhou": {
+      "story": "《元和郡县图志》记兰州“东南至上都一千四百六十里”。上都就是长安。",
+      "basis": "“東南至上都一千四百六十里”，《元和郡县图志》卷三十九兰州，https://zh.wikisource.org/wiki/元和郡縣圖志/卷39"
+    },
+    "changan-lingzhou": {
+      "story": "《元和郡县图志》记灵州“东南至上都一千二百五十里”。",
+      "basis": "“東南至上都一千二百五十里”，《元和郡县图志》卷四灵州，https://zh.wikisource.org/wiki/元和郡縣圖志/卷04"
+    },
+    "changan-liangzhou": {
+      "story": "《元和郡县图志》记凉州到上都“取秦州路二千里”。《通典》记武威郡去西京二千一十里。",
+      "basis": "“至上都取秦州路二千里”，《元和郡县图志》卷四十凉州，https://zh.wikisource.org/wiki/元和郡縣圖志/卷40；“去西京二千一十里”，《通典》卷一七四武威郡，https://zh.wikisource.org/wiki/通典/卷174"
+    },
+    "lanzhou-liangzhou": {
+      "story": "《通典》记武威郡“东南到金城郡五百四十里”。武威郡即凉州，金城郡即兰州。",
+      "basis": "“東南到金城郡五百四十里”，《通典》卷一七四武威郡，https://zh.wikisource.org/wiki/通典/卷174"
+    },
+    "lingzhou-liangzhou": {
+      "story": "《元和郡县图志》记灵州“西南至凉州九百里”。",
+      "basis": "“西南至涼州九百里”，《元和郡县图志》卷四灵州，https://zh.wikisource.org/wiki/元和郡縣圖志/卷04"
+    },
+    "lanzhou-shanzhou": {
+      "story": "《元和郡县图志》记兰州“西北至鄯州四百里”。同卷记湟水东南流到兰州西南入黄河，路沿湟水走是据此推出的。",
+      "basis": "“西北至鄯州四百里”，《元和郡县图志》卷三十九兰州，https://zh.wikisource.org/wiki/元和郡縣圖志/卷39；“湟水……東南流至蘭州西南入黃河”，同卷鄯州湟水县 二审：研究稿把握栏：“沿湟水”是据同卷推出的走向，原文没有直接说路沿河走。"
+    },
+    "liangzhou-ganzhou": {
+      "story": "《元和郡县图志》记甘州“东至凉州五百里”。《通典》武威郡条有两个数：西至张掖郡五百里，西北到张掖郡六百里。",
+      "basis": "“東至涼州五百里”，《元和郡县图志》卷四十甘州，https://zh.wikisource.org/wiki/元和郡縣圖志/卷40；“西至張掖郡五百里”，《通典》卷一七四武威郡，https://zh.wikisource.org/wiki/通典/卷174 二审：研究稿把握栏：《通典》同条另有“西北到张掖郡六百里”，两个数并存。"
+    },
+    "ganzhou-shazhou": {
+      "story": "《元和郡县图志》分三段记：甘州到肃州四百里，肃州到瓜州四百八十里，瓜州到沙州三百里。",
+      "basis": "“東至甘州四百里”（肃州）；“東南至肅州四百八十里。西至沙州三百里”（瓜州），《元和郡县图志》卷四十，https://zh.wikisource.org/wiki/元和郡縣圖志/卷40"
+    },
+    "shanzhou-ganzhou": {
+      "story": "这条路翻大斗拔谷。《元和郡县图志》记609年隋炀帝征吐谷浑后由此回师，遇大雨，士卒冻饿死者十之六七。",
+      "basis": "“大鬥拔穀，在縣南二百里……士卒凍餒死者十六七”，《元和郡县图志》卷四十甘州删丹县，https://zh.wikisource.org/wiki/元和郡縣圖志/卷40；“因大斗拔谷為名”，《新唐书》卷四十凉州，https://zh.wikisource.org/wiki/新唐書/卷040"
+    },
+    "ganzhou-juyan": {
+      "story": "《新唐书》在甘州删丹县下记，从删丹算起：北渡张掖河，出合黎山峡口，沿河东岸曲折向东北走千里到同城守捉，东北有居延海。",
+      "basis": "“傍河東壖屈曲東北行千里，有寧寇軍，故同城守捉也”，《新唐书》卷四十甘州删丹县注，https://zh.wikisource.org/wiki/新唐書/卷040 二审：这段注挂在删丹县下（研究稿把握栏）；east.md §6 作“自删丹”。"
+    },
+    "shanzhou-shicheng": {
+      "story": "北魏宋云没有提鄯州。他记从赤岭西行二十三日，渡流沙到吐谷浑，再西行三千五百里到鄯善城，就是后来的石城镇。",
+      "basis": "“發赤嶺，西行二十三日，渡流沙，至吐谷渾國”“從吐谷渾西行三千五百里，至鄯善城”，《洛阳伽蓝记》卷五，https://zh.wikisource.org/wiki/洛陽伽藍記/卷五；“石城鎮，漢樓蘭國也，亦名鄯善”，《新唐书》卷四十三下，https://zh.wikisource.org/wiki/新唐書/卷043下 二审：研究稿把握栏：宋云没有提鄯州。“518年冬出发”没有引文，删去。"
+    },
+    "shazhou-shicheng": {
+      "story": "《元和郡县图志》记沙州“西至石城镇一千五百里”。贾耽记出阳关、沿蒲昌海南岸、过七屯城到石城镇，各段相加只约一千一百里。",
+      "basis": "“西至石城鎮一千五百里”，《元和郡县图志》卷四十沙州，https://zh.wikisource.org/wiki/元和郡縣圖志/卷40；“西至蒲昌海南岸千里……又西八十里至石城鎮”，《新唐书》卷四十三下，https://zh.wikisource.org/wiki/新唐書/卷043下 二审：研究稿把握栏：贾耽各段相加约一千一百里，与元和志一千五百里不一致。"
+    },
+    "yizhou-xizhou": {
+      "story": "《元和郡县图志》记伊州“西南至西州七百三十里”。《新唐书》称这条路为伊西路，途中有赤亭守捉。",
+      "basis": "“西南至西州七百三十里”，《元和郡县图志》卷四十伊州，https://zh.wikisource.org/wiki/元和郡縣圖志/卷40；“百九十里至赤亭守捉，與伊西路合”，《新唐书》卷四十伊州纳职县注，https://zh.wikisource.org/wiki/新唐書/卷040"
+    },
+    "yizhou-tingzhou": {
+      "story": "《元和郡县图志》记庭州“东南至伊州九百七十里”。《新唐书》记这条路过罗护守捉，翻乏驴岭，经独山守捉、蒲类到北庭。",
+      "basis": "“東南至伊州九百七十里”，《元和郡县图志》卷四十庭州，https://zh.wikisource.org/wiki/元和郡縣圖志/卷40；“別自羅護守捉西北上乏驢嶺……至北庭都護府”，《新唐书》卷四十伊州纳职县注，https://zh.wikisource.org/wiki/新唐書/卷040"
+    },
+    "xizhou-shicheng": {
+      "story": "《元和郡县图志》记西州“南至楼兰国一千二百里，并沙碛，难行”。贾耽说石城镇就是汉代的楼兰国。",
+      "basis": "“南至樓蘭國一千二百里，並沙磧，難行”，《元和郡县图志》卷四十西州，https://zh.wikisource.org/wiki/元和郡縣圖志/卷40；“石城鎮，漢樓蘭國也”，《新唐书》卷四十三下，https://zh.wikisource.org/wiki/新唐書/卷043下"
+    },
+    "qiuci-bohuan": {
+      "story": "贾耽记从安西西出柘厥关，渡白马河，进俱毗罗碛，过苦井、俱毗罗城、阿悉言城到拨换城，各段相加四百二十里。",
+      "basis": "“安西西出柘厥關，渡白馬河，百八十里西入俱毗羅磧……又六十里至撥換城”，《新唐书》卷四十三下，https://zh.wikisource.org/wiki/新唐書/卷043下"
+    },
+    "bohuan-yutian": {
+      "story": "贾耽记从拨换向南再向东，过昆岗，渡赤河，经神山、睢阳、咸泊、疏树，九百三十里到于阗镇城。",
+      "basis": "“經崑崗，渡赤河……又南經疎樹，九百三十里至于闐鎮城”，《新唐书》卷四十三下，https://zh.wikisource.org/wiki/新唐書/卷043下"
+    },
+    "shicheng-yutian": {
+      "story": "贾耽记从石城镇西行二百里到弩支城，五百里到播仙镇，五百里到兰城守捉，再三百里到于阗。同卷另记于阗东距且末镇千六百里，不合。",
+      "basis": "“又西二百里至新城，亦謂之弩支城……五百里至播仙鎮……三百里至于闐”，《新唐书》卷四十三下，https://zh.wikisource.org/wiki/新唐書/卷043下 二审：研究稿把握栏：同卷另有“于阗东距且末镇千六百里”，与播仙镇到于阗八百里对不上。"
+    },
+    "yutian-shule": {
+      "story": "贾耽记于阗西五十里有苇关，再经郅支满城、双渠、演渡州到疏勒镇，后四段相加一千一百八十里。",
+      "basis": "“六百二十里至郅支滿城……又北八十里至疏勒鎮”，《新唐书》卷四十三下，https://zh.wikisource.org/wiki/新唐書/卷043下"
+    },
+    "yutian-congling": {
+      "story": "隋代裴矩记南道从于阗经朱俱波到喝槃陀再过葱岭。北魏宋云519年七月底到朱驹波，八月初进汉盘陀国界。",
+      "basis": "“其南道從鄯善，於闐，硃俱波、喝槃陀，度蔥嶺”，《隋书》卷六十七裴矩传，https://zh.wikisource.org/wiki/隋書/卷67；“神龜二年七月二十九日入朱駒波國……八月初入漢盤陀國界”，《洛阳伽蓝记》卷五，https://zh.wikisource.org/wiki/洛陽伽藍記/卷五"
+    },
+    "shiguo-kangguo": {
+      "story": "《新唐书》记石国“西南五百里康也”。《大唐西域记》所记绕远：赭时到㤄捍，西到窣堵利瑟那，再穿大沙碛五百多里到飒秣建。",
+      "basis": "“西南五百里康也”，《新唐书》卷二二一下石国，https://zh.wikisource.org/wiki/新唐書/卷221下；“從此西北入大沙磧。絕無水草……行五百餘里至颯秣建國”，《大唐西域记》卷一，https://zh.wikisource.org/wiki/大唐西域記/01 二审：据 shiguo-bahanna、bahanna-kangguo 两条引文，“西行千餘里至窣堵利瑟那”是从㤄捍算起，赭时与窣堵利瑟那之间隔着㤄捍；玄奘本人是否走过未核。"
+    },
+    "shiguo-bahanna": {
+      "story": "《大唐西域记》记从赭时国“东南千余里”到㤄捍国。赭时即石国，㤄捍即拔汗那，四面环山。",
+      "basis": "“從此東南千餘里至㤄捍國”“山周四境”，《大唐西域记》卷一，https://zh.wikisource.org/wiki/大唐西域記/01"
+    },
+    "shule-bahanna": {
+      "story": "隋代裴矩记西域中道从疏勒过葱岭，经钹汗、苏对沙那国到康国。《新唐书》说拔汗那又叫鏺汗，钹汗当即此。",
+      "basis": "“其中道從高昌、焉耆、龜茲、疏勒、度蔥嶺，又經鈸汗、蘇對沙那國、康國”，《隋书》卷六十七裴矩传，https://zh.wikisource.org/wiki/隋書/卷67；“寧遠者，本拔汗那，或曰鏺汗”，《新唐书》卷二二一下，https://zh.wikisource.org/wiki/新唐書/卷221下 二审：研究稿把握栏：文库本《隋书》字作“鈸汗”。"
+    },
+    "bahanna-kangguo": {
+      "story": "《大唐西域记》记从㤄捍国西行千余里到窣堵利瑟那国，再向西北进大沙碛，没有水草，走五百多里到飒秣建国。",
+      "basis": "“從此西行千餘里至窣堵利瑟那國”“西北入大沙磧。絕無水草……行五百餘里至颯秣建國”，《大唐西域记》卷一，https://zh.wikisource.org/wiki/大唐西域記/01"
+    },
+    "kangguo-anguo": {
+      "story": "《大唐西域记》从劫布呾那国算起，不从飒秣建：西经屈霜尔迦国、喝捍国到捕喝国，三段相加九百多里。捕喝就是安国。",
+      "basis": "“西三百餘里至屈霜爾迦國”“西二百餘里至喝捍國”“西四百餘里至捕喝國”，《大唐西域记》卷一，https://zh.wikisource.org/wiki/大唐西域記/01 二审：研究稿把握栏：第一段从劫布呾那国（曹国）算起；文库本国名作“屈霜爾迦”。"
+    },
+    "fuhe-mulu": {
+      "story": "据英文维基一家之说，709年屈底波调木鹿驻军约一万二千人开往缚喝。慧超约726年记缚喝王城有大寔兵马镇守。",
+      "basis": "“take the garrison of Merv, some 12,000 men, and head to Balkh”，英文维基 Qutayba ibn Muslim，https://en.wikipedia.org/wiki/Qutayba_ibn_Muslim；“見今大寔兵馬。在彼鎮押”，慧超《往五天竺国传》吐火罗条，https://zh.wikisource.org/wiki/徃五天竺國傳 二审：研究稿把握栏：709年事只有维基一个来源。“秋”“吐火罗反叛”“弟弟”不在引文内，删去。"
+    },
+    "jiantuoluo-geshimi": {
+      "story": "慧超在727年以前走过这一段，他记“从迦叶弥罗国西北隔山一月程至建驮罗”。迦叶弥罗就是个失蜜。",
+      "basis": "“又從迦葉彌羅國西北隔山一月程至建馱羅”，慧超《往五天竺国传》，https://zh.wikisource.org/wiki/徃五天竺國傳 二审：“新罗僧”在各文件中没有依据，删去。"
+    }
+  },
+  "tickets": {
+    "changan-shule": {
+      "story": "732年疏勒是唐安西四镇之一，设疏勒都督府。727年慧超路过，记这里有汉军驻守。",
+      "basis": "docs/map/western-regions-names/tarim.md §7“732 年建置：羁縻都督府＋四镇之一”；scripts/config/western-regions-stories.json 疏勒 story（慧超“此亦漢軍馬守促”）。只说两端关系，没有查到从长安走到疏勒的人。"
+    },
+    "changan-suiye": {
+      "story": "碎叶679年起列入唐安西四镇，719年退出。732年它在突骑施苏禄手中，不归京师管。",
+      "basis": "docs/map/western-regions-names/tarim.md §13：调露元年（679）碎叶代焉耆列四镇；719年退出、焉耆补入已核实；732年属突骑施苏禄。scripts/config/western-regions-stories.json 碎叶 story。"
+    },
+    "luoxie-qiuci": {
+      "story": "《新唐书》小勃律条引吐蕃的话：我非谋尔国，假道攻四镇尔。龟兹是统四镇的安西都护府治所。",
+      "basis": "scripts/config/western-regions-stories.json routes congling-geshimi basis 引《新唐书》卷二百二十一下“我非謀爾國，假道攻四鎮爾”；docs/map/western-regions-names/tarim.md §5 龟兹为安西都护府治所、统四镇。说的是两端关系。 二审：文件只说“《新唐书》引吐蕃语”，没有写对谁说，改为“小勃律条引”。"
+    },
+    "changan-juyan": {
+      "story": "这张过所只查到同城一端：《新唐书》记从甘州删丹沿河东北行千里到同城守捉。",
+      "basis": "docs/map/western-regions-names/east.md §6 背景、§11：《新唐书·地理志四》“傍河東壖屈曲東北行千里”至同城守捉；scripts/config/western-regions-stories.json 同城 story。只覆盖甘州到同城一段。王维737年出塞一事只有一个来源且晚于732年，未用。 二审：规则2：只涉及同城一端，改为明说。"
+    },
+    "changan-luoxie": {
+      "story": "710年金城公主到逻些。730年吐蕃使者名悉猎到京师请和，玄宗在宣政殿接见。",
+      "basis": "scripts/config/western-regions-stories.json 长安 story、逻些 story；docs/map/western-regions-names/east.md §1 背景“开元十八年十月吐蕃使名悉猎至京师请和”，§13《古藏文编年史》狗年（710–711）条金城公主到 Ra-sa。"
+    },
+    "shazhou-yutian": {
+      "story": "这张过所只查到于阗一端：644年玄奘东归经此，还记下沮末、楼兰两处故地。到沙州一段没有查到。",
+      "basis": "docs/map/western-regions-names/tarim.md §10“玄奘 644 年东归经此”，§9“至折摩馱那故國，即沮末地也”，§8“納縛波故國，即樓蘭地也”、贾耽“石城鎮，漢樓蘭國也”。只覆盖于阗到石城镇一段。 二审：规则1、2：文件没有逐段给出于阗、沮末、楼兰的先后，也没有说玄奘644年到过纳缚波；改为只说于阗一端，不排次序。"
+    },
+    "yizhou-suiye": {
+      "story": "玄奘过莫贺延碛先到伊吾，约629至630年在素叶城见到突厥叶护可汗。两地之间的行程没有逐段查到。",
+      "basis": "scripts/config/western-regions-stories.json 伊州 story、routes shazhou-yizhou 与 bohuan-suiye；docs/map/western-regions-names/tarim.md §1 背景（《慈恩传》卷一）、§13“至素葉城，逢突厥葉護可汗”“玄奘约 629/630 年在此”。伊吾到拨换之间的行程文件中没有。 二审：原句“中间只查到拨换以西一段”与 tarim.md §5“玄奘630年前后经此（龟兹）”不合，改写。"
+    },
+    "xizhou-shule": {
+      "story": "安西都护府最初设在西州，658年迁到龟兹。732年疏勒是它所统的四镇之一。",
+      "basis": "scripts/config/western-regions-stories.json 西州 story；docs/map/western-regions-names/tarim.md §4“安西都护所统四镇即列龟兹、毗沙、疏勒、焉耆”、§7。说的是两端关系。"
+    },
+    "xizhou-suiye": {
+      "story": "《新唐书》记从西州交河县北越金沙岭到北庭，再西行过弓月城、渡伊丽河，到碎叶城。",
+      "basis": "scripts/config/western-regions-stories.json routes xizhou-tingzhou 与 tingzhou-suiye；scripts/config/eurasia-ring-stories.json routes xizhou-suiye（《新唐书》卷四十）。道里记载，两端都有名。"
+    },
+    "tingzhou-shiguo": {
+      "story": "《新唐书》记从庭州西行过弓月城、渡伊丽河到碎叶城。碎叶到石国一段，玄奘记过呾逻私城。",
+      "basis": "scripts/config/western-regions-stories.json routes tingzhou-suiye（《新唐书》卷四十北庭条）与 suiye-shiguo（《大唐西域记》卷一“千泉西行百四五十里至呾邏私城”）。两段分属两种记载，没有一个人走完全程。"
+    },
+    "qiuci-yutian": {
+      "story": "732年龟兹和于阗同在安西四镇之列。龟兹是安西都护府治所，于阗设毗沙都督府。",
+      "basis": "docs/map/western-regions-names/tarim.md §4《旧唐书》卷四十“安西都护所统四镇”列龟兹、毗沙、疏勒、焉耆；§5、§10。scripts/config/western-regions-stories.json 龟兹、于阗 story。"
+    },
+    "shicheng-shule": {
+      "story": "644年玄奘东归经过佉沙和瞿萨旦那，即疏勒和于阗。他还记纳缚波故国即楼兰地，贾耽说石城镇就是汉楼兰国。",
+      "basis": "docs/map/western-regions-names/tarim.md §7“玄奘 644 年东归经此”、§10、§8“納縛波故國，即樓蘭地也”（《大唐西域记》卷十二）。 二审：规则1：文件没有逐段次序，也没有说玄奘经过纳缚波，只有“納縛波故國，即樓蘭地也”一句；改为不排次序。"
+    },
+    "shule-geshimi": {
+      "story": "《新唐书》记张孝嵩派疏勒副使张思礼率四千人救小勃律。小勃律往南五百里是个失蜜。",
+      "basis": "docs/map/western-regions-names/west.md §15“《新唐书》记北庭节度使张孝嵩遣疏勒副使张思礼率四千人往援”，“南五百里個失蜜”；scripts/config/western-regions-stories.json routes congling-geshimi。只覆盖疏勒到小勃律一段；721–722 的年份只见英文维基，未写。"
+    },
+    "yutian-fuhe": {
+      "story": "玄奘两端都到过：约630年到缚喝，644年东归经过于阗。归途另查到瓦罕经大龙池到朅盘陀一段。",
+      "basis": "docs/map/western-regions-names/tarim.md §11“玄奘东归自瓦罕经大龙池至朅盘陀”（刘屹）、§7、§10。只覆盖瓦罕到于阗一段。 二审：规则1：朅盘陀、佉沙、于阗之间的先后文件没有逐段给出；改为分说两端。缚喝一端据 stories.json 缚喝 story“玄奘约630年到此”。"
+    },
+    "kangguo-jiantuoluo": {
+      "story": "玄奘约630年从飒秣建经史国出铁门入睹货逻。《大唐西域记》还记了梵衍那翻黑岭到迦毕试一段，卷二有健驮逻国。",
+      "basis": "scripts/config/western-regions-stories.json routes kangguo-fuhe、fuhe-jiantuoluo；docs/map/western-regions-names/west.md 附录(c)、§11“玄奘约 630 年经此”、§13（《大唐西域记》卷一、卷二）。 二审：规则1：睹货逻到梵衍那、迦毕试到健驮逻两处文件没有逐段给出；只保留有逐段引文的两段。"
+    },
+    "fuhe-geshimi": {
+      "story": "慧超约726年从个失蜜走一个月到建驮罗。他的行记还记了吐火罗的王城，说那里有大寔兵马镇守。",
+      "basis": "docs/map/western-regions-names/west.md §14“慧超约 726 年自此西北行七日至小勃律、一月至建驮罗”，§12、§11、§9“至吐火羅國。王住城名為縛底那”。scripts/config/western-regions-stories.json 缚喝 story。各国之间的日程文件中没有逐段给出。 二审：规则1：罽宾、犯引、吐火罗在行记里的先后文件没有给出，“接着记了”删去。"
+    },
+    "qiuci-kangguo": {
+      "story": "玄奘630年前后经过屈支，即龟兹。《大唐西域记》卷一还记了凌山、素叶水城、呾逻私城和飒秣建，即康国。",
+      "basis": "docs/map/western-regions-names/tarim.md §5“玄奘 630 年前后经此”、§6、§13、§14；scripts/config/western-regions-stories.json routes bohuan-suiye、suiye-shiguo、kangguo-fuhe（《大唐西域记》卷一）。 二审：规则1：屈支到跋禄迦、素叶到千泉、呾逻私到赭时几处文件没有逐段给出；改为列地名，不说行程次序。"
+    },
+    "suiye-mulu": {
+      "story": "732年碎叶在突骑施苏禄手中，木鹿是大食呼罗珊省首府。731年两军在隘路交战，大食伤亡惨重。",
+      "basis": "scripts/config/western-regions-stories.json 碎叶、木鹿 story；docs/map/western-regions-names/west.md §3“731 年 7 月隘路之战（Takhtakaracha 山口），倭马亚军伤亡惨重”“突骑施围城”。说的是两端关系。"
+    },
+    "suiye-fuhe": {
+      "story": "玄奘约629至630年在素叶城见过突厥叶护可汗，约630年到缚喝国。他还记了呾逻私城、飒秣建和铁门。",
+      "basis": "scripts/config/western-regions-stories.json routes suiye-shiguo、kangguo-fuhe，缚喝 story“玄奘约630年到此”；docs/map/western-regions-names/west.md 附录(c)、§9。 二审：规则1：素叶到千泉、呾逻私到赭时、睹货逻到缚喝几处文件没有逐段给出；改为分说两端，不排次序。"
+    },
+    "mulu-congling": {
+      "story": "慧超约727年记胡蜜属大食所管，东行十五日到葱岭镇就属汉。732年木鹿是大食呼罗珊省首府。",
+      "basis": "scripts/config/western-regions-stories.json routes congling-fuhe（慧超“見屬大寔所管”“即至葱嶺鎮。此即屬漢”），木鹿 story。说的是两端关系。"
+    },
+    "changan-xizhou": {
+      "story": "640年唐平定高昌国（《旧唐书》记早一年），在其地设西州。安西都护府最初设在这里，658年才迁往龟兹。",
+      "basis": "scripts/config/western-regions-stories.json 西州 story；docs/map/western-regions-names/tarim.md §2 背景“贞观十四年（640）侯君集平麴氏高昌，置西州；安西都护府初治西州，显庆三年（658）徙龟兹”。说的是两端的关系，不是一次行程。 二审：stories.json 西州 doubt：平高昌《旧唐书》记贞观十三年、《新唐书》记十四年，原句未说明，补上。"
+    },
+    "yizhou-kangguo": {
+      "story": "玄奘过莫贺延碛先到伊吾。他后来到过飒秣建，即康国。两地之间的行程没有逐段查到。",
+      "basis": "scripts/config/western-regions-stories.json 伊州 story、routes bohuan-suiye、kangguo-fuhe；docs/map/western-regions-names/tarim.md §1、§13；docs/map/western-regions-names/west.md 附录(c)。伊吾到拨换之间的行程文件中没有。 二审：原句“伊吾到拨换一段没有查到”不准：龟兹有“630年前后经此”，而龟兹以西也不是逐段都有；改写。"
+    },
+    "qiuci-mulu": {
+      "story": "龟兹是唐安西都护府治所，727年慧超记汉兵大都集于此。732年木鹿是大食呼罗珊省首府，东征河中的大本营。",
+      "basis": "scripts/config/western-regions-stories.json 龟兹 story（慧超“漢國兵馬大都集處”）、木鹿 story。说的是两端关系。 二审：“汉兵大都集处”是慧超727年十一月所记，原句系在732年，改为写明年份。"
     }
   }
 }

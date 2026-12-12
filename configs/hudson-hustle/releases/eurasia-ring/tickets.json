@@ -7,21 +7,21 @@
       "from": "changan",
       "to": "fulin",
       "points": 15,
-      "notes": []
+      "story": "这张过所的一端拂菻：719年正月其主托吐火罗大首领向唐献狮子、羚羊各二，同年又派大德僧来朝贡。"
     },
     {
       "id": "t-guangzhou-moluo",
       "from": "guangzhou",
       "to": "moluo",
       "points": 14,
-      "notes": []
+      "story": "后来贾耽记广州通海夷道，从广州出发，过佛逝国、师子国、提䫻国，到大食重镇末罗国。"
     },
     {
       "id": "t-guangzhou-laiyi",
       "from": "guangzhou",
       "to": "laiyi",
       "points": 14,
-      "notes": []
+      "story": "慧超约727年记波斯人泛舶到汉地，直至广州，取绫绢丝绵。671年义净在广州搭的是波斯舶主的船。"
     },
     {
       "id": "t-changan-shanguo",
@@ -65,21 +65,21 @@
       "from": "changan",
       "to": "xizhou",
       "points": 4,
-      "notes": []
+      "story": "640年唐平定高昌国（《旧唐书》记早一年），在其地设西州。安西都护府最初设在这里，658年才迁往龟兹。"
     },
     {
       "id": "t-changan-yutian",
       "from": "changan",
       "to": "yutian",
       "points": 6,
-      "notes": []
+      "story": "732年于阗是唐安西四镇之一，设毗沙都督府。644年玄奘东归经过这里。"
     },
     {
       "id": "t-changan-kangguo",
       "from": "changan",
       "to": "kangguo",
       "points": 7,
-      "notes": []
+      "story": "这张过所的一端康国：《新唐书》记其王乌勒伽与大食屡战不胜，来向唐求兵，天子没有答应。"
     },
     {
       "id": "t-changan-zhanpo",
@@ -93,7 +93,7 @@
       "from": "changan",
       "to": "foshi",
       "points": 7,
-      "notes": []
+      "story": "这张过所的一端佛誓：728年十一月其王遣使献五色鹦鹉，695年唐廷有敕给尸利佛誓等国使者五个月粮。"
     },
     {
       "id": "t-changan-qunvcheng",
@@ -114,14 +114,14 @@
       "from": "liangzhou",
       "to": "luoxie",
       "points": 6,
-      "notes": []
+      "story": "《元和郡县图志》说凉州城内的赤水军前拒吐蕃、北临突厥。逻些是吐蕃都城。"
     },
     {
       "id": "t-shazhou-kangguo",
       "from": "shazhou",
       "to": "kangguo",
       "points": 4,
-      "notes": []
+      "story": "斯坦因1907年在敦煌附近烽燧发现粟特文古信札，约写于313年，其中第2号信提到撒马尔罕。"
     },
     {
       "id": "t-shazhou-jiantuoluo",
@@ -135,7 +135,7 @@
       "from": "yutian",
       "to": "qunvcheng",
       "points": 5,
-      "notes": []
+      "story": "玄奘记戒日王在曲女城设法会，644年他东归经过于阗。两地之间的归程没有逐段查到。"
     },
     {
       "id": "t-kangguo-kesa",
@@ -156,7 +156,7 @@
       "from": "mulu",
       "to": "yajuluo",
       "points": 4,
-      "notes": []
+      "story": "后来杜环随高仙芝西征，记下末禄国和大食王所都的亚俱罗，再搭商船从广州回国。"
     },
     {
       "id": "t-mulu-kesa",
@@ -184,14 +184,14 @@
       "from": "yajuluo",
       "to": "fulin",
       "points": 5,
-      "notes": []
+      "story": "后来杜环记苫国有大川东流入亚俱罗，拂菻在苫国以西，隔山数千里。"
     },
     {
       "id": "t-yajuluo-kesa",
       "from": "yajuluo",
       "to": "kesa",
       "points": 8,
-      "notes": []
+      "story": "730年12月可萨军在 Marj Ardabil 击杀大食将领。732年亚俱罗归大食的伊拉克总督管辖。"
     },
     {
       "id": "t-moluo-jiantuoluo",
@@ -233,42 +233,42 @@
       "from": "guangzhou",
       "to": "jietu",
       "points": 4,
-      "notes": []
+      "story": "义净671年从广州搭船到佛逝，停六个月，后转向羯荼，672年底在羯荼换乘王舶北行。"
     },
     {
       "id": "t-guangzhou-danmolidi",
       "from": "guangzhou",
       "to": "danmolidi",
       "points": 7,
-      "notes": []
+      "story": "义净671年从广州出发，经佛逝、羯荼、裸人国，673年到耽摩立底，住了一年学梵语。"
     },
     {
       "id": "t-zhanpo-shiziguo",
       "from": "zhanpo",
       "to": "shiziguo",
       "points": 7,
-      "notes": []
+      "story": "后来贾耽记的海道从占不劳山南下，过海峡，经婆国伽蓝洲再向北四日到师子国。"
     },
     {
       "id": "t-foshi-shiziguo",
       "from": "foshi",
       "to": "shiziguo",
       "points": 5,
-      "notes": []
+      "story": "金刚智游师子国、登楞伽山，然后东行，经佛誓、裸人等二十余国，719年到广州。"
     },
     {
       "id": "t-foshi-danmolidi",
       "from": "foshi",
       "to": "danmolidi",
       "points": 4,
-      "notes": []
+      "story": "义净从室利佛逝到末罗瑜，转向羯荼，672年底换乘王舶，经裸人国，673年到耽摩立底。"
     },
     {
       "id": "t-jietu-tiyu",
       "from": "jietu",
       "to": "tiyu",
       "points": 7,
-      "notes": []
+      "story": "后来贾耽记的海道从箇罗国一带经师子国、没来国到提䫻国。羯荼与箇罗是否同一处有分歧。"
     },
     {
       "id": "t-jietu-qunvcheng",
@@ -310,28 +310,28 @@
       "from": "guangzhou",
       "to": "tiyu",
       "points": 11,
-      "notes": []
+      "story": "后来贾耽记广州通海夷道，从广州出发，过佛逝国、师子国、没来国，沿天竺西境到提䫻国。"
     },
     {
       "id": "t-zhanpo-moluo",
       "from": "zhanpo",
       "to": "moluo",
       "points": 13,
-      "notes": []
+      "story": "后来贾耽记的海道过占不劳山，经师子国、提䫻国、乌剌国，换小船溯流二日到末罗国。"
     },
     {
       "id": "t-foshi-tiyu",
       "from": "foshi",
       "to": "tiyu",
       "points": 8,
-      "notes": []
+      "story": "后来贾耽记海峡南岸是佛逝国，由此西出海峡，经师子国、没来国到提䫻国。"
     },
     {
       "id": "t-jietu-moluo",
       "from": "jietu",
       "to": "moluo",
       "points": 10,
-      "notes": []
+      "story": "后来贾耽记的海道从箇罗国一带经师子国、提䫻国到末罗国。羯荼与箇罗是否同一处有分歧。"
     },
     {
       "id": "t-shazhou-laiyi",
@@ -373,7 +373,7 @@
       "from": "changan",
       "to": "shiziguo",
       "points": 9,
-      "notes": []
+      "story": "这张过所的一端师子国：《新唐书》记后来天宝初年其王尸罗迷迦再次遣使到唐。"
     },
     {
       "id": "t-guangzhou-jiantuoluo",
@@ -408,7 +408,7 @@
       "from": "suiye",
       "to": "shanguo",
       "points": 8,
-      "notes": []
+      "story": "慧超约727年记大食王住在小拂临国。732年碎叶在突骑施苏禄手中，731年突骑施与大食军在隘路大战。"
     },
     {
       "id": "t-danmolidi-kangguo",
