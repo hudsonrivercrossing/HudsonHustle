@@ -459,7 +459,7 @@ export function reduceGame(state: GameState, untrustedAction: GameAction, config
         if (!canPay(player.hand, action.color, route.length + tunnelExtraCost, route.locomotiveCost ?? 0)) {
           beginAwaitingHandoff(nextState, `${player.name} could not cover the tunnel surcharge.`);
           appendLog(nextState, `${player.name} failed to claim ${route.id} after a tunnel reveal.`);
-          recordEvent(nextState, { type: "tunnel_failed", playerId: player.id, routeId: route.id, tunnel: { cards: tunnelReveal, extraCost: tunnelExtraCost } });
+          recordEvent(nextState, { type: "tunnel_failed", playerId: player.id, routeId: route.id, tunnel: { cards: tunnelReveal, extraCost: tunnelExtraCost, color: action.color } });
           return nextState;
         }
       } else {
@@ -491,7 +491,7 @@ export function reduceGame(state: GameState, untrustedAction: GameAction, config
         playerId: player.id,
         routeId: route.id,
         points: routePoints(route.length),
-        ...(route.type === "tunnel" ? { tunnel: { cards: tunnelReveal, extraCost: tunnelExtraCost } } : {})
+        ...(route.type === "tunnel" ? { tunnel: { cards: tunnelReveal, extraCost: tunnelExtraCost, color: action.color } } : {})
       });
       return nextState;
     }
