@@ -770,6 +770,7 @@ describe("stories on a map", () => {
     const map = getHudsonHustleMapByConfigId("western-regions");
     expect(map.vocabulary?.train).toBe("骆驼");
     expect(map.vocabulary?.cards?.ivory).toBe("丝绢");
+    expect(getHudsonHustleMapByConfigId("xiyou").vocabulary).toMatchObject({ train: "脚力", locomotive: "七十二变", ticket: "通关文牒", station: "土地庙" });
     expect(map.cities.filter((city) => !city.record || city.record.length === 0)).toEqual([]);
     expect(map.cities.find((city) => city.id === "shazhou")?.record?.[0]?.text).toContain("沙州");
     expect("vocabulary" in getHudsonHustleMapByConfigId("berlin")).toBe(false);
