@@ -75,9 +75,9 @@
       "notes": []
     },
     {
-      "id": "t-beijing-nanning",
+      "id": "t-beijing-kunming",
       "from": "beijing",
-      "to": "nanning",
+      "to": "kunming",
       "points": 10,
       "notes": []
     },
@@ -173,10 +173,10 @@
       "notes": []
     },
     {
-      "id": "t-shanghai-nanning",
-      "from": "shanghai",
-      "to": "nanning",
-      "points": 7,
+      "id": "t-jinan-kunming",
+      "from": "jinan",
+      "to": "kunming",
+      "points": 8,
       "notes": []
     },
     {
@@ -281,14 +281,14 @@
       "id": "t-nanjing-haikou",
       "from": "nanjing",
       "to": "haikou",
-      "points": 8,
+      "points": 7,
       "notes": []
     },
     {
-      "id": "t-shanghai-chengdu",
+      "id": "t-shanghai-dunhuang",
       "from": "shanghai",
-      "to": "chengdu",
-      "points": 7,
+      "to": "dunhuang",
+      "points": 11,
       "notes": []
     },
     {
@@ -372,14 +372,14 @@
       "id": "t-chengdu-hongkong",
       "from": "chengdu",
       "to": "hongkong",
-      "points": 8,
+      "points": 7,
       "notes": []
     },
     {
       "id": "t-chengdu-haikou",
       "from": "chengdu",
       "to": "haikou",
-      "points": 9,
+      "points": 8,
       "notes": []
     },
     {
@@ -397,10 +397,10 @@
       "notes": []
     },
     {
-      "id": "t-lhasa-hongkong",
+      "id": "t-lhasa-guangzhou",
       "from": "lhasa",
-      "to": "hongkong",
-      "points": 11,
+      "to": "guangzhou",
+      "points": 10,
       "notes": []
     },
     {
@@ -414,7 +414,7 @@
       "id": "t-chongqing-haikou",
       "from": "chongqing",
       "to": "haikou",
-      "points": 8,
+      "points": 7,
       "notes": []
     },
     {
@@ -428,7 +428,7 @@
       "id": "t-guiyang-taipei",
       "from": "guiyang",
       "to": "taipei",
-      "points": 8,
+      "points": 7,
       "notes": []
     }
   ]
