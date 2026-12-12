@@ -766,6 +766,15 @@ describe("stories on a map", () => {
     expect(map.cities.find((city) => city.id === "suez")?.story).toContain("Fix");
   });
 
+  it("carries a map's own words for the pieces, and each station's record, to the playable map", () => {
+    const map = getHudsonHustleMapByConfigId("western-regions");
+    expect(map.vocabulary?.train).toBe("骆驼");
+    expect(map.vocabulary?.cards?.ivory).toBe("丝绢");
+    expect(map.cities.filter((city) => !city.record || city.record.length === 0)).toEqual([]);
+    expect(map.cities.find((city) => city.id === "shazhou")?.record?.[0]?.text).toContain("沙州");
+    expect("vocabulary" in getHudsonHustleMapByConfigId("berlin")).toBe(false);
+  });
+
   it("leaves a map without stories as it was", () => {
     const map = getHudsonHustleMapByConfigId("berlin");
     expect(map.cities.some((city) => "story" in city)).toBe(false);

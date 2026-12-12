@@ -294,6 +294,12 @@ const mapThumbnails = {
     water: "M0 0 L320 0 L320 180 L0 180 Z M22 150 C34 118 70 104 104 112 C138 120 150 96 186 104 C214 110 232 132 262 122 C284 114 288 86 268 64 C256 50 262 28 286 18 L306 26 C292 40 296 56 306 72 C322 100 306 140 268 150 C232 160 210 138 182 134 C152 130 140 152 108 146 C82 142 60 152 44 170 Z",
     routes: ["M42 132 C60 150 74 156 89 151 C124 140 150 112 177 92", "M177 92 C214 110 250 122 279 128 C292 100 290 66 286 41", "M89 151 C110 120 132 60 158 43 C200 30 250 32 286 41"]
   },
+  westernRegions: {
+    shortLabel: "西域",
+    // Not water here: the basin of sand the three roads go round.
+    water: "M92 74 C128 54 196 56 232 80 C196 106 128 104 92 74 Z",
+    routes: ["M286 124 C250 72 200 38 150 34 C110 32 74 46 42 72", "M286 124 C244 98 222 62 180 58 C140 54 100 62 42 72", "M286 124 C240 136 180 132 140 116 C100 100 70 86 42 72"]
+  },
   eightyDays: {
     shortLabel: "80 Days",
     water: "M0 118 C40 104 70 150 112 132 C150 116 170 150 198 138 L206 0 L246 0 L258 180 L0 180 Z",
@@ -308,6 +314,7 @@ function mapThumbnailKind(configId: string, mapName: string): keyof typeof mapTh
   if (text.includes("china") || text.includes("中国")) return "china";
   if (text.includes("japan") || text.includes("日本")) return "japan";
   if (text.includes("eighty")) return "eightyDays";
+  if (text.includes("western-regions") || text.includes("西域")) return "westernRegions";
   return "hudson";
 }
 
@@ -315,7 +322,7 @@ export function MapThumbnail({ configId, mapName, version }: MapThumbnailProps):
   const kind = mapThumbnailKind(configId, mapName);
   const { shortLabel, water, routes } = mapThumbnails[kind];
   return (
-    <div className={`map-thumbnail map-thumbnail--${kind === "eightyDays" ? "eighty-days" : kind}`} aria-label={`${mapName} map preview`}>
+    <div className={`map-thumbnail map-thumbnail--${kind === "eightyDays" ? "eighty-days" : kind === "westernRegions" ? "western-regions" : kind}`} aria-label={`${mapName} map preview`}>
       <svg viewBox="0 0 320 180" role="img" aria-hidden="true" focusable="false">
         <path className="map-thumbnail__water" d={water} />
         <path className="map-thumbnail__route map-thumbnail__route--a" d={routes[0]} />

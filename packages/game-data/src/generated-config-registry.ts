@@ -47,6 +47,11 @@ import releaseV05RiverCrossingsMeta from "../../../configs/hudson-hustle/release
 import releaseV05RiverCrossingsRules from "../../../configs/hudson-hustle/releases/v0.5-river-crossings/rules.json" with { type: "json" };
 import releaseV05RiverCrossingsTickets from "../../../configs/hudson-hustle/releases/v0.5-river-crossings/tickets.json" with { type: "json" };
 import releaseV05RiverCrossingsVisuals from "../../../configs/hudson-hustle/releases/v0.5-river-crossings/visuals.json" with { type: "json" };
+import releaseWesternRegionsMap from "../../../configs/hudson-hustle/releases/western-regions/map.json" with { type: "json" };
+import releaseWesternRegionsMeta from "../../../configs/hudson-hustle/releases/western-regions/meta.json" with { type: "json" };
+import releaseWesternRegionsRules from "../../../configs/hudson-hustle/releases/western-regions/rules.json" with { type: "json" };
+import releaseWesternRegionsTickets from "../../../configs/hudson-hustle/releases/western-regions/tickets.json" with { type: "json" };
+import releaseWesternRegionsVisuals from "../../../configs/hudson-hustle/releases/western-regions/visuals.json" with { type: "json" };
 import type { RegisteredConfigBundle, SnapshotMap, SnapshotMeta, SnapshotRules, SnapshotTickets, SnapshotVisuals } from "./config-types.js";
 
 export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfigBundle> = {
@@ -139,5 +144,15 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     tickets: releaseV05RiverCrossingsTickets as SnapshotTickets,
     rules: releaseV05RiverCrossingsRules as SnapshotRules,
     visuals: releaseV05RiverCrossingsVisuals as SnapshotVisuals
+  },
+  "western-regions": {
+    configId: "western-regions",
+    configPath: "configs/hudson-hustle/releases/western-regions",
+    mode: "release",
+    meta: releaseWesternRegionsMeta as SnapshotMeta,
+    map: releaseWesternRegionsMap as SnapshotMap,
+    tickets: releaseWesternRegionsTickets as SnapshotTickets,
+    rules: releaseWesternRegionsRules as SnapshotRules,
+    visuals: releaseWesternRegionsVisuals as SnapshotVisuals
   }
 };

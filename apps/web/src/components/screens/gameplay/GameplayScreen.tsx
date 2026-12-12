@@ -23,6 +23,7 @@ import {
   ScoreGuide,
   StationBuildPanel,
   TableHand,
+  MapWordsProvider,
   TableSeats,
   TableSupply,
   TableTickets,
@@ -33,6 +34,7 @@ import {
   buildEndgameLedgers,
   describeMargin,
   describeWinner,
+  mapWords,
   shuffleAvatars,
   type GameplayNotification
 } from "../../ui/game";
@@ -240,7 +242,9 @@ export function GameplayScreen({
     () => (canAct && currentCity ? getAffordableStationColors(game, config) : []),
     [canAct, config, currentCity, game]
   );
-  const routeUnavailableReason = currentRoute ? getRouteUnavailableReason({ game, config, routeId: currentRoute.id, canAct }) : null;
+  const words = useMemo(() => mapWords(config.vocabulary), [config.vocabulary]);
+  const routeUnavailable = currentRoute ? getRouteUnavailableReason({ game, config, routeId: currentRoute.id, canAct }) : null;
+  const routeUnavailableReason = routeUnavailable ? words.reword(routeUnavailable) : null;
 
   const canTakeTurnAction = canAct && game.phase === "main" && game.turn.stage === "idle";
   const currentRouteClaim = currentRoute ? game.routeClaims.find((claim) => claim.routeId === currentRoute.id) : null;
@@ -308,14 +312,16 @@ export function GameplayScreen({
   // same order whichever screen is showing.
   if (guideOpen) {
     return (
-      <GuidebookScreen
-        onBack={() => setGuideOpen(false)}
-        onReplayTour={() => {
-          resetTips();
-          setTipsResetToken((current) => current + 1);
-          setGuideOpen(false);
-        }}
-      />
+      <MapWordsProvider value={words}>
+        <GuidebookScreen
+          onBack={() => setGuideOpen(false)}
+          onReplayTour={() => {
+            resetTips();
+            setTipsResetToken((current) => current + 1);
+            setGuideOpen(false);
+          }}
+        />
+      </MapWordsProvider>
     );
   }
 
@@ -324,6 +330,7 @@ export function GameplayScreen({
   }
 
   return (
+    <MapWordsProvider value={words}>
     <div className="app-shell app-shell--gameplay-hud tabletop" lang={config.lang} data-config-theme={visuals.theme} data-tray={shownTray} data-map={wholeMap ? "whole" : "close"}>
       <header className="tabletop__top" {...behindSheet}>
         <h1 className="visually-hidden">{config.name} game table</h1>
@@ -390,7 +397,7 @@ export function GameplayScreen({
         <aside className="tabletop__left" data-tour-target="tickets">
           {choosingTickets ? (
             <TicketChoice
-              title={isInitialTickets ? copy.initialTicketsTitle : copy.drawnTicketsTitle}
+              title={words.reword(isInitialTickets ? copy.initialTicketsTitle : copy.drawnTicketsTitle)}
               tickets={pendingTickets}
               config={config}
               minimumKeep={minimumKeep}
@@ -472,7 +479,7 @@ export function GameplayScreen({
       <nav className="tabletop__tabs" aria-label="Show" {...behindSheet}>
         <button type="button" aria-pressed={shownTray === "cards"} onClick={() => setTray("cards")}>Cards</button>
         <button type="button" aria-pressed={shownTray === "tickets"} onClick={() => setTray("tickets")}>
-          Tickets ({ticketProgress.filter((entry) => entry.completed).length}/{ticketProgress.length})
+          {words.reword("Tickets")} ({ticketProgress.filter((entry) => entry.completed).length}/{ticketProgress.length})
         </button>
       </nav>
 
@@ -551,7 +558,7 @@ export function GameplayScreen({
               cardPalette={cardPalette}
               disabled={!canTakeTurnAction}
               claimedByName={currentRouteOwner?.name ?? null}
-              costSummary={describeRouteCost(currentRoute)}
+              costSummary={words.reword(describeRouteCost(currentRoute))}
               onClaim={(color) => act({ type: "claim_route", routeId: currentRoute.id, color })}
               onPaymentPreviewEnter={setPaymentPreview}
               onPaymentPreviewLeave={() => setPaymentPreview(null)}
@@ -594,5 +601,6 @@ export function GameplayScreen({
         }
       />
     </div>
+    </MapWordsProvider>
   );
 }

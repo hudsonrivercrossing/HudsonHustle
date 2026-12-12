@@ -1,5 +1,5 @@
 import type { TrainCard } from "@hudson-hustle/game-core";
-import { formatCardLabel } from "./formatCardLabel";
+import { useMapWords } from "./mapWords";
 import { LOCOMOTIVE_COLOR, TrainCardFace } from "./TrainCardFace";
 
 interface TableSupplyProps {
@@ -14,6 +14,7 @@ interface TableSupplyProps {
 
 /** The draw pile and the five face-up cards. */
 export function TableSupply({ market, deckCount, cardPalette, disabled, isMarketCardDisabled, onDrawFromMarket, onDrawFromDeck }: TableSupplyProps): JSX.Element {
+  const words = useMapWords();
   return (
     <section className="table-supply" aria-label="Cards to draw">
       <button
@@ -40,7 +41,7 @@ export function TableSupply({ market, deckCount, cardPalette, disabled, isMarket
               className="table-supply__card"
               disabled={disabled || Boolean(isMarketCardDisabled?.(card))}
               onClick={() => onDrawFromMarket(index)}
-              aria-label={`Take ${formatCardLabel(card.color)}`}
+              aria-label={`Take ${words.card(card.color)}`}
               data-draw-source="market"
             >
               <TrainCardFace face={card.color} color={card.color === "locomotive" ? LOCOMOTIVE_COLOR : cardPalette[card.color]} />

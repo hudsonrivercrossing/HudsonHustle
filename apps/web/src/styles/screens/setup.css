@@ -748,8 +748,16 @@ Action rows */
   background: linear-gradient(135deg, color-mix(in oklch, var(--color-setup-token-brass) 30%, var(--color-canvas-deep)), var(--color-canvas-deep));
 }
 
+.map-thumbnail--western-regions {
+  background: linear-gradient(135deg, color-mix(in oklch, var(--color-setup-token-brass) 36%, var(--color-canvas-deep)), var(--color-canvas-deep));
+}
+
 .map-thumbnail__water {
   fill: oklch(64.9% 0.0643 228.11 / 0.24);
+}
+
+.map-thumbnail--western-regions .map-thumbnail__water {
+  fill: color-mix(in oklch, var(--color-setup-departure-letter) 26%, transparent);
 }
 
 .map-thumbnail--berlin .map-thumbnail__water {
