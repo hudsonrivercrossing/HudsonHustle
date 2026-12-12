@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SectionHeader } from "../primitives/SectionHeader";
+import { useMapWords } from "./mapWords";
 
 interface GameOverPanelProps {
   title: string;
@@ -15,6 +16,7 @@ interface GameOverPanelProps {
  * a click or a key press anywhere skips straight to the result.
  */
 export function GameOverPanel({ title, subtitle, actions, headlineDelayMs, children }: GameOverPanelProps): JSX.Element {
+  const words = useMapWords();
   const [settled, setSettled] = useState(false);
   const settle = () => setSettled(true);
   const layerRef = useRef<HTMLElement>(null);
@@ -31,7 +33,7 @@ export function GameOverPanel({ title, subtitle, actions, headlineDelayMs, child
     <section ref={layerRef} className={`game-over-layer ${settled ? "game-over-layer--settled" : ""}`} aria-label="Final scoreboard" onClick={settle}>
       <div className="game-over-layer__header">
         <div className="game-over-layer__headline" style={{ animationDelay: `${headlineDelayMs}ms` }}>
-          <SectionHeader eyebrow="Game over" title={title} variant="ceremony" />
+          <SectionHeader eyebrow={words.reword("Game over")} title={title} variant="ceremony" />
           <p>{subtitle}</p>
         </div>
         <div className="game-over-layer__actions">{actions}</div>

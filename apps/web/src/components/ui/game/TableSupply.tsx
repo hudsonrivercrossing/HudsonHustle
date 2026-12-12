@@ -16,13 +16,13 @@ interface TableSupplyProps {
 export function TableSupply({ market, deckCount, cardPalette, disabled, isMarketCardDisabled, onDrawFromMarket, onDrawFromDeck }: TableSupplyProps): JSX.Element {
   const words = useMapWords();
   return (
-    <section className="table-supply" aria-label="Cards to draw">
+    <section className="table-supply" aria-label={words.reword("Cards to draw")}>
       <button
         type="button"
         className="table-supply__deck"
         disabled={disabled || deckCount === 0}
         onClick={onDrawFromDeck}
-        aria-label={`Draw from deck, ${deckCount} left`}
+        aria-label={words.reword(`Draw from deck, ${deckCount} left`)}
         data-draw-source="deck"
       >
         <TrainCardFace face="locomotive" color={LOCOMOTIVE_COLOR} back />
@@ -30,7 +30,7 @@ export function TableSupply({ market, deckCount, cardPalette, disabled, isMarket
           {deckCount}
         </span>
         <span className="train-card__name table-supply__deck-label" aria-hidden="true">
-          Deck
+          {words.reword("Deck")}
         </span>
       </button>
       <ul className="table-supply__market">
@@ -41,7 +41,7 @@ export function TableSupply({ market, deckCount, cardPalette, disabled, isMarket
               className="table-supply__card"
               disabled={disabled || Boolean(isMarketCardDisabled?.(card))}
               onClick={() => onDrawFromMarket(index)}
-              aria-label={`Take ${words.card(card.color)}`}
+              aria-label={words.reword(`Take ${words.card(card.color)}`)}
               data-draw-source="market"
             >
               <TrainCardFace face={card.color} color={card.color === "locomotive" ? LOCOMOTIVE_COLOR : cardPalette[card.color]} />

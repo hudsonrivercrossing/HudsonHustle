@@ -245,7 +245,10 @@ export function GameplayScreen({
     () => (canAct && currentCity ? getAffordableStationColors(game, config) : []),
     [canAct, config, currentCity, game]
   );
-  const words = useMemo(() => mapWords(config.vocabulary), [config.vocabulary]);
+  const words = useMemo(
+    () => mapWords(config.vocabulary, { lang: config.lang, typeLabels: config.typeLabelOverrides }),
+    [config.vocabulary, config.lang, config.typeLabelOverrides]
+  );
   const routeUnavailable = currentRoute ? getRouteUnavailableReason({ game, config, routeId: currentRoute.id, canAct }) : null;
   const routeUnavailableReason = routeUnavailable ? words.reword(routeUnavailable) : null;
 
@@ -346,15 +349,15 @@ export function GameplayScreen({
             finalRound={game.finalRoundRemaining !== null && game.phase === "main"}
           />
         </div>
-        <p className="tabletop__news" title={lastMove ?? undefined} aria-live="polite">
-          {lastMove}
+        <p className="tabletop__news" title={lastMove ? words.reword(lastMove) : undefined} aria-live="polite">
+          {lastMove ? words.reword(lastMove) : null}
         </p>
-        <TurnIndicator label={turnLabel} timerLabel={timerLabel} data-tour-target="turn" />
+        <TurnIndicator label={words.reword(turnLabel)} timerLabel={timerLabel ? words.reword(timerLabel) : null} data-tour-target="turn" />
         <div className="tabletop__menu" ref={menuRef} data-open={menuOpen}>
           {fullScreen.mode === "none" ? null : (
             <Button
               className="tabletop__menu-button tabletop__menu-button--icon"
-              aria-label={fullScreen.active ? "Leave full screen" : "Full screen"}
+              aria-label={words.reword(fullScreen.active ? "Leave full screen" : "Full screen")}
               aria-pressed={fullScreen.mode === "button" ? fullScreen.active : undefined}
               onClick={fullScreen.mode === "button" ? fullScreen.toggle : () => setShowHomeScreenHelp(true)}
             >
@@ -364,7 +367,7 @@ export function GameplayScreen({
             </Button>
           )}
           <Button className="tabletop__menu-button tabletop__menu-toggle" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
-            Menu
+            {words.reword("Menu")}
           </Button>
           <div className="tabletop__menu-items">
           <Button
@@ -374,9 +377,9 @@ export function GameplayScreen({
               setGuideOpen(true);
             }}
           >
-            Guide
+            {words.reword("Guide")}
           </Button>
-          <ScoreGuide className="score-guide--subtle tabletop__menu-item" label="Score" />
+          <ScoreGuide className="score-guide--subtle tabletop__menu-item" label={words.reword("Score")} />
           <Button
             className="tabletop__menu-button tabletop__menu-button--leave"
             onClick={() => {
@@ -384,7 +387,7 @@ export function GameplayScreen({
               setShowLeaveConfirm(true);
             }}
           >
-            {copy.leaveLabel}
+            {words.reword(copy.leaveLabel)}
           </Button>
           </div>
         </div>
@@ -392,7 +395,7 @@ export function GameplayScreen({
 
       {connectionNotice ? (
         <p className="tabletop__connection" role="alert">
-          {connectionNotice}
+          {words.reword(connectionNotice)}
         </p>
       ) : null}
 
@@ -449,9 +452,9 @@ export function GameplayScreen({
         </div>
 
         <div className="tabletop__map-tools">
-          {panHint && !wholeMap ? <p className="tabletop__pan-hint">Drag the map to look around</p> : null}
+          {panHint && !wholeMap ? <p className="tabletop__pan-hint">{words.reword("Drag the map to look around")}</p> : null}
           <button type="button" className="tabletop__map-toggle" aria-pressed={wholeMap} onClick={() => setWholeMap((whole) => !whole)}>
-            {wholeMap ? "Zoom in" : "Whole map"}
+            {words.reword(wholeMap ? "Zoom in" : "Whole map")}
           </button>
         </div>
 
@@ -479,8 +482,8 @@ export function GameplayScreen({
         </div>
       </main>
 
-      <nav className="tabletop__tabs" aria-label="Show" {...behindSheet}>
-        <button type="button" aria-pressed={shownTray === "cards"} onClick={() => setTray("cards")}>Cards</button>
+      <nav className="tabletop__tabs" aria-label={words.reword("Show")} {...behindSheet}>
+        <button type="button" aria-pressed={shownTray === "cards"} onClick={() => setTray("cards")}>{words.reword("Cards")}</button>
         <button type="button" aria-pressed={shownTray === "tickets"} onClick={() => setTray("tickets")}>
           {words.reword("Tickets")} ({ticketProgress.filter((entry) => entry.completed).length}/{ticketProgress.length})
         </button>
@@ -507,14 +510,14 @@ export function GameplayScreen({
 
       {game.phase === "gameOver" ? (
         <GameOverLayer
-          title={describeWinner(endgameLedgers)}
-          subtitle={describeMargin(endgameLedgers)}
+          title={words.reword(describeWinner(endgameLedgers))}
+          subtitle={words.reword(describeMargin(endgameLedgers))}
           headlineDelayMs={(endgameTotalBeat + 1) * ENDGAME_STEP_MS}
           actions={
             <>
-              <Button variant="primary" onClick={onPlayAgain}>Play again</Button>
-              <Button onClick={() => setReplayOpen(true)}>Replay</Button>
-              <Button onClick={() => setShowLeaveConfirm(true)}>{copy.leaveLabel}</Button>
+              <Button variant="primary" onClick={onPlayAgain}>{words.reword("Play again")}</Button>
+              <Button onClick={() => setReplayOpen(true)}>{words.reword("Replay")}</Button>
+              <Button onClick={() => setShowLeaveConfirm(true)}>{words.reword(copy.leaveLabel)}</Button>
             </>
           }
         >
@@ -525,26 +528,26 @@ export function GameplayScreen({
       {children}
 
       {showHomeScreenHelp ? (
-        <ModalShell width="md" align="center" aria-label="Play without the browser bars" onDismiss={() => setShowHomeScreenHelp(false)}>
-          <SectionHeader eyebrow="Full screen" title="Play without the browser bars" variant="ceremony" />
-          <p>This browser cannot hide its own bars, but an app on your home screen can.</p>
+        <ModalShell width="md" align="center" aria-label={words.reword("Play without the browser bars")} onDismiss={() => setShowHomeScreenHelp(false)}>
+          <SectionHeader eyebrow={words.reword("Full screen")} title={words.reword("Play without the browser bars")} variant="ceremony" />
+          <p>{words.reword("This browser cannot hide its own bars, but an app on your home screen can.")}</p>
           <ol className="home-screen-steps">
-            <li>Tap the Share button in the browser’s toolbar.</li>
-            <li>Choose “Add to Home Screen”.</li>
-            <li>Open Hudson Hustle from the new icon and start or rejoin there. A local game saved in the browser does not carry over.</li>
+            <li>{words.reword("Tap the Share button in the browser’s toolbar.")}</li>
+            <li>{words.reword("Choose “Add to Home Screen”.")}</li>
+            <li>{words.reword("Open Hudson Hustle from the new icon and start or rejoin there. A local game saved in the browser does not carry over.")}</li>
           </ol>
           <div className="setup-actions">
-            <Button variant="primary" data-autofocus onClick={() => setShowHomeScreenHelp(false)}>Got it</Button>
+            <Button variant="primary" data-autofocus onClick={() => setShowHomeScreenHelp(false)}>{words.reword("Got it")}</Button>
           </div>
         </ModalShell>
       ) : null}
 
       {showLeaveConfirm ? (
-        <ModalShell width="md" align="center" cardClassName="leave-confirm-card" aria-label="Leave this game?" onDismiss={() => setShowLeaveConfirm(false)}>
-          <SectionHeader eyebrow="Leave game" title="Leave this game?" variant="ceremony" />
-          <p>{copy.leaveBody}</p>
+        <ModalShell width="md" align="center" cardClassName="leave-confirm-card" aria-label={words.reword("Leave this game?")} onDismiss={() => setShowLeaveConfirm(false)}>
+          <SectionHeader eyebrow={words.reword("Leave game")} title={words.reword("Leave this game?")} variant="ceremony" />
+          <p>{words.reword(copy.leaveBody)}</p>
           <div className="setup-actions">
-            <Button data-autofocus onClick={() => setShowLeaveConfirm(false)}>Cancel</Button>
+            <Button data-autofocus onClick={() => setShowLeaveConfirm(false)}>{words.reword("Cancel")}</Button>
             <Button
               variant="primary"
               className="leave-button"
@@ -553,7 +556,7 @@ export function GameplayScreen({
                 onLeave();
               }}
             >
-              Leave
+              {words.reword("Leave")}
             </Button>
           </div>
         </ModalShell>

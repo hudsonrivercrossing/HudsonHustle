@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "mapId": "xiyou-v1",
   "name": "西游记 · 十万八千里",
+  "lang": "zh-Hans",
   "board": {
     "width": 1200,
     "height": 900,

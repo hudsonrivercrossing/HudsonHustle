@@ -54,9 +54,9 @@ export function ScoreGuide({ className, label = "Scoring", tooltipLabel }: Score
         {label}
       </Button>
       <div id={panelId} className="score-guide__panel" role="note" hidden={!open}>
-        <p className="score-guide__eyebrow">Final scoring</p>
+        <p className="score-guide__eyebrow">{words.reword("Final scoring")}</p>
         <div className="score-guide__section">
-          <strong className="score-guide__heading">Route points</strong>
+          <strong className="score-guide__heading">{words.reword("Route points")}</strong>
           <ul className="score-guide__list">
             {routePointRows.map((row) => words.reword(row)).map((row) => (
               <li key={row}>{row}</li>
@@ -64,12 +64,12 @@ export function ScoreGuide({ className, label = "Scoring", tooltipLabel }: Score
           </ul>
         </div>
         <div className="score-guide__section">
-          <strong className="score-guide__heading">Endgame</strong>
+          <strong className="score-guide__heading">{words.reword("Endgame")}</strong>
           <ul className="score-guide__list">
             <li>{words.reword("Completed tickets: add printed points.")}</li>
             <li>{words.reword("Incomplete tickets: subtract printed points.")}</li>
             <li>{words.reword("Unused stations: +4 each.")}</li>
-            <li>Longest continuous network: +10. Ties each get the bonus.</li>
+            <li>{words.reword("Longest continuous network: +10. Ties each get the bonus.")}</li>
           </ul>
         </div>
       </div>

@@ -46,11 +46,11 @@ export function StationBuildPanel({
         <div className="detail-card__facts">
           <span className="detail-card__fact">{station.charAt(0).toUpperCase() + station.slice(1)}</span>
         </div>
-        <p className="detail-card__prompt">Choose payment color.</p>
+        <p className="detail-card__prompt">{words.reword("Choose payment color.")}</p>
         {city.story ? <p className="detail-card__story">{city.story}</p> : null}
         {city.record && city.record.length > 0 ? (
           <details className="detail-card__record">
-            <summary>{config.vocabulary?.placeRecord ?? "More about this place"}</summary>
+            <summary>{config.vocabulary?.placeRecord ?? words.reword("More about this place")}</summary>
             <dl>
               {city.record.map((row) => (
                 <div key={row.label}>
@@ -64,7 +64,7 @@ export function StationBuildPanel({
       </div>
       <div className="detail-card__decision-shelf chip-row">
         {cityOccupied ? (
-          <span className="muted-copy">A {station} is already built in this city.</span>
+          <span className="muted-copy">{words.reword("A station is already built in this city.")}</span>
         ) : options.length > 0 ? (
           options.map((color) => (
             <ChoiceChipButton
@@ -79,14 +79,12 @@ export function StationBuildPanel({
               onClick={() => onBuild(color)}
             >
               <CardSwatch face={color} color={cardPalette[color]} />
-              Build {words.card(color)}
+              {words.reword(`Build ${words.card(color)}`)}
             </ChoiceChipButton>
           ))
         ) : (
           <span className="muted-copy">
-            {turnStage === "idle"
-              ? `No affordable ${station} payment colors right now.`
-              : `Finish the current draw before building a ${station}.`}
+            {words.reword(turnStage === "idle" ? "No affordable station payment colors right now." : "Finish the current draw before building a station.")}
           </span>
         )}
       </div>

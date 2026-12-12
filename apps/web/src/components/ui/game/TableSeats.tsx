@@ -23,7 +23,7 @@ interface TableSeatsProps {
 export function TableSeats({ seats, activePlayerId, viewerPlayerId, playerPalette, finalRound = false }: TableSeatsProps): JSX.Element {
   const words = useMapWords();
   return (
-    <ul className="table-seats" aria-label="Players">
+    <ul className="table-seats" aria-label={words.reword("Players")}>
       {seats.map((seat) => {
         const active = seat.id === activePlayerId;
         return (
@@ -39,19 +39,19 @@ export function TableSeats({ seats, activePlayerId, viewerPlayerId, playerPalett
             <span className="table-seat__who">
               <strong className="table-seat__name">
                 {seat.name}
-                {seat.id === viewerPlayerId ? <span className="table-seat__you"> (you)</span> : null}
+                {seat.id === viewerPlayerId ? <span className="table-seat__you">{words.reword(" (you)")}</span> : null}
               </strong>
               <span className="table-seat__counts">
                 {seat.trainsLeft} {words.train(2)} · {seat.stationsLeft} {words.station(seat.stationsLeft)} · {seat.ticketCount} {words.ticket(seat.ticketCount)}
               </span>
             </span>
-            <span className="table-seat__score" aria-label={`${seat.score} points`}>
+            <span className="table-seat__score" aria-label={words.reword(`${seat.score} points`)}>
               {seat.score}
             </span>
           </li>
         );
       })}
-      {finalRound ? <li className="table-seats__final">Final round</li> : null}
+      {finalRound ? <li className="table-seats__final">{words.reword("Final round")}</li> : null}
     </ul>
   );
 }

@@ -1,5 +1,6 @@
 import { EndgameBreakdown } from "./EndgameBreakdown";
 import type { EndgameLedger } from "./endgameLedger";
+import { useMapWords } from "./mapWords";
 
 interface EndgameGridProps {
   ledgers: EndgameLedger[];
@@ -12,6 +13,7 @@ const ordinals = ["1st", "2nd", "3rd", "4th"];
 
 /** Final scores in seating order, so nothing gives the result away while the lines are read out; ranks land with the totals. */
 export function EndgameGrid({ ledgers, playerPalette, revealStepMs, totalBeat }: EndgameGridProps): JSX.Element {
+  const words = useMapWords();
   const finale = { animationDelay: `${totalBeat * revealStepMs}ms` };
   return (
     <ol className="endgame-grid">
@@ -23,7 +25,7 @@ export function EndgameGrid({ ledgers, playerPalette, revealStepMs, totalBeat }:
         >
           <header className="endgame-card__header">
             <span className="endgame-card__rank" style={finale}>
-              {ledger.isWinner ? "Winner" : ordinals[ledger.rank - 1] ?? `${ledger.rank}th`}
+              {words.reword(ledger.isWinner ? "Winner" : (ordinals[ledger.rank - 1] ?? `${ledger.rank}th`))}
             </span>
             <h3 className="endgame-card__name">
               <span className="endgame-card__chip" aria-hidden="true" />
@@ -31,7 +33,7 @@ export function EndgameGrid({ ledgers, playerPalette, revealStepMs, totalBeat }:
             </h3>
             <p className="endgame-score" style={finale}>
               {ledger.total}
-              <span className="endgame-score__label"> points</span>
+              <span className="endgame-score__label">{words.reword(" points")}</span>
             </p>
           </header>
           <EndgameBreakdown ledger={ledger} revealStepMs={revealStepMs} totalBeat={totalBeat} />

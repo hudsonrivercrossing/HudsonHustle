@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useMapWords } from "./mapWords";
 
 interface TurnAnnouncementProps {
   /** True while the person at this screen may act. */
@@ -16,6 +17,7 @@ const SHOWN_MS = 1200;
  * It never takes clicks and it is not announced: the turn indicator is the live region.
  */
 export function TurnAnnouncement({ active, turnKey, color, label = "Your turn" }: TurnAnnouncementProps): JSX.Element | null {
+  const words = useMapWords();
   const [visibleKey, setVisibleKey] = useState<string | null>(null);
   const previous = useRef<string | null | undefined>(undefined);
 
@@ -37,7 +39,7 @@ export function TurnAnnouncement({ active, turnKey, color, label = "Your turn" }
   }
   return (
     <div key={visibleKey} className="turn-announcement" style={{ ["--seat-color" as string]: color }} aria-hidden="true">
-      <span className="turn-announcement__label">{label}</span>
+      <span className="turn-announcement__label">{words.reword(label)}</span>
     </div>
   );
 }
