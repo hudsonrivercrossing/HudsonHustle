@@ -14,8 +14,10 @@ export interface MapWords {
   ticket(count: number): string;
   /** The piece a player builds in a city, not the city itself. */
   station(count: number): string;
-  /** A sentence written with the usual words, said in the map's. It leaves "station" alone: in running
-      text that word also means a city on the board. */
+  /** A sentence written with the usual words, said in the map's. "Station" means two things in the
+      usual words: the piece a player builds, which the map may rename, and a city on the board, which
+      it may not. The sentences that mean a city all say "two stations" (a ticket's two ends), so that
+      phrase is left as it is and every other "station" is taken to be the piece. */
   reword(text: string): string;
 }
 
@@ -39,6 +41,7 @@ export function mapWords(vocabulary: MapVocabulary | undefined): MapWords {
   if (vocabulary.locomotive) replacements.push([/\blocomotives?\b/gi, vocabulary.locomotive]);
   if (vocabulary.train) replacements.push([/\btrains?\b/gi, vocabulary.train]);
   if (vocabulary.ticket) replacements.push([/\btickets?\b/gi, vocabulary.ticket]);
+  if (vocabulary.station) replacements.push([/(?<!\btwo )\bstations?\b/gi, vocabulary.station]);
   for (const [color, word] of Object.entries(vocabulary.cards ?? {})) {
     if (word) replacements.push([new RegExp(`\\b${color}\\b`, "gi"), word]);
   }

@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { ROUTE_POINTS } from "@hudson-hustle/game-core";
 import { Button } from "../primitives/Button";
+import { useMapWords } from "./mapWords";
 
 interface ScoreGuideProps {
   className?: string;
@@ -11,6 +12,7 @@ interface ScoreGuideProps {
 const routePointRows = Object.entries(ROUTE_POINTS).map(([length, points]) => `${length} train${length === "1" ? "" : "s"} = ${points} point${points === 1 ? "" : "s"}`);
 
 export function ScoreGuide({ className, label = "Scoring", tooltipLabel }: ScoreGuideProps): JSX.Element {
+  const words = useMapWords();
   const panelId = useId();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -56,7 +58,7 @@ export function ScoreGuide({ className, label = "Scoring", tooltipLabel }: Score
         <div className="score-guide__section">
           <strong className="score-guide__heading">Route points</strong>
           <ul className="score-guide__list">
-            {routePointRows.map((row) => (
+            {routePointRows.map((row) => words.reword(row)).map((row) => (
               <li key={row}>{row}</li>
             ))}
           </ul>
@@ -64,9 +66,9 @@ export function ScoreGuide({ className, label = "Scoring", tooltipLabel }: Score
         <div className="score-guide__section">
           <strong className="score-guide__heading">Endgame</strong>
           <ul className="score-guide__list">
-            <li>Completed tickets: add printed points.</li>
-            <li>Incomplete tickets: subtract printed points.</li>
-            <li>Unused stations: +4 each.</li>
+            <li>{words.reword("Completed tickets: add printed points.")}</li>
+            <li>{words.reword("Incomplete tickets: subtract printed points.")}</li>
+            <li>{words.reword("Unused stations: +4 each.")}</li>
             <li>Longest continuous network: +10. Ties each get the bonus.</li>
           </ul>
         </div>

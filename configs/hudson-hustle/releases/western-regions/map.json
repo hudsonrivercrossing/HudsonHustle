@@ -987,7 +987,7 @@
       "from": "lanzhou",
       "to": "liangzhou",
       "length": 1,
-      "color": "rose",
+      "color": "amber",
       "type": "normal",
       "waypoints": []
     },
@@ -1005,7 +1005,7 @@
       "from": "lanzhou",
       "to": "shanzhou",
       "length": 1,
-      "color": "amber",
+      "color": "violet",
       "type": "normal",
       "waypoints": []
     },
@@ -1167,14 +1167,53 @@
       "story": "《新唐书》记下入吐蕃的驿路。从鄯城出发，经石堡城、赤岭、大非川和多处驿站到农歌驿，逻些在农歌东南二百里。"
     },
     {
-      "id": "shazhou-yizhou",
+      "id": "shazhou-yizhou-a",
       "from": "shazhou",
       "to": "yizhou",
       "length": 2,
       "color": "crimson",
       "type": "ferry",
       "locomotiveCost": 0,
-      "waypoints": [],
+      "twinGroup": "shazhou-yizhou",
+      "waypoints": [
+        {
+          "x": 779,
+          "y": 272
+        },
+        {
+          "x": 774,
+          "y": 240
+        },
+        {
+          "x": 772,
+          "y": 208
+        }
+      ],
+      "story": "这段路要过莫贺延碛。《慈恩传》说它长八百余里，上无飞鸟，下无走兽，没有水草。玄奘走过它之后到达伊吾。"
+    },
+    {
+      "id": "shazhou-yizhou-b",
+      "from": "shazhou",
+      "to": "yizhou",
+      "length": 2,
+      "color": "cobalt",
+      "type": "ferry",
+      "locomotiveCost": 0,
+      "twinGroup": "shazhou-yizhou",
+      "waypoints": [
+        {
+          "x": 794,
+          "y": 270
+        },
+        {
+          "x": 792,
+          "y": 238
+        },
+        {
+          "x": 787,
+          "y": 206
+        }
+      ],
       "story": "这段路要过莫贺延碛。《慈恩传》说它长八百余里，上无飞鸟，下无走兽，没有水草。玄奘走过它之后到达伊吾。"
     },
     {
@@ -1186,7 +1225,7 @@
       "type": "ferry",
       "locomotiveCost": 0,
       "waypoints": [],
-      "story": "这条路唐人叫大海道。据转引的《西州图经》残卷，它出柳中县界，向东南到沙州一千三百六十里。"
+      "story": "据转引的《西州图经》残卷，这条路叫大海道，出柳中县界，向东南到沙州一千三百六十里。"
     },
     {
       "id": "shazhou-shicheng",
@@ -1249,7 +1288,7 @@
       "from": "yizhou",
       "to": "tingzhou",
       "length": 2,
-      "color": "violet",
+      "color": "rose",
       "type": "normal",
       "waypoints": []
     },
@@ -1258,7 +1297,7 @@
       "from": "xizhou",
       "to": "tingzhou",
       "length": 1,
-      "color": "rose",
+      "color": "crimson",
       "type": "tunnel",
       "waypoints": [],
       "story": "《新唐书》记从西州交河县向北，翻越金沙岭，到北庭都护府城。"
@@ -1297,13 +1336,50 @@
       "waypoints": []
     },
     {
-      "id": "qiuci-bohuan",
+      "id": "qiuci-bohuan-a",
+      "from": "qiuci",
+      "to": "bohuan",
+      "length": 1,
+      "color": "cobalt",
+      "type": "normal",
+      "twinGroup": "qiuci-bohuan",
+      "waypoints": [
+        {
+          "x": 530,
+          "y": 243
+        },
+        {
+          "x": 513,
+          "y": 253
+        },
+        {
+          "x": 495,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "qiuci-bohuan-b",
       "from": "qiuci",
       "to": "bohuan",
       "length": 1,
       "color": "violet",
       "type": "normal",
-      "waypoints": []
+      "twinGroup": "qiuci-bohuan",
+      "waypoints": [
+        {
+          "x": 523,
+          "y": 230
+        },
+        {
+          "x": 505,
+          "y": 237
+        },
+        {
+          "x": 488,
+          "y": 247
+        }
+      ]
     },
     {
       "id": "bohuan-shule",
@@ -1440,7 +1516,7 @@
       "from": "suiye",
       "to": "shiguo",
       "length": 2,
-      "color": "cobalt",
+      "color": "violet",
       "type": "normal",
       "waypoints": [
         {
@@ -1459,20 +1535,57 @@
       "story": "这段路经过怛逻斯城。玄奘写作呾逻私城，说它在千泉以西一百四五十里。后来751年高仙芝在此兵败。"
     },
     {
-      "id": "shiguo-kangguo",
+      "id": "shiguo-kangguo-a",
       "from": "shiguo",
       "to": "kangguo",
       "length": 1,
-      "color": "violet",
+      "color": "obsidian",
       "type": "normal",
-      "waypoints": []
+      "twinGroup": "shiguo-kangguo",
+      "waypoints": [
+        {
+          "x": 247,
+          "y": 266
+        },
+        {
+          "x": 237,
+          "y": 288
+        },
+        {
+          "x": 226,
+          "y": 308
+        }
+      ]
+    },
+    {
+      "id": "shiguo-kangguo-b",
+      "from": "shiguo",
+      "to": "kangguo",
+      "length": 1,
+      "color": "ivory",
+      "type": "normal",
+      "twinGroup": "shiguo-kangguo",
+      "waypoints": [
+        {
+          "x": 233,
+          "y": 259
+        },
+        {
+          "x": 222,
+          "y": 279
+        },
+        {
+          "x": 212,
+          "y": 301
+        }
+      ]
     },
     {
       "id": "shiguo-bahanna",
       "from": "shiguo",
       "to": "bahanna",
       "length": 1,
-      "color": "rose",
+      "color": "amber",
       "type": "normal",
       "waypoints": []
     },

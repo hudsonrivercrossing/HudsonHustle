@@ -111,7 +111,8 @@ export const routeTable = [
   R("shanzhou", "shicheng", "ferry", { bend: -22 }),
   R("shanzhou", "luoxie", "tunnel", { color: "gray" }),
   // 进西域
-  R("shazhou", "yizhou", "ferry"),
+  R("shazhou", "yizhou", "ferry", { twin: "shazhou-yizhou", bend: 9, suffix: "a" }),
+  R("shazhou", "yizhou", "ferry", { twin: "shazhou-yizhou", bend: -9, suffix: "b" }),
   R("shazhou", "xizhou", "ferry"),
   R("shazhou", "shicheng", "ferry"),
   R("yizhou", "xizhou", "normal", { twin: "yizhou-xizhou", bend: 9, suffix: "a" }),
@@ -121,7 +122,8 @@ export const routeTable = [
   // 塔里木
   R("xizhou", "qiuci", "normal", { bend: -10 }),
   R("xizhou", "shicheng", "ferry"),
-  R("qiuci", "bohuan"),
+  R("qiuci", "bohuan", "normal", { twin: "qiuci-bohuan", bend: 9, suffix: "a" }),
+  R("qiuci", "bohuan", "normal", { twin: "qiuci-bohuan", bend: -9, suffix: "b" }),
   R("bohuan", "shule", "normal", { bend: 32, len: 2 }),
   R("bohuan", "yutian", "ferry"),
   R("shicheng", "yutian", "ferry", { bend: 12 }),
@@ -133,7 +135,8 @@ export const routeTable = [
   R("bohuan", "suiye", "tunnel"),
   R("suiye", "shiguo", "normal", { bend: 16 }),
   // 粟特、吐火罗
-  R("shiguo", "kangguo"),
+  R("shiguo", "kangguo", "normal", { twin: "shiguo-kangguo", bend: 9, suffix: "a" }),
+  R("shiguo", "kangguo", "normal", { twin: "shiguo-kangguo", bend: -9, suffix: "b" }),
   R("shiguo", "bahanna"),
   R("shule", "bahanna", "tunnel"),
   R("bahanna", "kangguo"),
@@ -294,13 +297,13 @@ export function buildMap() {
 // whenever a route length changes. No ticket joins two stations that share a route.
 const T = (from, to) => ({ from, to });
 export const longTickets = [
-  T("changan", "kangguo"),
-  T("changan", "jiantuoluo"),
-  T("luoxie", "suiye"),
-  T("lingzhou", "mulu"),
+  T("changan", "shule"),
+  T("changan", "suiye"),
+  T("luoxie", "qiuci"),
+  T("lingzhou", "bahanna"),
   T("tingzhou", "fuhe"),
   T("juyan", "yutian"),
-  T("liangzhou", "anguo"),
+  T("liangzhou", "kangguo"),
   T("shanzhou", "geshimi")
 ];
 export const regularTickets = [

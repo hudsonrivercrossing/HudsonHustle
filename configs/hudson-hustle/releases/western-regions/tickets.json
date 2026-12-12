@@ -3,31 +3,31 @@
   "ticketSetId": "western-regions-v1-tickets",
   "long": [
     {
-      "id": "t-changan-kangguo",
+      "id": "t-changan-shule",
       "from": "changan",
-      "to": "kangguo",
-      "points": 16,
+      "to": "shule",
+      "points": 13,
       "notes": []
     },
     {
-      "id": "t-changan-jiantuoluo",
+      "id": "t-changan-suiye",
       "from": "changan",
-      "to": "jiantuoluo",
-      "points": 17,
-      "notes": []
-    },
-    {
-      "id": "t-luoxie-suiye",
-      "from": "luoxie",
       "to": "suiye",
-      "points": 18,
+      "points": 14,
       "notes": []
     },
     {
-      "id": "t-lingzhou-mulu",
+      "id": "t-luoxie-qiuci",
+      "from": "luoxie",
+      "to": "qiuci",
+      "points": 15,
+      "notes": []
+    },
+    {
+      "id": "t-lingzhou-bahanna",
       "from": "lingzhou",
-      "to": "mulu",
-      "points": 16,
+      "to": "bahanna",
+      "points": 12,
       "notes": []
     },
     {
@@ -45,10 +45,10 @@
       "notes": []
     },
     {
-      "id": "t-liangzhou-anguo",
+      "id": "t-liangzhou-kangguo",
       "from": "liangzhou",
-      "to": "anguo",
-      "points": 14,
+      "to": "kangguo",
+      "points": 13,
       "notes": []
     },
     {
