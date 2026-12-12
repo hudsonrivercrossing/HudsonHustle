@@ -316,7 +316,17 @@ export const vocabulary = {
   locomotive: "七十二变",
   ticket: "通关文牒",
   station: "土地庙",
-  cards: { crimson: "袈裟", amber: "紧箍", emerald: "芭蕉扇", cobalt: "净瓶", violet: "葫芦", obsidian: "钉钯", ivory: "人参果", rose: "蟠桃" }
+  cards: { crimson: "袈裟", amber: "紧箍", emerald: "芭蕉扇", cobalt: "净瓶", violet: "葫芦", obsidian: "钉钯", ivory: "人参果", rose: "蟠桃" },
+  // What is said while a 劫难 route turns its cards over. {player}, {card}, {wild} and {count} are filled in.
+  tunnelMoment: {
+    title: "{player} 闯这一难",
+    paying: "出的是{card}。翻出{card}或{wild}，每张多付一张。",
+    spare: "无碍",
+    clear: "一路无事，不用多付。",
+    paid: "遇妖！多付 {count} 张，过了这一难。",
+    failed: "遇妖！还差 {count} 张，付不出，这一难没过。",
+    noCards: "牌堆空了，无牌可翻。"
+  }
 };
 
 const stationById = new Map(stations.map((station) => [station.id, station]));

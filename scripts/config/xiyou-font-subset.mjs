@@ -23,7 +23,8 @@ const map = JSON.parse(readFileSync(path.join(configDir, "map.json"), "utf8"));
 const text = [
   map.name,
   ...Object.values(map.typeLabelOverrides ?? {}),
-  ...Object.values(map.vocabulary ?? {}).flatMap((word) => (typeof word === "string" ? [word] : Object.values(word))),
+  // The pieces and the cards; the sentences of the tunnel moment are set in the system's font, like the stories.
+  ...Object.entries(map.vocabulary ?? {}).flatMap(([key, word]) => (key === "tunnelMoment" ? [] : typeof word === "string" ? [word] : Object.values(word))),
   ...map.stations.flatMap((station) => [station.name, station.label ?? ""]),
   ...names.map((name) => name.text),
   sheetTitle,

@@ -492,7 +492,15 @@ export function GameplayScreen({
         color={playerPalette[viewer.color]}
       />
       {tunnel.reveal ? (
-        <TunnelRevealMoment key={tunnel.reveal.key} reveal={tunnel.reveal} cardPalette={cardPalette} onSettle={tunnel.settle} onDone={tunnel.dismiss} />
+        <TunnelRevealMoment
+          key={tunnel.reveal.key}
+          reveal={tunnel.reveal}
+          typeLabel={config.typeLabelOverrides?.tunnel}
+          phrases={config.vocabulary?.tunnelMoment}
+          cardPalette={cardPalette}
+          onSettle={tunnel.settle}
+          onDone={tunnel.dismiss}
+        />
       ) : null}
       {/* After the tunnel has turned its cards over, not on top of it. */}
       {claimQuote.view && !tunnel.reveal ? <ClaimQuoteCard view={claimQuote.view} onDone={claimQuote.dismiss} /> : null}

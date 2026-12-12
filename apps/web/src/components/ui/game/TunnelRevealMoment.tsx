@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import type { TrainCardColor, TrainCardFace as Face } from "@hudson-hustle/game-core";
-import { formatCardLabel } from "./formatCardLabel";
+import type { TrainCardColor, TrainCardFace as Face, TunnelMomentPhrases } from "@hudson-hustle/game-core";
+import { useMapWords } from "./mapWords";
 import { LOCOMOTIVE_COLOR, TrainCardFace } from "./TrainCardFace";
 
 export interface TunnelRevealView {
@@ -21,6 +21,10 @@ export interface TunnelRevealView {
 
 interface TunnelRevealMomentProps {
   reveal: TunnelRevealView;
+  /** What the map calls a tunnel, for the line above the headline. */
+  typeLabel?: string;
+  /** The map's own lines for this moment; the usual English ones where it gives none. */
+  phrases?: TunnelMomentPhrases;
   cardPalette: Record<string, string>;
   /** The verdict is on screen: the table may now show the outcome. */
   onSettle: () => void;
@@ -36,12 +40,27 @@ export function addsToTunnelCost(face: Face, paidColor: TrainCardColor | null): 
   return paidColor !== null && (face === "locomotive" || face === paidColor);
 }
 
+/** A map's line with its blanks filled in. */
+export function fillTunnelPhrase(phrase: string, blanks: { player?: string; card?: string; wild?: string; count?: number }): string {
+  return phrase.replace(/\{(player|card|wild|count)\}/g, (_, name: "player" | "card" | "wild" | "count") => String(blanks[name] ?? ""));
+}
+
+/** How the attempt came out, in the map's words or the usual ones. */
+export function tunnelVerdict(reveal: Pick<TunnelRevealView, "claimed" | "extraCost">, phrases?: TunnelMomentPhrases): string {
+  if (phrases) {
+    return fillTunnelPhrase(reveal.claimed ? (reveal.extraCost === 0 ? phrases.clear : phrases.paid) : phrases.failed, { count: reveal.extraCost });
+  }
+  const cards = `${reveal.extraCost} extra ${reveal.extraCost === 1 ? "card" : "cards"}`;
+  return reveal.claimed ? (reveal.extraCost === 0 ? "Clear. No extra cost." : `${cards}, paid.`) : `${cards} needed. The claim fails.`;
+}
+
 /**
  * The one gamble in the game, played out: the cards turn over one at a time, then the price is read out.
  * A key or a click first skips to the verdict and then closes it, so the verdict is never skipped unread.
  * It also closes by itself, and never blocks the table for longer than that.
  */
-export function TunnelRevealMoment({ reveal, cardPalette, onSettle, onDone }: TunnelRevealMomentProps): JSX.Element {
+export function TunnelRevealMoment({ reveal, typeLabel = "Tunnel", phrases, cardPalette, onSettle, onDone }: TunnelRevealMomentProps): JSX.Element {
+  const words = useMapWords();
   const [settled, setSettled] = useState(false);
   const [skipped, setSkipped] = useState(false);
   const settledRef = useRef(false);
@@ -78,23 +97,30 @@ export function TunnelRevealMoment({ reveal, cardPalette, onSettle, onDone }: Tu
     return () => window.removeEventListener("keydown", advance, true);
   }, []);
 
-  const verdict = reveal.claimed
-    ? reveal.extraCost === 0
-      ? "Clear. No extra cost."
-      : `${reveal.extraCost} extra ${reveal.extraCost === 1 ? "card" : "cards"}, paid.`
-    : `${reveal.extraCost} extra ${reveal.extraCost === 1 ? "card" : "cards"} needed. The claim fails.`;
+  const verdict = tunnelVerdict(reveal, phrases);
+  const paidCard = reveal.paidColor ? words.card(reveal.paidColor) : "";
+  const wildCard = words.cardFace("locomotive");
 
   return (
     <div className={`tunnel-moment ${settled ? "tunnel-moment--settled" : ""} ${skipped ? "tunnel-moment--skipped" : ""}`} role="status" onClick={advance}>
       <div className="tunnel-moment__card">
-        <p className="tunnel-moment__eyebrow">Tunnel · {reveal.routeLabel}</p>
-        <p className="tunnel-moment__title">{reveal.playerName} digs</p>
+        <p className="tunnel-moment__eyebrow">
+          {typeLabel} · {reveal.routeLabel}
+        </p>
+        <p className="tunnel-moment__title">{phrases ? fillTunnelPhrase(phrases.title, { player: reveal.playerName }) : `${reveal.playerName} digs`}</p>
         {reveal.paidColor ? (
-          <p className="tunnel-moment__paid">
-            Paying in
-            <span className="tunnel-moment__swatch" style={{ ["--card-color" as string]: cardPalette[reveal.paidColor] }} aria-hidden="true" />
-            <strong>{formatCardLabel(reveal.paidColor)}</strong>. Each {formatCardLabel(reveal.paidColor)} or Wild card adds one.
-          </p>
+          phrases ? (
+            <p className="tunnel-moment__paid">
+              <span className="tunnel-moment__swatch" style={{ ["--card-color" as string]: cardPalette[reveal.paidColor] }} aria-hidden="true" />
+              {fillTunnelPhrase(phrases.paying, { card: paidCard, wild: wildCard })}
+            </p>
+          ) : (
+            <p className="tunnel-moment__paid">
+              Paying in
+              <span className="tunnel-moment__swatch" style={{ ["--card-color" as string]: cardPalette[reveal.paidColor] }} aria-hidden="true" />
+              <strong>{paidCard}</strong>. Each {paidCard} or {wildCard} card adds one.
+            </p>
+          )
         ) : null}
         {reveal.cards.length > 0 ? (
           <ul className="tunnel-moment__cards">
@@ -108,14 +134,14 @@ export function TunnelRevealMoment({ reveal, cardPalette, onSettle, onDone }: Tu
                 >
                   <TrainCardFace face={face} color={face === "locomotive" ? LOCOMOTIVE_COLOR : cardPalette[face]} />
                   {reveal.paidColor ? (
-                    <span className={`tunnel-moment__tally ${adds ? "tunnel-moment__tally--adds" : ""}`}>{adds ? "+1" : "no cost"}</span>
+                    <span className={`tunnel-moment__tally ${adds ? "tunnel-moment__tally--adds" : ""}`}>{adds ? "+1" : (phrases?.spare ?? "no cost")}</span>
                   ) : null}
                 </li>
               );
             })}
           </ul>
         ) : (
-          <p className="tunnel-moment__note">No cards left to turn over.</p>
+          <p className="tunnel-moment__note">{phrases?.noCards ?? "No cards left to turn over."}</p>
         )}
         {settled ? (
           <p className={`tunnel-moment__verdict ${reveal.claimed ? "" : "tunnel-moment__verdict--failed"}`}>{verdict}</p>
