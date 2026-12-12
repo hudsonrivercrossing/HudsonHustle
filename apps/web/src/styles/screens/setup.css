@@ -740,6 +740,10 @@ Action rows */
   background: linear-gradient(135deg, color-mix(in oklch, var(--color-danger) 20%, var(--color-canvas-base)), var(--color-canvas-deep));
 }
 
+.map-thumbnail--japan {
+  background: linear-gradient(135deg, color-mix(in oklch, var(--color-setup-departure-letter) 26%, var(--color-canvas-deep)), var(--color-canvas-deep));
+}
+
 .map-thumbnail--eighty-days {
   background: linear-gradient(135deg, color-mix(in oklch, var(--color-setup-token-brass) 30%, var(--color-canvas-deep)), var(--color-canvas-deep));
 }
@@ -758,6 +762,11 @@ Action rows */
 
 .map-thumbnail--china .map-thumbnail__water {
   fill: color-mix(in oklch, var(--color-setup-token-blue) 60%, transparent);
+}
+
+.map-thumbnail--japan .map-thumbnail__water {
+  fill: color-mix(in oklch, var(--color-setup-departure-letter) 30%, transparent);
+  fill-rule: evenodd;
 }
 
 .map-thumbnail--eighty-days .map-thumbnail__water {

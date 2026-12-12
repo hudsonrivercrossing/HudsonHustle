@@ -128,6 +128,9 @@ const LABEL_WIDE_CHARACTER_WIDTH = 17;
 const WIDE_CHARACTER = /[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]/;
 const LABEL_ASCENT = 16;
 const LABEL_DESCENT = 5;
+/** The second line of a name is set small: this much per character, and this far below the first line. */
+const LABEL_SUB_CHARACTER_WIDTH = 6.5;
+export const LABEL_SUB_LINE_HEIGHT = 13;
 
 /** The anchor point of a station's name. */
 export function labelAnchorPoint(city: CityDef): BoardPoint2 {
@@ -147,8 +150,9 @@ export function labelTextWidth(text: string): number {
 export function labelBox(city: CityDef): BoardBox {
   const text = city.label ?? city.name;
   const anchorPoint = labelAnchorPoint(city);
-  const width = Math.max(44, labelTextWidth(text));
+  const subWidth = city.labelSub ? city.labelSub.length * LABEL_SUB_CHARACTER_WIDTH : 0;
+  const width = Math.max(44, labelTextWidth(text), subWidth);
   const anchor = city.labelAnchor ?? "start";
   const left = anchor === "end" ? anchorPoint.x - width : anchor === "middle" ? anchorPoint.x - width / 2 : anchorPoint.x;
-  return { left, top: anchorPoint.y - LABEL_ASCENT, right: left + width, bottom: anchorPoint.y + LABEL_DESCENT };
+  return { left, top: anchorPoint.y - LABEL_ASCENT, right: left + width, bottom: anchorPoint.y + LABEL_DESCENT + (city.labelSub ? LABEL_SUB_LINE_HEIGHT : 0) };
 }
