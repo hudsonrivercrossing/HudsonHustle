@@ -740,6 +740,23 @@ describe("every map snapshot", () => {
   });
 });
 
+describe("stories on a map", () => {
+  it("carries each station, route and ticket story from the snapshot to the playable map", () => {
+    const map = getHudsonHustleMapByConfigId("eighty-days");
+    expect(map.cities.filter((city) => !city.story)).toEqual([]);
+    expect(map.routes.filter((route) => !route.story)).toEqual([]);
+    expect(map.tickets.filter((ticket) => !ticket.story)).toEqual([]);
+    expect(map.cities.find((city) => city.id === "suez")?.story).toContain("Fix");
+  });
+
+  it("leaves a map without stories as it was", () => {
+    const map = getHudsonHustleMapByConfigId("berlin");
+    expect(map.cities.some((city) => "story" in city)).toBe(false);
+    expect(map.routes.some((route) => "story" in route)).toBe(false);
+    expect(map.tickets.some((ticket) => "story" in ticket)).toBe(false);
+  });
+});
+
 // The checks any board must pass, run on each map a player can pick.
 describe.each(hudsonHustleReleasedConfigs.map((config) => config.configId))("released map %s", (configId) => {
   const map = getHudsonHustleMapByConfigId(configId);

@@ -25,6 +25,9 @@ export function TableTickets({
   const open = ticketProgress.filter((entry) => !entry.completed);
   const done = ticketProgress.filter((entry) => entry.completed);
   const connected = done.length;
+  const shownId = focusedTicketId ?? pinnedTicketId;
+  const story = ticketProgress.find((entry) => entry.ticket.id === shownId)?.ticket.story;
+  const hasStories = ticketProgress.some((entry) => entry.ticket.story);
 
   return (
     <section className="table-tickets" aria-label={`Your tickets: ${connected} of ${ticketProgress.length} connected`}>
@@ -66,6 +69,7 @@ export function TableTickets({
           Draw tickets
         </button>
       ) : null}
+      {hasStories ? <p className="table-tickets__story">{story}</p> : null}
     </section>
   );
 }
@@ -85,6 +89,8 @@ interface TicketChoiceProps {
 /** Tickets just dealt: choose which to keep. They sit where kept tickets live, so the map stays in view. */
 export function TicketChoice({ title, tickets, config, minimumKeep, selectedIds, focusedTicketId = null, onToggle, onConfirm, onFocusTicket }: TicketChoiceProps): JSX.Element {
   const kept = selectedIds.length;
+  const story = tickets.find((ticket) => ticket.id === focusedTicketId)?.story;
+  const hasStories = tickets.some((ticket) => ticket.story);
   return (
     <section className="ticket-choice" role="group" aria-label={title}>
       <header className="ticket-choice__header">
@@ -130,6 +136,7 @@ export function TicketChoice({ title, tickets, config, minimumKeep, selectedIds,
       <button type="button" className="ticket-choice__confirm" disabled={kept < minimumKeep} onClick={onConfirm}>
         Keep {kept} ticket{kept === 1 ? "" : "s"}
       </button>
+      {hasStories ? <p className="table-tickets__story">{story}</p> : null}
     </section>
   );
 }

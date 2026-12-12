@@ -12,6 +12,11 @@ import releaseBerlinMeta from "../../../configs/hudson-hustle/releases/berlin/me
 import releaseBerlinRules from "../../../configs/hudson-hustle/releases/berlin/rules.json" with { type: "json" };
 import releaseBerlinTickets from "../../../configs/hudson-hustle/releases/berlin/tickets.json" with { type: "json" };
 import releaseBerlinVisuals from "../../../configs/hudson-hustle/releases/berlin/visuals.json" with { type: "json" };
+import releaseEightyDaysMap from "../../../configs/hudson-hustle/releases/eighty-days/map.json" with { type: "json" };
+import releaseEightyDaysMeta from "../../../configs/hudson-hustle/releases/eighty-days/meta.json" with { type: "json" };
+import releaseEightyDaysRules from "../../../configs/hudson-hustle/releases/eighty-days/rules.json" with { type: "json" };
+import releaseEightyDaysTickets from "../../../configs/hudson-hustle/releases/eighty-days/tickets.json" with { type: "json" };
+import releaseEightyDaysVisuals from "../../../configs/hudson-hustle/releases/eighty-days/visuals.json" with { type: "json" };
 import releaseHenanMap from "../../../configs/hudson-hustle/releases/henan/map.json" with { type: "json" };
 import releaseHenanMeta from "../../../configs/hudson-hustle/releases/henan/meta.json" with { type: "json" };
 import releaseHenanRules from "../../../configs/hudson-hustle/releases/henan/rules.json" with { type: "json" };
@@ -54,6 +59,16 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     tickets: releaseBerlinTickets as SnapshotTickets,
     rules: releaseBerlinRules as SnapshotRules,
     visuals: releaseBerlinVisuals as SnapshotVisuals
+  },
+  "eighty-days": {
+    configId: "eighty-days",
+    configPath: "configs/hudson-hustle/releases/eighty-days",
+    mode: "release",
+    meta: releaseEightyDaysMeta as SnapshotMeta,
+    map: releaseEightyDaysMap as SnapshotMap,
+    tickets: releaseEightyDaysTickets as SnapshotTickets,
+    rules: releaseEightyDaysRules as SnapshotRules,
+    visuals: releaseEightyDaysVisuals as SnapshotVisuals
   },
   "henan": {
     configId: "henan",

@@ -6,6 +6,7 @@ import { formatCardLabel } from "./formatCardLabel";
 interface CityDef {
   id: string;
   name: string;
+  story?: string;
 }
 
 interface StationBuildPanelProps {
@@ -41,6 +42,7 @@ export function StationBuildPanel({
           <span className="detail-card__fact">Station</span>
         </div>
         <p className="detail-card__prompt">Choose payment color.</p>
+        {city.story ? <p className="detail-card__story">{city.story}</p> : null}
       </div>
       <div className="detail-card__decision-shelf chip-row">
         {cityOccupied ? (

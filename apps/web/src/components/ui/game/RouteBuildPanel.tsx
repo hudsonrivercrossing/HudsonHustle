@@ -49,6 +49,7 @@ export function RouteBuildPanel({
           ) : null}
         </div>
         {claimedByName ? null : <p className="detail-card__prompt">{costSummary}</p>}
+        {route.story ? <p className="detail-card__story">{route.story}</p> : null}
       </div>
       <div className="detail-card__decision-shelf chip-row">
         {options.length > 0 ? (

@@ -283,6 +283,11 @@ const mapThumbnails = {
     shortLabel: "河南",
     water: "M0 60 C48 70 96 58 150 62 C204 66 238 58 270 40 C290 28 304 14 320 6 L320 30 C300 44 284 58 262 68 C226 82 190 80 150 78 C100 76 52 86 0 78 Z",
     routes: ["M42 132 C93 112 132 96 177 92 C220 88 250 104 279 128", "M158 43 C166 62 172 78 177 92 C182 118 186 140 190 160", "M89 151 C120 128 150 108 177 92 C204 76 240 60 286 41"]
+  },
+  eightyDays: {
+    shortLabel: "80 Days",
+    water: "M0 118 C40 104 70 150 112 132 C150 116 170 150 198 138 L206 0 L246 0 L258 180 L0 180 Z",
+    routes: ["M42 132 C60 150 74 156 89 151 C124 140 150 112 177 92 C214 70 250 96 279 128", "M158 43 C166 62 172 78 177 92", "M158 43 C196 14 250 16 286 41 C292 72 288 104 279 128"]
   }
 } as const;
 
@@ -290,6 +295,7 @@ function mapThumbnailKind(configId: string, mapName: string): keyof typeof mapTh
   const text = `${configId} ${mapName}`.toLowerCase();
   if (text.includes("berlin")) return "berlin";
   if (text.includes("henan") || text.includes("河南")) return "henan";
+  if (text.includes("eighty")) return "eightyDays";
   return "hudson";
 }
 
@@ -297,7 +303,7 @@ export function MapThumbnail({ configId, mapName, version }: MapThumbnailProps):
   const kind = mapThumbnailKind(configId, mapName);
   const { shortLabel, water, routes } = mapThumbnails[kind];
   return (
-    <div className={`map-thumbnail map-thumbnail--${kind}`} aria-label={`${mapName} map preview`}>
+    <div className={`map-thumbnail map-thumbnail--${kind === "eightyDays" ? "eighty-days" : kind}`} aria-label={`${mapName} map preview`}>
       <svg viewBox="0 0 320 180" role="img" aria-hidden="true" focusable="false">
         <path className="map-thumbnail__water" d={water} />
         <path className="map-thumbnail__route map-thumbnail__route--a" d={routes[0]} />
