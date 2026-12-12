@@ -138,7 +138,8 @@ export const routes = [
   R("guangzhou", "hongkong", 1, "gray"),
   R("guangzhou", "haikou", 2, "rose", "ferry", { loco: 1, via: [[110.36, 21.27]] }),
   R("hongkong", "haikou", 2, "violet", "ferry", { loco: 1, bend: 16 }),
-  R("fuzhou", "taipei", 1, "rose", "ferry", { loco: 1 }),
+  // One space that must be paid with a locomotive, so a colour would only mislead: grey.
+  R("fuzhou", "taipei", 1, "gray", "ferry", { loco: 1 }),
   R("taipei", "shanghai", 3, "amber", "ferry", { loco: 2, bend: -18 }),
   R("taipei", "hongkong", 3, "gray", "ferry", { loco: 2 })
 ];
