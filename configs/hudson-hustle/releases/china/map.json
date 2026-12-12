@@ -261,8 +261,8 @@
       "lon": 94.9,
       "boardX": 394,
       "boardY": 448,
-      "labelDx": 16,
-      "labelDy": -14,
+      "labelDx": 14,
+      "labelDy": 34,
       "labelAnchor": "start"
     },
     {
@@ -535,13 +535,50 @@
       "waypoints": []
     },
     {
-      "id": "zhengzhou-nanjing",
+      "id": "zhengzhou-nanjing-a",
       "from": "zhengzhou",
       "to": "nanjing",
       "length": 2,
       "color": "ivory",
       "type": "normal",
-      "waypoints": []
+      "twinGroup": "zhengzhou-nanjing",
+      "waypoints": [
+        {
+          "x": 808,
+          "y": 487
+        },
+        {
+          "x": 837,
+          "y": 502
+        },
+        {
+          "x": 864,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "zhengzhou-nanjing-b",
+      "from": "zhengzhou",
+      "to": "nanjing",
+      "length": 2,
+      "color": "rose",
+      "type": "normal",
+      "twinGroup": "zhengzhou-nanjing",
+      "waypoints": [
+        {
+          "x": 800,
+          "y": 502
+        },
+        {
+          "x": 827,
+          "y": 520
+        },
+        {
+          "x": 856,
+          "y": 535
+        }
+      ]
     },
     {
       "id": "zhengzhou-jinan",
@@ -615,15 +652,6 @@
           "y": 556
         }
       ]
-    },
-    {
-      "id": "nanjing-wuhan",
-      "from": "nanjing",
-      "to": "wuhan",
-      "length": 2,
-      "color": "rose",
-      "type": "normal",
-      "waypoints": []
     },
     {
       "id": "wuhan-changsha-a",
@@ -776,13 +804,50 @@
       ]
     },
     {
-      "id": "golmud-lanzhou",
+      "id": "golmud-lanzhou-a",
       "from": "golmud",
       "to": "lanzhou",
       "length": 3,
       "color": "crimson",
       "type": "normal",
-      "waypoints": []
+      "twinGroup": "golmud-lanzhou",
+      "waypoints": [
+        {
+          "x": 437,
+          "y": 440
+        },
+        {
+          "x": 480,
+          "y": 440
+        },
+        {
+          "x": 523,
+          "y": 442
+        }
+      ]
+    },
+    {
+      "id": "golmud-lanzhou-b",
+      "from": "golmud",
+      "to": "lanzhou",
+      "length": 3,
+      "color": "violet",
+      "type": "normal",
+      "twinGroup": "golmud-lanzhou",
+      "waypoints": [
+        {
+          "x": 437,
+          "y": 458
+        },
+        {
+          "x": 480,
+          "y": 460
+        },
+        {
+          "x": 523,
+          "y": 460
+        }
+      ]
     },
     {
       "id": "dunhuang-lanzhou",
@@ -1002,15 +1067,6 @@
       "to": "kunming",
       "length": 2,
       "color": "crimson",
-      "type": "tunnel",
-      "waypoints": []
-    },
-    {
-      "id": "guiyang-guangzhou",
-      "from": "guiyang",
-      "to": "guangzhou",
-      "length": 3,
-      "color": "obsidian",
       "type": "tunnel",
       "waypoints": []
     },
