@@ -95,6 +95,29 @@ export interface MapVocabulary {
   cards?: Partial<Record<TrainCardColor, string>>;
   /** What the fuller record on a place is called, on the control that opens it. */
   placeRecord?: string;
+  /** What is said while a tunnel claim turns its cards over. */
+  tunnelMoment?: TunnelMomentPhrases;
+}
+
+/**
+ * The lines of the tunnel moment in a map's own words. In any of them `{player}` is whoever is claiming,
+ * `{card}` the card the claim is paid in, `{wild}` the wild card and `{count}` the number of extra cards.
+ */
+export interface TunnelMomentPhrases {
+  /** The headline: who is trying the route. */
+  title: string;
+  /** What is being paid, and which cards will add to it. */
+  paying: string;
+  /** Under a turned-over card that adds nothing. */
+  spare: string;
+  /** The claim went through at no extra cost. */
+  clear: string;
+  /** Extra cards were owed and paid. */
+  paid: string;
+  /** Extra cards were owed and could not be paid. */
+  failed: string;
+  /** There was nothing left in the deck to turn over. */
+  noCards: string;
 }
 
 export interface MapConfig {
