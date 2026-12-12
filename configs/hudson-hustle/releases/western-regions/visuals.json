@@ -6,10 +6,25 @@
   "backdropMode": "muted",
   "boardLabelMode": "station-only",
   "backdrop": {
+    "image": {
+      "href": "/basemaps/western-regions-732-v1.webp",
+      "opacity": 1,
+      "preserveAspectRatio": "none"
+    },
     "landAreas": [],
     "waterAreas": [],
     "shorelines": [],
-    "regionLabels": []
+    "regionLabels": [],
+    "generatedBy": {
+      "recipeId": "western-regions-732-v1",
+      "generatorVersion": "scripts/config/western-regions-basemap.mjs",
+      "acceptedAt": "2026-12-12",
+      "notes": [
+        "Drawn by script. Rivers, lakes, ranges and deserts are Natural Earth 10m shapes put through the same projection as the stations (one scale east-west, 1.78 times it north-south); nothing is bent to fit.",
+        "Lop Nur and the Aral Sea are Natural Earth's historic lakes, drawn full as they were in 732.",
+        "Names are placed by hand. Everything in it is part of the image; nothing in it is playable."
+      ]
+    }
   },
   "palettes": {
     "cards": {
@@ -31,6 +46,6 @@
     }
   },
   "notes": [
-    "No basemap yet: the board is drawn on the plain sheet until the basemap script exists."
+    "The basemap is one image. Regenerate it with node scripts/config/western-regions-basemap.mjs after moving a station or the projection."
   ]
 }

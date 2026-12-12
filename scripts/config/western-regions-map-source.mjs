@@ -50,12 +50,12 @@ export const stations = [
   // 关中、陇右、河西
   S("changan", "长安", "西安", "anchor", 108.94, 34.27, 0, 0, -14, 30, "end"),
   S("lanzhou", "兰州", "金城", "first-ring", 103.83, 36.06, 6, 14, 14, 26, "start"),
-  S("lingzhou", "灵州", "灵武", "first-ring", 106.33, 38.1, 10, -8, 16, 4, "start"),
+  S("lingzhou", "灵州", "吴忠", "first-ring", 106.33, 38.1, 10, -8, 16, 4, "start"),
   S("liangzhou", "凉州", "武威", "anchor", 102.64, 37.93, 0, -8, 14, -14, "start"),
   S("ganzhou", "甘州", "张掖", "first-ring", 100.45, 38.93, -18, -14, 18, -2, "start"),
   S("shazhou", "沙州", "敦煌", "anchor", 94.66, 40.14, 0, 0, 10, 34, "start"),
   S("shanzhou", "鄯州", "乐都", "first-ring", 102.4, 36.48, -34, 22, -14, 28, "end"),
-  S("juyan", "居延", "额济纳", "other", 101.07, 41.95, 0, 0, 16, -8, "start"),
+  S("juyan", "同城", "居延", "other", 101.07, 41.95, 0, 0, 16, -8, "start"),
   // 天山南北、塔里木
   S("yizhou", "伊州", "哈密", "first-ring", 93.51, 42.83, 10, 0, 14, -14, "start"),
   S("xizhou", "西州", "高昌", "anchor", 89.19, 42.86, 4, 12, 14, 26, "start"),
@@ -65,7 +65,7 @@ export const stations = [
   S("shule", "疏勒", "喀什", "anchor", 75.99, 39.47, 0, 0, 16, 22, "start"),
   S("shicheng", "石城镇", "若羌", "first-ring", 88.17, 39.02, 0, 0, 0, 32, "middle"),
   S("yutian", "于阗", "和田", "anchor", 79.93, 37.11, 0, 0, 14, 26, "start"),
-  S("congling", "葱岭守捉", "塔什库尔干", "other", 75.23, 37.77, -6, 4, -16, 4, "end"),
+  S("congling", "葱岭镇", "塔什库尔干", "other", 75.23, 37.77, -6, 4, -16, 4, "end"),
   // 七河、粟特、吐火罗
   S("suiye", "碎叶", "托克马克", "first-ring", 75.2, 42.8, 0, 0, 0, -20, "middle"),
   S("shiguo", "石国", "塔什干", "first-ring", 69.28, 41.31, -6, -6, -16, -8, "end"),
