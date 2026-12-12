@@ -314,7 +314,7 @@ export function GameplayScreen({
   }
 
   return (
-    <div className="app-shell app-shell--gameplay-hud tabletop" data-config-theme={visuals.theme} data-tray={shownTray} data-map={wholeMap ? "whole" : "close"}>
+    <div className="app-shell app-shell--gameplay-hud tabletop" lang={config.lang} data-config-theme={visuals.theme} data-tray={shownTray} data-map={wholeMap ? "whole" : "close"}>
       <header className="tabletop__top" {...behindSheet}>
         <h1 className="visually-hidden">{config.name} game table</h1>
         <div className="tabletop__seats" data-tour-target="roster">

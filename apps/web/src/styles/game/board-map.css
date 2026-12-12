@@ -73,6 +73,18 @@
   pointer-events: none;
 }
 
+/* The same name in a second script, small, under the name; it is a .board-label too, so it takes that
+   rule's colours. The element name is here so this outweighs the table's own .board-label rule further
+   down. Phones drop the line: see the end of this file. */
+text.board-label.board-label-sub {
+  font-size: calc(var(--type-board) * 0.8);
+  font-family: var(--font-body);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  stroke-width: 3.5px;
+}
+
 .board-label--highlighted {
   fill: oklch(42.31% 0.1024 253.28);
   font-weight: var(--weight-bold);
@@ -432,5 +444,12 @@
 @media (pointer: coarse) {
   .route-hitbox {
     stroke-width: 44px;
+  }
+}
+
+/* At phone width the board is small enough that a second line of names only crowds it. */
+@media (max-width: 760px) {
+  text.board-label.board-label-sub {
+    display: none;
   }
 }

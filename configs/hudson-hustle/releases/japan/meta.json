@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "japan",
+  "gameId": "hudson-hustle",
+  "version": "v1",
+  "status": "released",
+  "basedOn": null,
+  "createdAt": "2026-12-12",
+  "updatedAt": "2026-12-12T00:00:00.000Z",
+  "summary": "Japan in 1988, the year the Seikan Tunnel and the Seto Ohashi bridge joined all four main islands by rail: 30 stations from Kushiro to Naha, with the Pacific and Japan Sea corridors, mountain and undersea tunnels, and ferries where the rails stop.",
+  "designGoals": [
+    "Start from the real 1988 network: every route stands for a line or a sailing that ran that year, named in notes.md.",
+    "Keep two ways along Honshu, the Pacific side and the Japan Sea side, with crossings through the mountains between them, so central Honshu is not the only way through.",
+    "Use tunnels where the real ones are (Seikan, Kanmon, Shimizu, Hokuriku, Tanna and the mountain lines) and ferries only where there is no rail: across the Inland Sea, to Muroran, and to Naha.",
+    "Show the Shinkansen without a new rule: a six-space Tokyo–Nagoya express that skips Shizuoka, and second tracks beside the Tohoku and Kanmon main lines.",
+    "Name stations in Japanese with romaji beneath, and fit the long archipelago on the board by turning it and enlarging western Honshu.",
+    "Sit between the Henan and China maps in length and difficulty; reuse the standard rules unchanged."
+  ],
+  "changeSummary": [
+    "First version: 30 stations, 49 routes (14 tunnels, 4 ferries, 3 double routes), 7 long and 42 regular tickets, 32 trains per player.",
+    "map.json and tickets.json are written by scripts/config/japan-map-source.mjs; a ticket is worth the fewest spaces between its two stations.",
+    "The basemap is drawn by scripts/config/japan-basemap.mjs.",
+    "Station names carry a second, smaller line (labelSub) and the map declares its language (lang), both new optional fields."
+  ],
+  "playtestFocus": [
+    "Whether the Seikan Tunnel and the Muroran ferry are enough ways into Hokkaido with four players.",
+    "Whether the dead ends (Nagasaki, Asahikawa, Kushiro, Naha) are worth the trip.",
+    "Whether the six-space Shinkansen is taken, or everyone goes by Shizuoka.",
+    "Which stations and routes can be removed or brought back; notes.md marks the candidates."
+  ]
+}

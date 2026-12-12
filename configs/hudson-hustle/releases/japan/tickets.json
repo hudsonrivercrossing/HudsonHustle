@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "ticketSetId": "japan-1988-v1-tickets",
+  "long": [
+    {
+      "id": "t-akita-matsue",
+      "from": "akita",
+      "to": "matsue",
+      "points": 14,
+      "notes": []
+    },
+    {
+      "id": "t-kushiro-niigata",
+      "from": "kushiro",
+      "to": "niigata",
+      "points": 14,
+      "notes": []
+    },
+    {
+      "id": "t-sapporo-nagoya",
+      "from": "sapporo",
+      "to": "nagoya",
+      "points": 15,
+      "notes": []
+    },
+    {
+      "id": "t-sendai-hiroshima",
+      "from": "sendai",
+      "to": "hiroshima",
+      "points": 15,
+      "notes": []
+    },
+    {
+      "id": "t-kanazawa-kagoshima",
+      "from": "kanazawa",
+      "to": "kagoshima",
+      "points": 16,
+      "notes": []
+    },
+    {
+      "id": "t-tokyo-nagasaki",
+      "from": "tokyo",
+      "to": "nagasaki",
+      "points": 17,
+      "notes": []
+    },
+    {
+      "id": "t-aomori-okayama",
+      "from": "aomori",
+      "to": "okayama",
+      "points": 15,
+      "notes": []
+    }
+  ],
+  "regular": [
+    {
+      "id": "t-matsuyama-fukuoka",
+      "from": "matsuyama",
+      "to": "fukuoka",
+      "points": 6,
+      "notes": []
+    },
+    {
+      "id": "t-nagano-osaka",
+      "from": "nagano",
+      "to": "osaka",
+      "points": 6,
+      "notes": []
+    },
+    {
+      "id": "t-muroran-morioka",
+      "from": "muroran",
+      "to": "morioka",
+      "points": 5,
+      "notes": []
+    },
+    {
+      "id": "t-okayama-oita",
+      "from": "okayama",
+      "to": "oita",
+      "points": 6,
+      "notes": []
+    },
+    {
+      "id": "t-nagoya-takamatsu",
+      "from": "nagoya",
+      "to": "takamatsu",
+      "points": 6,
+      "notes": []
+    },
+    {
+      "id": "t-kanazawa-shizuoka",
+      "from": "kanazawa",
+      "to": "shizuoka",
+      "points": 6,
+      "notes": []
+    },
+    {
+      "id": "t-kyoto-shimonoseki",
+      "from": "kyoto",
+      "to": "shimonoseki",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-hakodate-niigata",
+      "from": "hakodate",
+      "to": "niigata",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-takamatsu-kumamoto",
+      "from": "takamatsu",
+      "to": "kumamoto",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-asahikawa-aomori",
+      "from": "asahikawa",
+      "to": "aomori",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-sendai-nagano",
+      "from": "sendai",
+      "to": "nagano",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-sapporo-morioka",
+      "from": "sapporo",
+      "to": "morioka",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-matsue-matsuyama",
+      "from": "matsue",
+      "to": "matsuyama",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-nagasaki-kagoshima",
+      "from": "nagasaki",
+      "to": "kagoshima",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-okayama-kumamoto",
+      "from": "okayama",
+      "to": "kumamoto",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-osaka-fukuoka",
+      "from": "osaka",
+      "to": "fukuoka",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-shizuoka-matsue",
+      "from": "shizuoka",
+      "to": "matsue",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-hiroshima-kagoshima",
+      "from": "hiroshima",
+      "to": "kagoshima",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-aomori-tokyo",
+      "from": "aomori",
+      "to": "tokyo",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-nagoya-kochi",
+      "from": "nagoya",
+      "to": "kochi",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-muroran-sendai",
+      "from": "muroran",
+      "to": "sendai",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-osaka-oita",
+      "from": "osaka",
+      "to": "oita",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-asahikawa-akita",
+      "from": "asahikawa",
+      "to": "akita",
+      "points": 9,
+      "notes": []
+    },
+    {
+      "id": "t-hakodate-nagano",
+      "from": "hakodate",
+      "to": "nagano",
+      "points": 9,
+      "notes": []
+    },
+    {
+      "id": "t-kyoto-fukuoka",
+      "from": "kyoto",
+      "to": "fukuoka",
+      "points": 9,
+      "notes": []
+    },
+    {
+      "id": "t-muroran-niigata",
+      "from": "muroran",
+      "to": "niigata",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-akita-shizuoka",
+      "from": "akita",
+      "to": "shizuoka",
+      "points": 9,
+      "notes": []
+    },
+    {
+      "id": "t-kushiro-aomori",
+      "from": "kushiro",
+      "to": "aomori",
+      "points": 9,
+      "notes": []
+    },
+    {
+      "id": "t-kanazawa-shimonoseki",
+      "from": "kanazawa",
+      "to": "shimonoseki",
+      "points": 10,
+      "notes": []
+    },
+    {
+      "id": "t-hakodate-tokyo",
+      "from": "hakodate",
+      "to": "tokyo",
+      "points": 10,
+      "notes": []
+    },
+    {
+      "id": "t-kanazawa-matsuyama",
+      "from": "kanazawa",
+      "to": "matsuyama",
+      "points": 10,
+      "notes": []
+    },
+    {
+      "id": "t-shizuoka-kochi",
+      "from": "shizuoka",
+      "to": "kochi",
+      "points": 10,
+      "notes": []
+    },
+    {
+      "id": "t-niigata-okayama",
+      "from": "niigata",
+      "to": "okayama",
+      "points": 10,
+      "notes": []
+    },
+    {
+      "id": "t-kyoto-nagasaki",
+      "from": "kyoto",
+      "to": "nagasaki",
+      "points": 11,
+      "notes": []
+    },
+    {
+      "id": "t-kushiro-morioka",
+      "from": "kushiro",
+      "to": "morioka",
+      "points": 11,
+      "notes": []
+    },
+    {
+      "id": "t-nagoya-oita",
+      "from": "nagoya",
+      "to": "oita",
+      "points": 11,
+      "notes": []
+    },
+    {
+      "id": "t-tokyo-hiroshima",
+      "from": "tokyo",
+      "to": "hiroshima",
+      "points": 11,
+      "notes": []
+    },
+    {
+      "id": "t-nagano-shimonoseki",
+      "from": "nagano",
+      "to": "shimonoseki",
+      "points": 12,
+      "notes": []
+    },
+    {
+      "id": "t-morioka-kyoto",
+      "from": "morioka",
+      "to": "kyoto",
+      "points": 12,
+      "notes": []
+    },
+    {
+      "id": "t-osaka-kagoshima",
+      "from": "osaka",
+      "to": "kagoshima",
+      "points": 12,
+      "notes": []
+    },
+    {
+      "id": "t-naha-fukuoka",
+      "from": "naha",
+      "to": "fukuoka",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-naha-hiroshima",
+      "from": "naha",
+      "to": "hiroshima",
+      "points": 11,
+      "notes": []
+    }
+  ]
+}

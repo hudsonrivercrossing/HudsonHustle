@@ -130,6 +130,8 @@ export interface SnapshotMapStation {
   id: string;
   name: string;
   label?: string;
+  /** A second, smaller line under the label on the board: the same name in another script. */
+  labelSub?: string;
   active: boolean;
   tier: "anchor" | "first-ring" | "other";
   lat: number;
@@ -172,6 +174,8 @@ export interface SnapshotMap {
     padY: number;
   };
   typeLabelOverrides?: Record<string, string>;
+  /** The language the map's names are written in, as a BCP 47 tag. */
+  lang?: string;
   stations: SnapshotMapStation[];
   routes: SnapshotMapRoute[];
 }
