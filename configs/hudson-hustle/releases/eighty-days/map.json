@@ -41,7 +41,7 @@
       "labelDx": 16,
       "labelDy": -10,
       "labelAnchor": "start",
-      "story": "Passepartout's own city, crossed in an hour between two trains on a wet October morning."
+      "story": "Passepartout's own city, crossed in eighty minutes between two stations, in a driving rain."
     },
     {
       "id": "marseille",
@@ -206,7 +206,7 @@
       "labelDx": -14,
       "labelDy": 10,
       "labelAnchor": "end",
-      "story": "A court-room, £2,000 of bail forfeited for the pagoda, and the Rangoon caught just in time."
+      "story": "A court-room, £2,000 of bail left behind for the pagoda, and the Rangoon caught an hour before she sails."
     },
     {
       "id": "madras",
@@ -311,7 +311,7 @@
       "labelDx": -12,
       "labelDy": -10,
       "labelAnchor": "end",
-      "story": "Passepartout, penniless, joins the Long Noses of a Japanese acrobat troupe to earn a dinner."
+      "story": "Passepartout, alone and hungry, joins the Long Noses of a Japanese acrobat troupe."
     },
     {
       "id": "honolulu",
@@ -356,7 +356,7 @@
       "labelDx": -14,
       "labelDy": -2,
       "labelAnchor": "end",
-      "story": "The Mormon capital. A missionary preaches on the train, and the party walks round the town between trains."
+      "story": "The Mormon capital. An elder lectures on the train, and the party sees the town in two hours."
     },
     {
       "id": "omaha",
@@ -472,7 +472,7 @@
           "y": 141
         }
       ],
-      "story": "By the mail train and the Channel packet: left London at 8.45 p.m. on Wednesday the 2nd of October."
+      "story": "By Dover and Calais: left London at 8.45 p.m. on Wednesday the 2nd of October."
     },
     {
       "id": "london-paris-b",
@@ -496,7 +496,7 @@
           "y": 154
         }
       ],
-      "story": "By the mail train and the Channel packet: left London at 8.45 p.m. on Wednesday the 2nd of October."
+      "story": "By Dover and Calais: left London at 8.45 p.m. on Wednesday the 2nd of October."
     },
     {
       "id": "paris-brindisi",
@@ -783,7 +783,7 @@
           "y": 582
         }
       ],
-      "story": "Thirteen hundred miles of the Red Sea. Mr. Fogg plays whist and never looks at it."
+      "story": "Thirteen hundred and ten miles of the Red Sea. Mr. Fogg plays whist and seldom comes on deck."
     },
     {
       "id": "suez-aden-b",
@@ -807,7 +807,7 @@
           "y": 586
         }
       ],
-      "story": "Thirteen hundred miles of the Red Sea. Mr. Fogg plays whist and never looks at it."
+      "story": "Thirteen hundred and ten miles of the Red Sea. Mr. Fogg plays whist and seldom comes on deck."
     },
     {
       "id": "aden-bombay",
@@ -1041,7 +1041,7 @@
       "color": "crimson",
       "type": "ferry",
       "waypoints": [],
-      "story": "The American mail steamer, picked up at sea with a signal gun and a flag at half-mast."
+      "story": "The American steamer for Nagasaki and Yokohama, stopped off Shanghai with a gun and a flag at half-mast."
     },
     {
       "id": "hong-kong-yokohama",
@@ -1274,7 +1274,7 @@
       "color": "amber",
       "type": "normal",
       "waypoints": [],
-      "story": "Across Iowa and Illinois to the lake, as fast as the road allows."
+      "story": "The Chicago and Rock Island Railroad, running directly east."
     },
     {
       "id": "chicago-new-york",

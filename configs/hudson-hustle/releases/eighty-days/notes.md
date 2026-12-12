@@ -9,7 +9,7 @@
 - `map.json` 和 `tickets.json` 由 `scripts/config/eighty-days-map-source.mjs` 写出。站点、线路、车票都在那个文件的表里，改完运行 `node scripts/config/eighty-days-map-source.mjs`，再 `pnpm config:registry`。
 - 车票分值等于两站之间最少要占的格数，脚本自动算；两站之间有直达线路的车票会被脚本拒绝，所以没有“一条线就能完成”的车票。
 - 每个站点、每条线路、每张车票都带一句英文说明（`story` 字段）：点站点或线路时显示在建造面板里，指到或选中车票时显示在车票栏下方。站点和线路的说明在源表的 `stationStories` 和 `routeStories` 里，缺一条脚本会报错。这个字段是可选的，另外三张图没有填，界面不受影响。
-- 说明里的小说情节，除已对照原文核对的那些（见下文“来源”），其余是凭记忆写的，例如 Passepartout 在横滨加入“长鼻子”杂技团、旧金山的选举集会、Medicine Bow 的桥、General Grant 号是明轮船；没把握的细节已经改成不带具体数字的说法。
+- 说明里凡是讲小说情节的句子，都已对照原文逐条核对（2026-12-12），改掉了一处错误（Tankadere 号拦下的是去横滨的美国轮船，不是 General Grant 号）和几处不严的措辞。讲当时史实的句子（各港口、各航线是什么）没有逐条核对，属于常识性描述。
 - 底图由 `scripts/config/eighty-days-basemap.mjs` 画出，海岸线数据在 `scripts/config/eighty-days-coastlines.mjs`。挪了站点要重画底图。
 - 改完跑 `pnpm --filter @hudson-hustle/game-data test`。
 
@@ -113,7 +113,7 @@
 | Singapore | 小说 | Rangoon 号停靠，福格和 Aouda 坐马车游览 | 4 / 7 | 否 |
 | Batavia | 为可玩性 | 巽他海峡，绕过新加坡的路 | 3 / 4 | 可删 |
 | Hong Kong | 小说 | 误了 Carnatic 号；英国领土的最后一站 | 4 / 6 | 否 |
-| Shanghai | 小说 | Tankadere 号在上海外海追上 General Grant 号 | 2 / 4 | 可删 |
+| Shanghai | 小说 | Tankadere 号在上海外海拦下去横滨的美国轮船 | 2 / 4 | 可删 |
 | Yokohama | 小说 | Passepartout 进马戏团 | 4 / 7 | 否 |
 | Honolulu | 史实 | 太平洋中途，横滨—旧金山之外的另一条路 | 2 / 5 | 可删 |
 | San Francisco | 小说 | 登陆美国，选举集会一幕 | 4 / 7 | 否 |
@@ -158,7 +158,7 @@
 | Singapore – Hong Kong | 4 | MS+1 | 小说 | Rangoon 号，遇风晚到一天 |
 | Batavia – Hong Kong | 5 | MS+1 | 为可玩性 | 绕过新加坡，可删 |
 | Hong Kong – Shanghai | 2 | UF | 小说 | Tankadere 号遇台风 |
-| Shanghai – Yokohama | 2 | MS | 小说、史实 | General Grant 号的支线；太平洋邮轮的上海延伸线 |
+| Shanghai – Yokohama | 2 | MS | 小说、史实 | 福格搭上的那艘经长崎去横滨的美国轮船（小说没有给船名）；太平洋邮轮的上海延伸线 |
 | Hong Kong – Yokohama | 4 | MS+1 | 小说 | Carnatic 号，福格没赶上 |
 | Yokohama – San Francisco | 6 | MS+2 | 小说 | General Grant 号，22 天 |
 | Yokohama – Honolulu | 5 | MS+1 | 为可玩性 | 太平洋的南路，可删 |
@@ -177,5 +177,5 @@
 ## 车票怎么对应小说
 
 - **长票 7 张**：London – Calcutta（赌约的前半）、Suez – Hong Kong（Fix 的追捕，逮捕令只在英国领土有效）、Bombay – Yokohama（从 Passepartout 闯寺庙到他进马戏团）、Calcutta – San Francisco（三条船）、Yokohama – New York（General Grant 号加横贯铁路）、London – Singapore（P&O 干线）、Cape Town – Yokohama（茶叶快船的老路，非小说）。
-- **福格行程表上的段落**：London – Suez、Suez – Bombay、Bombay – Calcutta、Calcutta – Hong Kong、San Francisco – New York 各是一张普通票。Hong Kong – Yokohama 和 Yokohama – San Francisco 两段因为有直达线路，不能做成车票，分别由 Singapore – Yokohama 和 Hong Kong / Shanghai – San Francisco 代替。
+- **福格行程表上的段落**：London – Suez、Suez – Bombay、Bombay – Calcutta、Calcutta – Hong Kong、San Francisco – New York 各是一张普通票。Hong Kong – Yokohama 和 Yokohama – San Francisco 两段因为有直达线路，不能做成车票，分别由 Singapore – Yokohama 和 Hong Kong / Shanghai – San Francisco 代替。Shanghai – San Francisco 对应的是 Tankadere 号拦下横滨轮船、福格赶上 General Grant 号那一段。
 - 其余普通票是 1872 年别的走法，每张的一句话出处在 `tickets.json` 里。
