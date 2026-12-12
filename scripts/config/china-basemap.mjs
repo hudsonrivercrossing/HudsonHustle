@@ -3,6 +3,7 @@
 //   pnpm --filter @hudson-hustle/game-data build
 //   node scripts/config/china-basemap.mjs                   writes apps/web/public/basemaps/china-rivers-and-mountains-v1.webp
 //   node scripts/config/china-basemap.mjs --preview out.png   also draws the routes on top, to check by eye
+//   node scripts/config/china-basemap.mjs --style qinglv --out other.webp   another look (paper, qinglv, ink)
 // The outline is never drawn by hand and never stretched: scripts/config/china-outline.json holds the
 // boundary data already projected to board units by china-outline-import.mjs, and this file only
 // strokes and fills it. Rivers, ranges and names are decoration, placed by longitude and latitude
@@ -26,13 +27,15 @@ const HEIGHT = 900;
 const SCALE = 4 / 3; // rendered at 1600 x 1200
 
 /** The South China Sea inset: where it sits on the board and what it shows. */
-export const inset = { x: 1042, y: 648, width: 148, height: 242, lon: [105.5, 122.5], lat: [2.5, 24.5] };
+export const inset = { x: 1042, y: 648, width: 148, height: 242, lon: [106.4, 120.2], lat: [2.5, 24.5] };
 
-const ink = "#4a3a28";
-const paper = "#efe6d0";
-const land = "#f6efdc";
-const sea = "#d9e4e2";
-const water = "#7fa3ad";
+// Three looks for the same sheet. `paper` is the one the map ships with; the others are kept so the
+// look can be changed without touching the geography.
+export const styles = {
+  paper: { ink: "#4a3a28", paper: "#efe6d0", sea: "#d6e2df", land: "#f7f0dc", neighbour: "#eadfc5", water: "#7fa3ad", hill: "#4a3a28", seaText: "#5f8590", grain: "0.35 0.27 0.16" },
+  qinglv: { ink: "#3d4a3c", paper: "#e9ead8", sea: "#c3dbd6", land: "#edf0d8", neighbour: "#dfe2cc", water: "#4f97a3", hill: "#3f7d6c", seaText: "#3f7f88", grain: "0.2 0.3 0.25" },
+  ink: { ink: "#3a3a3a", paper: "#f0ede5", sea: "#dde2e2", land: "#faf8f1", neighbour: "#e9e5db", water: "#8d9aa3", hill: "#3a3a3a", seaText: "#77858c", grain: "0.25 0.25 0.25" }
+};
 
 const pt = (lon, lat) => {
   const { x, y } = project(lon, lat);
@@ -87,20 +90,17 @@ export const names = [
   N("黄海", 123.4, 35.3, "sea"),
   N("东海", 125.2, 29.2, "sea"),
   N("南海", 116.2, 19.6, "sea"),
-  N("台湾海峡", 119.75, 23.9, "sea", { size: 11, rotate: -58 }),
   N("青藏高原", 87.0, 33.3, "land"),
   N("塔里木盆地", 82.2, 38.9, "land", { size: 17 }),
   N("内蒙古高原", 110.5, 43.4, "land", { size: 17 }),
   N("东北平原", 124.6, 47.6, "land", { size: 15 }),
-  N("云贵高原", 104.6, 26.3, "land", { size: 13 }),
   N("天山", 83.0, 43.5, "range"),
   N("昆仑山", 84.5, 35.6, "range"),
-  N("喜马拉雅山", 85.0, 27.9, "range"),
-  N("秦岭", 108.0, 33.3, "range"),
+  N("喜马拉雅山", 82.6, 30.1, "range", { rotate: 24 }),
+  N("秦岭", 105.9, 33.3, "range"),
   N("大兴安岭", 120.0, 49.2, "range"),
-  N("黄河", 108.6, 41.2, "river"),
-  N("长江", 110.6, 31.5, "river"),
-  N("珠江", 110.6, 23.9, "river"),
+  N("黄河", 99.6, 34.7, "river"),
+  N("长江", 116.9, 30.0, "river"),
   N("雅鲁藏布江", 87.2, 29.9, "river"),
   N("天津", 117.2, 39.13, "city", { dx: 7, dy: 4 }),
   N("石家庄", 114.5, 38.04, "city", { dx: -7, dy: 4, anchor: "end" }),
@@ -108,14 +108,13 @@ export const names = [
   N("合肥", 117.28, 31.86, "city", { dx: -7, dy: -4, anchor: "end" }),
   N("杭州", 120.15, 30.27, "city", { dx: -7, dy: 12, anchor: "end" }),
   N("南昌", 115.86, 28.68, "city", { dx: 7, dy: 12 }),
-  N("银川", 106.23, 38.49, "city", { dx: 7, dy: 4 }),
+  N("银川", 106.23, 38.49, "city", { dx: -7, dy: 4, anchor: "end" }),
   N("大连", 121.62, 38.91, "city", { dx: 7, dy: -3 }),
   N("烟台", 121.4, 37.5, "city", { dx: 7, dy: 11 }),
   N("湛江", 110.36, 21.27, "city", { dx: -7, dy: 4, anchor: "end" }),
   N("高雄", 120.31, 22.63, "city", { dx: 7, dy: 10 }),
   N("三亚", 109.51, 18.25, "city", { dx: -7, dy: 4, anchor: "end" }),
-  N("珠穆朗玛峰", 86.93, 27.99, "sight", { dx: 8, dy: 12 }),
-  N("青海湖", 100.2, 36.9, "sight", { dx: 0, dy: -9, anchor: "middle" }),
+  N("珠穆朗玛峰", 86.93, 27.99, "sight", { dx: 9, dy: 6 }),
   N("钓鱼岛", 123.47, 25.74, "sight", { dx: 6, dy: -4, size: 10 }),
   N("赤尾屿", 124.56, 25.92, "sight", { dx: 6, dy: 9, size: 10 })
 ];
@@ -152,30 +151,32 @@ function hills(line) {
 const ringPath = (ring) => `M${ring.map(([x, y]) => `${x},${y}`).join("L")}Z`;
 const linePath = (line) => `M${line.map(([x, y]) => `${x},${y}`).join("L")}`;
 
-function insetPoint(lon, lat) {
+export function insetPoint(lon, lat) {
   return [
     inset.x + ((lon - inset.lon[0]) / (inset.lon[1] - inset.lon[0])) * inset.width,
     inset.y + ((inset.lat[1] - lat) / (inset.lat[1] - inset.lat[0])) * inset.height
   ];
 }
 
-export function basemapSvg() {
+export function basemapSvg(styleName = "paper") {
   if (!existsSync(outlinePath)) {
     throw new Error("scripts/config/china-outline.json is missing; make it with china-outline-import.mjs");
   }
+  const { ink, paper, sea, land, neighbour, water, hill, seaText, grain } = styles[styleName];
   const outline = JSON.parse(readFileSync(outlinePath, "utf8"));
   const font = readFileSync(fontPath).toString("base64");
   const landPath = outline.land.map(ringPath).join("");
+  const neighbourPath = outline.neighbours.map(ringPath).join("");
   const provincePath = outline.provinceLines.map(linePath).join("");
-  const boundaryPath = outline.nationalLines.map(linePath).join("");
   const dashPath = outline.dashLines.map(linePath).join("");
+  const islandDots = outline.islands.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.2"/>`).join("");
   const text = (name) => {
     const [x, y] = pt(name.lon, name.lat);
     const rotate = name.rotate ? ` transform="rotate(${name.rotate} ${x} ${y})"` : "";
-    if (name.kind === "sea") return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${name.size ?? 15}" fill="#5f8590" letter-spacing="3" font-style="italic"${rotate}>${name.text}</text>`;
+    if (name.kind === "sea") return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${name.size ?? 15}" fill="${seaText}" letter-spacing="3" font-style="italic"${rotate}>${name.text}</text>`;
     if (name.kind === "land") return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${name.size ?? 20}" fill="${ink}" opacity="0.3" letter-spacing="6">${name.text}</text>`;
-    if (name.kind === "range") return `<text x="${x}" y="${y}" text-anchor="middle" font-size="11" fill="${ink}" opacity="0.55" letter-spacing="2">${name.text}</text>`;
-    if (name.kind === "river") return `<text x="${x}" y="${y}" text-anchor="middle" font-size="11" fill="#4f7d8a" opacity="0.9">${name.text}</text>`;
+    if (name.kind === "range") return `<text x="${x}" y="${y}" text-anchor="middle" font-size="11" fill="${ink}" opacity="0.55" letter-spacing="2"${rotate}>${name.text}</text>`;
+    if (name.kind === "river") return `<text x="${x}" y="${y}" text-anchor="middle" font-size="11" fill="${seaText}" opacity="0.95">${name.text}</text>`;
     const mark = name.kind === "city" ? `<circle cx="${x}" cy="${y}" r="2.6" fill="${paper}" stroke="${ink}" stroke-width="1.1" opacity="0.75"/>` : name.text === "珠穆朗玛峰" ? `<path d="M${x - 5},${y + 4} L${x},${y - 5} L${x + 5},${y + 4} Z" fill="none" stroke="${ink}" stroke-width="1.2" opacity="0.7"/>` : "";
     return `${mark}<text x="${x + (name.dx ?? 0)}" y="${y + (name.dy ?? 0)}" text-anchor="${name.anchor ?? "start"}" font-size="${name.size ?? 11}" fill="${ink}" opacity="0.7">${name.text}</text>`;
   };
@@ -185,9 +186,6 @@ export function basemapSvg() {
     .map((station) => `<line x1="${station.x}" y1="${station.y}" x2="${station.realX}" y2="${station.realY}" stroke="${ink}" stroke-width="1" opacity="0.6"/><circle cx="${station.realX}" cy="${station.realY}" r="2" fill="${ink}" opacity="0.7"/>`)
     .join("");
   const [lakeX, lakeY] = pt(100.2, 36.9);
-  const insetLand = (outline.insetLand ?? []).map(ringPath).join("");
-  const insetDash = (outline.insetDashLines ?? []).map(linePath).join("");
-  const insetIslands = (outline.insetIslands ?? []).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.1"/>`).join("");
   const insetText = insetNames
     .map((name) => {
       if (name.title) return `<text x="${inset.x + inset.width / 2}" y="${inset.y + inset.height - 7}" text-anchor="middle" font-size="11" fill="${ink}" opacity="0.8" letter-spacing="2">${name.text}</text>`;
@@ -199,33 +197,39 @@ export function basemapSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH * SCALE}" height="${HEIGHT * SCALE}">
 <defs>
   <style>@font-face{font-family:"Sheet";src:url(data:font/woff2;base64,${font}) format("woff2");} text{font-family:"Sheet","Kaiti SC",serif;}</style>
-  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.27  0 0 0 0 0.16  0 0 0 0.07 0"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 ${grain.split(" ")[0]}  0 0 0 0 ${grain.split(" ")[1]}  0 0 0 0 ${grain.split(" ")[2]}  0 0 0 0.07 0"/></filter>
+  <filter id="wash" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/></filter>
   <clipPath id="insetClip"><rect x="${inset.x}" y="${inset.y}" width="${inset.width}" height="${inset.height}"/></clipPath>
   <clipPath id="landClip"><path d="${landPath}"/></clipPath>
 </defs>
-<rect width="${WIDTH}" height="${HEIGHT}" fill="${paper}"/>
-<path d="${landPath}" fill="none" stroke="${sea}" stroke-width="16" stroke-linejoin="round" opacity="0.9"/>
+<rect width="${WIDTH}" height="${HEIGHT}" fill="${sea}"/>
+<path d="${neighbourPath}" fill="${neighbour}" stroke="${neighbour}" stroke-width="0.8"/>
+<path d="${landPath}" fill="none" stroke="${paper}" stroke-width="14" stroke-linejoin="round" opacity="0.55" filter="url(#wash)"/>
 <path d="${landPath}" fill="${land}"/>
 <g clip-path="url(#landClip)">
-  <g fill="none" stroke="${ink}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">${ranges.map(hills).join("")}</g>
+  <path d="${landPath}" fill="none" stroke="${hill}" stroke-width="10" opacity="0.1" filter="url(#wash)"/>
+  <g fill="none" stroke="${hill}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.34">${ranges.map(hills).join("")}</g>
   <g fill="none" stroke="${water}" stroke-linecap="round" opacity="0.75">${rivers.map((river) => `<path d="${smoothPath(river.line.map(([lon, lat]) => pt(lon, lat)))}" stroke-width="${river.width}"/>`).join("")}</g>
   <ellipse cx="${lakeX}" cy="${lakeY}" rx="7" ry="4" fill="${water}" opacity="0.6"/>
 </g>
-<path d="${provincePath}" fill="none" stroke="${ink}" stroke-width="0.7" stroke-dasharray="4 3" opacity="0.38"/>
-<path d="${boundaryPath}" fill="none" stroke="${ink}" stroke-width="1.7" stroke-linejoin="round" opacity="0.8"/>
-<path d="${dashPath}" fill="none" stroke="${ink}" stroke-width="1.7" opacity="0.8"/>
+<path d="${provincePath}" fill="none" stroke="${ink}" stroke-width="0.7" stroke-dasharray="4 3" opacity="0.36"/>
+<path d="${landPath}" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round" opacity="0.8"/>
+<g fill="${ink}" opacity="0.8">${islandDots}</g>
+<path d="${dashPath}" fill="none" stroke="${ink}" stroke-width="1.6" opacity="0.8"/>
 ${leaders}
 ${names.map(text).join("")}
 <g>
-  <rect x="${inset.x}" y="${inset.y}" width="${inset.width}" height="${inset.height}" fill="${paper}" stroke="${ink}" stroke-width="1.4"/>
+  <rect x="${inset.x}" y="${inset.y}" width="${inset.width}" height="${inset.height}" fill="${sea}" stroke="${ink}" stroke-width="1.4"/>
   <g clip-path="url(#insetClip)">
-    <path d="${insetLand}" fill="${land}" stroke="${ink}" stroke-width="0.9" opacity="0.95"/>
-    <path d="${insetDash}" fill="none" stroke="${ink}" stroke-width="1.5" opacity="0.85"/>
-    <g fill="${ink}" opacity="0.8">${insetIslands}</g>
+    <path d="${outline.insetNeighbours.map(ringPath).join("")}" fill="${neighbour}"/>
+    <path d="${outline.insetLand.map(ringPath).join("")}" fill="${land}" stroke="${ink}" stroke-width="0.8"/>
+    <path d="${outline.insetDashLines.map(linePath).join("")}" fill="none" stroke="${ink}" stroke-width="1.4" opacity="0.85"/>
+    <g fill="${ink}" opacity="0.85">${outline.insetIslands.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="0.9"/>`).join("")}</g>
   </g>
+  <rect x="${inset.x}" y="${inset.y}" width="${inset.width}" height="${inset.height}" fill="none" stroke="${ink}" stroke-width="1.4"/>
   ${insetText}
 </g>
-<g transform="translate(60 58)">
+<g transform="translate(40 56)">
   <text x="0" y="0" font-size="30" fill="${ink}" opacity="0.85" letter-spacing="4">${sheetTitle}</text>
   <line x1="0" y1="12" x2="250" y2="12" stroke="${ink}" stroke-width="1.2" opacity="0.5"/>
 </g>
@@ -255,7 +259,10 @@ async function boardOverlay() {
 
 async function main() {
   const previewIndex = process.argv.indexOf("--preview");
-  let svg = basemapSvg();
+  const styleIndex = process.argv.indexOf("--style");
+  const styleName = styleIndex === -1 ? "paper" : process.argv[styleIndex + 1];
+  if (!styles[styleName]) throw new Error(`--style takes one of ${Object.keys(styles).join(", ")}`);
+  let svg = basemapSvg(styleName);
   if (previewIndex !== -1) {
     svg = svg.replace(/<\/svg>$/, `${await boardOverlay()}</svg>`);
   }
@@ -272,10 +279,12 @@ async function main() {
     writeFileSync(process.argv[previewIndex + 1], png);
     return;
   }
+  const outIndex = process.argv.indexOf("--out");
+  const target = outIndex === -1 ? outPath : path.resolve(process.argv[outIndex + 1]);
   const pngPath = path.join(mkdtempSync(path.join(os.tmpdir(), "china-basemap-")), "sheet.png");
   writeFileSync(pngPath, png);
-  execFileSync("cwebp", ["-quiet", "-q", "78", "-m", "6", pngPath, "-o", outPath]);
-  console.log(`wrote ${path.relative(rootDir, outPath)} (${Math.round(readFileSync(outPath).length / 1024)} KB)`);
+  execFileSync("cwebp", ["-quiet", "-q", "78", "-m", "6", pngPath, "-o", target]);
+  console.log(`wrote ${path.relative(rootDir, target)} (${Math.round(readFileSync(target).length / 1024)} KB)`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

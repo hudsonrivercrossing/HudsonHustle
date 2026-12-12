@@ -71,9 +71,21 @@
 - **最冷门的线路**（2 / 3 / 4 人局被占比例）：香港–澳门 6% / 27% / 55%，成都–拉萨 15% / 29% / 46%，乌鲁木齐–喀什 23% / 31% / 40%，昆明–拉萨 10% / 36% / 48%。两条 5 格进藏隧道机器人不爱走。
 - **模拟器的局限**：它只说明这一个机器人怎么打，用来找没人走的线路和完不成的车票，不能预测真人对局。完整报告在 `docs/playtests/sim/china.md`。
 
+## 底图
+
+- `apps/web/public/basemaps/china-rivers-and-mountains-v1.webp`（约 62 KB）由 `scripts/config/china-basemap.mjs` 画成，做法和河南图一样：脚本拼 SVG，用 Playwright 自带的 Chromium 渲染，`cwebp` 压成 webp。
+- **轮廓不是手画的**。国界、海岸线、省界和南海断续线取自 Natural Earth 5（公有领域）的“中国视角”数据：`ne_10m_admin_0_countries_chn`（台湾、藏南、阿克赛钦都画在中国境内）、`ne_10m_admin_0_boundary_lines_maritime_indicator_chn`（断续线，数据里是 9 段）、`ne_50m_admin_1_states_provinces_lines`（省界，这份数据里没有台湾的省界线）。`scripts/config/china-outline-import.mjs` 把它们按和车站相同的投影算成棋盘坐标，抽稀后存成 `scripts/config/china-outline.json`（约 290 KB）；原始 GeoJSON 没有放进仓库。
+- 主图南边画到海南岛最南端，南海诸岛放在右下角附图里（东沙、西沙、中沙、南沙群岛、黄岩岛、曾母暗沙和断续线）。主图上画了台湾岛、钓鱼岛和赤尾屿。附图用的是等距圆柱投影，不是主图的 Albers 投影。
+- 邻国只铺一层底色，不画它们之间的边界，也不写国名。
+- **河流、山脉和地名是示意**：黄河、长江、珠江、雅鲁藏布江、松花江、塔里木河是我按十几个经纬度点连的平滑线，山脉是沿走向排的小山形符号，都不是测绘数据。没设站的 7 个省级行政中心（天津、石家庄、长春、合肥、杭州、南昌、银川）和大连、烟台、湛江、高雄、三亚用小圆点标在真实位置。
+- 澳门、西宁、香港三个车站离真实位置超过 25 单位，底图上各有一条细线指回真实位置。
+- 三种配色都在脚本里：`paper`（暖色纸本，现在用的）、`qinglv`（青绿）、`ink`（淡墨）。对比图在 `docs/map/china-basemap-*.jpg`；换配色只要 `node scripts/config/china-basemap.mjs --style qinglv`。
+- 这张底图没有送审，也没有审图号。
+- 运行需要 Playwright 自带的 Chromium 和 `cwebp`。`--preview out.png` 会把线路和站名叠在上面，方便检查注记有没有被压住。挪动车站后重跑一次，引线才会跟着动。
+
 ## 字体
 
-- 中文站名、车票和底图上的字用霞鹜文楷（LXGW WenKai，SIL OFL 1.1）。本图用到的 125 个汉字裁成两个字重各约 29 KB 的子集，`fonts.css` 里的 `unicode-range` 逐字列出，只有屏幕上出现这些字时才会下载。
+- 中文站名、车票和底图上的字用霞鹜文楷（LXGW WenKai，SIL OFL 1.1）。本图用到的 121 个汉字裁成两个字重各约 29 KB 的子集，`fonts.css` 里的 `unicode-range` 逐字列出，只有屏幕上出现这些字时才会下载。
 
 ## 站点（30）
 

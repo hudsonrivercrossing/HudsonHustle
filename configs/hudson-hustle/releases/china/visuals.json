@@ -20,7 +20,8 @@
       "generatorVersion": "scripts/config/china-basemap.mjs",
       "acceptedAt": "2026-12-12",
       "notes": [
-        "Drawn by script from boundary data in one Albers projection, never stretched: the national outline with Taiwan, Hainan, the Diaoyu Islands and the South China Sea islands as an inset, province lines, the main rivers and ranges, and the capitals that are not stations.",
+        "Drawn by script. The outline, province lines and the dashed line in the South China Sea are Natural Earth 5 data in its Chinese point-of-view edition, projected once (Albers, never stretched) by scripts/config/china-outline-import.mjs; rivers, ranges and names are sketched on top.",
+        "The South China Sea islands are an inset at the lower right.",
         "Everything in it is part of the image; nothing in it is playable."
       ]
     }

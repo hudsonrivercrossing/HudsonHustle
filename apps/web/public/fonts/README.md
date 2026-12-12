@@ -31,7 +31,7 @@ converted to woff2 for web delivery to keep the name.
 | `lxgw-wenkai-china-regular.woff2` | LXGW WenKai (霞鹜文楷) Regular | 100–500 | https://github.com/lxgw/LxgwWenKai v1.530 |
 | `lxgw-wenkai-china-medium.woff2` | LXGW WenKai (霞鹜文楷) Medium | 600–900 | https://github.com/lxgw/LxgwWenKai v1.530 |
 
-These hold the 125 Chinese characters the China map shows: its station names, its name, its route type
+These hold the 121 Chinese characters the China map shows: its station names, its name, its route type
 names and the names written on its basemap. Their `unicode-range` in `fonts.css` lists exactly those
 characters, so the files are fetched only when one of them is on screen. After adding a station or a
 basemap name, cut them again with `scripts/config/china-font-subset.mjs` and paste the range it prints
