@@ -343,7 +343,8 @@ export function buildTickets() {
     if (hops[ticket.from][ticket.to] < 2) {
       throw new Error(`ticket ${ticket.from}-${ticket.to} joins two stations that share a route`);
     }
-    return { id: `t-${ticket.from}-${ticket.to}`, from: ticket.from, to: ticket.to, points: spaces[ticket.from][ticket.to], notes: [] };
+    const story = stories.tickets?.[`${ticket.from}-${ticket.to}`]?.story;
+    return { id: `t-${ticket.from}-${ticket.to}`, from: ticket.from, to: ticket.to, points: spaces[ticket.from][ticket.to], ...(story ? { story } : { notes: [] }) };
   };
   return { schemaVersion: 1, ticketSetId: "western-regions-v1-tickets", long: longTickets.map(build), regular: regularTickets.map(build) };
 }
