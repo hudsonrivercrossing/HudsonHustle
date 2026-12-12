@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "visualSetId": "china-rivers-and-mountains-v1-visuals",
+  "boardStyle": "graph-first-transit-nostalgia",
+  "theme": "warm-transit-nostalgia",
+  "backdropMode": "muted",
+  "boardLabelMode": "station-only",
+  "backdrop": {
+    "image": {
+      "href": "/basemaps/china-rivers-and-mountains-v1.webp",
+      "opacity": 1,
+      "preserveAspectRatio": "none"
+    },
+    "landAreas": [],
+    "waterAreas": [],
+    "shorelines": [],
+    "regionLabels": [],
+    "generatedBy": {
+      "recipeId": "china-rivers-and-mountains-v1",
+      "generatorVersion": "scripts/config/china-basemap.mjs",
+      "acceptedAt": "2026-12-12",
+      "notes": [
+        "Drawn by script. The outline, province lines and the dashed line in the South China Sea are Natural Earth 5 data in its Chinese point-of-view edition, projected once (Albers, never stretched) by scripts/config/china-outline-import.mjs; rivers, ranges and names are sketched on top.",
+        "The South China Sea islands are an inset at the lower right.",
+        "Everything in it is part of the image; nothing in it is playable."
+      ]
+    }
+  },
+  "palettes": {
+    "cards": {
+      "crimson": "#c95d72",
+      "amber": "#d6a436",
+      "emerald": "#2f988c",
+      "cobalt": "#4769d0",
+      "violet": "#8659c4",
+      "obsidian": "#39414f",
+      "ivory": "#efe2c7",
+      "rose": "#db82a5",
+      "locomotive": "#f5efe2"
+    },
+    "players": {
+      "harbor-blue": "#0f7b86",
+      "signal-red": "#c44c2d",
+      "path-green": "#2f8b57",
+      "ferry-gold": "#b58b1f"
+    }
+  },
+  "notes": [
+    "The basemap is one image. Regenerate it with node scripts/config/china-basemap.mjs after moving a station."
+  ]
+}

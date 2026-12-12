@@ -35,6 +35,27 @@
   unicode-range: U+00B7, U+2E80-9FFF;
 }
 
+/* The same family for the China map. These two files hold exactly the characters listed, and because
+   they come after the Henan rules they are the ones used for those characters; any other Chinese
+   character still goes to the Henan files above. The list is printed by scripts/config/china-font-subset.mjs. */
+@font-face {
+  font-family: "LXGW WenKai";
+  src: url("/fonts/lxgw-wenkai-china-regular.woff2") format("woff2");
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+B7, U+4E07, U+4E09, U+4E0A, U+4E1C, U+4E2D, U+4E4C, U+4E9A, U+4EAC, U+4EC0, U+4ED1, U+5170, U+5174, U+5185, U+5317, U+5357, U+539F, U+53E3, U+53E4, U+53F0, U+5408, U+547C, U+548C, U+54C8, U+5580, U+559C, U+56FD, U+5730, U+5854, U+5927, U+5929, U+592A, U+5B81, U+5B89, U+5BB6, U+5C14, U+5C3E, U+5C71, U+5C7F, U+5C9B, U+5CA9, U+5CAD, U+5CF0, U+5DDD, U+5DDE, U+5E03, U+5E73, U+5E7F, U+5E84, U+5E86, U+6210, U+62C9, U+6566, U+6606, U+660C, U+660E, U+6625, U+6697, U+66FE, U+6717, U+6728, U+676D, U+683C, U+6B66, U+6BCD, U+6C49, U+6C5F, U+6C88, U+6C99, U+6CB3, U+6D25, U+6D4E, U+6D69, U+6D77, U+6E24, U+6E2F, U+6E5B, U+6EE8, U+6FB3, U+70DF, U+714C, U+7279, U+739B, U+73E0, U+76C6, U+77F3, U+798F, U+79E6, U+7A46, U+7FA4, U+80A5, U+8428, U+8499, U+85CF, U+897F, U+8BF8, U+8D35, U+8D64, U+8DE8, U+8FDE, U+901A, U+9053, U+90D1, U+90FD, U+91CC, U+91CD, U+9493, U+94F6, U+957F, U+95E8, U+9633, U+96A7, U+96C4, U+96C5, U+9752, U+9999, U+9A6C, U+9AD8, U+9C7C, U+9C81, U+9EC4, U+9F50;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  src: url("/fonts/lxgw-wenkai-china-medium.woff2") format("woff2");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+B7, U+4E07, U+4E09, U+4E0A, U+4E1C, U+4E2D, U+4E4C, U+4E9A, U+4EAC, U+4EC0, U+4ED1, U+5170, U+5174, U+5185, U+5317, U+5357, U+539F, U+53E3, U+53E4, U+53F0, U+5408, U+547C, U+548C, U+54C8, U+5580, U+559C, U+56FD, U+5730, U+5854, U+5927, U+5929, U+592A, U+5B81, U+5B89, U+5BB6, U+5C14, U+5C3E, U+5C71, U+5C7F, U+5C9B, U+5CA9, U+5CAD, U+5CF0, U+5DDD, U+5DDE, U+5E03, U+5E73, U+5E7F, U+5E84, U+5E86, U+6210, U+62C9, U+6566, U+6606, U+660C, U+660E, U+6625, U+6697, U+66FE, U+6717, U+6728, U+676D, U+683C, U+6B66, U+6BCD, U+6C49, U+6C5F, U+6C88, U+6C99, U+6CB3, U+6D25, U+6D4E, U+6D69, U+6D77, U+6E24, U+6E2F, U+6E5B, U+6EE8, U+6FB3, U+70DF, U+714C, U+7279, U+739B, U+73E0, U+76C6, U+77F3, U+798F, U+79E6, U+7A46, U+7FA4, U+80A5, U+8428, U+8499, U+85CF, U+897F, U+8BF8, U+8D35, U+8D64, U+8DE8, U+8FDE, U+901A, U+9053, U+90D1, U+90FD, U+91CC, U+91CD, U+9493, U+94F6, U+957F, U+95E8, U+9633, U+96A7, U+96C4, U+96C5, U+9752, U+9999, U+9A6C, U+9AD8, U+9C7C, U+9C81, U+9EC4, U+9F50;
+}
+
 /* Japanese station and place names on the Japan map, in Klee One. The files hold only the characters
    that map uses (see public/fonts/README.md), and the unicode-range lists exactly those, so the Chinese
    maps above keep their own face for every character they had before. */
