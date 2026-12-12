@@ -113,6 +113,82 @@ export const routes = [
   sea("san-francisco", "aspinwall", 6, "gray", { via: [[910, 545], [1000, 660]] })
 ];
 
+// One line for the player about each station and each route: what the novel does there, or what the
+// place was in 1872. The board shows it when the station or route is picked. Twin routes share a line.
+export const stationStories = {
+  london: "The Reform Club, Pall Mall. Mr. Fogg stakes £20,000 that he will be back here in eighty days.",
+  paris: "Passepartout's own city, crossed in an hour between two trains on a wet October morning.",
+  marseille: "Home port of the Messageries Maritimes, the French mail line to Egypt, India and China.",
+  brindisi: "The heel of Italy. Since 1871 the Indian Mail comes here by rail, and the Mongolia waits at the quay.",
+  gibraltar: "The Rock at the gate of the Mediterranean, and a coaling station on the way south.",
+  suez: "The canal is three years old. Detective Fix watches the quay for a bank robber from London.",
+  aden: "The Mongolia takes on coal at Steamer Point, fifteen hours ahead of time.",
+  "st-helena": "A speck in the South Atlantic where Cape-bound ships watered, and where Napoleon died.",
+  "cape-town": "Until the canal opened, every ship for India turned the corner of Africa here.",
+  mauritius: "A British sugar island, and a French mail station in the middle of the Indian Ocean.",
+  bombay: "Passepartout walks into the pagoda on Malabar Hill with his shoes on, and pays for it later.",
+  allahabad: "Where the rails begin again. Mr. Fogg arrives on an elephant, with Aouda saved from the pyre.",
+  calcutta: "A court-room, £2,000 of bail forfeited for the pagoda, and the Rangoon caught just in time.",
+  madras: "The old Company port on the Coromandel coast, reached from Bombay by the new line across the Deccan.",
+  galle: "Point de Galle, at the southern tip of Ceylon: the cross-roads of the eastern mail steamers.",
+  singapore: "The Rangoon stops to coal. Mr. Fogg and Aouda take a carriage out among the palms.",
+  batavia: "Capital of the Dutch East Indies, beside the Sunda Strait that the tea clippers ran for home.",
+  "hong-kong": "The last British soil on the way east. Fix gets Passepartout drunk, and the Carnatic sails early.",
+  shanghai: "A treaty port on the Yangtze. The Tankadere meets the American steamer off its mouth.",
+  yokohama: "Passepartout, penniless, joins the Long Noses of a Japanese acrobat troupe to earn a dinner.",
+  honolulu: "The Sandwich Islands, half-way house of the Pacific, ruled by its own king in 1872.",
+  "san-francisco": "Landed on the 3rd of December, and straight into an election meeting that ends in fists.",
+  "salt-lake-city": "The Mormon capital. A missionary preaches on the train, and the party walks round the town between trains.",
+  omaha: "End of the Union Pacific on the Missouri. Mr. Fogg arrives by sledge, under sail, across the snow.",
+  chicago: "Rebuilt already after the fire of 1871. Mr. Fogg only changes trains.",
+  "st-louis": "The great river city, where the lines of the West meet the Mississippi steamboats.",
+  "new-orleans": "The cotton port of the Gulf, with steamers for Havana and the Isthmus.",
+  "new-york": "The China has sailed forty-five minutes ago. Mr. Fogg looks along the Hudson for another ship.",
+  aspinwall: "Atlantic end of the Panama Railroad. Before 1869 this was the quick way to California."
+};
+const routeStories = {
+  "london>paris": "By the mail train and the Channel packet: left London at 8.45 p.m. on Wednesday the 2nd of October.",
+  "paris>brindisi": "Through the Mont Cenis tunnel, opened in 1871, and down the length of Italy by Turin.",
+  "paris>marseille": "The express to the south, for the French mail boats.",
+  "brindisi>suez": "The Mongolia of the Peninsular and Oriental Company, due at Suez on the 9th of October.",
+  "marseille>suez": "The Messageries Maritimes, the French rival of the P. & O.",
+  "london>gibraltar": "Out of the Channel and across the Bay of Biscay: the first leg of the old way round.",
+  "gibraltar>st-helena": "Down the coast of Africa and across the Line, the long way that the canal has just made old.",
+  "st-helena>cape-town": "The Cape mail, on the last stretch to Table Bay.",
+  "cape-town>mauritius": "Round the Cape of Storms and up into the Indian Ocean.",
+  "mauritius>galle": "From the sugar island north to Ceylon, to join the eastern mails.",
+  "mauritius>batavia": "Across the empty south of the Indian Ocean to the Sunda Strait, the clippers' road to China.",
+  "suez>aden": "Thirteen hundred miles of the Red Sea. Mr. Fogg plays whist and never looks at it.",
+  "aden>bombay": "Across the Arabian Sea with a fair wind: the Mongolia reaches Bombay two days early.",
+  "aden>galle": "The main line of the P. & O. to the Far East, which leaves Bombay to one side.",
+  "bombay>allahabad": "The newspapers said the line was finished. It stops at the hamlet of Kholby, fifty miles short.",
+  "allahabad>calcutta": "Down the valley of the Ganges by Benares, the two days gained already lost.",
+  "bombay>madras": "Across the Deccan to the Coromandel coast.",
+  "madras>calcutta": "Up the Bay of Bengal by coasting steamer.",
+  "madras>galle": "A short run down the coast to Ceylon.",
+  "galle>singapore": "The P. & O. main line, round Acheen Head and down the Strait of Malacca.",
+  "calcutta>singapore": "The Rangoon of the P. & O., across the Bay of Bengal.",
+  "singapore>batavia": "Across the Line to Java and the Dutch.",
+  "singapore>hong-kong": "The Rangoon in a gale in the China Sea, and a day lost.",
+  "batavia>hong-kong": "Up the China Sea from Java, keeping Singapore out of it.",
+  "hong-kong>shanghai": "The pilot-boat Tankadere, twenty tons, through a typhoon.",
+  "shanghai>yokohama": "The American mail steamer, picked up at sea with a signal gun and a flag at half-mast.",
+  "hong-kong>yokohama": "The Carnatic. Passepartout is on board; his master is not.",
+  "yokohama>san-francisco": "The General Grant of the Pacific Mail, a paddle-steamer: twenty-two days and the 180th meridian.",
+  "yokohama>honolulu": "The southern track across the Pacific, by the Sandwich Islands.",
+  "honolulu>san-francisco": "The island steamer to the Golden Gate.",
+  "san-francisco>salt-lake-city": "The Central Pacific over the Sierra Nevada. A herd of buffalo stops the train for three hours.",
+  "salt-lake-city>omaha": "The Union Pacific. A shaky bridge at Medicine Bow, the Sioux at Fort Kearney, and a sledge with sails.",
+  "omaha>chicago": "Across Iowa and Illinois to the lake, as fast as the road allows.",
+  "chicago>new-york": "The last nine hundred miles of rail, run at full speed.",
+  "omaha>st-louis": "Down the Missouri valley to the Mississippi.",
+  "st-louis>new-york": "The southern trunk lines to the Atlantic.",
+  "st-louis>new-orleans": "Down the Mississippi, by rail or by river boat.",
+  "new-orleans>aspinwall": "Across the Gulf and the Caribbean to the Isthmus.",
+  "new-york>aspinwall": "The Atlantic half of the old Panama route to California.",
+  "san-francisco>aspinwall": "The Pacific Mail's first line, down the coast to Panama and over the Isthmus by rail."
+};
+
 const stationById = new Map(stations.map((station) => [station.id, station]));
 
 /** A smooth line through the given points, as closely spaced waypoints (the two ends left out). */
@@ -128,6 +204,11 @@ function curveThrough(points, stepsPerSpan = 6) {
     }
   }
   return out;
+}
+
+function storyOf(table, key) {
+  if (!table[key]) throw new Error(`no story for ${key}`);
+  return table[key];
 }
 
 function waypointsFor(route) {
@@ -165,7 +246,8 @@ export function buildMap() {
       boardY: station.y,
       labelDx: station.dx,
       labelDy: station.dy,
-      labelAnchor: station.anchor
+      labelAnchor: station.anchor,
+      story: storyOf(stationStories, station.id)
     })),
     routes: routes.map((route) => ({
       id: `${route.from}-${route.to}${route.suffix ? `-${route.suffix}` : ""}`,
@@ -176,7 +258,8 @@ export function buildMap() {
       type: route.type,
       ...(route.loco !== undefined ? { locomotiveCost: route.loco } : {}),
       ...(route.twin ? { twinGroup: route.twin } : {}),
-      waypoints: waypointsFor(route)
+      waypoints: waypointsFor(route),
+      story: storyOf(routeStories, `${route.from}>${route.to}`)
     }))
   };
 }
@@ -267,7 +350,7 @@ export function buildTickets() {
     if (hops[ticket.from][ticket.to] < 2) {
       throw new Error(`ticket ${ticket.from}-${ticket.to} joins two stations that share a route`);
     }
-    return { id: `t-${ticket.from}-${ticket.to}`, from: ticket.from, to: ticket.to, points: spaces[ticket.from][ticket.to], notes: [ticket.story] };
+    return { id: `t-${ticket.from}-${ticket.to}`, from: ticket.from, to: ticket.to, points: spaces[ticket.from][ticket.to], story: ticket.story };
   };
   return { schemaVersion: 1, ticketSetId: "eighty-days-v1-tickets", long: longTickets.map(build), regular: regularTickets.map(build) };
 }

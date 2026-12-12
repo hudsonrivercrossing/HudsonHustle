@@ -142,6 +142,8 @@ export interface SnapshotMapStation {
   labelAnchor?: "start" | "middle" | "end";
   authorityRef?: StationAuthorityRef | null;
   notes?: string[];
+  /** Shown to the player beside the station, route or ticket. `notes` are for whoever edits the map. */
+  story?: string;
 }
 
 export interface SnapshotMapRoute {
@@ -155,6 +157,8 @@ export interface SnapshotMapRoute {
   twinGroup?: string;
   waypoints?: Array<{ x: number; y: number }>;
   notes?: string[];
+  /** Shown to the player beside the station, route or ticket. `notes` are for whoever edits the map. */
+  story?: string;
 }
 
 export interface SnapshotMap {
@@ -178,6 +182,8 @@ export interface SnapshotTicket {
   to: string;
   points: number;
   notes?: string[];
+  /** Shown to the player beside the station, route or ticket. `notes` are for whoever edits the map. */
+  story?: string;
 }
 
 export interface SnapshotTickets {

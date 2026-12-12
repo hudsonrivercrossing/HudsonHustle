@@ -8,7 +8,8 @@
 
 - `map.json` 和 `tickets.json` 由 `scripts/config/eighty-days-map-source.mjs` 写出。站点、线路、车票都在那个文件的表里，改完运行 `node scripts/config/eighty-days-map-source.mjs`，再 `pnpm config:registry`。
 - 车票分值等于两站之间最少要占的格数，脚本自动算；两站之间有直达线路的车票会被脚本拒绝，所以没有“一条线就能完成”的车票。
-- 每张车票在 `tickets.json` 的 `notes` 里带一句出处（小说章节或史实）。界面目前不显示这个字段。
+- 每个站点、每条线路、每张车票都带一句英文说明（`story` 字段）：点站点或线路时显示在建造面板里，指到或选中车票时显示在车票栏下方。站点和线路的说明在源表的 `stationStories` 和 `routeStories` 里，缺一条脚本会报错。这个字段是可选的，另外三张图没有填，界面不受影响。
+- 说明里的小说情节，除已对照原文核对的那些（见下文“来源”），其余是凭记忆写的，例如 Passepartout 在横滨加入“长鼻子”杂技团、旧金山的选举集会、Medicine Bow 的桥、General Grant 号是明轮船；没把握的细节已经改成不带具体数字的说法。
 - 底图由 `scripts/config/eighty-days-basemap.mjs` 画出，海岸线数据在 `scripts/config/eighty-days-coastlines.mjs`。挪了站点要重画底图。
 - 改完跑 `pnpm --filter @hudson-hustle/game-data test`。
 
