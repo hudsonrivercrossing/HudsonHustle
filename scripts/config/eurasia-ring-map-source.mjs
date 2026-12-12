@@ -57,7 +57,7 @@ export const stations = [
   // 陆路：长安到葱岭
   S("changan", "长安", "西安", "anchor", 108.94, 34.27, 0, 0, 16, 6, "start"),
   S("liangzhou", "凉州", "武威", "first-ring", 102.64, 37.93, 0, 0, 14, -14, "start"),
-  S("shazhou", "沙州", "敦煌", "anchor", 94.66, 40.14, 0, 0, 12, 30, "start"),
+  S("shazhou", "沙州", "敦煌", "anchor", 94.66, 40.14, 0, 0, 0, -20, "middle"),
   S("xizhou", "西州", "高昌", "first-ring", 89.19, 42.86, 0, -6, 0, -20, "middle"),
   S("qiuci", "龟兹", "库车", "anchor", 82.96, 41.72, 0, 0, 0, -20, "middle"),
   S("shule", "疏勒", "喀什", "first-ring", 75.99, 39.47, -6, 6, 14, 28, "start"),
@@ -73,7 +73,7 @@ export const stations = [
   S("qunvcheng", "曲女城", "卡瑙季", "first-ring", 79.92, 27.06, 0, 0, 16, -8, "start"),
   // 波斯、两河、地中海、草原
   S("laiyi", "波斯", "赖伊", "first-ring", 51.44, 35.59, 0, 0, 0, -20, "middle"),
-  S("yajuluo", "亚俱罗", "库法", "anchor", 44.4, 32.03, -6, -8, -16, 4, "end"),
+  S("yajuluo", "亚俱罗", "库法", "anchor", 44.4, 32.03, -6, -8, 0, 34, "middle"),
   S("moluo", "末罗", "巴士拉", "first-ring", 47.78, 30.5, 18, 44, 16, 6, "start"),
   S("shanguo", "小拂临", "大马士革", "first-ring", 36.29, 33.51, 0, 0, -16, 6, "end"),
   S("fulin", "拂菻", "君士坦丁堡", "anchor", 28.98, 41.01, 6, 0, 14, -14, "start"),
@@ -96,8 +96,10 @@ export const stations = [
 const R = (from, to, type = "normal", options = {}) => ({ from, to, type, ...options });
 export const routeTable = [
   // 长安到葱岭
-  R("changan", "liangzhou"),
-  R("liangzhou", "shazhou"),
+  R("changan", "liangzhou", "normal", { twin: "changan-liangzhou", bend: 9, suffix: "a" }),
+  R("changan", "liangzhou", "normal", { twin: "changan-liangzhou", bend: -9, suffix: "b" }),
+  R("liangzhou", "shazhou", "normal", { twin: "liangzhou-shazhou", bend: 9, suffix: "a" }),
+  R("liangzhou", "shazhou", "normal", { twin: "liangzhou-shazhou", bend: -9, suffix: "b" }),
   R("shazhou", "xizhou"),
   R("shazhou", "yutian"),
   R("xizhou", "qiuci"),
@@ -114,7 +116,8 @@ export const routeTable = [
   R("shule", "fuhe", "tunnel"),
   R("yutian", "jiantuoluo", "tunnel"),
   R("kangguo", "fuhe", "tunnel"),
-  R("kangguo", "mulu"),
+  R("kangguo", "mulu", "normal", { twin: "kangguo-mulu", bend: 9, suffix: "a" }),
+  R("kangguo", "mulu", "normal", { twin: "kangguo-mulu", bend: -9, suffix: "b" }),
   R("kangguo", "huoxun"),
   R("fuhe", "mulu"),
   R("fuhe", "jiantuoluo", "tunnel"),
@@ -122,13 +125,15 @@ export const routeTable = [
   R("jiantuoluo", "tiyu"),
   R("qunvcheng", "danmolidi"),
   // 波斯到地中海，草原
-  R("mulu", "laiyi"),
+  R("mulu", "laiyi", "normal", { twin: "mulu-laiyi", bend: 9, suffix: "a" }),
+  R("mulu", "laiyi", "normal", { twin: "mulu-laiyi", bend: -9, suffix: "b" }),
   R("huoxun", "laiyi"),
   R("huoxun", "kesa"),
   R("laiyi", "yajuluo", "tunnel"),
   R("laiyi", "fulin", "tunnel", { bend: -20 }),
   R("yajuluo", "moluo"),
-  R("yajuluo", "shanguo"),
+  R("yajuluo", "shanguo", "normal", { twin: "yajuluo-shanguo", bend: 9, suffix: "a" }),
+  R("yajuluo", "shanguo", "normal", { twin: "yajuluo-shanguo", bend: -9, suffix: "b" }),
   R("shanguo", "fulin"),
   R("kesa", "fulin", "ferry", { bend: 16 }),
   // 海道
@@ -291,7 +296,7 @@ const T = (from, to) => ({ from, to });
 export const longTickets = [
   T("changan", "fulin"),
   T("guangzhou", "moluo"),
-  T("guangzhou", "fulin"),
+  T("guangzhou", "laiyi"),
   T("changan", "shanguo"),
   T("guangzhou", "kangguo"),
   T("luoxie", "yajuluo"),

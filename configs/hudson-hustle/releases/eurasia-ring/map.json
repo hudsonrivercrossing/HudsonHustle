@@ -109,9 +109,9 @@
       "lon": 94.66,
       "boardX": 881,
       "boardY": 260,
-      "labelDx": 12,
-      "labelDy": 30,
-      "labelAnchor": "start",
+      "labelDx": 0,
+      "labelDy": -20,
+      "labelAnchor": "middle",
       "story": "唐称沙州，郭下是敦煌县，见《旧唐书·地理志三》。今为中国甘肃省敦煌市。732年它叫沙州，后来到742年才改称敦煌郡；城内驻有豆卢军，兵四千五百人。",
       "record": [
         {
@@ -452,7 +452,7 @@
       "labelDx": 0,
       "labelDy": -20,
       "labelAnchor": "middle",
-      "story": "玄奘写作货利习弥伽，见《大唐西域记》卷一，《新唐书》又叫火寻。它是阿姆河下游的花剌子模绿洲，今分属乌兹别克斯坦和土库曼斯坦。712年大食将领屈底波征服这里。",
+      "story": "玄奘写作货利习弥伽，见《大唐西域记》卷一，《新唐书》又叫火寻。它是阿姆河下游的花剌子模绿洲，今分属乌兹别克斯坦和土库曼斯坦。712年大食的呼罗珊总督屈底波征服这里。",
       "record": [
         {
           "label": "唐代的名字",
@@ -554,7 +554,7 @@
       "labelDx": 0,
       "labelDy": -20,
       "labelAnchor": "middle",
-      "story": "《旧唐书》卷一九八有波斯传，说它北邻突厥的可萨部。棋盘上这一站代表呼罗珊大道上的波斯，放在今伊朗德黑兰省的赖伊。慧超约727年记波斯人乘船直到广州。",
+      "story": "《旧唐书》卷一九八有波斯传，说它北邻突厥的可萨部。棋盘上这一站代表波斯，放在今伊朗德黑兰省的赖伊。慧超约727年记波斯人乘船直到广州。",
       "record": [
         {
           "label": "唐代的名字",
@@ -585,9 +585,9 @@
       "lon": 44.4,
       "boardX": 264,
       "boardY": 487,
-      "labelDx": -16,
-      "labelDy": 4,
-      "labelAnchor": "end",
+      "labelDx": 0,
+      "labelDy": 34,
+      "labelAnchor": "middle",
       "story": "亚俱罗这个名字出自杜环《经行记》。杜环751年随军西征，762年回国，所以它晚于732年。它是今伊拉克纳杰夫省的库法，在幼发拉底河畔，建于637至638年。",
       "record": [
         {
@@ -672,7 +672,7 @@
         },
         {
           "label": "存疑",
-          "text": "小拂临就是大马士革城，这一点是推断。732年的哈里发 Hisham 常住在 Resafa，不常在大马士革。"
+          "text": "小拂临就是大马士革城，这一点是推断。732年的哈里发 Hisham 常住在 Resafa。"
         }
       ]
     },
@@ -762,7 +762,7 @@
       "record": [
         {
           "label": "唐代的名字",
-          "text": "732年叫广州，俗称广府。《旧唐书》卷四十一记「廣州，中都督府，隋南海郡」。南海郡这个名字只在742至758年间使用。"
+          "text": "732年叫广州，俗称广府。《旧唐书》卷四十一记「廣州，中都督府，隋南海郡」。唐代只在742至758年间改称南海郡。"
         },
         {
           "label": "当地语言",
@@ -774,7 +774,7 @@
         },
         {
           "label": "存疑",
-          "text": "蕃坊这个词在732年以前的用例没有查到，最早的记载在9世纪。732年广州长官的姓名也没有查到。"
+          "text": "蕃坊这个词在732年以前的用例没有查到，查到最早的相关记载在9世纪。732年广州长官的姓名也没有查到。"
         }
       ]
     },
@@ -894,7 +894,7 @@
       "labelDx": 0,
       "labelDy": 32,
       "labelAnchor": "middle",
-      "story": "唐称师子国，法显、义净、慧超都这样写，玄奘写作僧伽罗国。它是今斯里兰卡，古都在阿努拉德普勒。金刚智曾到师子国登楞伽山，然后东行，719年到广州。",
+      "story": "唐称师子国，法显、慧超都这样写，义净写作师子洲，玄奘写作僧伽罗国。它是今斯里兰卡，古都在阿努拉德普勒。金刚智曾到师子国登楞伽山，然后东行，719年到广州。",
       "record": [
         {
           "label": "唐代的名字",
@@ -985,32 +985,106 @@
   ],
   "routes": [
     {
-      "id": "changan-liangzhou",
+      "id": "changan-liangzhou-a",
       "from": "changan",
       "to": "liangzhou",
       "length": 2,
       "color": "violet",
       "type": "normal",
-      "waypoints": []
+      "twinGroup": "changan-liangzhou",
+      "waypoints": [
+        {
+          "x": 1029,
+          "y": 408
+        },
+        {
+          "x": 1009,
+          "y": 382
+        },
+        {
+          "x": 991,
+          "y": 355
+        }
+      ]
     },
     {
-      "id": "liangzhou-shazhou",
+      "id": "changan-liangzhou-b",
+      "from": "changan",
+      "to": "liangzhou",
+      "length": 2,
+      "color": "obsidian",
+      "type": "normal",
+      "twinGroup": "changan-liangzhou",
+      "waypoints": [
+        {
+          "x": 1042,
+          "y": 399
+        },
+        {
+          "x": 1024,
+          "y": 372
+        },
+        {
+          "x": 1004,
+          "y": 346
+        }
+      ]
+    },
+    {
+      "id": "liangzhou-shazhou-a",
       "from": "liangzhou",
       "to": "shazhou",
       "length": 1,
       "color": "amber",
       "type": "normal",
-      "waypoints": []
+      "twinGroup": "liangzhou-shazhou",
+      "waypoints": [
+        {
+          "x": 949,
+          "y": 314
+        },
+        {
+          "x": 925,
+          "y": 300
+        },
+        {
+          "x": 901,
+          "y": 282
+        }
+      ]
+    },
+    {
+      "id": "liangzhou-shazhou-b",
+      "from": "liangzhou",
+      "to": "shazhou",
+      "length": 1,
+      "color": "ivory",
+      "type": "normal",
+      "twinGroup": "liangzhou-shazhou",
+      "waypoints": [
+        {
+          "x": 958,
+          "y": 302
+        },
+        {
+          "x": 934,
+          "y": 284
+        },
+        {
+          "x": 910,
+          "y": 270
+        }
+      ]
     },
     {
       "id": "shazhou-xizhou",
       "from": "shazhou",
       "to": "xizhou",
       "length": 1,
-      "color": "violet",
+      "color": "cobalt",
       "type": "normal",
       "waypoints": [],
-      "story": "这条路唐人叫大海道。据转引的《西州图经》残卷，它出柳中县界，向东南到沙州一千三百六十里。"
+      "story": "据转引的《西州图经》残卷，这条路叫大海道，出柳中县界，向东南到沙州一千三百六十里。"
     },
     {
       "id": "shazhou-yutian",
@@ -1026,7 +1100,7 @@
       "from": "xizhou",
       "to": "qiuci",
       "length": 1,
-      "color": "obsidian",
+      "color": "amber",
       "type": "normal",
       "waypoints": [],
       "story": "这段路经过焉耆。贾耽记从焉耆向西五十里过铁门关，再走二十里到于术守捉城。719年起焉耆是安西四镇之一。"
@@ -1079,7 +1153,7 @@
       "from": "yutian",
       "to": "shule",
       "length": 1,
-      "color": "amber",
+      "color": "crimson",
       "type": "normal",
       "waypoints": []
     },
@@ -1098,7 +1172,7 @@
       "from": "luoxie",
       "to": "qunvcheng",
       "length": 2,
-      "color": "ivory",
+      "color": "rose",
       "type": "tunnel",
       "waypoints": [],
       "story": "这条路经过泥婆罗。《新唐书》记贞观末王玄策在中天竺被劫，吐蕃派兵千人、泥婆罗派七千骑前来。"
@@ -1118,7 +1192,7 @@
       "from": "shule",
       "to": "kangguo",
       "length": 1,
-      "color": "emerald",
+      "color": "ivory",
       "type": "tunnel",
       "waypoints": []
     },
@@ -1137,7 +1211,7 @@
       "from": "yutian",
       "to": "jiantuoluo",
       "length": 2,
-      "color": "crimson",
+      "color": "cobalt",
       "type": "tunnel",
       "waypoints": []
     },
@@ -1146,19 +1220,57 @@
       "from": "kangguo",
       "to": "fuhe",
       "length": 1,
-      "color": "obsidian",
+      "color": "emerald",
       "type": "tunnel",
       "waypoints": [],
       "story": "玄奘从飒秣建向西南走三百余里到史国，再走三百余里进铁门。铁门两旁石壁色如铁，出门就是睹货逻。"
     },
     {
-      "id": "kangguo-mulu",
+      "id": "kangguo-mulu-a",
       "from": "kangguo",
       "to": "mulu",
       "length": 1,
-      "color": "crimson",
+      "color": "cobalt",
       "type": "normal",
-      "waypoints": [],
+      "twinGroup": "kangguo-mulu",
+      "waypoints": [
+        {
+          "x": 530,
+          "y": 288
+        },
+        {
+          "x": 512,
+          "y": 306
+        },
+        {
+          "x": 492,
+          "y": 321
+        }
+      ],
+      "story": "这段路经过安国，《新唐书》记安国西临乌浒河。732年木鹿是大食呼罗珊省首府，也是东征河中的大本营。"
+    },
+    {
+      "id": "kangguo-mulu-b",
+      "from": "kangguo",
+      "to": "mulu",
+      "length": 1,
+      "color": "obsidian",
+      "type": "normal",
+      "twinGroup": "kangguo-mulu",
+      "waypoints": [
+        {
+          "x": 520,
+          "y": 277
+        },
+        {
+          "x": 500,
+          "y": 292
+        },
+        {
+          "x": 482,
+          "y": 310
+        }
+      ],
       "story": "这段路经过安国，《新唐书》记安国西临乌浒河。732年木鹿是大食呼罗珊省首府，也是东征河中的大本营。"
     },
     {
@@ -1166,7 +1278,7 @@
       "from": "kangguo",
       "to": "huoxun",
       "length": 1,
-      "color": "ivory",
+      "color": "violet",
       "type": "normal",
       "waypoints": []
     },
@@ -1175,7 +1287,7 @@
       "from": "fuhe",
       "to": "mulu",
       "length": 1,
-      "color": "violet",
+      "color": "rose",
       "type": "normal",
       "waypoints": []
     },
@@ -1206,25 +1318,62 @@
       "color": "obsidian",
       "type": "normal",
       "waypoints": [],
-      "story": "这条路顺着印度河。玄奘记乌铎迦汉荼城南临信度河。贾耽约七十年后记提䫻国有弥兰太河，又叫新头河。"
+      "story": "这条路顺着印度河。玄奘记乌铎迦汉荼城南临信度河。贾耽798年进呈的书记提䫻国有弥兰太河，又叫新头河。"
     },
     {
       "id": "qunvcheng-danmolidi",
       "from": "qunvcheng",
       "to": "danmolidi",
       "length": 1,
-      "color": "cobalt",
+      "color": "crimson",
       "type": "normal",
       "waypoints": []
     },
     {
-      "id": "mulu-laiyi",
+      "id": "mulu-laiyi-a",
       "from": "mulu",
       "to": "laiyi",
       "length": 2,
-      "color": "rose",
+      "color": "crimson",
       "type": "normal",
-      "waypoints": []
+      "twinGroup": "mulu-laiyi",
+      "waypoints": [
+        {
+          "x": 443,
+          "y": 354
+        },
+        {
+          "x": 416,
+          "y": 370
+        },
+        {
+          "x": 387,
+          "y": 384
+        }
+      ]
+    },
+    {
+      "id": "mulu-laiyi-b",
+      "from": "mulu",
+      "to": "laiyi",
+      "length": 2,
+      "color": "emerald",
+      "type": "normal",
+      "twinGroup": "mulu-laiyi",
+      "waypoints": [
+        {
+          "x": 436,
+          "y": 340
+        },
+        {
+          "x": 407,
+          "y": 354
+        },
+        {
+          "x": 380,
+          "y": 370
+        }
+      ]
     },
     {
       "id": "huoxun-laiyi",
@@ -1250,7 +1399,7 @@
       "from": "laiyi",
       "to": "yajuluo",
       "length": 2,
-      "color": "obsidian",
+      "color": "ivory",
       "type": "tunnel",
       "waypoints": []
     },
@@ -1281,19 +1430,57 @@
       "from": "yajuluo",
       "to": "moluo",
       "length": 1,
-      "color": "ivory",
+      "color": "violet",
       "type": "normal",
       "waypoints": [],
       "story": "库法建于637至638年，巴士拉636年建为军营，两城同是大食在伊拉克的军镇。732年都归伊拉克总督管辖。"
     },
     {
-      "id": "yajuluo-shanguo",
+      "id": "yajuluo-shanguo-a",
+      "from": "yajuluo",
+      "to": "shanguo",
+      "length": 1,
+      "color": "obsidian",
+      "type": "normal",
+      "twinGroup": "yajuluo-shanguo",
+      "waypoints": [
+        {
+          "x": 238,
+          "y": 486
+        },
+        {
+          "x": 214,
+          "y": 478
+        },
+        {
+          "x": 192,
+          "y": 468
+        }
+      ],
+      "story": "杜环记苫国有大川，东流入亚俱罗。杜环751年以后才到这一带，这是晚于732年的记载。"
+    },
+    {
+      "id": "yajuluo-shanguo-b",
       "from": "yajuluo",
       "to": "shanguo",
       "length": 1,
       "color": "rose",
       "type": "normal",
-      "waypoints": [],
+      "twinGroup": "yajuluo-shanguo",
+      "waypoints": [
+        {
+          "x": 243,
+          "y": 471
+        },
+        {
+          "x": 221,
+          "y": 461
+        },
+        {
+          "x": 197,
+          "y": 453
+        }
+      ],
       "story": "杜环记苫国有大川，东流入亚俱罗。杜环751年以后才到这一带，这是晚于732年的记载。"
     },
     {
@@ -1344,7 +1531,7 @@
       "from": "guangzhou",
       "to": "zhanpo",
       "length": 1,
-      "color": "amber",
+      "color": "ivory",
       "type": "ferry",
       "locomotiveCost": 0,
       "twinGroup": "guangzhou-zhanpo",
@@ -1369,7 +1556,7 @@
       "from": "guangzhou",
       "to": "zhanpo",
       "length": 1,
-      "color": "violet",
+      "color": "crimson",
       "type": "ferry",
       "locomotiveCost": 0,
       "twinGroup": "guangzhou-zhanpo",
@@ -1394,7 +1581,7 @@
       "from": "zhanpo",
       "to": "foshi",
       "length": 2,
-      "color": "emerald",
+      "color": "violet",
       "type": "ferry",
       "locomotiveCost": 0,
       "twinGroup": "zhanpo-foshi",
@@ -1419,7 +1606,7 @@
       "from": "zhanpo",
       "to": "foshi",
       "length": 2,
-      "color": "cobalt",
+      "color": "obsidian",
       "type": "ferry",
       "locomotiveCost": 0,
       "twinGroup": "zhanpo-foshi",
@@ -1444,7 +1631,7 @@
       "from": "foshi",
       "to": "jietu",
       "length": 1,
-      "color": "obsidian",
+      "color": "rose",
       "type": "ferry",
       "locomotiveCost": 0,
       "twinGroup": "foshi-jietu",
@@ -1462,14 +1649,14 @@
           "y": 795
         }
       ],
-      "story": "义净记从室利佛逝到末罗瑜，再走十五日到羯荼。贾耽约七十年后记出海峡西行三日到葛葛僧祇国，北岸是箇罗国。"
+      "story": "义净记从室利佛逝到末罗瑜，再走十五日到羯荼。贾耽798年进呈的书记出海峡西行三日到葛葛僧祇国，北岸是箇罗国。"
     },
     {
       "id": "foshi-jietu-b",
       "from": "foshi",
       "to": "jietu",
       "length": 1,
-      "color": "rose",
+      "color": "amber",
       "type": "ferry",
       "locomotiveCost": 0,
       "twinGroup": "foshi-jietu",
@@ -1487,7 +1674,7 @@
           "y": 785
         }
       ],
-      "story": "义净记从室利佛逝到末罗瑜，再走十五日到羯荼。贾耽约七十年后记出海峡西行三日到葛葛僧祇国，北岸是箇罗国。"
+      "story": "义净记从室利佛逝到末罗瑜，再走十五日到羯荼。贾耽798年进呈的书记出海峡西行三日到葛葛僧祇国，北岸是箇罗国。"
     },
     {
       "id": "jietu-shiziguo",
