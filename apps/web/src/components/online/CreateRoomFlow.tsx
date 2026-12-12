@@ -1,10 +1,11 @@
 import type { BotDifficulty } from "@hudson-hustle/game-core";
-import type { HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
+import { botName, type HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
 import { FormField } from "../ui/primitives/FormField";
 import { Button } from "../ui/primitives/Button";
 import { TimerPicker } from "../ui/primitives/TimerPicker";
 import {
   BotDifficultyField,
+  botDifficultyLabels,
   SeatPlan,
   SetupActions,
   SetupSection,
@@ -113,7 +114,12 @@ export function CreateRoomFlow({
               return {
                 id: seatId,
                 title: `Seat ${index + 1}`,
-                meta: isHostSeat ? "You, the host" : isBotSeat ? "Played by a bot" : "Open for a friend to join",
+                // The same name the server will give this seat: bots are named in seat order.
+                meta: isHostSeat
+                  ? "You, the host"
+                  : isBotSeat
+                    ? `${botName(configId, botDifficulty, setupSeatIds.slice(0, index).filter((id) => botSeatIds.includes(id)).length)} · ${botDifficultyLabels[botDifficulty]} bot`
+                    : "Open for a friend to join",
                 isBot: isBotSeat,
                 testId: `seat-plan-${seatId}`,
                 action: isHostSeat ? (

@@ -396,7 +396,7 @@ test("normal setup can create a room with one bot seat and start with the host a
   await openMultiplayerSetup(page);
   await createRoom(page, { botSeats: ["seat-2"] });
 
-  await expect(page.getByTestId("seat-row-seat-2")).toContainText("Bot 1");
+  await expect(page.getByTestId("seat-row-seat-2")).toContainText("Henry Hudson");
   await expect(page.getByTestId("seat-row-seat-2")).toHaveAttribute("data-connection", "server");
 
   await page.getByRole("button", { name: "Mark ready" }).click();
@@ -424,8 +424,8 @@ test("normal setup can create a mixed room with multiple bot seats and only leav
     botSeats: ["seat-2", "seat-3"]
   });
 
-  await expect(hostPage.getByTestId("seat-row-seat-2")).toContainText("Bot 1");
-  await expect(hostPage.getByTestId("seat-row-seat-3")).toContainText("Bot 2");
+  await expect(hostPage.getByTestId("seat-row-seat-2")).toContainText("Henry Hudson");
+  await expect(hostPage.getByTestId("seat-row-seat-3")).toContainText("Nellie Bly");
   await expect(hostPage.getByTestId("seat-row-seat-4")).toContainText("Open seat");
 
   await openMultiplayerSetup(guestPage);
@@ -440,8 +440,8 @@ test("normal setup can create a mixed room with multiple bot seats and only leav
   await joinPanel.getByLabel("Your name").fill("Guest");
   await joinPanel.getByRole("button", { name: "Join room" }).click();
 
-  await expect(guestPage.getByTestId("seat-row-seat-2")).toContainText("Bot 1");
-  await expect(guestPage.getByTestId("seat-row-seat-3")).toContainText("Bot 2");
+  await expect(guestPage.getByTestId("seat-row-seat-2")).toContainText("Henry Hudson");
+  await expect(guestPage.getByTestId("seat-row-seat-3")).toContainText("Nellie Bly");
   await expect(guestPage.getByTestId("seat-row-seat-4")).toContainText("Guest");
 
   await guestContext.close();

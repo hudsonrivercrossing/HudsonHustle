@@ -31,6 +31,7 @@ import {
   type StartRoomResponse
 } from "@hudson-hustle/game-core";
 import {
+  botName,
   getHudsonHustleMapByConfigId,
   getHudsonHustleReleasedConfigBundle,
   type HudsonHustleReleasedConfigSummary
@@ -364,13 +365,15 @@ export class RoomService {
     };
 
     const seats: StoredSeatRecord[] = [hostSeat];
+    let botsSeated = 0;
     for (let index = 2; index <= request.playerCount; index += 1) {
       const seatId = `seat-${index}`;
       const isBotSeat = botSeatIds.has(seatId);
       seats.push({
         seatId,
         playerId: null,
-        playerName: isBotSeat ? `Bot ${index - 1}` : null,
+        // Named for the map and for how strong the bot is, so the lobby says what a guest is up against.
+        playerName: isBotSeat ? botName(request.configId, request.botDifficulty ?? "standard", botsSeated++) : null,
         controllerType: isBotSeat ? "bot" : "human",
         ready: isBotSeat,
         connected: isBotSeat,

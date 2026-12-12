@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import {
   BotDifficultyField,
+  botDifficultyLabels,
   MapThumbnail,
   SeatPlan,
   SetupActions,
@@ -18,7 +19,7 @@ import { ModalShell } from "../ui/primitives/ModalShell";
 import { SectionHeader } from "../ui/primitives/SectionHeader";
 import { TimerPicker } from "../ui/primitives/TimerPicker";
 import type { BotDifficulty } from "@hudson-hustle/game-core";
-import type { HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
+import { botName, type HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
 import { readLastLocalSetup, saveLastLocalSetup } from "../local";
 
 interface LocalStartSetup {
@@ -58,16 +59,17 @@ export function SetupScreen({
   const [turnTimeLimitSeconds, setTurnTimeLimitSeconds] = useState(lastSetup?.turnTimeLimitSeconds ?? 0);
 
   const setupSeatIds = useMemo(() => Array.from({ length: playerCount }, (_, index) => `seat-${index + 1}`), [playerCount]);
+  // Bots are named for the map and for how strong they are, in seat order.
+  const botNames = useMemo(() => {
+    const named: Record<string, string> = {};
+    setupSeatIds.filter((seatId) => botSeatIds.includes(seatId)).forEach((seatId, order) => {
+      named[seatId] = botName(configId, botDifficulty, order);
+    });
+    return named;
+  }, [botDifficulty, botSeatIds, configId, setupSeatIds]);
   const activeNames = useMemo(
-    () =>
-      names.slice(0, playerCount).map((name, index) => {
-        const seatId = `seat-${index + 1}`;
-        if (botSeatIds.includes(seatId)) {
-          return `Bot ${index}`;
-        }
-        return name;
-      }),
-    [botSeatIds, names, playerCount]
+    () => names.slice(0, playerCount).map((name, index) => botNames[`seat-${index + 1}`] ?? name),
+    [botNames, names, playerCount]
   );
   const selectedConfig = releasedConfigs.find((config) => config.configId === configId) ?? releasedConfigs[0];
   const plannedBotCount = botSeatIds.filter((seatId) => setupSeatIds.includes(seatId)).length;
@@ -155,7 +157,7 @@ export function SetupScreen({
                 const isBotSeat = botSeatIds.includes(seatId);
                 return {
                   id: seatId,
-                  title: isBotSeat ? `Bot ${index}` : `Player ${index + 1}`,
+                  title: isBotSeat ? botNames[seatId] : `Player ${index + 1}`,
                   meta: isBotSeat ? "Bot seat" : "Human seat",
                   isBot: isBotSeat,
                   testId: `local-seat-plan-${seatId}`,
@@ -175,8 +177,8 @@ export function SetupScreen({
                       }
                     />
                   ) : (
-                    <span className="setup-seat-name-input setup-seat-name-input--bot" aria-label={`Bot ${index} seat`}>
-                      Automated rival
+                    <span className="setup-seat-name-input setup-seat-name-input--bot" aria-label={`${botNames[seatId]} seat`}>
+                      {botDifficultyLabels[botDifficulty]} bot
                     </span>
                   ),
                   action: isFirstSeat ? (
