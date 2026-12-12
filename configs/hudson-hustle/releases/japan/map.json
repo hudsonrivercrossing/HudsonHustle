@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": 1,
+  "mapId": "japan-1988-v1",
+  "name": "日本 1988 · 一本列島",
+  "lang": "ja",
+  "board": {
+    "width": 1200,
+    "height": 900,
+    "padX": 90,
+    "padY": 90
+  },
+  "typeLabelOverrides": {
+    "ferry": "フェリー",
+    "tunnel": "トンネル"
+  },
+  "stations": [
+    {
+      "id": "sapporo",
+      "name": "札幌 Sapporo",
+      "label": "札幌",
+      "labelSub": "Sapporo",
+      "active": true,
+      "tier": "anchor",
+      "lat": 43.06,
+      "lon": 141.35,
+      "boardX": 930,
+      "boardY": 50,
+      "labelDx": -18,
+      "labelDy": 0,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "asahikawa",
+      "name": "旭川 Asahikawa",
+      "label": "旭川",
+      "labelSub": "Asahikawa",
+      "active": true,
+      "tier": "other",
+      "lat": 43.77,
+      "lon": 142.37,
+      "boardX": 1060,
+      "boardY": 45,
+      "labelDx": 18,
+      "labelDy": 6,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "kushiro",
+      "name": "釧路 Kushiro",
+      "label": "釧路",
+      "labelSub": "Kushiro",
+      "active": true,
+      "tier": "other",
+      "lat": 42.98,
+      "lon": 144.38,
+      "boardX": 1160,
+      "boardY": 160,
+      "labelDx": -6,
+      "labelDy": 34,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "muroran",
+      "name": "室蘭 Muroran",
+      "label": "室蘭",
+      "labelSub": "Muroran",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 42.32,
+      "lon": 140.97,
+      "boardX": 995,
+      "boardY": 150,
+      "labelDx": 18,
+      "labelDy": 4,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "hakodate",
+      "name": "函館 Hakodate",
+      "label": "函館",
+      "labelSub": "Hakodate",
+      "active": true,
+      "tier": "anchor",
+      "lat": 41.77,
+      "lon": 140.73,
+      "boardX": 900,
+      "boardY": 205,
+      "labelDx": -18,
+      "labelDy": 2,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "aomori",
+      "name": "青森 Aomori",
+      "label": "青森",
+      "labelSub": "Aomori",
+      "active": true,
+      "tier": "anchor",
+      "lat": 40.82,
+      "lon": 140.74,
+      "boardX": 1040,
+      "boardY": 300,
+      "labelDx": 18,
+      "labelDy": 4,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "akita",
+      "name": "秋田 Akita",
+      "label": "秋田",
+      "labelSub": "Akita",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 39.72,
+      "lon": 140.1,
+      "boardX": 925,
+      "boardY": 365,
+      "labelDx": -18,
+      "labelDy": -2,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "morioka",
+      "name": "盛岡 Morioka",
+      "label": "盛岡",
+      "labelSub": "Morioka",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 39.7,
+      "lon": 141.15,
+      "boardX": 1100,
+      "boardY": 420,
+      "labelDx": 18,
+      "labelDy": 2,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "sendai",
+      "name": "仙台 Sendai",
+      "label": "仙台",
+      "labelSub": "Sendai",
+      "active": true,
+      "tier": "anchor",
+      "lat": 38.26,
+      "lon": 140.87,
+      "boardX": 1075,
+      "boardY": 555,
+      "labelDx": 18,
+      "labelDy": 4,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "niigata",
+      "name": "新潟 Niigata",
+      "label": "新潟",
+      "labelSub": "Niigata",
+      "active": true,
+      "tier": "anchor",
+      "lat": 37.92,
+      "lon": 139.04,
+      "boardX": 890,
+      "boardY": 515,
+      "labelDx": 20,
+      "labelDy": 2,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "nagano",
+      "name": "長野 Nagano",
+      "label": "長野",
+      "labelSub": "Nagano",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 36.65,
+      "lon": 138.18,
+      "boardX": 815,
+      "boardY": 600,
+      "labelDx": -18,
+      "labelDy": 2,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "tokyo",
+      "name": "東京 Tokyo",
+      "label": "東京",
+      "labelSub": "Tokyo",
+      "active": true,
+      "tier": "anchor",
+      "lat": 35.68,
+      "lon": 139.77,
+      "boardX": 1040,
+      "boardY": 765,
+      "labelDx": 18,
+      "labelDy": 8,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "kanazawa",
+      "name": "金沢 Kanazawa",
+      "label": "金沢",
+      "labelSub": "Kanazawa",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 36.56,
+      "lon": 136.65,
+      "boardX": 660,
+      "boardY": 495,
+      "labelDx": -18,
+      "labelDy": -8,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "shizuoka",
+      "name": "静岡 Shizuoka",
+      "label": "静岡",
+      "labelSub": "Shizuoka",
+      "active": true,
+      "tier": "other",
+      "lat": 34.98,
+      "lon": 138.38,
+      "boardX": 905,
+      "boardY": 825,
+      "labelDx": 0,
+      "labelDy": 36,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "nagoya",
+      "name": "名古屋 Nagoya",
+      "label": "名古屋",
+      "labelSub": "Nagoya",
+      "active": true,
+      "tier": "anchor",
+      "lat": 35.17,
+      "lon": 136.9,
+      "boardX": 775,
+      "boardY": 755,
+      "labelDx": 4,
+      "labelDy": 36,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "kyoto",
+      "name": "京都 Kyoto",
+      "label": "京都",
+      "labelSub": "Kyoto",
+      "active": true,
+      "tier": "anchor",
+      "lat": 35,
+      "lon": 135.77,
+      "boardX": 625,
+      "boardY": 650,
+      "labelDx": -18,
+      "labelDy": -6,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "osaka",
+      "name": "大阪 Osaka",
+      "label": "大阪",
+      "labelSub": "Osaka",
+      "active": true,
+      "tier": "anchor",
+      "lat": 34.7,
+      "lon": 135.5,
+      "boardX": 600,
+      "boardY": 750,
+      "labelDx": 4,
+      "labelDy": 36,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "okayama",
+      "name": "岡山 Okayama",
+      "label": "岡山",
+      "labelSub": "Okayama",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 34.67,
+      "lon": 133.92,
+      "boardX": 455,
+      "boardY": 640,
+      "labelDx": 18,
+      "labelDy": -8,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "matsue",
+      "name": "松江 Matsue",
+      "label": "松江",
+      "labelSub": "Matsue",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 35.47,
+      "lon": 133.05,
+      "boardX": 395,
+      "boardY": 430,
+      "labelDx": 0,
+      "labelDy": -22,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "hiroshima",
+      "name": "広島 Hiroshima",
+      "label": "広島",
+      "labelSub": "Hiroshima",
+      "active": true,
+      "tier": "anchor",
+      "lat": 34.4,
+      "lon": 132.46,
+      "boardX": 320,
+      "boardY": 590,
+      "labelDx": 0,
+      "labelDy": -22,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "shimonoseki",
+      "name": "下関 Shimonoseki",
+      "label": "下関",
+      "labelSub": "Shimonoseki",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 33.95,
+      "lon": 130.94,
+      "boardX": 215,
+      "boardY": 495,
+      "labelDx": 0,
+      "labelDy": -22,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "takamatsu",
+      "name": "高松 Takamatsu",
+      "label": "高松",
+      "labelSub": "Takamatsu",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 34.34,
+      "lon": 134.05,
+      "boardX": 495,
+      "boardY": 745,
+      "labelDx": 14,
+      "labelDy": 32,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "kochi",
+      "name": "高知 Kōchi",
+      "label": "高知",
+      "labelSub": "Kōchi",
+      "active": true,
+      "tier": "other",
+      "lat": 33.56,
+      "lon": 133.53,
+      "boardX": 425,
+      "boardY": 845,
+      "labelDx": 18,
+      "labelDy": 8,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "matsuyama",
+      "name": "松山 Matsuyama",
+      "label": "松山",
+      "labelSub": "Matsuyama",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 33.84,
+      "lon": 132.77,
+      "boardX": 345,
+      "boardY": 740,
+      "labelDx": 0,
+      "labelDy": 36,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "fukuoka",
+      "name": "福岡 Fukuoka",
+      "label": "福岡",
+      "labelSub": "Fukuoka",
+      "active": true,
+      "tier": "anchor",
+      "lat": 33.6,
+      "lon": 130.4,
+      "boardX": 115,
+      "boardY": 560,
+      "labelDx": -18,
+      "labelDy": -8,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "oita",
+      "name": "大分 Ōita",
+      "label": "大分",
+      "labelSub": "Ōita",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 33.24,
+      "lon": 131.61,
+      "boardX": 240,
+      "boardY": 665,
+      "labelDx": 18,
+      "labelDy": 4,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "nagasaki",
+      "name": "長崎 Nagasaki",
+      "label": "長崎",
+      "labelSub": "Nagasaki",
+      "active": true,
+      "tier": "other",
+      "lat": 32.75,
+      "lon": 129.87,
+      "boardX": 45,
+      "boardY": 655,
+      "labelDx": 8,
+      "labelDy": 36,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "kumamoto",
+      "name": "熊本 Kumamoto",
+      "label": "熊本",
+      "labelSub": "Kumamoto",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 32.8,
+      "lon": 130.71,
+      "boardX": 130,
+      "boardY": 705,
+      "labelDx": -18,
+      "labelDy": 26,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "kagoshima",
+      "name": "鹿児島 Kagoshima",
+      "label": "鹿児島",
+      "labelSub": "Kagoshima",
+      "active": true,
+      "tier": "anchor",
+      "lat": 31.6,
+      "lon": 130.55,
+      "boardX": 150,
+      "boardY": 860,
+      "labelDx": 18,
+      "labelDy": 6,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "naha",
+      "name": "那覇 Naha",
+      "label": "那覇",
+      "labelSub": "Naha",
+      "active": true,
+      "tier": "other",
+      "lat": 26.21,
+      "lon": 127.68,
+      "boardX": 42,
+      "boardY": 795,
+      "labelDx": 4,
+      "labelDy": -22,
+      "labelAnchor": "middle"
+    }
+  ],
+  "routes": [
+    {
+      "id": "aomori-morioka",
+      "from": "aomori",
+      "to": "morioka",
+      "length": 2,
+      "color": "crimson",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "morioka-sendai",
+      "from": "morioka",
+      "to": "sendai",
+      "length": 2,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "sendai-tokyo-a",
+      "from": "sendai",
+      "to": "tokyo",
+      "length": 4,
+      "color": "emerald",
+      "type": "normal",
+      "twinGroup": "sendai-tokyo",
+      "waypoints": [
+        {
+          "x": 1080,
+          "y": 610
+        },
+        {
+          "x": 1073,
+          "y": 663
+        },
+        {
+          "x": 1062,
+          "y": 715
+        }
+      ]
+    },
+    {
+      "id": "sendai-tokyo-b",
+      "from": "sendai",
+      "to": "tokyo",
+      "length": 4,
+      "color": "ivory",
+      "type": "normal",
+      "twinGroup": "sendai-tokyo",
+      "waypoints": [
+        {
+          "x": 1053,
+          "y": 605
+        },
+        {
+          "x": 1042,
+          "y": 657
+        },
+        {
+          "x": 1035,
+          "y": 710
+        }
+      ]
+    },
+    {
+      "id": "tokyo-shizuoka",
+      "from": "tokyo",
+      "to": "shizuoka",
+      "length": 2,
+      "color": "cobalt",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "shizuoka-nagoya",
+      "from": "shizuoka",
+      "to": "nagoya",
+      "length": 2,
+      "color": "crimson",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "tokyo-nagoya",
+      "from": "tokyo",
+      "to": "nagoya",
+      "length": 6,
+      "color": "ivory",
+      "type": "normal",
+      "waypoints": [
+        {
+          "x": 975,
+          "y": 719
+        },
+        {
+          "x": 909,
+          "y": 710
+        },
+        {
+          "x": 843,
+          "y": 714
+        }
+      ]
+    },
+    {
+      "id": "nagoya-kyoto",
+      "from": "nagoya",
+      "to": "kyoto",
+      "length": 2,
+      "color": "obsidian",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "kyoto-osaka-a",
+      "from": "kyoto",
+      "to": "osaka",
+      "length": 1,
+      "color": "amber",
+      "type": "normal",
+      "twinGroup": "kyoto-osaka",
+      "waypoints": [
+        {
+          "x": 629,
+          "y": 678
+        },
+        {
+          "x": 624,
+          "y": 703
+        },
+        {
+          "x": 616,
+          "y": 728
+        }
+      ]
+    },
+    {
+      "id": "kyoto-osaka-b",
+      "from": "kyoto",
+      "to": "osaka",
+      "length": 1,
+      "color": "violet",
+      "type": "normal",
+      "twinGroup": "kyoto-osaka",
+      "waypoints": [
+        {
+          "x": 609,
+          "y": 672
+        },
+        {
+          "x": 601,
+          "y": 697
+        },
+        {
+          "x": 596,
+          "y": 722
+        }
+      ]
+    },
+    {
+      "id": "nagoya-osaka",
+      "from": "nagoya",
+      "to": "osaka",
+      "length": 3,
+      "color": "rose",
+      "type": "normal",
+      "waypoints": [
+        {
+          "x": 732,
+          "y": 735
+        },
+        {
+          "x": 688,
+          "y": 731
+        },
+        {
+          "x": 644,
+          "y": 732
+        }
+      ]
+    },
+    {
+      "id": "osaka-okayama",
+      "from": "osaka",
+      "to": "okayama",
+      "length": 2,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "okayama-hiroshima",
+      "from": "okayama",
+      "to": "hiroshima",
+      "length": 2,
+      "color": "ivory",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "hiroshima-shimonoseki",
+      "from": "hiroshima",
+      "to": "shimonoseki",
+      "length": 2,
+      "color": "crimson",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "aomori-akita",
+      "from": "aomori",
+      "to": "akita",
+      "length": 2,
+      "color": "obsidian",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "akita-niigata",
+      "from": "akita",
+      "to": "niigata",
+      "length": 3,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "niigata-kanazawa",
+      "from": "niigata",
+      "to": "kanazawa",
+      "length": 4,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "kanazawa-kyoto",
+      "from": "kanazawa",
+      "to": "kyoto",
+      "length": 3,
+      "color": "emerald",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "kyoto-matsue",
+      "from": "kyoto",
+      "to": "matsue",
+      "length": 4,
+      "color": "cobalt",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "matsue-shimonoseki",
+      "from": "matsue",
+      "to": "shimonoseki",
+      "length": 4,
+      "color": "rose",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "akita-morioka",
+      "from": "akita",
+      "to": "morioka",
+      "length": 2,
+      "color": "gray",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "tokyo-niigata",
+      "from": "tokyo",
+      "to": "niigata",
+      "length": 4,
+      "color": "rose",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "tokyo-nagano",
+      "from": "tokyo",
+      "to": "nagano",
+      "length": 3,
+      "color": "violet",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "nagano-niigata",
+      "from": "nagano",
+      "to": "niigata",
+      "length": 2,
+      "color": "crimson",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "nagano-nagoya",
+      "from": "nagano",
+      "to": "nagoya",
+      "length": 3,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "nagoya-kanazawa",
+      "from": "nagoya",
+      "to": "kanazawa",
+      "length": 4,
+      "color": "gray",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "okayama-matsue",
+      "from": "okayama",
+      "to": "matsue",
+      "length": 3,
+      "color": "obsidian",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "okayama-takamatsu",
+      "from": "okayama",
+      "to": "takamatsu",
+      "length": 1,
+      "color": "cobalt",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "takamatsu-matsuyama",
+      "from": "takamatsu",
+      "to": "matsuyama",
+      "length": 3,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "takamatsu-kochi",
+      "from": "takamatsu",
+      "to": "kochi",
+      "length": 2,
+      "color": "violet",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "matsuyama-kochi",
+      "from": "matsuyama",
+      "to": "kochi",
+      "length": 2,
+      "color": "gray",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "hiroshima-matsuyama",
+      "from": "hiroshima",
+      "to": "matsuyama",
+      "length": 2,
+      "color": "gray",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": []
+    },
+    {
+      "id": "matsuyama-oita",
+      "from": "matsuyama",
+      "to": "oita",
+      "length": 2,
+      "color": "gray",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": []
+    },
+    {
+      "id": "shimonoseki-fukuoka-a",
+      "from": "shimonoseki",
+      "to": "fukuoka",
+      "length": 2,
+      "color": "obsidian",
+      "type": "tunnel",
+      "twinGroup": "kanmon",
+      "waypoints": [
+        {
+          "x": 197,
+          "y": 521
+        },
+        {
+          "x": 173,
+          "y": 539
+        },
+        {
+          "x": 147,
+          "y": 554
+        }
+      ]
+    },
+    {
+      "id": "shimonoseki-fukuoka-b",
+      "from": "shimonoseki",
+      "to": "fukuoka",
+      "length": 2,
+      "color": "ivory",
+      "type": "tunnel",
+      "twinGroup": "kanmon",
+      "waypoints": [
+        {
+          "x": 183,
+          "y": 501
+        },
+        {
+          "x": 157,
+          "y": 516
+        },
+        {
+          "x": 133,
+          "y": 534
+        }
+      ]
+    },
+    {
+      "id": "shimonoseki-oita",
+      "from": "shimonoseki",
+      "to": "oita",
+      "length": 3,
+      "color": "amber",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "fukuoka-nagasaki",
+      "from": "fukuoka",
+      "to": "nagasaki",
+      "length": 2,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "fukuoka-kumamoto",
+      "from": "fukuoka",
+      "to": "kumamoto",
+      "length": 2,
+      "color": "rose",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "kumamoto-oita",
+      "from": "kumamoto",
+      "to": "oita",
+      "length": 2,
+      "color": "crimson",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "kumamoto-kagoshima",
+      "from": "kumamoto",
+      "to": "kagoshima",
+      "length": 3,
+      "color": "cobalt",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "oita-kagoshima",
+      "from": "oita",
+      "to": "kagoshima",
+      "length": 4,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "kagoshima-naha",
+      "from": "kagoshima",
+      "to": "naha",
+      "length": 3,
+      "color": "gray",
+      "type": "ferry",
+      "locomotiveCost": 2,
+      "waypoints": [
+        {
+          "x": 118,
+          "y": 878
+        },
+        {
+          "x": 78,
+          "y": 868
+        },
+        {
+          "x": 52,
+          "y": 838
+        }
+      ]
+    },
+    {
+      "id": "aomori-hakodate",
+      "from": "aomori",
+      "to": "hakodate",
+      "length": 2,
+      "color": "rose",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "aomori-muroran",
+      "from": "aomori",
+      "to": "muroran",
+      "length": 3,
+      "color": "gray",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": []
+    },
+    {
+      "id": "hakodate-sapporo",
+      "from": "hakodate",
+      "to": "sapporo",
+      "length": 3,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": [
+        {
+          "x": 885,
+          "y": 162
+        },
+        {
+          "x": 889,
+          "y": 123
+        },
+        {
+          "x": 900,
+          "y": 84
+        }
+      ]
+    },
+    {
+      "id": "hakodate-muroran",
+      "from": "hakodate",
+      "to": "muroran",
+      "length": 2,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "muroran-sapporo",
+      "from": "muroran",
+      "to": "sapporo",
+      "length": 2,
+      "color": "obsidian",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "sapporo-asahikawa",
+      "from": "sapporo",
+      "to": "asahikawa",
+      "length": 2,
+      "color": "crimson",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "sapporo-kushiro",
+      "from": "sapporo",
+      "to": "kushiro",
+      "length": 4,
+      "color": "ivory",
+      "type": "tunnel",
+      "waypoints": []
+    }
+  ]
+}

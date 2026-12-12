@@ -22,6 +22,11 @@ import releaseHenanMeta from "../../../configs/hudson-hustle/releases/henan/meta
 import releaseHenanRules from "../../../configs/hudson-hustle/releases/henan/rules.json" with { type: "json" };
 import releaseHenanTickets from "../../../configs/hudson-hustle/releases/henan/tickets.json" with { type: "json" };
 import releaseHenanVisuals from "../../../configs/hudson-hustle/releases/henan/visuals.json" with { type: "json" };
+import releaseJapanMap from "../../../configs/hudson-hustle/releases/japan/map.json" with { type: "json" };
+import releaseJapanMeta from "../../../configs/hudson-hustle/releases/japan/meta.json" with { type: "json" };
+import releaseJapanRules from "../../../configs/hudson-hustle/releases/japan/rules.json" with { type: "json" };
+import releaseJapanTickets from "../../../configs/hudson-hustle/releases/japan/tickets.json" with { type: "json" };
+import releaseJapanVisuals from "../../../configs/hudson-hustle/releases/japan/visuals.json" with { type: "json" };
 import releaseV03AtlanticHobokenMap from "../../../configs/hudson-hustle/releases/v0.3-atlantic-hoboken/map.json" with { type: "json" };
 import releaseV03AtlanticHobokenMeta from "../../../configs/hudson-hustle/releases/v0.3-atlantic-hoboken/meta.json" with { type: "json" };
 import releaseV03AtlanticHobokenRules from "../../../configs/hudson-hustle/releases/v0.3-atlantic-hoboken/rules.json" with { type: "json" };
@@ -79,6 +84,16 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     tickets: releaseHenanTickets as SnapshotTickets,
     rules: releaseHenanRules as SnapshotRules,
     visuals: releaseHenanVisuals as SnapshotVisuals
+  },
+  "japan": {
+    configId: "japan",
+    configPath: "configs/hudson-hustle/releases/japan",
+    mode: "release",
+    meta: releaseJapanMeta as SnapshotMeta,
+    map: releaseJapanMap as SnapshotMap,
+    tickets: releaseJapanTickets as SnapshotTickets,
+    rules: releaseJapanRules as SnapshotRules,
+    visuals: releaseJapanVisuals as SnapshotVisuals
   },
   "v0.3-atlantic-hoboken": {
     configId: "v0.3-atlantic-hoboken",

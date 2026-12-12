@@ -733,6 +733,23 @@ describe("station name width", () => {
   });
 });
 
+describe("a station name with a second line", () => {
+  const city = { id: "tokyo", name: "東京 Tokyo", label: "東京", x: 100, y: 100, labelDx: 0, labelDy: 0 };
+
+  it("takes one more line of height than the name alone", () => {
+    const plain = labelBox(city);
+    const twoLines = labelBox({ ...city, labelSub: "Tokyo" });
+    expect(twoLines.top).toBe(plain.top);
+    expect(twoLines.bottom).toBeGreaterThan(plain.bottom);
+  });
+
+  it("is as wide as the longer of its two lines", () => {
+    expect(labelBox({ ...city, labelSub: "Tokyo" }).right).toBe(labelBox(city).right);
+    const long = labelBox({ ...city, label: "下関", labelSub: "Shimonoseki" });
+    expect(long.right - long.left).toBeGreaterThan(labelTextWidth("下関"));
+  });
+});
+
 describe("every map snapshot", () => {
   it.each(Object.keys(hudsonHustleConfigRegistry))("%s has no data errors", (configId) => {
     const bundle = hudsonHustleConfigRegistry[configId];

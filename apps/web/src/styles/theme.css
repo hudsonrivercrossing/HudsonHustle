@@ -69,8 +69,8 @@
   --space-panel-md: 16px;
 
   /* --- Font Families --- */
-  --font-display: "Fraunces", "LXGW WenKai", "Fraunces Fallback", Georgia, "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "Noto Serif CJK SC", serif;
-  --font-body: "IBM Plex Sans", "LXGW WenKai", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Fraunces", "LXGW WenKai", "Klee One", "Fraunces Fallback", Georgia, "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "Noto Serif CJK SC", serif;
+  --font-body: "IBM Plex Sans", "LXGW WenKai", "Klee One", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-setup: var(--font-body);
 
   /* --- Type Scale (major-second 1.125) --- */
@@ -203,4 +203,12 @@
     --type-2xs: 0.75rem;
     --type-xs: 0.8125rem;
   }
+}
+
+/* A table whose map is in Japanese sets its names in the Japanese face first, and falls back to the
+   system's Japanese fonts, so a character shared with the Chinese maps is drawn in its Japanese form. */
+:lang(ja) {
+  --font-display: "Fraunces", "Klee One", "Fraunces Fallback", Georgia, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+  --font-body: "IBM Plex Sans", "Klee One", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-body);
 }

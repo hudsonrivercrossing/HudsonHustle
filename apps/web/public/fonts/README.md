@@ -23,3 +23,16 @@ names and the names written on its basemap. Any other Chinese character is drawn
 After adding a station or a basemap name, cut them again with `scripts/config/henan-font-subset.mjs`.
 LXGW WenKai is under the SIL Open Font License 1.1 (`lxgw-wenkai-OFL.txt`), which allows a subset
 converted to woff2 for web delivery to keep the name.
+
+## Japanese names on the Japan map
+
+| File | Family | Weights it serves | Source |
+|---|---|---|---|
+| `klee-one-japan-regular.woff2` | Klee One Regular | 100–500 | https://github.com/fontworks-fonts/Klee |
+| `klee-one-japan-semibold.woff2` | Klee One SemiBold | 600–900 | https://github.com/fontworks-fonts/Klee |
+
+These hold only the kanji and kana the Japan map shows: its station names, its name, its route type
+names and the names written on its basemap (102 characters, about 25 KB each). After adding a station or
+a basemap name, cut them again with `scripts/config/japan-font-subset.mjs` and paste the unicode-range it
+prints into `src/styles/fonts.css`. Klee One is the Japanese face LXGW WenKai was derived from, so the
+two sit together; it is under the SIL Open Font License 1.1 (`klee-one-OFL.txt`).

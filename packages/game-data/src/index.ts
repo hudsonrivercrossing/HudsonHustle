@@ -31,6 +31,7 @@ function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfi
     id: station.id,
     name: station.name,
     label: station.label,
+    ...(station.labelSub ? { labelSub: station.labelSub } : {}),
     lat: station.lat,
     lon: station.lon,
     boardX: station.boardX,
@@ -46,6 +47,7 @@ function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfi
     id: bundle.map.mapId,
     name: bundle.map.name,
     ...(bundle.map.typeLabelOverrides ? { typeLabelOverrides: bundle.map.typeLabelOverrides } : {}),
+    ...(bundle.map.lang ? { lang: bundle.map.lang } : {}),
     settings: {
       trainsPerPlayer: bundle.rules.trainsPerPlayer,
       stationsPerPlayer: bundle.rules.stationsPerPlayer,
@@ -187,7 +189,7 @@ export const playerColorPalette: Record<string, string> = activeHudsonHustleConf
 export { projectGeoDiagramCities } from "./cartography.js";
 export { buildBasemapProtectedZones } from "./basemap-protection.js";
 export { findSnapshotProblems } from "./map-validation.js";
-export { labelAnchorPoint, labelBox, labelTextWidth, pathLength, pathNormal, pointAlong, routePath, routeSpaces } from "./board-geometry.js";
+export { LABEL_SUB_LINE_HEIGHT, labelAnchorPoint, labelBox, labelTextWidth, pathLength, pathNormal, pointAlong, routePath, routeSpaces } from "./board-geometry.js";
 export type { BoardBox, BoardPoint2, RouteSpace } from "./board-geometry.js";
 export { activeHudsonHustleConfig, hudsonHustleConfigRegistry, hudsonHustleCurrentPointer } from "./config-registry.js";
 export type {

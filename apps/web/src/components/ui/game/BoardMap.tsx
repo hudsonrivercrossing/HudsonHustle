@@ -1,6 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { getCityName, type MapConfig } from "@hudson-hustle/game-core";
-import { labelAnchorPoint, pathLength, pathNormal, pointAlong, routePath, routeSpaces, type BoardBackdrop, type BoardPoint2, type SnapshotVisuals } from "@hudson-hustle/game-data";
+import { LABEL_SUB_LINE_HEIGHT, labelAnchorPoint, pathLength, pathNormal, pointAlong, routePath, routeSpaces, type BoardBackdrop, type BoardPoint2, type SnapshotVisuals } from "@hudson-hustle/game-data";
 import { ColorMark, colorMarkInk } from "./ColorMark";
 import { TRACK_CELLS, TRACK_MARGIN, placeTokens, trackCell } from "./scoreTrack";
 
@@ -174,6 +174,7 @@ export const BoardMap = memo(function BoardMap({
         className={`board-map board-map--${backdropMode}${interactive ? "" : " board-map--static"}`}
         viewBox={`${-frame} ${-frame} ${boardWidth + frame * 2} ${boardHeight + frame * 2}`}
         role="group"
+        lang={config.lang}
         aria-label={interactive ? "Board map. Arrow keys move between stations and routes; Enter opens one." : "Board map"}
         onKeyDown={interactive ? moveFocus : undefined}
       >
@@ -553,6 +554,11 @@ export const BoardMap = memo(function BoardMap({
               >
                 {city.label ?? city.name}
               </text>
+              {city.labelSub ? (
+                <text x={labelPoint.x} y={labelPoint.y + LABEL_SUB_LINE_HEIGHT} textAnchor={labelAnchor} className={highlighted ? "board-label board-label--highlighted board-label-sub" : "board-label board-label-sub"}>
+                  {city.labelSub}
+                </text>
+              ) : null}
             </g>
           );
         })}

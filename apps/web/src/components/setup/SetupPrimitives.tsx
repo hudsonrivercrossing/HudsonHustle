@@ -284,6 +284,11 @@ const mapThumbnails = {
     water: "M0 60 C48 70 96 58 150 62 C204 66 238 58 270 40 C290 28 304 14 320 6 L320 30 C300 44 284 58 262 68 C226 82 190 80 150 78 C100 76 52 86 0 78 Z",
     routes: ["M42 132 C93 112 132 96 177 92 C220 88 250 104 279 128", "M158 43 C166 62 172 78 177 92 C182 118 186 140 190 160", "M89 151 C120 128 150 108 177 92 C204 76 240 60 286 41"]
   },
+  japan: {
+    shortLabel: "日本",
+    water: "M0 0 L320 0 L320 180 L0 180 Z M22 150 C34 118 70 104 104 112 C138 120 150 96 186 104 C214 110 232 132 262 122 C284 114 288 86 268 64 C256 50 262 28 286 18 L306 26 C292 40 296 56 306 72 C322 100 306 140 268 150 C232 160 210 138 182 134 C152 130 140 152 108 146 C82 142 60 152 44 170 Z",
+    routes: ["M42 132 C60 150 74 156 89 151 C124 140 150 112 177 92", "M177 92 C214 110 250 122 279 128 C292 100 290 66 286 41", "M89 151 C110 120 132 60 158 43 C200 30 250 32 286 41"]
+  },
   eightyDays: {
     shortLabel: "80 Days",
     water: "M0 118 C40 104 70 150 112 132 C150 116 170 150 198 138 L206 0 L246 0 L258 180 L0 180 Z",
@@ -295,6 +300,7 @@ function mapThumbnailKind(configId: string, mapName: string): keyof typeof mapTh
   const text = `${configId} ${mapName}`.toLowerCase();
   if (text.includes("berlin")) return "berlin";
   if (text.includes("henan") || text.includes("河南")) return "henan";
+  if (text.includes("japan") || text.includes("日本")) return "japan";
   if (text.includes("eighty")) return "eightyDays";
   return "hudson";
 }

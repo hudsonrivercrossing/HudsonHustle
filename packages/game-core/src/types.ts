@@ -22,6 +22,8 @@ export interface CityDef {
   id: string;
   name: string;
   label?: string;
+  /** A second, smaller line under the name on the board: the same name in another script. */
+  labelSub?: string;
   lat?: number;
   lon?: number;
   x: number;
@@ -71,6 +73,8 @@ export interface MapConfig {
     stationValue: number;
   };
   typeLabelOverrides?: Record<string, string>;
+  /** The language the map's names are written in (a BCP 47 tag such as "ja"), so they are set in the right type. */
+  lang?: string;
 }
 
 export interface TrainCard {

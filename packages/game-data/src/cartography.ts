@@ -121,6 +121,7 @@ export function projectGeoDiagramCities(
         id: city.id,
         name: city.name,
         label: city.label,
+        ...(city.labelSub ? { labelSub: city.labelSub } : {}),
         lat: city.lat,
         lon: city.lon,
         x,
