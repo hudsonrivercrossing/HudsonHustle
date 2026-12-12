@@ -38,11 +38,11 @@ How often each route ends the game claimed. Sorted by the average across player 
 | 拨换 – 碎叶 | 2 | crimson | tunnel | 18% | 47% | 83% |
 | 葱岭镇 – 个失蜜 | 3 | rose | tunnel | 23% | 49% | 81% |
 | 石国 – 拔汗那 | 1 | ivory | normal | 24% | 49% | 86% |
-| 缚喝 – 犍陀罗 | 3 | cobalt | tunnel | 35% | 56% | 81% |
+| 缚喝 – 健驮逻 | 3 | cobalt | tunnel | 35% | 56% | 81% |
 | 葱岭镇 – 缚喝 | 3 | ivory | tunnel | 34% | 58% | 83% |
 | 鄯州 – 甘州 | 2 | ivory | tunnel | 28% | 63% | 88% |
 | 西州 – 庭州 | 1 | cobalt | tunnel | 32% | 65% | 84% |
-| 犍陀罗 – 个失蜜 | 1 | emerald | normal | 32% | 61% | 94% |
+| 健驮逻 – 个失蜜 | 1 | emerald | normal | 32% | 61% | 94% |
 | 鄯州 – 石城镇 | 5 | amber | ferry | 41% | 73% | 90% |
 | 灵州 – 同城 | 3 | violet | ferry | 48% | 72% | 87% |
 | 庭州 – 碎叶 | 5 | emerald | normal | 42% | 76% | 90% |
@@ -89,7 +89,7 @@ Of the times a ticket was held at the end of a game, how often it was completed.
 | 灵州 – 木鹿 | 14 | long | 74% of 78 | 45% of 106 | 25% of 141 |
 | 兰州 – 龟兹 | 9 | regular | 72% of 95 | 55% of 109 | 28% of 156 |
 | 长安 – 康国 | 16 | long | 75% of 28 | 54% of 46 | 34% of 62 |
-| 长安 – 犍陀罗 | 16 | long | 83% of 36 | 56% of 50 | 31% of 65 |
+| 长安 – 健驮逻 | 16 | long | 83% of 36 | 56% of 50 | 31% of 65 |
 | 石城镇 – 缚喝 | 7 | regular | 76% of 66 | 65% of 123 | 45% of 129 |
 | 凉州 – 龟兹 | 8 | regular | 85% of 81 | 59% of 98 | 43% of 130 |
 | 庭州 – 石国 | 7 | regular | 71% of 72 | 71% of 114 | 49% of 126 |
@@ -98,13 +98,13 @@ Of the times a ticket was held at the end of a game, how often it was completed.
 | 甘州 – 于阗 | 7 | regular | 87% of 107 | 70% of 123 | 46% of 127 |
 | 长安 – 沙州 | 6 | regular | 81% of 68 | 66% of 112 | 63% of 133 |
 | 龟兹 – 康国 | 5 | regular | 79% of 38 | 77% of 69 | 57% of 75 |
-| 石国 – 犍陀罗 | 6 | regular | 83% of 48 | 71% of 90 | 62% of 113 |
+| 石国 – 健驮逻 | 6 | regular | 83% of 48 | 71% of 90 | 62% of 113 |
 | 西州 – 碎叶 | 5 | regular | 88% of 25 | 67% of 72 | 68% of 91 |
 | 庭州 – 于阗 | 7 | regular | 82% of 82 | 71% of 126 | 64% of 159 |
 | 同城 – 龟兹 | 5 | regular | 89% of 35 | 79% of 58 | 56% of 75 |
 | 鄯州 – 个失蜜 | 12 | long | 87% of 15 | 77% of 30 | 64% of 44 |
 | 沙州 – 龟兹 | 5 | regular | 91% of 34 | 71% of 55 | 65% of 89 |
-| 康国 – 犍陀罗 | 5 | regular | 93% of 27 | 76% of 76 | 64% of 107 |
+| 康国 – 健驮逻 | 5 | regular | 93% of 27 | 76% of 76 | 64% of 107 |
 | 长安 – 同城 | 6 | regular | 77% of 62 | 79% of 111 | 67% of 175 |
 | 疏勒 – 缚喝 | 4 | regular | 89% of 9 | 78% of 49 | 69% of 85 |
 | 拨换 – 安国 | 5 | regular | 71% of 38 | 76% of 62 | 74% of 114 |
@@ -113,7 +113,7 @@ Of the times a ticket was held at the end of a game, how often it was completed.
 | 于阗 – 个失蜜 | 4 | regular | 100% of 12 | 70% of 50 | 73% of 60 |
 | 沙州 – 于阗 | 5 | regular | 86% of 49 | 78% of 80 | 66% of 92 |
 | 鄯州 – 伊州 | 6 | regular | 90% of 63 | 76% of 100 | 68% of 145 |
-| 葱岭镇 – 犍陀罗 | 4 | regular | 92% of 25 | 68% of 72 | 77% of 104 |
+| 葱岭镇 – 健驮逻 | 4 | regular | 92% of 25 | 68% of 72 | 77% of 104 |
 | 鄯州 – 西州 | 7 | regular | 81% of 95 | 80% of 136 | 69% of 170 |
 | 木鹿 – 葱岭镇 | 4 | regular | 71% of 14 | 79% of 48 | 74% of 50 |
 | 兰州 – 伊州 | 6 | regular | 92% of 83 | 78% of 113 | 68% of 132 |
@@ -132,7 +132,7 @@ Of the times a ticket was held at the end of a game, how often it was completed.
 | 伊州 – 疏勒 | 5 | regular | 88% of 48 | 87% of 75 | 77% of 78 |
 | 凉州 – 西州 | 6 | regular | 93% of 89 | 82% of 117 | 79% of 145 |
 | 拔汗那 – 缚喝 | 4 | regular | 89% of 35 | 82% of 82 | 84% of 116 |
-| 木鹿 – 犍陀罗 | 4 | regular | 95% of 21 | 82% of 34 | 82% of 49 |
+| 木鹿 – 健驮逻 | 4 | regular | 95% of 21 | 82% of 34 | 82% of 49 |
 | 缚喝 – 个失蜜 | 4 | regular | 90% of 20 | 83% of 54 | 84% of 90 |
 | 于阗 – 缚喝 | 4 | regular | 94% of 16 | 83% of 54 | 84% of 58 |
 | 长安 – 甘州 | 4 | regular | 87% of 31 | 88% of 64 | 83% of 109 |

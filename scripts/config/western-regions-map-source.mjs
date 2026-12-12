@@ -13,12 +13,17 @@
 // SPACE_TARGET units a space, by the same arithmetic board-geometry.ts uses. `len` in a route's
 // options fixes it by hand. Colours are dealt out by `dealColours` so no two routes at one station
 // share a colour where that can be avoided; `color` in the options fixes one by hand.
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const outDir = path.join(rootDir, "configs/hudson-hustle/releases/western-regions");
+
+// One or two sentences for each station and for the routes a Tang text says something about, with the
+// name record behind each (Tang name and its source, local name, today's place, what is unconfirmed).
+// Drafted only from the source-checked notes in docs/map/western-regions-names.
+export const stories = JSON.parse(readFileSync(path.join(rootDir, "scripts/config/western-regions-stories.json"), "utf8"));
 
 export const board = { width: 1200, height: 900, padX: 60, padY: 60 };
 
@@ -50,7 +55,7 @@ export const stations = [
   // 关中、陇右、河西
   S("changan", "长安", "西安", "anchor", 108.94, 34.27, 0, 0, -14, 30, "end"),
   S("lanzhou", "兰州", "金城", "first-ring", 103.83, 36.06, 6, 14, 14, 26, "start"),
-  S("lingzhou", "灵州", "吴忠", "first-ring", 106.33, 38.1, 10, -8, 16, 4, "start"),
+  S("lingzhou", "灵州", "吴忠", "first-ring", 106.19, 37.99, 14, -10, 16, 4, "start"),
   S("liangzhou", "凉州", "武威", "anchor", 102.64, 37.93, 0, -8, 14, -14, "start"),
   S("ganzhou", "甘州", "张掖", "first-ring", 100.45, 38.93, -18, -14, 18, -2, "start"),
   S("shazhou", "沙州", "敦煌", "anchor", 94.66, 40.14, 0, 0, 10, 34, "start"),
@@ -75,7 +80,7 @@ export const stations = [
   S("mulu", "木鹿", "梅尔夫", "anchor", 61.83, 37.66, 0, 0, 16, 26, "start"),
   S("fuhe", "缚喝", "巴尔赫", "first-ring", 66.9, 36.76, 0, 0, 16, 24, "start"),
   // 天竺的门口、吐蕃
-  S("jiantuoluo", "犍陀罗", "白沙瓦", "first-ring", 71.57, 34.01, 0, 10, 0, 32, "middle"),
+  S("jiantuoluo", "健驮逻", "犍陀罗", "first-ring", 72.43, 34.02, -18, 12, 0, 32, "middle"),
   S("geshimi", "个失蜜", "克什米尔", "other", 74.8, 34.09, 28, 0, 16, 22, "start"),
   S("luoxie", "逻些", "拉萨", "first-ring", 91.13, 29.65, 0, -6, 16, 6, "start")
 ];
@@ -242,7 +247,8 @@ export function buildMap() {
       boardY: station.y,
       labelDx: station.dx,
       labelDy: station.dy,
-      labelAnchor: station.anchor
+      labelAnchor: station.anchor,
+      ...(stories.stations[station.id] ? { story: stories.stations[station.id].story } : {})
     })),
     routes: routes.map((route) => ({
       id: routeId(route),
@@ -253,7 +259,8 @@ export function buildMap() {
       type: route.type,
       ...(route.loco !== undefined ? { locomotiveCost: route.loco } : {}),
       ...(route.twin ? { twinGroup: route.twin } : {}),
-      waypoints: waypointsFor(route)
+      waypoints: waypointsFor(route),
+      ...(stories.routes[`${route.from}-${route.to}`] ? { story: stories.routes[`${route.from}-${route.to}`].story } : {})
     }))
   };
 }

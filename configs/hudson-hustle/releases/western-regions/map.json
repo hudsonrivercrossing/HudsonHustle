@@ -26,7 +26,8 @@
       "boardY": 582,
       "labelDx": -14,
       "labelDy": 30,
-      "labelAnchor": "end"
+      "labelAnchor": "end",
+      "story": "732年长安的正式名称是京兆府，通称京师，见《旧唐书·地理志一》。今为中国陕西省西安市，唐城遗址在今城区之下。730年吐蕃使者名悉猎到京师请和，玄宗在宣政殿接见。"
     },
     {
       "id": "lanzhou",
@@ -41,7 +42,8 @@
       "boardY": 511,
       "labelDx": 14,
       "labelDy": 26,
-      "labelAnchor": "start"
+      "labelAnchor": "start",
+      "story": "唐称兰州，州治是金城县，见《旧唐书·地理志三》。今为中国甘肃省兰州市。714年秋吐蕃十余万人攻到兰州、渭州一带，掠走监牧的羊马。"
     },
     {
       "id": "lingzhou",
@@ -50,13 +52,14 @@
       "labelSub": "吴忠",
       "active": true,
       "tier": "first-ring",
-      "lat": 38.1,
-      "lon": 106.33,
-      "boardX": 1046,
-      "boardY": 392,
+      "lat": 37.99,
+      "lon": 106.19,
+      "boardX": 1047,
+      "boardY": 395,
       "labelDx": 16,
       "labelDy": 4,
-      "labelAnchor": "start"
+      "labelAnchor": "start",
+      "story": "唐称灵州，州治回乐县，见《旧唐书·地理志一》。城址一说在今中国宁夏吴忠市利通区古城镇一带，不在今灵武市区。732年这里是朔方节度使治所，主帅是信安王李祎。"
     },
     {
       "id": "liangzhou",
@@ -71,7 +74,8 @@
       "boardY": 400,
       "labelDx": 14,
       "labelDy": -14,
-      "labelAnchor": "start"
+      "labelAnchor": "start",
+      "story": "唐称凉州，郭下是姑臧县，见《旧唐书·地理志三》。今为中国甘肃省武威市凉州区。732年这里是河西节度使治所，《元和郡县图志》记河西节度管兵七万三千人。"
     },
     {
       "id": "ganzhou",
@@ -86,7 +90,8 @@
       "boardY": 347,
       "labelDx": 18,
       "labelDy": -2,
-      "labelAnchor": "start"
+      "labelAnchor": "start",
+      "story": "唐称甘州，郭下是张掖县，见《旧唐书·地理志三》。今为中国甘肃省张掖市甘州区。727年前后吐蕃大将悉诺逻攻到甘州，焚烧了市里。"
     },
     {
       "id": "shazhou",
@@ -101,7 +106,8 @@
       "boardY": 303,
       "labelDx": 10,
       "labelDy": 34,
-      "labelAnchor": "start"
+      "labelAnchor": "start",
+      "story": "唐称沙州，郭下是敦煌县，见《旧唐书·地理志三》。今为中国甘肃省敦煌市。732年它叫沙州，后来到742年才改称敦煌郡；城内驻有豆卢军，兵四千五百人。"
     },
     {
       "id": "shanzhou",
@@ -116,7 +122,8 @@
       "boardY": 499,
       "labelDx": -14,
       "labelDy": 28,
-      "labelAnchor": "end"
+      "labelAnchor": "end",
+      "story": "唐称鄯州，州治湟水县在故乐都城，见《旧唐书·地理志三》。今为中国青海省海东市乐都区，不是西宁。730年唐蕃议和，在入吐蕃驿路上的赤岭立了分界碑。"
     },
     {
       "id": "juyan",
@@ -131,7 +138,8 @@
       "boardY": 217,
       "labelDx": 16,
       "labelDy": -8,
-      "labelAnchor": "start"
+      "labelAnchor": "start",
+      "story": "732年这里叫同城守捉，旁有居延海，见《新唐书·地理志四》。今在中国内蒙古额济纳旗，遗址一说即大同城遗址。从甘州删丹沿河东北行千里到此，后来在743年改称宁寇军。"
     },
     {
       "id": "yizhou",
@@ -146,7 +154,8 @@
       "boardY": 175,
       "labelDx": 14,
       "labelDy": -14,
-      "labelAnchor": "start"
+      "labelAnchor": "start",
+      "story": "唐称伊州，郭下是伊吾县，见《新唐书》卷四十。今为中国新疆哈密市。玄奘西行出玉门关，走过八百余里的莫贺延碛后，先到的就是伊吾。"
     },
     {
       "id": "xizhou",
@@ -161,7 +170,8 @@
       "boardY": 186,
       "labelDx": 14,
       "labelDy": 26,
-      "labelAnchor": "start"
+      "labelAnchor": "start",
+      "story": "唐称西州，州治高昌县，见《新唐书》卷四十。今为中国新疆吐鲁番市，城址即高昌故城。640年唐平定高昌国后设西州，安西都护府最初设在这里，658年迁往龟兹。"
     },
     {
       "id": "tingzhou",
@@ -176,7 +186,8 @@
       "boardY": 101,
       "labelDx": 0,
       "labelDy": -20,
-      "labelAnchor": "middle"
+      "labelAnchor": "middle",
+      "story": "唐称庭州，702年在此设北庭都护府，见《新唐书》卷四十。今为中国新疆吉木萨尔县北庭镇的北庭故城遗址。从这里向西经弓月城、渡伊丽河，可到碎叶。"
     },
     {
       "id": "qiuci",
@@ -191,7 +202,8 @@
       "boardY": 228,
       "labelDx": 0,
       "labelDy": -20,
-      "labelAnchor": "middle"
+      "labelAnchor": "middle",
+      "story": "唐称龟兹，是安西都护府治所，玄奘写作屈支，见《大唐西域记》卷一。今为中国新疆库车市。727年十一月慧超到此，记这里是安西大都护府，汉兵大都集处。"
     },
     {
       "id": "bohuan",
@@ -206,7 +218,8 @@
       "boardY": 262,
       "labelDx": -14,
       "labelDy": 26,
-      "labelAnchor": "end"
+      "labelAnchor": "end",
+      "story": "唐称拨换城，又名威戎城、姑墨州，见《新唐书》卷四十三下。今在中国新疆阿克苏一带，城址未定。贾耽所记道路在此分岔，西北翻拔达岭去碎叶，西南去疏勒。"
     },
     {
       "id": "shule",
@@ -221,7 +234,8 @@
       "boardY": 335,
       "labelDx": 16,
       "labelDy": 22,
-      "labelAnchor": "start"
+      "labelAnchor": "start",
+      "story": "唐称疏勒，玄奘写作佉沙，见《大唐西域记》卷十二。今为中国新疆喀什市。727年慧超路过，记当地人自称伽师祇离国，有汉军驻守。"
     },
     {
       "id": "shicheng",
@@ -236,7 +250,8 @@
       "boardY": 356,
       "labelDx": 0,
       "labelDy": 32,
-      "labelAnchor": "middle"
+      "labelAnchor": "middle",
+      "story": "唐称石城镇，是汉代楼兰国故地，又名鄯善，见《新唐书》卷四十三下。今在中国新疆若羌县。《新唐书》说康艳典曾在此任镇使，以通西域。"
     },
     {
       "id": "yutian",
@@ -251,7 +266,8 @@
       "boardY": 447,
       "labelDx": 14,
       "labelDy": 26,
-      "labelAnchor": "start"
+      "labelAnchor": "start",
+      "story": "唐称于阗，设毗沙都督府，玄奘写作瞿萨旦那，见《大唐西域记》卷十二。今为中国新疆和田，都城遗址一说即约特干遗址。644年玄奘东归经此，记国名意为地乳。"
     },
     {
       "id": "congling",
@@ -266,7 +282,8 @@
       "boardY": 420,
       "labelDx": -16,
       "labelDy": 4,
-      "labelAnchor": "end"
+      "labelAnchor": "end",
+      "story": "唐称葱岭守捉，原是喝盘陀国，是安西最边远的戍所，见《新唐书》卷四十三下。今为中国新疆塔什库尔干的石头城遗址。727年慧超路过，称它葱岭镇，已有汉兵镇守。"
     },
     {
       "id": "suiye",
@@ -281,7 +298,8 @@
       "boardY": 177,
       "labelDx": 0,
       "labelDy": -20,
-      "labelAnchor": "middle"
+      "labelAnchor": "middle",
+      "story": "唐称碎叶城，玄奘写作素叶水城，见《大唐西域记》卷一。今为吉尔吉斯斯坦托克马克西南8公里的阿克贝希姆遗址。719年碎叶退出安西四镇，732年在突骑施苏禄手中。"
     },
     {
       "id": "shiguo",
@@ -296,7 +314,8 @@
       "boardY": 242,
       "labelDx": -16,
       "labelDy": -8,
-      "labelAnchor": "end"
+      "labelAnchor": "end",
+      "story": "唐称石国，玄奘写作赭时，见《大唐西域记》卷一。今为乌兹别克斯坦塔什干一带。《新唐书》记开元初唐封其君莫贺咄吐屯为石国王。"
     },
     {
       "id": "bahanna",
@@ -311,7 +330,8 @@
       "boardY": 283,
       "labelDx": 14,
       "labelDy": 26,
-      "labelAnchor": "start"
+      "labelAnchor": "start",
+      "story": "唐称拔汗那，见《新唐书》卷二百二十一下。今为费尔干纳盆地，分属乌兹别克斯坦、塔吉克斯坦和吉尔吉斯斯坦。慧超约726年记这里有两个王，河南的属大食，河北的属突厥。"
     },
     {
       "id": "kangguo",
@@ -326,7 +346,8 @@
       "boardY": 325,
       "labelDx": 14,
       "labelDy": -14,
-      "labelAnchor": "start"
+      "labelAnchor": "start",
+      "story": "唐称康国，玄奘写作飒秣建，见《大唐西域记》卷一。今为乌兹别克斯坦撒马尔罕，古城即阿弗拉西阿卜遗址。712年后康国受大食节制，国王乌勒伽曾向唐求兵，唐廷没有答应。"
     },
     {
       "id": "anguo",
@@ -341,7 +362,8 @@
       "boardY": 313,
       "labelDx": 0,
       "labelDy": -20,
-      "labelAnchor": "middle"
+      "labelAnchor": "middle",
+      "story": "唐称安国，玄奘写作捕喝，见《大唐西域记》卷一。今为乌兹别克斯坦布哈拉。726年国王笃萨波提派弟弟到唐朝贡，当时安国受大食节制。"
     },
     {
       "id": "mulu",
@@ -356,7 +378,8 @@
       "boardY": 421,
       "labelDx": 16,
       "labelDy": 26,
-      "labelAnchor": "start"
+      "labelAnchor": "start",
+      "story": "唐称木鹿，见《新唐书》卷二百二十一下，杜环写作末禄。今为土库曼斯坦的古梅尔夫遗址。732年这里是大食呼罗珊省的首府，也是大食军东征河中的大本营。"
     },
     {
       "id": "fuhe",
@@ -371,22 +394,24 @@
       "boardY": 464,
       "labelDx": 16,
       "labelDy": 24,
-      "labelAnchor": "start"
+      "labelAnchor": "start",
+      "story": "唐称缚喝，见《大唐西域记》卷一。今为阿富汗巴尔赫省的巴尔赫镇。玄奘约630年到此，记有佛寺百余所、僧人三千多；慧超约726年来时，王城已由大食兵马镇守。"
     },
     {
       "id": "jiantuoluo",
-      "name": "犍陀罗",
-      "label": "犍陀罗",
-      "labelSub": "白沙瓦",
+      "name": "健驮逻",
+      "label": "健驮逻",
+      "labelSub": "犍陀罗",
       "active": true,
       "tier": "first-ring",
-      "lat": 34.01,
-      "lon": 71.57,
+      "lat": 34.02,
+      "lon": 72.43,
       "boardX": 305,
-      "boardY": 604,
+      "boardY": 606,
       "labelDx": 0,
       "labelDy": 32,
-      "labelAnchor": "middle"
+      "labelAnchor": "middle",
+      "story": "玄奘写作健驮逻，见《大唐西域记》卷二。今在巴基斯坦开伯尔-普赫图赫瓦省，旧都布路沙布逻即白沙瓦。慧超约726年到此，记国王和兵马都是突厥人，王冬天住这里，夏天住罽宾。"
     },
     {
       "id": "geshimi",
@@ -401,7 +426,8 @@
       "boardY": 591,
       "labelDx": 16,
       "labelDy": 22,
-      "labelAnchor": "start"
+      "labelAnchor": "start",
+      "story": "唐称个失蜜，又作迦湿弥逻，见《新唐书》卷二百二十一下。今为克什米尔谷地，中心在印控查谟和克什米尔的斯利那加。720年唐册封其王真陀罗秘利。"
     },
     {
       "id": "luoxie",
@@ -416,7 +442,8 @@
       "boardY": 795,
       "labelDx": 16,
       "labelDy": 6,
-      "labelAnchor": "start"
+      "labelAnchor": "start",
+      "story": "唐称逻些，又作逻娑，是吐蕃都城，见《旧唐书·吐蕃传上》。今为中国西藏拉萨市。古藏文写作Ra-sa，710年金城公主到此；732年赞普并不住在这里，宫帐逐年迁徙。"
     }
   ],
   "routes": [
@@ -615,7 +642,8 @@
       "length": 6,
       "color": "crimson",
       "type": "tunnel",
-      "waypoints": []
+      "waypoints": [],
+      "story": "《新唐书》记下入吐蕃的驿路。从鄯城出发，经石堡城、赤岭、大非川和多处驿站到农歌驿，逻些在农歌东南二百里。"
     },
     {
       "id": "shazhou-yizhou",
@@ -625,7 +653,8 @@
       "color": "amber",
       "type": "ferry",
       "locomotiveCost": 0,
-      "waypoints": []
+      "waypoints": [],
+      "story": "这段路要过莫贺延碛。《慈恩传》说它长八百余里，上无飞鸟，下无走兽，没有水草。玄奘走过它之后到达伊吾。"
     },
     {
       "id": "shazhou-xizhou",
@@ -635,7 +664,8 @@
       "color": "obsidian",
       "type": "ferry",
       "locomotiveCost": 0,
-      "waypoints": []
+      "waypoints": [],
+      "story": "这条路唐人叫大海道。据转引的《西州图经》残卷，它出柳中县界，向东南到沙州一千三百六十里。"
     },
     {
       "id": "shazhou-shicheng",
@@ -709,7 +739,8 @@
       "length": 1,
       "color": "cobalt",
       "type": "tunnel",
-      "waypoints": []
+      "waypoints": [],
+      "story": "《新唐书》记从西州交河县向北，翻越金沙岭，到北庭都护府城。"
     },
     {
       "id": "xizhou-qiuci",
@@ -731,7 +762,8 @@
           "x": 575,
           "y": 209
         }
-      ]
+      ],
+      "story": "这段路经过焉耆。贾耽记从焉耆向西五十里过铁门关，再走二十里到于术守捉城。719年起焉耆是安西四镇之一。"
     },
     {
       "id": "xizhou-shicheng",
@@ -759,7 +791,8 @@
       "length": 1,
       "color": "rose",
       "type": "normal",
-      "waypoints": []
+      "waypoints": [],
+      "story": "贾耽所记道路在拨换城分岔，一支向西南通往疏勒镇。疏勒镇三面有山，城在水中。"
     },
     {
       "id": "bohuan-yutian",
@@ -810,7 +843,8 @@
       "length": 1,
       "color": "amber",
       "type": "tunnel",
-      "waypoints": []
+      "waypoints": [],
+      "story": "贾耽记从疏勒到葱岭守捉六百里。《新唐书》说这段路向西南走剑末谷、不忍岭。慧超约727年反方向步行，用了一个月。"
     },
     {
       "id": "yutian-congling",
@@ -841,7 +875,8 @@
           "x": 457,
           "y": 173
         }
-      ]
+      ],
+      "story": "《新唐书》记从庭州西行，过黄草泊、石漆河、车岭到弓月城，再渡伊丽河到碎叶地界，又西行千里到碎叶城。"
     },
     {
       "id": "bohuan-suiye",
@@ -850,7 +885,8 @@
       "length": 2,
       "color": "crimson",
       "type": "tunnel",
-      "waypoints": []
+      "waypoints": [],
+      "story": "贾耽记从拨换向西北翻拔达岭，到热海。玄奘走这段路时翻越凌山，山行四百余里到大清池，再向西北五百余里到素叶水城。"
     },
     {
       "id": "suiye-shiguo",
@@ -872,7 +908,8 @@
           "x": 290,
           "y": 238
         }
-      ]
+      ],
+      "story": "这段路经过怛逻斯城。玄奘写作呾逻私城，说它在千泉以西一百四五十里。后来751年高仙芝在此兵败。"
     },
     {
       "id": "shiguo-kangguo",
@@ -964,7 +1001,8 @@
       "color": "ivory",
       "type": "ferry",
       "locomotiveCost": 0,
-      "waypoints": []
+      "waypoints": [],
+      "story": "《新唐书》记安国西临乌浒河。732年木鹿是大食呼罗珊省首府，也是大食军东征河中的大本营。"
     },
     {
       "id": "kangguo-fuhe",
@@ -973,7 +1011,8 @@
       "length": 2,
       "color": "rose",
       "type": "tunnel",
-      "waypoints": []
+      "waypoints": [],
+      "story": "玄奘从飒秣建向西南走三百余里到史国，再走三百余里进铁门。铁门两旁石壁色如铁，装着铁锢的门扉，出门就是睹货逻。"
     },
     {
       "id": "fuhe-mulu",
@@ -991,7 +1030,8 @@
       "length": 3,
       "color": "ivory",
       "type": "tunnel",
-      "waypoints": []
+      "waypoints": [],
+      "story": "慧超约727年走过这段路。他从吐火罗东行七日到胡蜜王住城，再东行十五日，过播蜜川，到达葱岭镇。"
     },
     {
       "id": "fuhe-jiantuoluo",
@@ -1000,7 +1040,8 @@
       "length": 3,
       "color": "cobalt",
       "type": "tunnel",
-      "waypoints": []
+      "waypoints": [],
+      "story": "这段路穿过雪山。玄奘记梵衍那国在雪山之中，从那里向东入雪山、翻黑岭到迦毕试。慧超约727年说梵衍那王不属别国。"
     },
     {
       "id": "jiantuoluo-geshimi",
@@ -1018,7 +1059,8 @@
       "length": 3,
       "color": "rose",
       "type": "tunnel",
-      "waypoints": []
+      "waypoints": [],
+      "story": "这段路经过小勃律。《新唐书》记小勃律南五百里是个失蜜，北五百里到护密的娑勒城。慧超约726年说它属汉国所管。"
     }
   ]
 }
