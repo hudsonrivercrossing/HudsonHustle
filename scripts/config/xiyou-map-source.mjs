@@ -304,6 +304,21 @@ function quoteOf(table, key) {
   return { text: `${cut}${/[。！？”’]$/.test(cut) ? "" : "……"}`, ...from, source: `第 ${chapter} 回` };
 }
 
+// What the table calls its pieces on this map. Display only; the rules do not know these words.
+//   脚力      what Guanyin calls the dragon horse, a mount for the road (ch. 15): one set down on each space of a route
+//   七十二变  the seventy-two transformations Wukong learns (ch. 2): the wild card, which stands for any other
+//   通关文牒  the travel pass the Tang emperor gives, stamped by each kingdom on the way (ch. 29): the ticket
+//   土地庙    the shrine of the local earth god, whom Wukong calls up wherever he needs to know the ground,
+//             and which he once turned himself into (ch. 6): the piece built in a city
+// The eight cards are things of the novel, each near its card's colour.
+export const vocabulary = {
+  train: "脚力",
+  locomotive: "七十二变",
+  ticket: "通关文牒",
+  station: "土地庙",
+  cards: { crimson: "袈裟", amber: "紧箍", emerald: "芭蕉扇", cobalt: "净瓶", violet: "葫芦", obsidian: "钉钯", ivory: "人参果", rose: "蟠桃" }
+};
+
 const stationById = new Map(stations.map((station) => [station.id, station]));
 
 /** A smooth line through the given points, as closely spaced waypoints (the two ends left out). */
@@ -354,6 +369,7 @@ export function buildMap() {
     name: "西游记 · 十万八千里",
     board,
     typeLabelOverrides: { ferry: "筋斗云", tunnel: "劫难" },
+    vocabulary,
     stations: stations.map((station) => ({
       id: station.id,
       name: station.name,

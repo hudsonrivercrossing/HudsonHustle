@@ -12,6 +12,22 @@
     "ferry": "筋斗云",
     "tunnel": "劫难"
   },
+  "vocabulary": {
+    "train": "脚力",
+    "locomotive": "七十二变",
+    "ticket": "通关文牒",
+    "station": "土地庙",
+    "cards": {
+      "crimson": "袈裟",
+      "amber": "紧箍",
+      "emerald": "芭蕉扇",
+      "cobalt": "净瓶",
+      "violet": "葫芦",
+      "obsidian": "钉钯",
+      "ivory": "人参果",
+      "rose": "蟠桃"
+    }
+  },
   "stations": [
     {
       "id": "changan",
