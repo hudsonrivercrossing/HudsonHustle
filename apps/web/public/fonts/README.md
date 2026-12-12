@@ -23,3 +23,16 @@ names and the names written on its basemap. Any other Chinese character is drawn
 After adding a station or a basemap name, cut them again with `scripts/config/henan-font-subset.mjs`.
 LXGW WenKai is under the SIL Open Font License 1.1 (`lxgw-wenkai-OFL.txt`), which allows a subset
 converted to woff2 for web delivery to keep the name.
+
+## Chinese names on the China map
+
+| File | Family | Weights it serves | Source |
+|---|---|---|---|
+| `lxgw-wenkai-china-regular.woff2` | LXGW WenKai (霞鹜文楷) Regular | 100–500 | https://github.com/lxgw/LxgwWenKai v1.530 |
+| `lxgw-wenkai-china-medium.woff2` | LXGW WenKai (霞鹜文楷) Medium | 600–900 | https://github.com/lxgw/LxgwWenKai v1.530 |
+
+These hold the 125 Chinese characters the China map shows: its station names, its name, its route type
+names and the names written on its basemap. Their `unicode-range` in `fonts.css` lists exactly those
+characters, so the files are fetched only when one of them is on screen. After adding a station or a
+basemap name, cut them again with `scripts/config/china-font-subset.mjs` and paste the range it prints
+into both rules.
