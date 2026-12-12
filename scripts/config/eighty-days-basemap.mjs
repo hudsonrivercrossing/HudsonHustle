@@ -292,8 +292,8 @@ export function basemapSvg() {
     <!-- off the sheet: the Atlantic -->
     <g fill="${SEA_INK}" opacity="0.85" font-size="12.5" font-style="italic">
       <text x="1188" y="34" text-anchor="end" fill="${RED}">11 Dec.: the China gone, 45 minutes late</text>
-      <text x="1188" y="50" text-anchor="end">the Henrietta, for Liverpool, 9 days →</text>
-      <text x="18" y="32">← 21 Dec.: from Liverpool by the last train</text>
+      <text x="1188" y="50" text-anchor="end">the Henrietta, by Queenstown to Liverpool →</text>
+      <text x="18" y="32">← 21 Dec.: from Liverpool, by train to London</text>
     </g>
 
     <!-- the cartouche -->
