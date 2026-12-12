@@ -116,27 +116,26 @@ const ranges = [
   { line: [[1040, 92], [1088, 128]], spread: 10, count: 8 } // 日高山脈
 ];
 
-// The sheet's place names are in English; only the title and the station names are Japanese.
-// tone: sea = wide, slanted; strait = small water name; land = island name; range = mountains
+// tone: sea = wide, slanted; strait = small water name; land = island name; range = mountains; note = a line of history
 export const names = [
-  { text: "Sea of Japan", x: 395, y: 318, size: 30, rotate: -12, tone: "sea", spacing: 9 },
-  { text: "Pacific Ocean", x: 975, y: 874, size: 20, rotate: 0, tone: "sea", spacing: 5 },
-  { text: "Sea of Okhotsk", x: 1088, y: 22, size: 11, rotate: 0, tone: "strait", spacing: 1 },
-  { text: "Inland Sea", x: 388, y: 690, size: 12, rotate: -8, tone: "strait", spacing: 1 },
-  { text: "Tsugaru Strait", x: 850, y: 276, size: 11, rotate: -30, tone: "strait", spacing: 0.5 },
-  { text: "Kanmon Strait", x: 108, y: 510, size: 10, rotate: -32, tone: "strait", spacing: 0.5 },
-  { text: "East China Sea", x: 20, y: 512, size: 11, rotate: 0, tone: "strait", spacing: 0.5 },
-  { text: "Hokkaido", x: 1082, y: 92, size: 15, rotate: 0, tone: "land", spacing: 3 },
-  { text: "Honshu", x: 950, y: 548, size: 15, rotate: 0, tone: "land", spacing: 4 },
-  { text: "Shikoku", x: 386, y: 772, size: 13, rotate: 0, tone: "land", spacing: 2 },
-  { text: "Kyushu", x: 140, y: 632, size: 12, rotate: 0, tone: "land", spacing: 2 },
-  { text: "Sado", x: 836, y: 468, size: 10, rotate: 0, tone: "range", spacing: 0.5 },
-  { text: "Japanese Alps", x: 812, y: 688, size: 10, rotate: 0, tone: "range", spacing: 0.5 },
-  { text: "Ōu Mountains", x: 996, y: 448, size: 10, rotate: 78, tone: "range", spacing: 0.5 },
-  { text: "Chūgoku Mountains", x: 290, y: 534, size: 10, rotate: -4, tone: "range", spacing: 0.3 },
-  { text: "Lake Biwa", x: 648, y: 612, size: 9, rotate: 0, tone: "strait", spacing: 0 },
-  { text: "Mt. Fuji", x: 984, y: 768, size: 10, rotate: 0, tone: "range", spacing: 0.3 },
-  { text: "Okinawa", x: 14, y: 870, size: 11, rotate: 0, tone: "land", spacing: 0.5 }
+  { text: "日本海", x: 470, y: 300, size: 34, rotate: -12, tone: "sea", spacing: 22 },
+  { text: "太平洋", x: 1010, y: 872, size: 26, rotate: 0, tone: "sea", spacing: 18 },
+  { text: "オホーツク海", x: 1090, y: 22, size: 12, rotate: 0, tone: "strait", spacing: 3 },
+  { text: "瀬戸内海", x: 392, y: 688, size: 13, rotate: -8, tone: "strait", spacing: 3 },
+  { text: "津軽海峡", x: 868, y: 258, size: 12, rotate: -30, tone: "strait", spacing: 2 },
+  { text: "関門海峡", x: 148, y: 500, size: 11, rotate: -32, tone: "strait", spacing: 1 },
+  { text: "東シナ海", x: 22, y: 512, size: 12, rotate: 0, tone: "strait", spacing: 3 },
+  { text: "北海道", x: 1082, y: 92, size: 17, rotate: 0, tone: "land", spacing: 8 },
+  { text: "本州", x: 955, y: 548, size: 17, rotate: 0, tone: "land", spacing: 10 },
+  { text: "四国", x: 400, y: 772, size: 15, rotate: 0, tone: "land", spacing: 6 },
+  { text: "九州", x: 196, y: 800, size: 15, rotate: 0, tone: "land", spacing: 6 },
+  { text: "佐渡", x: 838, y: 468, size: 11, rotate: 0, tone: "range", spacing: 1 },
+  { text: "日本アルプス", x: 812, y: 688, size: 11, rotate: 0, tone: "range", spacing: 2 },
+  { text: "奥羽山脈", x: 996, y: 452, size: 12, rotate: 78, tone: "range", spacing: 2 },
+  { text: "中国山地", x: 330, y: 548, size: 12, rotate: 10, tone: "range", spacing: 2 },
+  { text: "琵琶湖", x: 668, y: 612, size: 10, rotate: 0, tone: "strait", spacing: 0 },
+  { text: "富士山", x: 984, y: 768, size: 10, rotate: 0, tone: "range", spacing: 1 },
+  { text: "沖縄", x: 14, y: 870, size: 12, rotate: 0, tone: "land", spacing: 4 }
 ];
 
 function pointOnLine(line, t) {
@@ -198,7 +197,7 @@ function nameMarks() {
     .map((name) => {
       const tone = tones[name.tone];
       const halo = name.tone === "sea" || name.tone === "strait" ? "#c3d6d4" : "#efe3c2";
-      return `<text x="${name.x}" y="${name.y}" font-family="Georgia,'Times New Roman',serif" font-size="${name.size}" letter-spacing="${name.spacing}" fill="${tone.fill}" opacity="${tone.opacity}" font-style="${tone.style}" stroke="${halo}" stroke-width="3" stroke-linejoin="round" paint-order="stroke" transform="rotate(${name.rotate} ${name.x} ${name.y})">${name.text}</text>`;
+      return `<text x="${name.x}" y="${name.y}" font-size="${name.size}" letter-spacing="${name.spacing}" fill="${tone.fill}" opacity="${tone.opacity}" font-style="${tone.style}" stroke="${halo}" stroke-width="3" stroke-linejoin="round" paint-order="stroke" transform="rotate(${name.rotate} ${name.x} ${name.y})">${name.text}</text>`;
     })
     .join("");
 }
@@ -208,7 +207,7 @@ function compass() {
   return `<g transform="translate(560 120) rotate(20)" opacity="0.55" stroke="#4d5f5c" fill="none" stroke-width="1.1">
     <circle r="30"/><circle r="24" stroke-dasharray="1.5 4"/>
     <path d="M0,-40 L6,-6 L0,0 L-6,-6 Z" fill="#4d5f5c"/><path d="M0,40 L6,6 L0,0 L-6,6 Z"/><path d="M-40,0 L-6,-6 L0,0 L-6,6 Z"/><path d="M40,0 L6,-6 L0,0 L6,6 Z"/>
-    <text x="0" y="-46" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#4d5f5c" stroke="none">N</text></g>`;
+    <text x="0" y="-46" text-anchor="middle" font-size="15" fill="#4d5f5c" stroke="none">北</text></g>`;
 }
 
 /** Okinawa is some 650 km beyond Kagoshima, so it sits in a box of its own, not to scale. */
