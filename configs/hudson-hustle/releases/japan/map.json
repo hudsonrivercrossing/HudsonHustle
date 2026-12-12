@@ -9,10 +9,6 @@
     "padX": 90,
     "padY": 90
   },
-  "typeLabelOverrides": {
-    "ferry": "フェリー",
-    "tunnel": "トンネル"
-  },
   "stations": [
     {
       "id": "sapporo",

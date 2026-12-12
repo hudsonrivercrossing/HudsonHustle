@@ -153,7 +153,6 @@ export function buildMap() {
     name: "日本 1988 · 一本列島",
     lang: "ja",
     board,
-    typeLabelOverrides: { ferry: "フェリー", tunnel: "トンネル" },
     stations: stations.map((station) => ({
       id: station.id,
       name: stationName(station),
