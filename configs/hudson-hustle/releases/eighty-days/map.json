@@ -1,0 +1,1395 @@
+{
+  "schemaVersion": 1,
+  "mapId": "eighty-days-v1",
+  "name": "Eighty Days · 1872",
+  "board": {
+    "width": 1200,
+    "height": 900,
+    "padX": 90,
+    "padY": 90
+  },
+  "typeLabelOverrides": {
+    "ferry": "Mail Steamer",
+    "tunnel": "The Unforeseen"
+  },
+  "stations": [
+    {
+      "id": "london",
+      "name": "London",
+      "label": "London",
+      "active": true,
+      "tier": "anchor",
+      "lat": 51.5,
+      "lon": -0.1,
+      "boardX": 80,
+      "boardY": 75,
+      "labelDx": 14,
+      "labelDy": -14,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "label": "Paris",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 48.9,
+      "lon": 2.3,
+      "boardX": 140,
+      "boardY": 172,
+      "labelDx": 16,
+      "labelDy": -10,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "marseille",
+      "name": "Marseille",
+      "label": "Marseille",
+      "active": true,
+      "tier": "other",
+      "lat": 43.3,
+      "lon": 5.4,
+      "boardX": 132,
+      "boardY": 288,
+      "labelDx": 10,
+      "labelDy": 32,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "brindisi",
+      "name": "Brindisi",
+      "label": "Brindisi",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 40.6,
+      "lon": 17.9,
+      "boardX": 228,
+      "boardY": 292,
+      "labelDx": 14,
+      "labelDy": -14,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "gibraltar",
+      "name": "Gibraltar",
+      "label": "Gibraltar",
+      "active": true,
+      "tier": "other",
+      "lat": 36.1,
+      "lon": -5.4,
+      "boardX": 45,
+      "boardY": 355,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "suez",
+      "name": "Suez",
+      "label": "Suez",
+      "active": true,
+      "tier": "anchor",
+      "lat": 30,
+      "lon": 32.5,
+      "boardX": 300,
+      "boardY": 440,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "aden",
+      "name": "Aden",
+      "label": "Aden",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 12.8,
+      "lon": 45,
+      "boardX": 335,
+      "boardY": 632,
+      "labelDx": -14,
+      "labelDy": 6,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "st-helena",
+      "name": "St. Helena",
+      "label": "St. Helena",
+      "active": true,
+      "tier": "other",
+      "lat": -15.9,
+      "lon": -5.7,
+      "boardX": 45,
+      "boardY": 720,
+      "labelDx": 16,
+      "labelDy": 0,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "cape-town",
+      "name": "Cape Town",
+      "label": "Cape Town",
+      "active": true,
+      "tier": "other",
+      "lat": -33.9,
+      "lon": 18.4,
+      "boardX": 170,
+      "boardY": 838,
+      "labelDx": 0,
+      "labelDy": 34,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "mauritius",
+      "name": "Mauritius",
+      "label": "Mauritius",
+      "active": true,
+      "tier": "other",
+      "lat": -20.2,
+      "lon": 57.5,
+      "boardX": 345,
+      "boardY": 818,
+      "labelDx": -10,
+      "labelDy": -16,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "bombay",
+      "name": "Bombay",
+      "label": "Bombay",
+      "active": true,
+      "tier": "anchor",
+      "lat": 18.9,
+      "lon": 72.8,
+      "boardX": 458,
+      "boardY": 545,
+      "labelDx": -14,
+      "labelDy": -8,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "allahabad",
+      "name": "Allahabad",
+      "label": "Allahabad",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 25.4,
+      "lon": 81.8,
+      "boardX": 510,
+      "boardY": 405,
+      "labelDx": 0,
+      "labelDy": -18,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "calcutta",
+      "name": "Calcutta",
+      "label": "Calcutta",
+      "active": true,
+      "tier": "anchor",
+      "lat": 22.6,
+      "lon": 88.4,
+      "boardX": 565,
+      "boardY": 502,
+      "labelDx": -14,
+      "labelDy": 10,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "madras",
+      "name": "Madras",
+      "label": "Madras",
+      "active": true,
+      "tier": "other",
+      "lat": 13.1,
+      "lon": 80.3,
+      "boardX": 528,
+      "boardY": 645,
+      "labelDx": -14,
+      "labelDy": 14,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "galle",
+      "name": "Galle",
+      "label": "Galle",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 6,
+      "lon": 80.2,
+      "boardX": 508,
+      "boardY": 755,
+      "labelDx": -20,
+      "labelDy": 30,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "singapore",
+      "name": "Singapore",
+      "label": "Singapore",
+      "active": true,
+      "tier": "anchor",
+      "lat": 1.3,
+      "lon": 103.8,
+      "boardX": 625,
+      "boardY": 768,
+      "labelDx": -4,
+      "labelDy": 30,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "batavia",
+      "name": "Batavia",
+      "label": "Batavia",
+      "active": true,
+      "tier": "other",
+      "lat": -6.1,
+      "lon": 106.8,
+      "boardX": 675,
+      "boardY": 868,
+      "labelDx": 16,
+      "labelDy": 8,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "hong-kong",
+      "name": "Hong Kong",
+      "label": "Hong Kong",
+      "active": true,
+      "tier": "anchor",
+      "lat": 22.3,
+      "lon": 114.2,
+      "boardX": 685,
+      "boardY": 545,
+      "labelDx": 16,
+      "labelDy": 10,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "shanghai",
+      "name": "Shanghai",
+      "label": "Shanghai",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 31.2,
+      "lon": 121.5,
+      "boardX": 703,
+      "boardY": 425,
+      "labelDx": -14,
+      "labelDy": 6,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "yokohama",
+      "name": "Yokohama",
+      "label": "Yokohama",
+      "active": true,
+      "tier": "anchor",
+      "lat": 35.4,
+      "lon": 139.6,
+      "boardX": 758,
+      "boardY": 312,
+      "labelDx": -12,
+      "labelDy": -10,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "honolulu",
+      "name": "Honolulu",
+      "label": "Honolulu",
+      "active": true,
+      "tier": "other",
+      "lat": 21.3,
+      "lon": -157.9,
+      "boardX": 822,
+      "boardY": 585,
+      "labelDx": 0,
+      "labelDy": 34,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "san-francisco",
+      "name": "San Francisco",
+      "label": "San Francisco",
+      "active": true,
+      "tier": "anchor",
+      "lat": 37.8,
+      "lon": -122.4,
+      "boardX": 880,
+      "boardY": 375,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "salt-lake-city",
+      "name": "Salt Lake City",
+      "label": "Salt Lake",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 40.8,
+      "lon": -111.9,
+      "boardX": 962,
+      "boardY": 252,
+      "labelDx": -14,
+      "labelDy": -2,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "omaha",
+      "name": "Omaha",
+      "label": "Omaha",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 41.3,
+      "lon": -96,
+      "boardX": 1045,
+      "boardY": 290,
+      "labelDx": -12,
+      "labelDy": 22,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "chicago",
+      "name": "Chicago",
+      "label": "Chicago",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 41.9,
+      "lon": -87.6,
+      "boardX": 1105,
+      "boardY": 190,
+      "labelDx": 0,
+      "labelDy": -18,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "st-louis",
+      "name": "St. Louis",
+      "label": "St. Louis",
+      "active": true,
+      "tier": "other",
+      "lat": 38.6,
+      "lon": -90.2,
+      "boardX": 1085,
+      "boardY": 400,
+      "labelDx": -14,
+      "labelDy": 8,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "new-orleans",
+      "name": "New Orleans",
+      "label": "New Orleans",
+      "active": true,
+      "tier": "other",
+      "lat": 30,
+      "lon": -90.1,
+      "boardX": 1080,
+      "boardY": 520,
+      "labelDx": -14,
+      "labelDy": 6,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "new-york",
+      "name": "New York",
+      "label": "New York",
+      "active": true,
+      "tier": "anchor",
+      "lat": 40.7,
+      "lon": -74,
+      "boardX": 1160,
+      "boardY": 300,
+      "labelDx": -16,
+      "labelDy": 6,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "aspinwall",
+      "name": "Aspinwall",
+      "label": "Aspinwall",
+      "active": true,
+      "tier": "other",
+      "lat": 9.4,
+      "lon": -79.9,
+      "boardX": 1110,
+      "boardY": 690,
+      "labelDx": 0,
+      "labelDy": 34,
+      "labelAnchor": "middle"
+    }
+  ],
+  "routes": [
+    {
+      "id": "london-paris-a",
+      "from": "london",
+      "to": "paris",
+      "length": 2,
+      "color": "cobalt",
+      "type": "normal",
+      "twinGroup": "london-paris",
+      "waypoints": [
+        {
+          "x": 105,
+          "y": 93
+        },
+        {
+          "x": 122,
+          "y": 116
+        },
+        {
+          "x": 135,
+          "y": 141
+        }
+      ]
+    },
+    {
+      "id": "london-paris-b",
+      "from": "london",
+      "to": "paris",
+      "length": 2,
+      "color": "rose",
+      "type": "normal",
+      "twinGroup": "london-paris",
+      "waypoints": [
+        {
+          "x": 85,
+          "y": 106
+        },
+        {
+          "x": 98,
+          "y": 131
+        },
+        {
+          "x": 115,
+          "y": 154
+        }
+      ]
+    },
+    {
+      "id": "paris-brindisi",
+      "from": "paris",
+      "to": "brindisi",
+      "length": 3,
+      "color": "ivory",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "paris-marseille",
+      "from": "paris",
+      "to": "marseille",
+      "length": 2,
+      "color": "gray",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "brindisi-suez",
+      "from": "brindisi",
+      "to": "suez",
+      "length": 3,
+      "color": "emerald",
+      "type": "ferry",
+      "waypoints": []
+    },
+    {
+      "id": "marseille-suez",
+      "from": "marseille",
+      "to": "suez",
+      "length": 4,
+      "color": "violet",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 140,
+          "y": 299
+        },
+        {
+          "x": 150,
+          "y": 315
+        },
+        {
+          "x": 163,
+          "y": 333
+        },
+        {
+          "x": 176,
+          "y": 352
+        },
+        {
+          "x": 191,
+          "y": 370
+        },
+        {
+          "x": 205,
+          "y": 385
+        },
+        {
+          "x": 221,
+          "y": 397
+        },
+        {
+          "x": 239,
+          "y": 408
+        },
+        {
+          "x": 257,
+          "y": 419
+        },
+        {
+          "x": 275,
+          "y": 427
+        },
+        {
+          "x": 289,
+          "y": 435
+        }
+      ]
+    },
+    {
+      "id": "london-gibraltar",
+      "from": "london",
+      "to": "gibraltar",
+      "length": 4,
+      "color": "amber",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 74,
+          "y": 83
+        },
+        {
+          "x": 65,
+          "y": 93
+        },
+        {
+          "x": 54,
+          "y": 105
+        },
+        {
+          "x": 44,
+          "y": 119
+        },
+        {
+          "x": 35,
+          "y": 134
+        },
+        {
+          "x": 28,
+          "y": 150
+        },
+        {
+          "x": 24,
+          "y": 167
+        },
+        {
+          "x": 22,
+          "y": 186
+        },
+        {
+          "x": 20,
+          "y": 207
+        },
+        {
+          "x": 20,
+          "y": 227
+        },
+        {
+          "x": 21,
+          "y": 247
+        },
+        {
+          "x": 22,
+          "y": 265
+        },
+        {
+          "x": 24,
+          "y": 282
+        },
+        {
+          "x": 28,
+          "y": 300
+        },
+        {
+          "x": 33,
+          "y": 317
+        },
+        {
+          "x": 38,
+          "y": 333
+        },
+        {
+          "x": 42,
+          "y": 345
+        }
+      ]
+    },
+    {
+      "id": "gibraltar-st-helena",
+      "from": "gibraltar",
+      "to": "st-helena",
+      "length": 5,
+      "color": "gray",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 41,
+          "y": 375
+        },
+        {
+          "x": 36,
+          "y": 403
+        },
+        {
+          "x": 30,
+          "y": 436
+        },
+        {
+          "x": 24,
+          "y": 472
+        },
+        {
+          "x": 20,
+          "y": 507
+        },
+        {
+          "x": 18,
+          "y": 540
+        },
+        {
+          "x": 20,
+          "y": 572
+        },
+        {
+          "x": 24,
+          "y": 607
+        },
+        {
+          "x": 30,
+          "y": 642
+        },
+        {
+          "x": 36,
+          "y": 674
+        },
+        {
+          "x": 41,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "st-helena-cape-town",
+      "from": "st-helena",
+      "to": "cape-town",
+      "length": 3,
+      "color": "obsidian",
+      "type": "ferry",
+      "waypoints": []
+    },
+    {
+      "id": "cape-town-mauritius",
+      "from": "cape-town",
+      "to": "mauritius",
+      "length": 3,
+      "color": "crimson",
+      "type": "ferry",
+      "waypoints": []
+    },
+    {
+      "id": "mauritius-galle",
+      "from": "mauritius",
+      "to": "galle",
+      "length": 3,
+      "color": "gray",
+      "type": "ferry",
+      "waypoints": []
+    },
+    {
+      "id": "mauritius-batavia",
+      "from": "mauritius",
+      "to": "batavia",
+      "length": 6,
+      "color": "ivory",
+      "type": "ferry",
+      "locomotiveCost": 2,
+      "waypoints": []
+    },
+    {
+      "id": "suez-aden-a",
+      "from": "suez",
+      "to": "aden",
+      "length": 3,
+      "color": "crimson",
+      "type": "ferry",
+      "twinGroup": "suez-aden",
+      "waypoints": [
+        {
+          "x": 321,
+          "y": 486
+        },
+        {
+          "x": 331,
+          "y": 533
+        },
+        {
+          "x": 338,
+          "y": 582
+        }
+      ]
+    },
+    {
+      "id": "suez-aden-b",
+      "from": "suez",
+      "to": "aden",
+      "length": 3,
+      "color": "obsidian",
+      "type": "ferry",
+      "twinGroup": "suez-aden",
+      "waypoints": [
+        {
+          "x": 297,
+          "y": 490
+        },
+        {
+          "x": 304,
+          "y": 539
+        },
+        {
+          "x": 314,
+          "y": 586
+        }
+      ]
+    },
+    {
+      "id": "aden-bombay",
+      "from": "aden",
+      "to": "bombay",
+      "length": 3,
+      "color": "amber",
+      "type": "ferry",
+      "waypoints": []
+    },
+    {
+      "id": "aden-galle",
+      "from": "aden",
+      "to": "galle",
+      "length": 4,
+      "color": "cobalt",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": []
+    },
+    {
+      "id": "bombay-allahabad",
+      "from": "bombay",
+      "to": "allahabad",
+      "length": 3,
+      "color": "rose",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "allahabad-calcutta",
+      "from": "allahabad",
+      "to": "calcutta",
+      "length": 2,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "bombay-madras",
+      "from": "bombay",
+      "to": "madras",
+      "length": 2,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "madras-calcutta",
+      "from": "madras",
+      "to": "calcutta",
+      "length": 3,
+      "color": "gray",
+      "type": "ferry",
+      "waypoints": []
+    },
+    {
+      "id": "madras-galle",
+      "from": "madras",
+      "to": "galle",
+      "length": 2,
+      "color": "gray",
+      "type": "ferry",
+      "waypoints": []
+    },
+    {
+      "id": "galle-singapore",
+      "from": "galle",
+      "to": "singapore",
+      "length": 3,
+      "color": "rose",
+      "type": "ferry",
+      "waypoints": [
+        {
+          "x": 514,
+          "y": 749
+        },
+        {
+          "x": 523,
+          "y": 739
+        },
+        {
+          "x": 533,
+          "y": 728
+        },
+        {
+          "x": 544,
+          "y": 717
+        },
+        {
+          "x": 556,
+          "y": 710
+        },
+        {
+          "x": 566,
+          "y": 708
+        },
+        {
+          "x": 576,
+          "y": 713
+        },
+        {
+          "x": 588,
+          "y": 722
+        },
+        {
+          "x": 599,
+          "y": 735
+        },
+        {
+          "x": 610,
+          "y": 748
+        },
+        {
+          "x": 619,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "calcutta-singapore",
+      "from": "calcutta",
+      "to": "singapore",
+      "length": 4,
+      "color": "obsidian",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": []
+    },
+    {
+      "id": "singapore-batavia",
+      "from": "singapore",
+      "to": "batavia",
+      "length": 2,
+      "color": "gray",
+      "type": "ferry",
+      "waypoints": []
+    },
+    {
+      "id": "singapore-hong-kong",
+      "from": "singapore",
+      "to": "hong-kong",
+      "length": 4,
+      "color": "amber",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": []
+    },
+    {
+      "id": "batavia-hong-kong",
+      "from": "batavia",
+      "to": "hong-kong",
+      "length": 5,
+      "color": "emerald",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 680,
+          "y": 852
+        },
+        {
+          "x": 688,
+          "y": 831
+        },
+        {
+          "x": 697,
+          "y": 806
+        },
+        {
+          "x": 706,
+          "y": 778
+        },
+        {
+          "x": 713,
+          "y": 750
+        },
+        {
+          "x": 716,
+          "y": 722
+        },
+        {
+          "x": 715,
+          "y": 692
+        },
+        {
+          "x": 710,
+          "y": 659
+        },
+        {
+          "x": 703,
+          "y": 624
+        },
+        {
+          "x": 696,
+          "y": 592
+        },
+        {
+          "x": 689,
+          "y": 565
+        }
+      ]
+    },
+    {
+      "id": "hong-kong-shanghai",
+      "from": "hong-kong",
+      "to": "shanghai",
+      "length": 2,
+      "color": "gray",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "shanghai-yokohama",
+      "from": "shanghai",
+      "to": "yokohama",
+      "length": 2,
+      "color": "crimson",
+      "type": "ferry",
+      "waypoints": []
+    },
+    {
+      "id": "hong-kong-yokohama",
+      "from": "hong-kong",
+      "to": "yokohama",
+      "length": 4,
+      "color": "cobalt",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 693,
+          "y": 535
+        },
+        {
+          "x": 704,
+          "y": 523
+        },
+        {
+          "x": 717,
+          "y": 507
+        },
+        {
+          "x": 730,
+          "y": 490
+        },
+        {
+          "x": 742,
+          "y": 471
+        },
+        {
+          "x": 750,
+          "y": 452
+        },
+        {
+          "x": 755,
+          "y": 430
+        },
+        {
+          "x": 757,
+          "y": 404
+        },
+        {
+          "x": 758,
+          "y": 376
+        },
+        {
+          "x": 758,
+          "y": 350
+        },
+        {
+          "x": 758,
+          "y": 328
+        }
+      ]
+    },
+    {
+      "id": "yokohama-san-francisco",
+      "from": "yokohama",
+      "to": "san-francisco",
+      "length": 6,
+      "color": "gray",
+      "type": "ferry",
+      "locomotiveCost": 2,
+      "waypoints": [
+        {
+          "x": 760,
+          "y": 297
+        },
+        {
+          "x": 764,
+          "y": 275
+        },
+        {
+          "x": 767,
+          "y": 250
+        },
+        {
+          "x": 772,
+          "y": 225
+        },
+        {
+          "x": 778,
+          "y": 204
+        },
+        {
+          "x": 785,
+          "y": 190
+        },
+        {
+          "x": 794,
+          "y": 182
+        },
+        {
+          "x": 805,
+          "y": 177
+        },
+        {
+          "x": 817,
+          "y": 176
+        },
+        {
+          "x": 830,
+          "y": 180
+        },
+        {
+          "x": 841,
+          "y": 187
+        },
+        {
+          "x": 850,
+          "y": 200
+        },
+        {
+          "x": 857,
+          "y": 222
+        },
+        {
+          "x": 864,
+          "y": 253
+        },
+        {
+          "x": 869,
+          "y": 288
+        },
+        {
+          "x": 874,
+          "y": 324
+        },
+        {
+          "x": 877,
+          "y": 354
+        }
+      ]
+    },
+    {
+      "id": "yokohama-honolulu",
+      "from": "yokohama",
+      "to": "honolulu",
+      "length": 5,
+      "color": "violet",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": []
+    },
+    {
+      "id": "honolulu-san-francisco",
+      "from": "honolulu",
+      "to": "san-francisco",
+      "length": 4,
+      "color": "ivory",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": []
+    },
+    {
+      "id": "san-francisco-salt-lake-city",
+      "from": "san-francisco",
+      "to": "salt-lake-city",
+      "length": 3,
+      "color": "obsidian",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "salt-lake-city-omaha",
+      "from": "salt-lake-city",
+      "to": "omaha",
+      "length": 3,
+      "color": "crimson",
+      "type": "tunnel",
+      "waypoints": [
+        {
+          "x": 967,
+          "y": 244
+        },
+        {
+          "x": 973,
+          "y": 232
+        },
+        {
+          "x": 981,
+          "y": 218
+        },
+        {
+          "x": 989,
+          "y": 205
+        },
+        {
+          "x": 998,
+          "y": 196
+        },
+        {
+          "x": 1005,
+          "y": 195
+        },
+        {
+          "x": 1012,
+          "y": 203
+        },
+        {
+          "x": 1020,
+          "y": 219
+        },
+        {
+          "x": 1028,
+          "y": 239
+        },
+        {
+          "x": 1035,
+          "y": 260
+        },
+        {
+          "x": 1041,
+          "y": 278
+        }
+      ]
+    },
+    {
+      "id": "omaha-chicago",
+      "from": "omaha",
+      "to": "chicago",
+      "length": 2,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "chicago-new-york",
+      "from": "chicago",
+      "to": "new-york",
+      "length": 2,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "omaha-st-louis",
+      "from": "omaha",
+      "to": "st-louis",
+      "length": 2,
+      "color": "cobalt",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "st-louis-new-york",
+      "from": "st-louis",
+      "to": "new-york",
+      "length": 2,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "st-louis-new-orleans",
+      "from": "st-louis",
+      "to": "new-orleans",
+      "length": 2,
+      "color": "ivory",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "new-orleans-aspinwall",
+      "from": "new-orleans",
+      "to": "aspinwall",
+      "length": 3,
+      "color": "rose",
+      "type": "ferry",
+      "waypoints": []
+    },
+    {
+      "id": "new-york-aspinwall",
+      "from": "new-york",
+      "to": "aspinwall",
+      "length": 5,
+      "color": "obsidian",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 1163,
+          "y": 322
+        },
+        {
+          "x": 1167,
+          "y": 352
+        },
+        {
+          "x": 1172,
+          "y": 388
+        },
+        {
+          "x": 1176,
+          "y": 427
+        },
+        {
+          "x": 1178,
+          "y": 465
+        },
+        {
+          "x": 1176,
+          "y": 500
+        },
+        {
+          "x": 1169,
+          "y": 534
+        },
+        {
+          "x": 1158,
+          "y": 571
+        },
+        {
+          "x": 1144,
+          "y": 608
+        },
+        {
+          "x": 1130,
+          "y": 641
+        },
+        {
+          "x": 1118,
+          "y": 669
+        }
+      ]
+    },
+    {
+      "id": "san-francisco-aspinwall",
+      "from": "san-francisco",
+      "to": "aspinwall",
+      "length": 6,
+      "color": "gray",
+      "type": "ferry",
+      "locomotiveCost": 2,
+      "waypoints": [
+        {
+          "x": 883,
+          "y": 394
+        },
+        {
+          "x": 886,
+          "y": 421
+        },
+        {
+          "x": 889,
+          "y": 453
+        },
+        {
+          "x": 894,
+          "y": 486
+        },
+        {
+          "x": 901,
+          "y": 518
+        },
+        {
+          "x": 910,
+          "y": 545
+        },
+        {
+          "x": 921,
+          "y": 568
+        },
+        {
+          "x": 935,
+          "y": 591
+        },
+        {
+          "x": 950,
+          "y": 611
+        },
+        {
+          "x": 966,
+          "y": 630
+        },
+        {
+          "x": 983,
+          "y": 646
+        },
+        {
+          "x": 1000,
+          "y": 660
+        },
+        {
+          "x": 1018,
+          "y": 670
+        },
+        {
+          "x": 1039,
+          "y": 677
+        },
+        {
+          "x": 1061,
+          "y": 682
+        },
+        {
+          "x": 1081,
+          "y": 685
+        },
+        {
+          "x": 1098,
+          "y": 688
+        }
+      ]
+    }
+  ]
+}

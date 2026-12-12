@@ -736,6 +736,10 @@ Action rows */
   background: linear-gradient(135deg, color-mix(in oklch, var(--color-setup-token-brass) 22%, var(--color-canvas-base)), var(--color-canvas-deep));
 }
 
+.map-thumbnail--eighty-days {
+  background: linear-gradient(135deg, color-mix(in oklch, var(--color-setup-token-brass) 30%, var(--color-canvas-deep)), var(--color-canvas-deep));
+}
+
 .map-thumbnail__water {
   fill: oklch(64.9% 0.0643 228.11 / 0.24);
 }
@@ -746,6 +750,10 @@ Action rows */
 
 .map-thumbnail--henan .map-thumbnail__water {
   fill: color-mix(in oklch, var(--color-setup-departure-letter) 34%, transparent);
+}
+
+.map-thumbnail--eighty-days .map-thumbnail__water {
+  fill: color-mix(in oklch, var(--color-setup-departure-letter) 22%, transparent);
 }
 
 .map-thumbnail__route {

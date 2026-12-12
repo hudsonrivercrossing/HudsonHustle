@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 1,
+  "ticketSetId": "eighty-days-v1-tickets",
+  "long": [
+    {
+      "id": "t-london-calcutta",
+      "from": "london",
+      "to": "calcutta",
+      "points": 19,
+      "notes": [
+        "The first half of the wager on British ground: the Mongolia to Bombay, then across India (ch. 5-15)"
+      ]
+    },
+    {
+      "id": "t-suez-hong-kong",
+      "from": "suez",
+      "to": "hong-kong",
+      "points": 14,
+      "notes": [
+        "Fix's chase: his warrant is good only on British soil, and Hong Kong is the last of it (ch. 6-19)"
+      ]
+    },
+    {
+      "id": "t-bombay-yokohama",
+      "from": "bombay",
+      "to": "yokohama",
+      "points": 15,
+      "notes": [
+        "From Passepartout's pagoda at Malabar Hill to his circus in Yokohama (ch. 10-23)"
+      ]
+    },
+    {
+      "id": "t-calcutta-san-francisco",
+      "from": "calcutta",
+      "to": "san-francisco",
+      "points": 18,
+      "notes": [
+        "The Rangoon, the Carnatic and the General Grant (ch. 16-24)"
+      ]
+    },
+    {
+      "id": "t-yokohama-new-york",
+      "from": "yokohama",
+      "to": "new-york",
+      "points": 16,
+      "notes": [
+        "The General Grant and the Pacific Railroad: across the ocean and the whole of the United States (ch. 24-31)"
+      ]
+    },
+    {
+      "id": "t-london-singapore",
+      "from": "london",
+      "to": "singapore",
+      "points": 18,
+      "notes": [
+        "The Peninsular and Oriental main line to the Straits"
+      ]
+    },
+    {
+      "id": "t-cape-town-yokohama",
+      "from": "cape-town",
+      "to": "yokohama",
+      "points": 17,
+      "notes": [
+        "The clipper route: round the Cape and up the China Sea, the way the canal had just made old"
+      ]
+    }
+  ],
+  "regular": [
+    {
+      "id": "t-london-suez",
+      "from": "london",
+      "to": "suez",
+      "points": 8,
+      "notes": [
+        "London to Suez by rail and steamboat, 7 days"
+      ]
+    },
+    {
+      "id": "t-suez-bombay",
+      "from": "suez",
+      "to": "bombay",
+      "points": 6,
+      "notes": [
+        "Suez to Bombay by steamer, 13 days"
+      ]
+    },
+    {
+      "id": "t-bombay-calcutta",
+      "from": "bombay",
+      "to": "calcutta",
+      "points": 5,
+      "notes": [
+        "Bombay to Calcutta by rail, 3 days, and an elephant where the line stops"
+      ]
+    },
+    {
+      "id": "t-calcutta-hong-kong",
+      "from": "calcutta",
+      "to": "hong-kong",
+      "points": 8,
+      "notes": [
+        "Calcutta to Hong Kong by steamer, 13 days"
+      ]
+    },
+    {
+      "id": "t-san-francisco-new-york",
+      "from": "san-francisco",
+      "to": "new-york",
+      "points": 10,
+      "notes": [
+        "San Francisco to New York by rail, 7 days"
+      ]
+    },
+    {
+      "id": "t-san-francisco-omaha",
+      "from": "san-francisco",
+      "to": "omaha",
+      "points": 6,
+      "notes": [
+        "The Pacific Railroad, with the Sioux and the sledge (ch. 26-31)"
+      ]
+    },
+    {
+      "id": "t-singapore-yokohama",
+      "from": "singapore",
+      "to": "yokohama",
+      "points": 8,
+      "notes": [
+        "The Rangoon's passengers change to the Carnatic"
+      ]
+    },
+    {
+      "id": "t-hong-kong-san-francisco",
+      "from": "hong-kong",
+      "to": "san-francisco",
+      "points": 10,
+      "notes": [
+        "The Pacific Mail's through service"
+      ]
+    },
+    {
+      "id": "t-shanghai-san-francisco",
+      "from": "shanghai",
+      "to": "san-francisco",
+      "points": 8,
+      "notes": [
+        "Fogg catches the General Grant off Shanghai (ch. 21-24)"
+      ]
+    },
+    {
+      "id": "t-brindisi-bombay",
+      "from": "brindisi",
+      "to": "bombay",
+      "points": 9,
+      "notes": [
+        "The Mongolia's whole run (ch. 6-9)"
+      ]
+    },
+    {
+      "id": "t-brindisi-aden",
+      "from": "brindisi",
+      "to": "aden",
+      "points": 6,
+      "notes": [
+        "The Mongolia coals at Steamer Point (ch. 9)"
+      ]
+    },
+    {
+      "id": "t-paris-suez",
+      "from": "paris",
+      "to": "suez",
+      "points": 6,
+      "notes": [
+        "Passepartout's own country, crossed without seeing it (ch. 4-6)"
+      ]
+    },
+    {
+      "id": "t-marseille-aden",
+      "from": "marseille",
+      "to": "aden",
+      "points": 7,
+      "notes": [
+        "The Messageries Maritimes to the East"
+      ]
+    },
+    {
+      "id": "t-marseille-bombay",
+      "from": "marseille",
+      "to": "bombay",
+      "points": 10,
+      "notes": [
+        "The French mail's rival run to India"
+      ]
+    },
+    {
+      "id": "t-london-cape-town",
+      "from": "london",
+      "to": "cape-town",
+      "points": 12,
+      "notes": [
+        "The Cape mail"
+      ]
+    },
+    {
+      "id": "t-gibraltar-mauritius",
+      "from": "gibraltar",
+      "to": "mauritius",
+      "points": 11,
+      "notes": [
+        "Round the Cape under steam"
+      ]
+    },
+    {
+      "id": "t-st-helena-galle",
+      "from": "st-helena",
+      "to": "galle",
+      "points": 9,
+      "notes": [
+        "The East Indiaman's old track"
+      ]
+    },
+    {
+      "id": "t-cape-town-galle",
+      "from": "cape-town",
+      "to": "galle",
+      "points": 6,
+      "notes": [
+        "The Cape to Ceylon"
+      ]
+    },
+    {
+      "id": "t-cape-town-batavia",
+      "from": "cape-town",
+      "to": "batavia",
+      "points": 9,
+      "notes": [
+        "The Cape to the Sunda Strait"
+      ]
+    },
+    {
+      "id": "t-mauritius-singapore",
+      "from": "mauritius",
+      "to": "singapore",
+      "points": 6,
+      "notes": [
+        "Mauritius to the Straits"
+      ]
+    },
+    {
+      "id": "t-mauritius-bombay",
+      "from": "mauritius",
+      "to": "bombay",
+      "points": 7,
+      "notes": [
+        "Sugar island to cotton port"
+      ]
+    },
+    {
+      "id": "t-aden-madras",
+      "from": "aden",
+      "to": "madras",
+      "points": 5,
+      "notes": [
+        "Aden to the Coromandel coast"
+      ]
+    },
+    {
+      "id": "t-aden-calcutta",
+      "from": "aden",
+      "to": "calcutta",
+      "points": 8,
+      "notes": [
+        "Aden to the capital of British India"
+      ]
+    },
+    {
+      "id": "t-aden-singapore",
+      "from": "aden",
+      "to": "singapore",
+      "points": 7,
+      "notes": [
+        "The P&O main line east of Aden"
+      ]
+    },
+    {
+      "id": "t-allahabad-madras",
+      "from": "allahabad",
+      "to": "madras",
+      "points": 5,
+      "notes": [
+        "Across the Deccan"
+      ]
+    },
+    {
+      "id": "t-allahabad-singapore",
+      "from": "allahabad",
+      "to": "singapore",
+      "points": 6,
+      "notes": [
+        "The Ganges plain to the Straits"
+      ]
+    },
+    {
+      "id": "t-bombay-singapore",
+      "from": "bombay",
+      "to": "singapore",
+      "points": 7,
+      "notes": [
+        "Opium and cotton east"
+      ]
+    },
+    {
+      "id": "t-madras-hong-kong",
+      "from": "madras",
+      "to": "hong-kong",
+      "points": 9,
+      "notes": [
+        "Madras to the China station"
+      ]
+    },
+    {
+      "id": "t-galle-hong-kong",
+      "from": "galle",
+      "to": "hong-kong",
+      "points": 7,
+      "notes": [
+        "The P&O China line"
+      ]
+    },
+    {
+      "id": "t-galle-shanghai",
+      "from": "galle",
+      "to": "shanghai",
+      "points": 9,
+      "notes": [
+        "Ceylon to the Yangtze"
+      ]
+    },
+    {
+      "id": "t-calcutta-batavia",
+      "from": "calcutta",
+      "to": "batavia",
+      "points": 6,
+      "notes": [
+        "Bengal to Java"
+      ]
+    },
+    {
+      "id": "t-batavia-shanghai",
+      "from": "batavia",
+      "to": "shanghai",
+      "points": 7,
+      "notes": [
+        "The Dutch Indies to the treaty port"
+      ]
+    },
+    {
+      "id": "t-batavia-yokohama",
+      "from": "batavia",
+      "to": "yokohama",
+      "points": 9,
+      "notes": [
+        "Java to Japan"
+      ]
+    },
+    {
+      "id": "t-singapore-honolulu",
+      "from": "singapore",
+      "to": "honolulu",
+      "points": 13,
+      "notes": [
+        "The Straits to the Sandwich Islands"
+      ]
+    },
+    {
+      "id": "t-shanghai-honolulu",
+      "from": "shanghai",
+      "to": "honolulu",
+      "points": 7,
+      "notes": [
+        "China to the Sandwich Islands"
+      ]
+    },
+    {
+      "id": "t-hong-kong-honolulu",
+      "from": "hong-kong",
+      "to": "honolulu",
+      "points": 9,
+      "notes": [
+        "The coolie and sugar run"
+      ]
+    },
+    {
+      "id": "t-honolulu-salt-lake-city",
+      "from": "honolulu",
+      "to": "salt-lake-city",
+      "points": 7,
+      "notes": [
+        "The islands to the Mormon city"
+      ]
+    },
+    {
+      "id": "t-honolulu-aspinwall",
+      "from": "honolulu",
+      "to": "aspinwall",
+      "points": 10,
+      "notes": [
+        "The islands to the Isthmus"
+      ]
+    },
+    {
+      "id": "t-yokohama-salt-lake-city",
+      "from": "yokohama",
+      "to": "salt-lake-city",
+      "points": 9,
+      "notes": [
+        "Japan to the Great Salt Lake"
+      ]
+    },
+    {
+      "id": "t-yokohama-aspinwall",
+      "from": "yokohama",
+      "to": "aspinwall",
+      "points": 12,
+      "notes": [
+        "Japan to Panama, the way before the railroad"
+      ]
+    },
+    {
+      "id": "t-san-francisco-new-orleans",
+      "from": "san-francisco",
+      "to": "new-orleans",
+      "points": 9,
+      "notes": [
+        "California to the Gulf"
+      ]
+    },
+    {
+      "id": "t-san-francisco-chicago",
+      "from": "san-francisco",
+      "to": "chicago",
+      "points": 8,
+      "notes": [
+        "The overland to Chicago"
+      ]
+    },
+    {
+      "id": "t-salt-lake-city-new-york",
+      "from": "salt-lake-city",
+      "to": "new-york",
+      "points": 7,
+      "notes": [
+        "The Mormon city to Broadway"
+      ]
+    },
+    {
+      "id": "t-salt-lake-city-st-louis",
+      "from": "salt-lake-city",
+      "to": "st-louis",
+      "points": 5,
+      "notes": [
+        "The Rockies to the Mississippi"
+      ]
+    },
+    {
+      "id": "t-omaha-new-orleans",
+      "from": "omaha",
+      "to": "new-orleans",
+      "points": 4,
+      "notes": [
+        "Down the river"
+      ]
+    },
+    {
+      "id": "t-chicago-new-orleans",
+      "from": "chicago",
+      "to": "new-orleans",
+      "points": 6,
+      "notes": [
+        "The lakes to the Gulf"
+      ]
+    },
+    {
+      "id": "t-chicago-aspinwall",
+      "from": "chicago",
+      "to": "aspinwall",
+      "points": 7,
+      "notes": [
+        "Chicago to the Isthmus"
+      ]
+    },
+    {
+      "id": "t-st-louis-aspinwall",
+      "from": "st-louis",
+      "to": "aspinwall",
+      "points": 5,
+      "notes": [
+        "The Mississippi to the Isthmus"
+      ]
+    }
+  ]
+}

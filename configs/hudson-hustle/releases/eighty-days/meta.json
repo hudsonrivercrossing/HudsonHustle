@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "eighty-days",
+  "gameId": "hudson-hustle",
+  "version": "v1",
+  "status": "released",
+  "basedOn": null,
+  "createdAt": "2026-12-11",
+  "updatedAt": "2026-12-11T00:00:00.000Z",
+  "summary": "The world of 1872, after Jules Verne: 29 ports and railway towns from London east to New York, with mail steamers across the oceans and the unforeseen on the lines where Mr. Fogg lost time.",
+  "designGoals": [
+    "Lay the world out as a scroll: London at the left edge, New York at the right, the Atlantic left off the sheet.",
+    "Keep Mr. Fogg's own way as the spine, and give every narrow place a second way round that really existed in 1872: Marseille, the Cape, Ceylon, the Sunda Strait, Honolulu, the Isthmus.",
+    "Make the sea the theme: every sea route is a Mail Steamer, and the long ocean passages need locomotives.",
+    "Put The Unforeseen where the novel puts its delays: the Alps, the unfinished Indian line, the typhoon, the Sierra and the plains.",
+    "Name stations as an English traveller of 1872 would have.",
+    "Reuse the standard rules unchanged; only the number of trains per player is set for this map."
+  ],
+  "changeSummary": [
+    "First version.",
+    "map.json and tickets.json are written by scripts/config/eighty-days-map-source.mjs; a ticket is worth the fewest spaces between its two stations.",
+    "The basemap is drawn by scripts/config/eighty-days-basemap.mjs."
+  ],
+  "playtestFocus": [
+    "Whether the Suez to Aden lane and Singapore are too strong as choke points with four players.",
+    "Whether anyone goes round by the Cape.",
+    "Whether the long steamer routes ask for too many locomotives.",
+    "Which stations and routes can be removed; notes.md marks the candidates."
+  ]
+}
