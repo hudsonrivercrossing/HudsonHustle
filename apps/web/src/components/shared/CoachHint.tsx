@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useMapWords } from "../ui/game";
 import { coachHints, markMomentSeen, readSeenMoments, turnOffTips, type CoachMoment } from "./coachHints";
 
 const RING_PADDING = 6;
@@ -26,6 +27,7 @@ interface CoachHintProps {
  * player moves on from the moment it describes.
  */
 export function CoachHint({ moment, resetToken = 0 }: CoachHintProps): JSX.Element | null {
+  const words = useMapWords();
   const [seen, setSeen] = useState(() => readSeenMoments());
   const [ring, setRing] = useState<Ring | null>(null);
   const shownRef = useRef<CoachMoment | null>(null);
@@ -110,9 +112,9 @@ export function CoachHint({ moment, resetToken = 0 }: CoachHintProps): JSX.Eleme
     <>
       {ring ? <div className="table-tip__ring" style={ring} aria-hidden="true" /> : null}
       <aside ref={tipRef} className="table-tip" role="status" aria-live="polite" style={phoneTop === null ? undefined : { top: phoneTop }}>
-        <p className="table-tip__eyebrow">Tip · {hint.eyebrow}</p>
-        <h2 className="table-tip__title">{hint.title}</h2>
-        <p className="table-tip__body">{hint.body}</p>
+        <p className="table-tip__eyebrow">Tip · {words.reword(hint.eyebrow)}</p>
+        <h2 className="table-tip__title">{words.reword(hint.title)}</h2>
+        <p className="table-tip__body">{words.reword(hint.body)}</p>
         <footer className="table-tip__actions">
           <button type="button" className="table-tip__dismiss" onClick={() => setSeen(markMomentSeen(active))}>
             Got it

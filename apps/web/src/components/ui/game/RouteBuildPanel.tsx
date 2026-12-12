@@ -2,7 +2,8 @@ import type { MapConfig, RouteDef, TrainCardColor } from "@hudson-hustle/game-co
 import { getCityName } from "@hudson-hustle/game-core";
 import { ChoiceChipButton } from "../primitives/ChoiceChipButton";
 import { SurfaceCard } from "../primitives/SurfaceCard";
-import { formatCardLabel } from "./formatCardLabel";
+import { CardSwatch } from "./CardSwatch";
+import { useMapWords } from "./mapWords";
 
 interface RouteBuildPanelProps {
   route: RouteDef;
@@ -32,6 +33,7 @@ export function RouteBuildPanel({
   claimedByName,
   costSummary
 }: RouteBuildPanelProps): JSX.Element {
+  const words = useMapWords();
   return (
     <SurfaceCard
       variant="detail"
@@ -41,11 +43,11 @@ export function RouteBuildPanel({
     >
       <div className="detail-card__summary">
         <div className="detail-card__facts">
-          <span className="detail-card__fact">{route.length} train{route.length === 1 ? "" : "s"}</span>
+          <span className="detail-card__fact">{route.length} {words.train(route.length)}</span>
           <span className="detail-card__fact">{config.typeLabelOverrides?.[route.type] ?? route.type}</span>
-          <span className="detail-card__fact">{route.color === "gray" ? "gray route" : route.color}</span>
+          <span className="detail-card__fact">{route.color === "gray" ? "gray route" : words.card(route.color).toLowerCase()}</span>
           {route.locomotiveCost ? (
-            <span className="detail-card__fact">{route.locomotiveCost} locomotive{route.locomotiveCost === 1 ? "" : "s"}</span>
+            <span className="detail-card__fact">{route.locomotiveCost} {words.locomotive(route.locomotiveCost)}</span>
           ) : null}
         </div>
         {claimedByName ? null : <p className="detail-card__prompt">{costSummary}</p>}
@@ -56,6 +58,7 @@ export function RouteBuildPanel({
           options.map((color) => (
             <ChoiceChipButton
               key={color}
+              className="choice-chip-button--card"
               style={{ ["--choice-chip-accent" as string]: cardPalette[color] }}
               disabled={disabled}
               onMouseEnter={() => onPaymentPreviewEnter({ color, totalCost: route.length, minimumLocomotives: route.locomotiveCost ?? 0 })}
@@ -64,7 +67,8 @@ export function RouteBuildPanel({
               onBlur={onPaymentPreviewLeave}
               onClick={() => onClaim(color)}
             >
-              Claim {formatCardLabel(color)}
+              <CardSwatch face={color} color={cardPalette[color]} />
+              Claim {words.card(color)}
             </ChoiceChipButton>
           ))
         ) : (

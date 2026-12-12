@@ -2,6 +2,7 @@ import { memo, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "
 import { getCityName, type MapConfig } from "@hudson-hustle/game-core";
 import { LABEL_SUB_LINE_HEIGHT, labelAnchorPoint, pathLength, pathNormal, pointAlong, routePath, routeSpaces, type BoardBackdrop, type BoardPoint2, type SnapshotVisuals } from "@hudson-hustle/game-data";
 import { ColorMark, colorMarkInk } from "./ColorMark";
+import { useMapWords } from "./mapWords";
 import { TRACK_CELLS, TRACK_MARGIN, placeTokens, trackCell } from "./scoreTrack";
 
 function buildPathD(points: BoardPoint2[], closed = false): string {
@@ -90,6 +91,7 @@ export const BoardMap = memo(function BoardMap({
   onSelectCity,
   interactive = true
 }: BoardMapProps): JSX.Element {
+  const words = useMapWords();
   // The board is one stop in the tab order. Inside it the arrow keys move between stations and
   // routes by where they are on the map, and Enter or Space opens the one in focus.
   const navTargets = useMemo(
@@ -485,8 +487,8 @@ export const BoardMap = memo(function BoardMap({
                 {...navProps(`route:${route.id}`)}
                 aria-label={[
                   `${getCityName(config, route.from)} to ${getCityName(config, route.to)}`,
-                  `${route.length} train${route.length === 1 ? "" : "s"}`,
-                  route.color === "gray" ? "any color" : route.color,
+                  `${route.length} ${words.train(route.length)}`,
+                  route.color === "gray" ? "any color" : words.card(route.color).toLowerCase(),
                   route.type === "normal" ? null : (config.typeLabelOverrides?.[route.type] ?? route.type),
                   claimingPlayer ? `claimed by ${claimingPlayer.name}` : "open"
                 ]

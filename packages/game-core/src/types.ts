@@ -46,6 +46,13 @@ export interface CityDef {
   story?: string;
   /** A line from the map's source text, shown to the whole table when this is claimed. It changes no rule. */
   quote?: PlaceQuote;
+  /** The fuller record on the place, a row to a question: what it was called, where it is now. It changes no rule. */
+  record?: PlaceRecordRow[];
+}
+
+export interface PlaceRecordRow {
+  label: string;
+  text: string;
 }
 
 export interface RouteDef {
@@ -75,6 +82,21 @@ export interface TicketDef {
   story?: string;
 }
 
+/** A map's own names for the pieces. Each is used for one and for many; any left out keeps its usual name. */
+export interface MapVocabulary {
+  /** The piece set down on a claimed route. */
+  train?: string;
+  /** The wild card. */
+  locomotive?: string;
+  ticket?: string;
+  /** The piece a player builds in a city. */
+  station?: string;
+  /** What each card colour stands for. */
+  cards?: Partial<Record<TrainCardColor, string>>;
+  /** What the fuller record on a place is called, on the control that opens it. */
+  placeRecord?: string;
+}
+
 export interface MapConfig {
   id: string;
   name: string;
@@ -88,6 +110,8 @@ export interface MapConfig {
     stationValue: number;
   };
   typeLabelOverrides?: Record<string, string>;
+  /** What this map calls the pieces, where it does not call them trains and tickets. It changes no rule. */
+  vocabulary?: MapVocabulary;
   /** The language the map's names are written in (a BCP 47 tag such as "ja"), so they are set in the right type. */
   lang?: string;
 }
@@ -188,6 +212,8 @@ export type GameMove = Extract<
 export interface TunnelReveal {
   cards: TrainCardFace[];
   extraCost: number;
+  /** The colour the claim was paid in: the one that, with locomotives, adds to the cost. Absent on events recorded before it was kept. */
+  color?: TrainCardColor;
 }
 
 type GameEventBody =

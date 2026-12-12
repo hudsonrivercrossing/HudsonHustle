@@ -93,8 +93,25 @@ describe("notificationsFromEvents", () => {
     );
     expect(messages).toEqual([
       { message: "Ava triggered the final round.", tone: "warning" },
-      { message: "Ava could not cover the tunnel surcharge on Secaucus → Penn District.", tone: "warning" },
+      { message: "Ava could not cover the tunnel surcharge on Secaucus → Penn District.", tone: "neutral" },
       { message: "Final scores are in.", tone: "success" }
+    ]);
+  });
+
+  it("says what a tunnel added to a claim", () => {
+    const { messages } = notificationsFromEvents(
+      [
+        event({ type: "route_claimed", playerId: "p1", routeId: "sec-penn", points: 4, tunnel: { cards: ["rose", "locomotive", "ivory"], extraCost: 2, color: "rose" } }),
+        event({ type: "route_claimed", playerId: "p1", routeId: "sec-penn", points: 4, tunnel: { cards: ["ivory"], extraCost: 0, color: "rose" } }),
+        event({ type: "tunnel_failed", playerId: "p1", routeId: "sec-penn", tunnel: { cards: ["rose"], extraCost: 1, color: "rose" } })
+      ],
+      context,
+      null
+    );
+    expect(messages.map((entry) => entry.message)).toEqual([
+      "Ava claimed Secaucus → Penn District for 4 points, paying 2 extra cards for the tunnel.",
+      "Ava claimed Secaucus → Penn District for 4 points, with no extra cost for the tunnel.",
+      "Ava could not cover the tunnel surcharge on Secaucus → Penn District (1 extra card needed)."
     ]);
   });
 

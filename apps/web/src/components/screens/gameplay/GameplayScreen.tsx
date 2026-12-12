@@ -24,6 +24,7 @@ import {
   ScoreGuide,
   StationBuildPanel,
   TableHand,
+  MapWordsProvider,
   TableSeats,
   TableSupply,
   TableTickets,
@@ -34,6 +35,7 @@ import {
   buildEndgameLedgers,
   describeMargin,
   describeWinner,
+  mapWords,
   shuffleAvatars,
   type GameplayNotification
 } from "../../ui/game";
@@ -208,6 +210,9 @@ export function GameplayScreen({
   const { markSource } = useCardFlight(drawnFace, (face) => (face === "locomotive" ? LOCOMOTIVE_COLOR : visuals.palettes.cards[face]));
   const tunnel = useTunnelReveal(game, config);
   const claimQuote = useClaimQuote(game, config, visuals.palettes.players);
+  // A tunnel claim is drawn on the board, and scored, only once its cards have turned over.
+  const heldRouteKey = tunnel.held.map((held) => held.routeId).join("|");
+  const heldPointsOf = (playerId: string) => tunnel.held.filter((held) => held.playerId === playerId).reduce((sum, held) => sum + held.points, 0);
 
   const playerIdsKey = game.players.map((player) => player.id).join("|");
   const seats = useMemo(() => {
@@ -219,10 +224,10 @@ export function GameplayScreen({
       trainsLeft: player.trainsLeft,
       stationsLeft: player.stationsLeft,
       ticketCount: player.tickets.length,
-      score: player.score,
+      score: player.score - heldPointsOf(player.id),
       avatarName: avatars[index] ?? null
     }));
-  }, [avatarSeed, game.players, game.routeClaims, playerIdsKey]);
+  }, [avatarSeed, game.players, game.routeClaims, playerIdsKey, heldRouteKey]);
 
   const ticketProgress = useMemo(
     () => getTicketProgress(game, config, viewer.id).sort((left, right) => Number(left.completed) - Number(right.completed)),
@@ -240,7 +245,9 @@ export function GameplayScreen({
     () => (canAct && currentCity ? getAffordableStationColors(game, config) : []),
     [canAct, config, currentCity, game]
   );
-  const routeUnavailableReason = currentRoute ? getRouteUnavailableReason({ game, config, routeId: currentRoute.id, canAct }) : null;
+  const words = useMemo(() => mapWords(config.vocabulary), [config.vocabulary]);
+  const routeUnavailable = currentRoute ? getRouteUnavailableReason({ game, config, routeId: currentRoute.id, canAct }) : null;
+  const routeUnavailableReason = routeUnavailable ? words.reword(routeUnavailable) : null;
 
   const canTakeTurnAction = canAct && game.phase === "main" && game.turn.stage === "idle";
   const currentRouteClaim = currentRoute ? game.routeClaims.find((claim) => claim.routeId === currentRoute.id) : null;
@@ -256,13 +263,20 @@ export function GameplayScreen({
     () => ({
       players: game.players.map((player) => ({ id: player.id, name: player.name, color: player.color })),
       activePlayerIndex: game.activePlayerIndex,
-      routeClaims: game.routeClaims,
+      routeClaims: heldRouteKey ? game.routeClaims.filter((claim) => !tunnel.held.some((held) => held.routeId === claim.routeId)) : game.routeClaims,
       stations: game.stations
     }),
-    [game.players, game.activePlayerIndex, game.routeClaims, game.stations]
+    [game.players, game.activePlayerIndex, game.routeClaims, game.stations, heldRouteKey]
   );
   const scoreKey = game.players.map((player) => `${player.id}:${player.score}`).join("|");
-  const boardScores = useMemo(() => game.players.map((player) => ({ playerId: player.id, score: player.score })), [scoreKey]);
+  const boardScores = useMemo(
+    () =>
+      game.players.map((player) => ({
+        playerId: player.id,
+        score: player.score - heldPointsOf(player.id)
+      })),
+    [scoreKey, heldRouteKey]
+  );
   const selectRoute = useCallback((routeId: string, position?: { x: number; y: number }) => {
     setSelectedRouteId(routeId);
     setSelectedCityId(null);
@@ -289,7 +303,7 @@ export function GameplayScreen({
   // something the player must not miss (a refused move, the clock) pops up over the table.
   const latestNews = notifications.filter((notification) => notification.tone !== "warning").at(-1)?.message ?? null;
   const [lastMove, setLastMove] = useState<string | null>(null);
-  if (latestNews && latestNews !== lastMove) {
+  if (latestNews && latestNews !== lastMove && !tunnel.playing) {
     setLastMove(latestNews);
   }
 
@@ -301,14 +315,16 @@ export function GameplayScreen({
   // same order whichever screen is showing.
   if (guideOpen) {
     return (
-      <GuidebookScreen
-        onBack={() => setGuideOpen(false)}
-        onReplayTour={() => {
-          resetTips();
-          setTipsResetToken((current) => current + 1);
-          setGuideOpen(false);
-        }}
-      />
+      <MapWordsProvider value={words}>
+        <GuidebookScreen
+          onBack={() => setGuideOpen(false)}
+          onReplayTour={() => {
+            resetTips();
+            setTipsResetToken((current) => current + 1);
+            setGuideOpen(false);
+          }}
+        />
+      </MapWordsProvider>
     );
   }
 
@@ -317,6 +333,7 @@ export function GameplayScreen({
   }
 
   return (
+    <MapWordsProvider value={words}>
     <div className="app-shell app-shell--gameplay-hud tabletop" lang={config.lang} data-config-theme={visuals.theme} data-tray={shownTray} data-map={wholeMap ? "whole" : "close"}>
       <header className="tabletop__top" {...behindSheet}>
         <h1 className="visually-hidden">{config.name} game table</h1>
@@ -383,7 +400,7 @@ export function GameplayScreen({
         <aside className="tabletop__left" data-tour-target="tickets">
           {choosingTickets ? (
             <TicketChoice
-              title={isInitialTickets ? copy.initialTicketsTitle : copy.drawnTicketsTitle}
+              title={words.reword(isInitialTickets ? copy.initialTicketsTitle : copy.drawnTicketsTitle)}
               tickets={pendingTickets}
               config={config}
               minimumKeep={minimumKeep}
@@ -465,7 +482,7 @@ export function GameplayScreen({
       <nav className="tabletop__tabs" aria-label="Show" {...behindSheet}>
         <button type="button" aria-pressed={shownTray === "cards"} onClick={() => setTray("cards")}>Cards</button>
         <button type="button" aria-pressed={shownTray === "tickets"} onClick={() => setTray("tickets")}>
-          Tickets ({ticketProgress.filter((entry) => entry.completed).length}/{ticketProgress.length})
+          {words.reword("Tickets")} ({ticketProgress.filter((entry) => entry.completed).length}/{ticketProgress.length})
         </button>
       </nav>
 
@@ -474,7 +491,9 @@ export function GameplayScreen({
         turnKey={`${game.activePlayerIndex}:${game.events.filter((event) => event.type === "turn_started").at(-1)?.seq ?? 0}`}
         color={playerPalette[viewer.color]}
       />
-      {tunnel.reveal ? <TunnelRevealMoment reveal={tunnel.reveal} cardPalette={cardPalette} onDone={tunnel.dismiss} /> : null}
+      {tunnel.reveal ? (
+        <TunnelRevealMoment key={tunnel.reveal.key} reveal={tunnel.reveal} cardPalette={cardPalette} onSettle={tunnel.settle} onDone={tunnel.dismiss} />
+      ) : null}
       {/* After the tunnel has turned its cards over, not on top of it. */}
       {claimQuote.view && !tunnel.reveal ? <ClaimQuoteCard view={claimQuote.view} onDone={claimQuote.dismiss} /> : null}
 
@@ -544,7 +563,7 @@ export function GameplayScreen({
               cardPalette={cardPalette}
               disabled={!canTakeTurnAction}
               claimedByName={currentRouteOwner?.name ?? null}
-              costSummary={describeRouteCost(currentRoute)}
+              costSummary={words.reword(describeRouteCost(currentRoute))}
               onClaim={(color) => act({ type: "claim_route", routeId: currentRoute.id, color })}
               onPaymentPreviewEnter={setPaymentPreview}
               onPaymentPreviewLeave={() => setPaymentPreview(null)}
@@ -587,5 +606,6 @@ export function GameplayScreen({
         }
       />
     </div>
+    </MapWordsProvider>
   );
 }

@@ -1,4 +1,5 @@
 import { getCityName, type MapConfig, type TicketDef, type TicketProgress } from "@hudson-hustle/game-core";
+import { useMapWords } from "./mapWords";
 
 interface TableTicketsProps {
   ticketProgress: TicketProgress[];
@@ -22,6 +23,7 @@ export function TableTickets({
   onDrawTickets,
   drawTicketsDisabled = false
 }: TableTicketsProps): JSX.Element {
+  const words = useMapWords();
   const open = ticketProgress.filter((entry) => !entry.completed);
   const done = ticketProgress.filter((entry) => entry.completed);
   const connected = done.length;
@@ -66,7 +68,7 @@ export function TableTickets({
       </ul>
       {onDrawTickets ? (
         <button type="button" className="table-tickets__deck" disabled={drawTicketsDisabled} onClick={onDrawTickets}>
-          Draw tickets
+          Draw {words.ticket(2)}
         </button>
       ) : null}
       {hasStories ? <p className="table-tickets__story">{story}</p> : null}
@@ -88,6 +90,7 @@ interface TicketChoiceProps {
 
 /** Tickets just dealt: choose which to keep. They sit where kept tickets live, so the map stays in view. */
 export function TicketChoice({ title, tickets, config, minimumKeep, selectedIds, focusedTicketId = null, onToggle, onConfirm, onFocusTicket }: TicketChoiceProps): JSX.Element {
+  const words = useMapWords();
   const kept = selectedIds.length;
   const story = tickets.find((ticket) => ticket.id === focusedTicketId)?.story;
   const hasStories = tickets.some((ticket) => ticket.story);
@@ -96,7 +99,7 @@ export function TicketChoice({ title, tickets, config, minimumKeep, selectedIds,
       <header className="ticket-choice__header">
         <h2 className="ticket-choice__title">{title}</h2>
         <p className="ticket-choice__rule">
-          Keep at least {minimumKeep}. A ticket you keep and do not connect costs its points.
+          Keep at least {minimumKeep}. A {words.ticket(1)} you keep and do not connect costs its points.
         </p>
       </header>
       <ul className="table-tickets__list">
@@ -134,7 +137,7 @@ export function TicketChoice({ title, tickets, config, minimumKeep, selectedIds,
         })}
       </ul>
       <button type="button" className="ticket-choice__confirm" disabled={kept < minimumKeep} onClick={onConfirm}>
-        Keep {kept} ticket{kept === 1 ? "" : "s"}
+        Keep {kept} {words.ticket(kept)}
       </button>
       {hasStories ? <p className="table-tickets__story">{story}</p> : null}
     </section>

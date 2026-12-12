@@ -299,6 +299,17 @@ const mapThumbnails = {
     water: "M0 162 C70 152 150 168 232 158 C272 152 294 112 298 0 L320 0 L320 180 L0 180 Z",
     routes: ["M42 132 C84 120 130 100 177 92 C214 86 250 104 279 128", "M42 132 C70 96 116 62 158 43 C200 30 250 32 286 41", "M89 151 C120 140 150 116 177 92 C174 76 168 60 158 43"]
   },
+  westernRegions: {
+    shortLabel: "西域",
+    // Not water here: the basin of sand the three roads go round.
+    water: "M92 74 C128 54 196 56 232 80 C196 106 128 104 92 74 Z",
+    routes: ["M286 124 C250 72 200 38 150 34 C110 32 74 46 42 72", "M286 124 C244 98 222 62 180 58 C140 54 100 62 42 72", "M286 124 C240 136 180 132 140 116 C100 100 70 86 42 72"]
+  },
+  eurasiaRing: {
+    shortLabel: "丝路",
+    water: "M0 112 C60 96 110 128 170 120 C220 114 262 128 320 108 L320 180 L0 180 Z",
+    routes: ["M42 96 C84 40 150 30 200 44 C240 54 268 70 286 92", "M42 96 C90 150 150 160 200 150 C244 142 270 122 286 92", "M110 60 C130 90 150 120 176 152"]
+  },
   eightyDays: {
     shortLabel: "80 Days",
     water: "M0 118 C40 104 70 150 112 132 C150 116 170 150 198 138 L206 0 L246 0 L258 180 L0 180 Z",
@@ -314,6 +325,8 @@ function mapThumbnailKind(configId: string, mapName: string): keyof typeof mapTh
   if (text.includes("japan") || text.includes("日本")) return "japan";
   if (text.includes("xiyou") || text.includes("西游")) return "xiyou";
   if (text.includes("eighty")) return "eightyDays";
+  if (text.includes("western-regions") || text.includes("西域")) return "westernRegions";
+  if (text.includes("eurasia") || text.includes("丝路")) return "eurasiaRing";
   return "hudson";
 }
 
@@ -321,7 +334,7 @@ export function MapThumbnail({ configId, mapName, version }: MapThumbnailProps):
   const kind = mapThumbnailKind(configId, mapName);
   const { shortLabel, water, routes } = mapThumbnails[kind];
   return (
-    <div className={`map-thumbnail map-thumbnail--${kind === "eightyDays" ? "eighty-days" : kind}`} aria-label={`${mapName} map preview`}>
+    <div className={`map-thumbnail map-thumbnail--${kind === "eightyDays" ? "eighty-days" : kind === "westernRegions" ? "western-regions" : kind === "eurasiaRing" ? "eurasia-ring" : kind}`} aria-label={`${mapName} map preview`}>
       <svg viewBox="0 0 320 180" role="img" aria-hidden="true" focusable="false">
         <path className="map-thumbnail__water" d={water} />
         <path className="map-thumbnail__route map-thumbnail__route--a" d={routes[0]} />

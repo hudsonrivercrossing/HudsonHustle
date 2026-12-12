@@ -1,4 +1,4 @@
-import { getCityName, type GameEvent, type MapConfig } from "@hudson-hustle/game-core";
+import { getCityName, type GameEvent, type MapConfig, type TunnelReveal } from "@hudson-hustle/game-core";
 import type { GameplayNotification } from "../../ui/game";
 
 export interface NotificationContext {
@@ -31,6 +31,18 @@ export type NotificationMessage = Pick<GameplayNotification, "message" | "tone">
 function routeName(config: MapConfig, routeId: string): string {
   const route = config.routes.find((candidate) => candidate.id === routeId);
   return route ? `${getCityName(config, route.from)} → ${getCityName(config, route.to)}` : routeId;
+}
+
+function plural(count: number, noun: string): string {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
+
+/** What the tunnel added to a claim, as the tail of its sentence. Nothing for an ordinary route. */
+function tunnelSurcharge(tunnel: TunnelReveal | undefined): string {
+  if (!tunnel) {
+    return "";
+  }
+  return tunnel.extraCost > 0 ? `, paying ${plural(tunnel.extraCost, "extra card")} for the tunnel` : ", with no extra cost for the tunnel";
 }
 
 /**
@@ -68,15 +80,18 @@ export function notificationsFromEvents(
       case "route_claimed":
         flushDraws();
         messages.push({
-          message: `${nameOf(event.playerId)} claimed ${routeName(context.config, event.routeId)} for ${event.points} point${event.points === 1 ? "" : "s"}.`,
+          message: `${nameOf(event.playerId)} claimed ${routeName(context.config, event.routeId)} for ${event.points} point${event.points === 1 ? "" : "s"}${tunnelSurcharge(event.tunnel)}.`,
           tone: "neutral"
         });
         break;
       case "tunnel_failed":
         flushDraws();
         messages.push({
-          message: `${nameOf(event.playerId)} could not cover the tunnel surcharge on ${routeName(context.config, event.routeId)}.`,
-          tone: "warning"
+          message: `${nameOf(event.playerId)} could not cover the tunnel surcharge on ${routeName(context.config, event.routeId)}${
+            event.tunnel ? ` (${plural(event.tunnel.extraCost, "extra card")} needed)` : ""
+          }.`,
+          // The reveal itself says so over the table; this is the line that stays behind in the bar.
+          tone: "neutral"
         });
         break;
       case "station_built":

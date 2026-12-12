@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "eurasia-ring",
+  "gameId": "hudson-hustle",
+  "version": "v1",
+  "status": "playtest",
+  "basedOn": null,
+  "createdAt": "2026-12-12",
+  "updatedAt": "2026-12-12T00:00:00.000Z",
+  "summary": "Eurasia in Kaiyuan 20 (732): the land roads from Chang'an to Constantinople and the sea road from Guangzhou to the Persian Gulf, 28 towns and ports joined in one ring.",
+  "designGoals": [
+    "A ring: the land roads along the top, the sea road along the bottom, joined at Chang'an and Guangzhou in the east and in Mesopotamia in the west, with India between.",
+    "One scale east-west; the land band drawn taller and the sea band shorter north-south, and the sheet says so.",
+    "Every sea passage is 海道 and the long ones need a pilot; the passes are 雪岭.",
+    "Name every place as a Tang writer would, with today's name beneath it.",
+    "Reuse the standard rules unchanged; only the number of trains per player is set for this map."
+  ],
+  "changeSummary": [
+    "First draft, written by scripts/config/eurasia-ring-map-source.mjs."
+  ],
+  "playtestFocus": [
+    "Whether anyone goes round by sea rather than overland.",
+    "Whether the crowded land roads between Chang'an and Samarkand are too cheap.",
+    "Whether the long sea passages ask for too many pilots."
+  ]
+}

@@ -72,6 +72,9 @@
   --font-display: "Fraunces", "LXGW WenKai", "Klee One", "Fraunces Fallback", Georgia, "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "Noto Serif CJK SC", serif;
   --font-body: "IBM Plex Sans", "LXGW WenKai", "Klee One", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-setup: var(--font-body);
+  /* Running text that may be in Chinese: the map-name faces hold only the characters of station names,
+     so a paragraph set in them would change face from one character to the next. */
+  --font-prose: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 
   /* --- Type Scale (major-second 1.125) --- */
   --type-2xs: 0.6875rem;     /* 11px  — HUD micro-labels, badge counters, tight indicators */

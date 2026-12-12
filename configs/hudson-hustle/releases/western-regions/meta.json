@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "western-regions",
+  "gameId": "hudson-hustle",
+  "version": "v1",
+  "status": "playtest",
+  "basedOn": null,
+  "createdAt": "2026-12-12",
+  "updatedAt": "2026-12-12T00:00:00.000Z",
+  "summary": "The Western Regions in Kaiyuan 20 (732): 27 towns and oases from Chang'an to Merv, with desert stages that need a guide and snow passes where the weather decides.",
+  "designGoals": [
+    "One scale east-west and a stated stretch north-south, with a graticule on the sheet, so every station sits where its town was.",
+    "Three ways across at every longitude: north of the Tianshan, along the oases, and by Qinghai and the southern rim.",
+    "Desert stages are 流沙 and need a guide; the passes over the Tianshan, the Pamirs and the Hindu Kush are 雪岭.",
+    "Name every station as a Tang writer of 732 would, with today's name beneath it.",
+    "Reuse the standard rules unchanged; only the number of trains per player is set for this map."
+  ],
+  "changeSummary": [
+    "First draft: stations, routes and tickets written by scripts/config/western-regions-map-source.mjs; no basemap yet."
+  ],
+  "playtestFocus": [
+    "Whether the many one-space routes west of the Pamirs make that corner too cheap.",
+    "Whether anyone takes the Qinghai road or the Juyan road instead of the Hexi corridor.",
+    "Whether Lhasa, at the end of one six-space pass, is worth going to."
+  ]
+}

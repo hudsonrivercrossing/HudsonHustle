@@ -134,7 +134,7 @@ export const names = [
   { text: "奥羽山脈", x: 996, y: 452, size: 12, rotate: 78, tone: "range", spacing: 2 },
   { text: "中国山地", x: 330, y: 548, size: 12, rotate: 10, tone: "range", spacing: 2 },
   { text: "琵琶湖", x: 668, y: 612, size: 10, rotate: 0, tone: "strait", spacing: 0 },
-  { text: "富士山", x: 984, y: 768, size: 10, rotate: 0, tone: "range", spacing: 1 },
+  { text: "富士山", x: 918, y: 774, size: 10, rotate: 0, tone: "range", spacing: 1 },
   { text: "沖縄", x: 14, y: 870, size: 12, rotate: 0, tone: "land", spacing: 4 }
 ];
 
@@ -170,7 +170,7 @@ function peaks() {
     }
   }
   // Drawn back to front, so nearer peaks overlap the ones behind them.
-  return all.sort((a, b) => a.y - b.y).map(({ x, y, size }) => peak(x, y, size)).join("") + peak(968, 760, 10);
+  return all.sort((a, b) => a.y - b.y).map(({ x, y, size }) => peak(x, y, size)).join("") + peak(954, 772, 10);
 }
 
 /** Short strokes on the sea, the way an engraved chart fills open water. */

@@ -75,7 +75,8 @@ export function buildReplaySteps(game: GameState, config: MapConfig, options: Re
       routeClaims.push(claim);
       routePoints[move.playerId] = (routePoints[move.playerId] ?? 0) + move.points;
       kind = "board";
-      caption = move.points > 0 ? `${name} claimed ${ends} for ${move.points}.` : `${name} claimed ${ends}.`;
+      const surcharge = move.tunnel && move.tunnel.extraCost > 0 ? `, paying ${move.tunnel.extraCost} extra for the tunnel` : "";
+      caption = move.points > 0 ? `${name} claimed ${ends} for ${move.points}${surcharge}.` : `${name} claimed ${ends}${surcharge}.`;
     } else if (move.type === "station_built") {
       const station = game.stations.find((entry) => entry.cityId === move.cityId);
       if (!station) {

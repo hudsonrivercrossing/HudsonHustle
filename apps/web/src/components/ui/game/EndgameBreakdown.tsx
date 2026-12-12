@@ -1,4 +1,5 @@
 import { signed, type EndgameLedger } from "./endgameLedger";
+import { useMapWords } from "./mapWords";
 
 interface EndgameBreakdownProps {
   ledger: EndgameLedger;
@@ -10,6 +11,7 @@ interface EndgameBreakdownProps {
 
 /** The lines that make up one player's final score, ending in the total they add up to. */
 export function EndgameBreakdown({ ledger, revealStepMs, totalBeat }: EndgameBreakdownProps): JSX.Element {
+  const words = useMapWords();
   let beat = 0;
   const at = () => ({ animationDelay: `${(beat++) * revealStepMs}ms` });
 
@@ -40,14 +42,14 @@ export function EndgameBreakdown({ ledger, revealStepMs, totalBeat }: EndgameBre
       ))}
       <div className="endgame-breakdown__row" style={at()}>
         <dt>
-          {ledger.stationsLeft} unused {ledger.stationsLeft === 1 ? "station" : "stations"}
+          {ledger.stationsLeft} unused {words.station(ledger.stationsLeft)}
         </dt>
         <dd>{signed(ledger.stationBonus)}</dd>
       </div>
       <div className="endgame-breakdown__row" style={at()}>
         <dt>
           Longest line
-          <span className="endgame-breakdown__note"> ({ledger.longestLength} trains)</span>
+          <span className="endgame-breakdown__note"> ({ledger.longestLength} {words.train(2)})</span>
         </dt>
         <dd>{signed(ledger.longestBonus)}</dd>
       </div>

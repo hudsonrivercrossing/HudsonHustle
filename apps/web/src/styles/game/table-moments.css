@@ -58,7 +58,21 @@
   animation: fade-in 200ms ease-out both;
 }
 
+/* Until the price is read out the table behind is blacked out, so nothing there gives the result away. */
+.tunnel-moment::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklch, black 80%, transparent);
+  transition: opacity var(--duration-fast) var(--easing-standard);
+}
+
+.tunnel-moment--settled::before {
+  opacity: 0;
+}
+
 .tunnel-moment__card {
+  position: relative;
   --card-w: 84px;
   display: grid;
   gap: var(--space-stack-md);
@@ -102,9 +116,54 @@
   perspective: 700px;
 }
 
-/* Each card turns over in its own beat; the delay is set per card. */
+/* Each card turns over in its own beat; the delay is set per card. Its tally turns over with it. */
 .tunnel-moment__slot {
+  display: grid;
+  gap: var(--space-stack-xs);
+  justify-items: center;
+  transition: opacity var(--duration-fast) var(--easing-standard);
   animation: tunnel-turn 300ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+/* Once the price is read out, the cards that added nothing step back. */
+.tunnel-moment__slot--spare {
+  opacity: 0.45;
+}
+
+.tunnel-moment__paid {
+  margin: 0;
+  color: var(--hud-ink-soft);
+  font-size: var(--type-sm);
+}
+
+.tunnel-moment__paid strong {
+  color: var(--hud-ink);
+}
+
+.tunnel-moment__swatch {
+  display: inline-block;
+  margin: 0 var(--space-stack-xs);
+  vertical-align: -1px;
+  width: 12px;
+  height: 12px;
+  border: 1px solid color-mix(in oklch, var(--hud-ink) 35%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--card-color);
+}
+
+.tunnel-moment__tally {
+  color: var(--hud-ink-soft);
+  font-size: var(--type-xs);
+  font-weight: var(--weight-bold);
+}
+
+.tunnel-moment__tally--adds {
+  color: var(--state-danger-ink);
+}
+
+/* Skipped ahead: everything is simply there. */
+.tunnel-moment--skipped .tunnel-moment__slot {
+  animation: none;
 }
 
 .tunnel-moment__verdict {
