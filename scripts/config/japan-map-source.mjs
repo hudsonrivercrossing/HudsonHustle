@@ -59,9 +59,12 @@ export const routes = [
   R("morioka", "sendai", 2, "amber", "normal", "東北本線・東北新幹線"),
   R("sendai", "tokyo", 4, "emerald", "normal", "東北本線・常磐線", { twin: "sendai-tokyo", bend: 16, suffix: "a" }),
   R("sendai", "tokyo", 4, "ivory", "normal", "東北新幹線（1982，当时到上野）", { twin: "sendai-tokyo", bend: -16, suffix: "b" }),
-  R("tokyo", "shizuoka", 2, "cobalt", "tunnel", "東海道本線，丹那トンネル（1934）"),
+  R("tokyo", "shizuoka", 2, "ivory", "tunnel", "東海道本線，丹那トンネル（1934）"),
   R("shizuoka", "nagoya", 2, "crimson", "normal", "東海道本線"),
-  R("tokyo", "nagoya", 6, "ivory", "normal", "東海道新幹線「ひかり」，不停静冈", { bend: -50 }),
+  // Leaves Tokyo between the Nagano line and the Tōkaidō main line, so none of its six spaces sits under another route.
+  R("tokyo", "nagoya", 6, "cobalt", "normal", "東海道新幹線「ひかり」，不停静冈", {
+    via: [{ x: 985, y: 756 }, { x: 938, y: 722 }, { x: 885, y: 704 }, { x: 832, y: 712 }, { x: 795, y: 735 }]
+  }),
   R("nagoya", "kyoto", 2, "obsidian", "normal", "東海道本線・東海道新幹線"),
   R("kyoto", "osaka", 1, "amber", "normal", "東海道本線", { twin: "kyoto-osaka", bend: 12, suffix: "a" }),
   R("kyoto", "osaka", 1, "violet", "normal", "阪急京都線・京阪本線", { twin: "kyoto-osaka", bend: -12, suffix: "b" }),
