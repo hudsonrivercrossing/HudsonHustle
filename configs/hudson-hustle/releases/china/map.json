@@ -1084,7 +1084,7 @@
       "from": "fuzhou",
       "to": "taipei",
       "length": 1,
-      "color": "rose",
+      "color": "gray",
       "type": "ferry",
       "locomotiveCost": 1,
       "waypoints": []
