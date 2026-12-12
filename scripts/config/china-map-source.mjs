@@ -172,7 +172,7 @@ export function buildMap() {
     mapId: "china-v1",
     name: "中国 · 万里山河",
     board,
-    typeLabelOverrides: { ferry: "跨海通道", tunnel: "高原隧道" },
+    typeLabelOverrides: { ferry: "跨海通道", tunnel: "山岭隧道" },
     stations: stations.map((station) => ({
       id: station.id,
       name: station.name,
