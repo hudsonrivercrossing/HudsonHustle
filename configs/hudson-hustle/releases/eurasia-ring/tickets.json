@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "ticketSetId": "eurasia-ring-v1-tickets",
+  "long": [
+    {
+      "id": "t-changan-fulin",
+      "from": "changan",
+      "to": "fulin",
+      "points": 15,
+      "notes": []
+    },
+    {
+      "id": "t-guangzhou-moluo",
+      "from": "guangzhou",
+      "to": "moluo",
+      "points": 14,
+      "notes": []
+    },
+    {
+      "id": "t-guangzhou-laiyi",
+      "from": "guangzhou",
+      "to": "laiyi",
+      "points": 14,
+      "notes": []
+    },
+    {
+      "id": "t-changan-shanguo",
+      "from": "changan",
+      "to": "shanguo",
+      "points": 13,
+      "notes": []
+    },
+    {
+      "id": "t-guangzhou-kangguo",
+      "from": "guangzhou",
+      "to": "kangguo",
+      "points": 11,
+      "notes": []
+    },
+    {
+      "id": "t-luoxie-yajuluo",
+      "from": "luoxie",
+      "to": "yajuluo",
+      "points": 11,
+      "notes": []
+    },
+    {
+      "id": "t-shiziguo-suiye",
+      "from": "shiziguo",
+      "to": "suiye",
+      "points": 10,
+      "notes": []
+    },
+    {
+      "id": "t-xizhou-moluo",
+      "from": "xizhou",
+      "to": "moluo",
+      "points": 9,
+      "notes": []
+    }
+  ],
+  "regular": [
+    {
+      "id": "t-changan-xizhou",
+      "from": "changan",
+      "to": "xizhou",
+      "points": 4,
+      "notes": []
+    },
+    {
+      "id": "t-changan-yutian",
+      "from": "changan",
+      "to": "yutian",
+      "points": 6,
+      "notes": []
+    },
+    {
+      "id": "t-changan-kangguo",
+      "from": "changan",
+      "to": "kangguo",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-changan-zhanpo",
+      "from": "changan",
+      "to": "zhanpo",
+      "points": 5,
+      "notes": []
+    },
+    {
+      "id": "t-changan-foshi",
+      "from": "changan",
+      "to": "foshi",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-changan-qunvcheng",
+      "from": "changan",
+      "to": "qunvcheng",
+      "points": 6,
+      "notes": []
+    },
+    {
+      "id": "t-liangzhou-suiye",
+      "from": "liangzhou",
+      "to": "suiye",
+      "points": 4,
+      "notes": []
+    },
+    {
+      "id": "t-liangzhou-luoxie",
+      "from": "liangzhou",
+      "to": "luoxie",
+      "points": 6,
+      "notes": []
+    },
+    {
+      "id": "t-shazhou-kangguo",
+      "from": "shazhou",
+      "to": "kangguo",
+      "points": 4,
+      "notes": []
+    },
+    {
+      "id": "t-shazhou-jiantuoluo",
+      "from": "shazhou",
+      "to": "jiantuoluo",
+      "points": 5,
+      "notes": []
+    },
+    {
+      "id": "t-yutian-qunvcheng",
+      "from": "yutian",
+      "to": "qunvcheng",
+      "points": 5,
+      "notes": []
+    },
+    {
+      "id": "t-kangguo-kesa",
+      "from": "kangguo",
+      "to": "kesa",
+      "points": 4,
+      "notes": []
+    },
+    {
+      "id": "t-fuhe-tiyu",
+      "from": "fuhe",
+      "to": "tiyu",
+      "points": 4,
+      "notes": []
+    },
+    {
+      "id": "t-mulu-yajuluo",
+      "from": "mulu",
+      "to": "yajuluo",
+      "points": 4,
+      "notes": []
+    },
+    {
+      "id": "t-mulu-kesa",
+      "from": "mulu",
+      "to": "kesa",
+      "points": 5,
+      "notes": []
+    },
+    {
+      "id": "t-huoxun-fulin",
+      "from": "huoxun",
+      "to": "fulin",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-huoxun-moluo",
+      "from": "huoxun",
+      "to": "moluo",
+      "points": 6,
+      "notes": []
+    },
+    {
+      "id": "t-yajuluo-fulin",
+      "from": "yajuluo",
+      "to": "fulin",
+      "points": 5,
+      "notes": []
+    },
+    {
+      "id": "t-yajuluo-kesa",
+      "from": "yajuluo",
+      "to": "kesa",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-moluo-jiantuoluo",
+      "from": "moluo",
+      "to": "jiantuoluo",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-jiantuoluo-danmolidi",
+      "from": "jiantuoluo",
+      "to": "danmolidi",
+      "points": 4,
+      "notes": []
+    },
+    {
+      "id": "t-jiantuoluo-shiziguo",
+      "from": "jiantuoluo",
+      "to": "shiziguo",
+      "points": 6,
+      "notes": []
+    },
+    {
+      "id": "t-qunvcheng-tiyu",
+      "from": "qunvcheng",
+      "to": "tiyu",
+      "points": 6,
+      "notes": []
+    },
+    {
+      "id": "t-luoxie-guangzhou",
+      "from": "luoxie",
+      "to": "guangzhou",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-guangzhou-jietu",
+      "from": "guangzhou",
+      "to": "jietu",
+      "points": 4,
+      "notes": []
+    },
+    {
+      "id": "t-guangzhou-danmolidi",
+      "from": "guangzhou",
+      "to": "danmolidi",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-zhanpo-shiziguo",
+      "from": "zhanpo",
+      "to": "shiziguo",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-foshi-shiziguo",
+      "from": "foshi",
+      "to": "shiziguo",
+      "points": 5,
+      "notes": []
+    },
+    {
+      "id": "t-foshi-danmolidi",
+      "from": "foshi",
+      "to": "danmolidi",
+      "points": 4,
+      "notes": []
+    },
+    {
+      "id": "t-jietu-tiyu",
+      "from": "jietu",
+      "to": "tiyu",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-jietu-qunvcheng",
+      "from": "jietu",
+      "to": "qunvcheng",
+      "points": 4,
+      "notes": []
+    },
+    {
+      "id": "t-danmolidi-tiyu",
+      "from": "danmolidi",
+      "to": "tiyu",
+      "points": 5,
+      "notes": []
+    },
+    {
+      "id": "t-shiziguo-yajuluo",
+      "from": "shiziguo",
+      "to": "yajuluo",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-tiyu-laiyi",
+      "from": "tiyu",
+      "to": "laiyi",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-danmolidi-moluo",
+      "from": "danmolidi",
+      "to": "moluo",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-guangzhou-tiyu",
+      "from": "guangzhou",
+      "to": "tiyu",
+      "points": 11,
+      "notes": []
+    },
+    {
+      "id": "t-zhanpo-moluo",
+      "from": "zhanpo",
+      "to": "moluo",
+      "points": 13,
+      "notes": []
+    },
+    {
+      "id": "t-foshi-tiyu",
+      "from": "foshi",
+      "to": "tiyu",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-jietu-moluo",
+      "from": "jietu",
+      "to": "moluo",
+      "points": 10,
+      "notes": []
+    },
+    {
+      "id": "t-shazhou-laiyi",
+      "from": "shazhou",
+      "to": "laiyi",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-xizhou-huoxun",
+      "from": "xizhou",
+      "to": "huoxun",
+      "points": 4,
+      "notes": []
+    },
+    {
+      "id": "t-qiuci-kesa",
+      "from": "qiuci",
+      "to": "kesa",
+      "points": 6,
+      "notes": []
+    },
+    {
+      "id": "t-luoxie-tiyu",
+      "from": "luoxie",
+      "to": "tiyu",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-changan-mulu",
+      "from": "changan",
+      "to": "mulu",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-changan-shiziguo",
+      "from": "changan",
+      "to": "shiziguo",
+      "points": 9,
+      "notes": []
+    },
+    {
+      "id": "t-guangzhou-jiantuoluo",
+      "from": "guangzhou",
+      "to": "jiantuoluo",
+      "points": 11,
+      "notes": []
+    },
+    {
+      "id": "t-shule-yajuluo",
+      "from": "shule",
+      "to": "yajuluo",
+      "points": 6,
+      "notes": []
+    },
+    {
+      "id": "t-yutian-moluo",
+      "from": "yutian",
+      "to": "moluo",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-kangguo-fulin",
+      "from": "kangguo",
+      "to": "fulin",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-suiye-shanguo",
+      "from": "suiye",
+      "to": "shanguo",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-danmolidi-kangguo",
+      "from": "danmolidi",
+      "to": "kangguo",
+      "points": 6,
+      "notes": []
+    },
+    {
+      "id": "t-zhanpo-qunvcheng",
+      "from": "zhanpo",
+      "to": "qunvcheng",
+      "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-liangzhou-huoxun",
+      "from": "liangzhou",
+      "to": "huoxun",
+      "points": 6,
+      "notes": []
+    },
+    {
+      "id": "t-luoxie-foshi",
+      "from": "luoxie",
+      "to": "foshi",
+      "points": 7,
+      "notes": []
+    }
+  ]
+}

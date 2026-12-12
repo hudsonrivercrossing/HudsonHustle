@@ -752,6 +752,10 @@ Action rows */
   background: linear-gradient(135deg, color-mix(in oklch, var(--color-setup-token-brass) 36%, var(--color-canvas-deep)), var(--color-canvas-deep));
 }
 
+.map-thumbnail--eurasia-ring {
+  background: linear-gradient(135deg, color-mix(in oklch, var(--color-setup-token-brass) 36%, var(--color-canvas-deep)), var(--color-canvas-deep));
+}
+
 .map-thumbnail__water {
   fill: oklch(64.9% 0.0643 228.11 / 0.24);
 }

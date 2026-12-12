@@ -1,0 +1,1759 @@
+{
+  "schemaVersion": 1,
+  "mapId": "eurasia-ring-v1",
+  "name": "丝路 · 陆与海",
+  "board": {
+    "width": 1200,
+    "height": 900,
+    "padX": 60,
+    "padY": 60
+  },
+  "typeLabelOverrides": {
+    "ferry": "海道",
+    "tunnel": "雪岭"
+  },
+  "vocabulary": {
+    "train": "商旅",
+    "locomotive": "向导",
+    "ticket": "过所",
+    "station": "邸店",
+    "placeRecord": "地名卡",
+    "cards": {
+      "ivory": "丝绢",
+      "crimson": "胡锦",
+      "emerald": "于阗玉",
+      "cobalt": "青金石",
+      "violet": "葡萄酒",
+      "amber": "香药",
+      "obsidian": "骏马",
+      "rose": "珊瑚"
+    }
+  },
+  "stations": [
+    {
+      "id": "changan",
+      "name": "长安",
+      "label": "长安",
+      "labelSub": "西安",
+      "active": true,
+      "tier": "anchor",
+      "lat": 34.27,
+      "lon": 108.94,
+      "boardX": 1055,
+      "boardY": 430,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start",
+      "story": "732年长安的正式名称是京兆府，通称京师，见《旧唐书·地理志一》。今为中国陕西省西安市，唐城遗址在今城区之下。730年吐蕃使者名悉猎到京师请和，玄宗在宣政殿接见。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "732年的正式名称是京兆府，通称京师。《旧唐书·地理志一》记「開元元年，改雍州為京兆府」。西京这个名字742年才有，732年还不用。"
+        },
+        {
+          "label": "当地语言",
+          "text": "粟特语叫 Khumdān，转写 ʾxwmt(ʾ)n，见约313年的粟特文古信札。阿拉伯语写作 خمدان，见9世纪的《道里邦国志》。"
+        },
+        {
+          "label": "今天",
+          "text": "今中国陕西省西安市，唐城遗址在今城区之下。大明宫遗址在东经 108.96°，北纬 34.29°。"
+        },
+        {
+          "label": "存疑",
+          "text": "Khumdān 一名的语源有争议。另外732年四、五月玄宗在东都，十二月才回到京师。"
+        }
+      ]
+    },
+    {
+      "id": "liangzhou",
+      "name": "凉州",
+      "label": "凉州",
+      "labelSub": "武威",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 37.93,
+      "lon": 102.64,
+      "boardX": 978,
+      "boardY": 324,
+      "labelDx": 14,
+      "labelDy": -14,
+      "labelAnchor": "start",
+      "story": "唐称凉州，郭下是姑臧县，见《旧唐书·地理志三》。今为中国甘肃省武威市凉州区。732年这里是河西节度使治所，《元和郡县图志》记河西节度管兵七万三千人。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "唐称凉州，郭下是姑臧县。《旧唐书·地理志三》说「匈奴本名蓋藏城，語訛為姑臧城」。武威郡是742年以后的名字，732年还不用。"
+        },
+        {
+          "label": "当地语言",
+          "text": "当地语言的名字没有查到可靠的记载。"
+        },
+        {
+          "label": "今天",
+          "text": "今中国甘肃省武威市凉州区。东经 102.64°，北纬 37.93° 是现代城区的坐标，唐代城址的确切位置没有查到。"
+        },
+        {
+          "label": "存疑",
+          "text": "732年主持河西军政的是牛仙客，但他由留后转为节度使的确切年份没有查到。"
+        }
+      ]
+    },
+    {
+      "id": "shazhou",
+      "name": "沙州",
+      "label": "沙州",
+      "labelSub": "敦煌",
+      "active": true,
+      "tier": "anchor",
+      "lat": 40.14,
+      "lon": 94.66,
+      "boardX": 881,
+      "boardY": 260,
+      "labelDx": 0,
+      "labelDy": -20,
+      "labelAnchor": "middle",
+      "story": "唐称沙州，郭下是敦煌县，见《旧唐书·地理志三》。今为中国甘肃省敦煌市。732年它叫沙州，后来到742年才改称敦煌郡；城内驻有豆卢军，兵四千五百人。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "唐称沙州，郭下是敦煌县，唐人多写作燉煌。《旧唐书·地理志三》记「天寶元年，改為燉煌郡」。732年叫沙州，还不叫敦煌郡。"
+        },
+        {
+          "label": "当地语言",
+          "text": "粟特语叫 θurwān 或 θruwān，据称见于粟特文古信札。粟特文原字形未能确认。"
+        },
+        {
+          "label": "今天",
+          "text": "今中国甘肃省敦煌市。东经 94.66°，北纬 40.14° 是现代城市的坐标，唐沙州城故址的确切位置没有查到。"
+        },
+        {
+          "label": "存疑",
+          "text": "瓜州是另一个州，常被并入沙州。唐代的玉门关在瓜州晋昌县，不在沙州，沙州寿昌县有的是阳关和玉门故关。"
+        }
+      ]
+    },
+    {
+      "id": "xizhou",
+      "name": "西州",
+      "label": "西州",
+      "labelSub": "高昌",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 42.86,
+      "lon": 89.19,
+      "boardX": 814,
+      "boardY": 175,
+      "labelDx": 0,
+      "labelDy": -20,
+      "labelAnchor": "middle",
+      "story": "唐称西州，州治高昌县，见《新唐书》卷四十。今为中国新疆吐鲁番市，城址即高昌故城。640年唐平定高昌国后设西州，安西都护府最初设在这里，658年迁往龟兹。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "唐称西州，州治高昌县。《新唐书》卷四十记「貞觀十四年平高昌，以其地置」。前庭县是762年才改的县名，732年还叫高昌县。"
+        },
+        {
+          "label": "当地语言",
+          "text": "回鹘语叫 Qocho，交河叫 Yarkhoto。这两个都只有转写，古回鹘文和粟特文的原文字未能确认。"
+        },
+        {
+          "label": "今天",
+          "text": "今中国新疆吐鲁番市。高昌故城遗址在东经 89.53°，北纬 42.85°；交河故城遗址在东经 89.06°，北纬 42.95°。"
+        },
+        {
+          "label": "存疑",
+          "text": "唐平定高昌的年份，《旧唐书》记贞观十三年，《新唐书》记贞观十四年，两书相差一年。"
+        }
+      ]
+    },
+    {
+      "id": "qiuci",
+      "name": "龟兹",
+      "label": "龟兹",
+      "labelSub": "库车",
+      "active": true,
+      "tier": "anchor",
+      "lat": 41.72,
+      "lon": 82.96,
+      "boardX": 739,
+      "boardY": 214,
+      "labelDx": 0,
+      "labelDy": -20,
+      "labelAnchor": "middle",
+      "story": "唐称龟兹，是安西都护府治所，玄奘写作屈支，见《大唐西域记》卷一。今为中国新疆库车市。727年十一月慧超到此，记这里是安西大都护府，汉兵大都集处。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "唐称龟兹，是安西都护府的驻地，也是安西四镇之一。玄奘写作屈支，《大唐西域记》卷一记「屈支國〈舊曰龜茲〉」。"
+        },
+        {
+          "label": "当地语言",
+          "text": "龟兹语的形容词是 kᵤśiññe，粟特语作 ’kwc’，古突厥语作 küsän。三个都只有转写，原文字未能确认。"
+        },
+        {
+          "label": "今天",
+          "text": "今中国新疆阿克苏地区库车市。东经 82.93°，北纬 41.72° 是今城的坐标。王城一说是库车的皮朗古城。"
+        },
+        {
+          "label": "存疑",
+          "text": "王城是否就是皮朗古城，只是一家之说。有人给出婆罗米字的 Kūcīna，但没有见到所依据的文书。"
+        }
+      ]
+    },
+    {
+      "id": "shule",
+      "name": "疏勒",
+      "label": "疏勒",
+      "labelSub": "喀什",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 39.47,
+      "lon": 75.99,
+      "boardX": 648,
+      "boardY": 285,
+      "labelDx": 14,
+      "labelDy": 28,
+      "labelAnchor": "start",
+      "story": "唐称疏勒，玄奘写作佉沙，见《大唐西域记》卷十二。今为中国新疆喀什市。727年慧超路过，记当地人自称伽师祇离国，有汉军驻守。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "唐称疏勒，是安西四镇之一。玄奘写作佉沙，《大唐西域记》卷十二记「佉沙國周五千餘里」。《新唐书》说它的王住在迦师城。"
+        },
+        {
+          "label": "当地语言",
+          "text": "当地名字的原文字未能确认。汉字音写有慧超的伽师祇离、玄奘的室利讫栗多底，学者拟测为 Kâš。"
+        },
+        {
+          "label": "今天",
+          "text": "今中国新疆喀什市。东经 75.99°，北纬 39.47° 是今城的坐标，唐疏勒镇城的遗址没有查到。"
+        },
+        {
+          "label": "存疑",
+          "text": "唐代城址没有确定。728年疏勒王受册封、722年出兵助唐救小勃律这两件事，只有一个来源。"
+        }
+      ]
+    },
+    {
+      "id": "yutian",
+      "name": "于阗",
+      "label": "于阗",
+      "labelSub": "和田",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 37.11,
+      "lon": 79.93,
+      "boardX": 712,
+      "boardY": 364,
+      "labelDx": 14,
+      "labelDy": 26,
+      "labelAnchor": "start",
+      "story": "唐称于阗，设毗沙都督府，玄奘写作瞿萨旦那，见《大唐西域记》卷十二。今为中国新疆和田，都城遗址一说即约特干遗址。644年玄奘东归经此，记国名意为地乳。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "唐称于阗，设毗沙都督府，是安西四镇之一。玄奘写作瞿萨旦那，《大唐西域记》卷十二记「瞿薩旦那國周四千餘里」，说国名意为地乳。"
+        },
+        {
+          "label": "当地语言",
+          "text": "于阗语叫 Hvatäna，佉卢文作 Khotana。两个都只有转写，婆罗米和佉卢的原文字未能确认。"
+        },
+        {
+          "label": "今天",
+          "text": "今中国新疆和田地区。古都一说是约特干遗址，在和田市区以西11公里，约东经 79.82°，北纬 37.12°，是遗址的近似坐标。"
+        },
+        {
+          "label": "存疑",
+          "text": "约特干是都城，是斯坦因以来的主流说法，但来源的用语是可能是。725年斩尉迟眺、728年册王两事只有一个来源。"
+        }
+      ]
+    },
+    {
+      "id": "suiye",
+      "name": "碎叶",
+      "label": "碎叶",
+      "labelSub": "托克马克",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 42.8,
+      "lon": 75.2,
+      "boardX": 644,
+      "boardY": 173,
+      "labelDx": 0,
+      "labelDy": -20,
+      "labelAnchor": "middle",
+      "story": "唐称碎叶城，玄奘写作素叶水城，见《大唐西域记》卷一。今为吉尔吉斯斯坦托克马克西南8公里的阿克贝希姆遗址。719年碎叶退出安西四镇，732年在突骑施苏禄手中。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "唐称碎叶城，玄奘写作素叶水城。《大唐西域记》卷一记「清池西北行五百餘里至素葉水城」。732年它不在唐的建置内。"
+        },
+        {
+          "label": "当地语言",
+          "text": "波斯语叫 Sōy-āb，又名 Ordukent。这两个名字只有转写，粟特文的原文字未能确认。"
+        },
+        {
+          "label": "今天",
+          "text": "今吉尔吉斯斯坦楚河州托克马克西南8公里的阿克贝希姆遗址。遗址在东经 75.20°，北纬 42.81°。"
+        },
+        {
+          "label": "存疑",
+          "text": "732年碎叶属突骑施苏禄，不是唐的镇。719年它退出四镇，原典只写十姓可汗请居碎叶，让给苏禄是后人的解释。"
+        }
+      ]
+    },
+    {
+      "id": "luoxie",
+      "name": "逻些",
+      "label": "逻些",
+      "labelSub": "拉萨",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 29.65,
+      "lon": 91.13,
+      "boardX": 838,
+      "boardY": 564,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start",
+      "story": "唐称逻些，又作逻娑，是吐蕃都城，见《旧唐书·吐蕃传上》。今为中国西藏拉萨市。古藏文写作Ra-sa，710年金城公主到此；732年赞普并不住在这里，宫帐逐年迁徙。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "唐称逻些，又作逻娑，是吐蕃都城。《旧唐书·吐蕃传上》记「其國都城號為邏些城」。"
+        },
+        {
+          "label": "当地语言",
+          "text": "古藏文写作 ར་ས（Ra-sa），见敦煌写本《吐蕃大事纪年》710年条。8世纪还不写作 Lha-sa。"
+        },
+        {
+          "label": "今天",
+          "text": "今中国西藏拉萨市城关区。大昭寺在东经 91.05°，北纬 29.65°，是今存寺院的坐标。"
+        },
+        {
+          "label": "存疑",
+          "text": "8世纪的写法是 Ra-sa，不是 Lha-sa。732年赞普赤德祖赞不住在这里，《古藏文编年史》记他夏冬各居别处。"
+        }
+      ]
+    },
+    {
+      "id": "kangguo",
+      "name": "康国",
+      "label": "康国",
+      "labelSub": "撒马尔罕",
+      "active": true,
+      "tier": "anchor",
+      "lat": 39.67,
+      "lon": 66.98,
+      "boardX": 544,
+      "boardY": 266,
+      "labelDx": 0,
+      "labelDy": -20,
+      "labelAnchor": "middle",
+      "story": "唐称康国，玄奘写作飒秣建，见《大唐西域记》卷一。今为乌兹别克斯坦撒马尔罕，古城即阿弗拉西阿卜遗址。712年后康国受大食节制，国王乌勒伽曾向唐求兵，唐廷没有答应。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "唐称康国，玄奘写作飒秣建。《大唐西域记》卷一记「行五百餘里至颯秣建國」。《新唐书》又作萨末鞬。"
+        },
+        {
+          "label": "当地语言",
+          "text": "阿拉伯语写作 سمرقند，见塔巴里《历史》（约915年成书）。粟特语转写 smʾrknδc 见穆格山文书，粟特文原字形未能确认。"
+        },
+        {
+          "label": "今天",
+          "text": "今乌兹别克斯坦撒马尔罕，古城就是阿弗拉西阿卜遗址。遗址在东经 66.99°，北纬 39.67°。"
+        },
+        {
+          "label": "存疑",
+          "text": "732年城里是阿拉伯驻军做主，还是粟特王乌勒伽做主，各家说法不一。米国是否就是片治肯特也有分歧。"
+        }
+      ]
+    },
+    {
+      "id": "fuhe",
+      "name": "缚喝",
+      "label": "缚喝",
+      "labelSub": "巴尔赫",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 36.76,
+      "lon": 66.9,
+      "boardX": 553,
+      "boardY": 368,
+      "labelDx": 16,
+      "labelDy": 22,
+      "labelAnchor": "start",
+      "story": "唐称缚喝，见《大唐西域记》卷一。今为阿富汗巴尔赫省的巴尔赫镇。玄奘约630年到此，记有佛寺百余所、僧人三千多；慧超约726年来时，王城已由大食兵马镇守。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "唐称缚喝，属吐火罗。《大唐西域记》卷一记「人皆謂之小王舍城也」，说有佛寺百余所。慧超约726年记王城名为缚底那。"
+        },
+        {
+          "label": "当地语言",
+          "text": "阿拉伯语写作 بلخ（Balkh），见塔巴里《历史》（约915年成书）。巴克特里亚语 βαχλο 只见于二手来源，没有查到出自哪件文书。"
+        },
+        {
+          "label": "今天",
+          "text": "今阿富汗巴尔赫省巴尔赫镇。东经 66.90°，北纬 36.76° 是今镇的坐标。"
+        },
+        {
+          "label": "存疑",
+          "text": "慧超所记的王城名有缚底那、缚底耶两种写法。玄奘记僧人三千多，有的资料误作三万。总督重建此城的年份有725、726两说。"
+        }
+      ]
+    },
+    {
+      "id": "mulu",
+      "name": "木鹿",
+      "label": "木鹿",
+      "labelSub": "梅尔夫",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 37.66,
+      "lon": 61.83,
+      "boardX": 468,
+      "boardY": 332,
+      "labelDx": -6,
+      "labelDy": 30,
+      "labelAnchor": "end",
+      "story": "唐称木鹿，见《新唐书》卷二百二十一下，杜环写作末禄。今为土库曼斯坦的古梅尔夫遗址。732年这里是大食呼罗珊省的首府，也是大食军东征河中的大本营。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "唐称木鹿，杜环写作末禄。杜环《经行记》说「其城方十五里，用鐵為城門」，见《通典》卷一百九十三所引。《新唐书》也提到木鹿人。"
+        },
+        {
+          "label": "当地语言",
+          "text": "阿拉伯语写作 مرو（Marw），见塔巴里《历史》（约915年成书）。古波斯语叫 Margu，只有转写。"
+        },
+        {
+          "label": "今天",
+          "text": "今土库曼斯坦的古梅尔夫国家历史文化公园。遗址在东经 62.19°，北纬 37.66°，倭马亚时期的城是 Gyaur Kala。"
+        },
+        {
+          "label": "存疑",
+          "text": "木鹿这个名字在唐代文献里出自记阿拔斯革命的文字，杜环的记述在751年之后，都晚于732年。玄奘没有到过这里。"
+        }
+      ]
+    },
+    {
+      "id": "huoxun",
+      "name": "货利习弥",
+      "label": "货利习弥",
+      "labelSub": "花剌子模",
+      "active": true,
+      "tier": "other",
+      "lat": 41.5,
+      "lon": 60.6,
+      "boardX": 457,
+      "boardY": 207,
+      "labelDx": 0,
+      "labelDy": -20,
+      "labelAnchor": "middle",
+      "story": "玄奘写作货利习弥伽，见《大唐西域记》卷一，《新唐书》又叫火寻。它是阿姆河下游的花剌子模绿洲，今分属乌兹别克斯坦和土库曼斯坦。712年大食的呼罗珊总督屈底波征服这里。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "玄奘写作货利习弥伽，《大唐西域记》卷一记「貨利習彌伽國。順縛芻河兩岸」。《新唐书》作火寻，那个写法所记的事在751年。"
+        },
+        {
+          "label": "当地语言",
+          "text": "阿拉伯语写作 خوارزم（Khwārazm），见塔巴里《历史》（约915年成书），书里它出现在“花剌子模沙”这个称号中。"
+        },
+        {
+          "label": "今天",
+          "text": "阿姆河下游的绿洲。都城 Kath 即今乌兹别克斯坦的比鲁尼，今城在东经 60.75°，北纬 41.68°。"
+        },
+        {
+          "label": "存疑",
+          "text": "732年在位的花剌子模沙是谁不能确定。《新唐书》说的急多飓遮城是否就是 Kath，也没有核实。"
+        }
+      ]
+    },
+    {
+      "id": "jiantuoluo",
+      "name": "健驮逻",
+      "label": "健驮逻",
+      "labelSub": "犍陀罗",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 34.02,
+      "lon": 72.43,
+      "boardX": 619,
+      "boardY": 449,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start",
+      "story": "玄奘写作健驮逻，见《大唐西域记》卷二。今在巴基斯坦开伯尔-普赫图赫瓦省，旧都布路沙布逻即白沙瓦。慧超约726年到此，记国王和兵马都是突厥人，王冬天住这里，夏天住罽宾。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "玄奘写作健驮逻，慧超写作建驮罗。《大唐西域记》卷二记「國大都城號布路沙布邏，周四十餘里」。《新唐书》没有它的专条。"
+        },
+        {
+          "label": "当地语言",
+          "text": "梵语写作 गन्धार（Gandhāra），见约650年的梵语语法书《迦湿迦注》。佉卢文字形未能确认。"
+        },
+        {
+          "label": "今天",
+          "text": "今巴基斯坦开伯尔-普赫图赫瓦省。白沙瓦在东经 71.57°，北纬 34.01°；洪德在东经 72.43°，北纬 34.02°。均为今地。"
+        },
+        {
+          "label": "存疑",
+          "text": "常见的犍陀罗这个写法，在查过的唐代文献里没有出现。8世纪的政治中心在洪德而不在白沙瓦，洪德是冬都一说也不确定。"
+        }
+      ]
+    },
+    {
+      "id": "qunvcheng",
+      "name": "曲女城",
+      "label": "曲女城",
+      "labelSub": "卡瑙季",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 27.06,
+      "lon": 79.92,
+      "boardX": 702,
+      "boardY": 618,
+      "labelDx": 16,
+      "labelDy": -8,
+      "labelAnchor": "start",
+      "story": "玄奘称这里为羯若鞠阇国，都城叫曲女城，见《大唐西域记》卷五。今为印度北方邦的卡瑙杰，在恒河边。731年十月中天竺王伊沙伏摩派大德僧到唐朝贡。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "国名羯若鞠阇，都城曲女城。《大唐西域记》卷五记「從是以後，便名曲女城焉」。慧超写作葛那及，两《唐书》称这一带为中天竺。"
+        },
+        {
+          "label": "当地语言",
+          "text": "梵语写作 कान्यकुब्ज（Kānyakubja），见《摩诃婆罗多》初篇。"
+        },
+        {
+          "label": "今天",
+          "text": "今印度北方邦卡瑙杰，在恒河畔。今城在东经 79.92°，北纬 27.06°。"
+        },
+        {
+          "label": "存疑",
+          "text": "伊沙伏摩就是曲女城王耶输跋摩，这是学者的认定，《旧唐书》本身没有提曲女城。他的在位年代也有几种说法。"
+        }
+      ]
+    },
+    {
+      "id": "laiyi",
+      "name": "波斯",
+      "label": "波斯",
+      "labelSub": "赖伊",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 35.59,
+      "lon": 51.44,
+      "boardX": 355,
+      "boardY": 392,
+      "labelDx": 0,
+      "labelDy": -20,
+      "labelAnchor": "middle",
+      "story": "《旧唐书》卷一九八有波斯传，说它北邻突厥的可萨部。棋盘上这一站代表波斯，放在今伊朗德黑兰省的赖伊。慧超约727年记波斯人乘船直到广州。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "《旧唐书》卷一九八波斯传记「北鄰突厥之可薩部」，慧超约727年也写到波斯人。赖伊是现代译名，这座城的唐代汉名没有查到。"
+        },
+        {
+          "label": "当地语言",
+          "text": "赖伊的阿拉伯语写作 الري（al-Rayy），见塔巴里《历史》（约915年成书）。波斯语和中古波斯语的写法未能确认。"
+        },
+        {
+          "label": "今天",
+          "text": "今伊朗德黑兰省的赖伊（Shahr-e Ray）。今城在东经 51.43°，北纬 35.60°。"
+        },
+        {
+          "label": "存疑",
+          "text": "查过的唐代文献里没有能确指赖伊的地名，这一站只是借它的位置代表波斯。732年赖伊归谁管，也没有查到直接的记载。"
+        }
+      ]
+    },
+    {
+      "id": "yajuluo",
+      "name": "亚俱罗",
+      "label": "亚俱罗",
+      "labelSub": "库法",
+      "active": true,
+      "tier": "anchor",
+      "lat": 32.03,
+      "lon": 44.4,
+      "boardX": 264,
+      "boardY": 487,
+      "labelDx": 0,
+      "labelDy": 34,
+      "labelAnchor": "middle",
+      "story": "亚俱罗这个名字出自杜环《经行记》。杜环751年随军西征，762年回国，所以它晚于732年。它是今伊拉克纳杰夫省的库法，在幼发拉底河畔，建于637至638年。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "杜环《经行记》记「其大食王號暮門，都此處」，见《通典》卷一九三所引。这个名字晚于732年，更早的汉文名没有查到。"
+        },
+        {
+          "label": "当地语言",
+          "text": "阿拉伯语写作 الكوفة（al-Kūfa），见塔巴里《历史》（约915年成书）。"
+        },
+        {
+          "label": "今天",
+          "text": "今伊拉克纳杰夫省库法，在幼发拉底河畔。今城在东经 44.40°，北纬 32.03°。"
+        },
+        {
+          "label": "存疑",
+          "text": "732年库法不是哈里发的驻地。杜环说大食王都此处，是阿拔斯朝初年、巴格达建城以前的情形。"
+        }
+      ]
+    },
+    {
+      "id": "moluo",
+      "name": "末罗",
+      "label": "末罗",
+      "labelSub": "巴士拉",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 30.5,
+      "lon": 47.78,
+      "boardX": 329,
+      "boardY": 583,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start",
+      "story": "末罗这个名字只见于贾耽的海道记录，称它是大食重镇。贾耽的书798年进呈，晚于732年。今说它是伊拉克的巴士拉，636年建为军营。更早的汉文名没有查到。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "只见于贾耽的广州通海夷道，《新唐书》卷四十三下记「二日至末羅國，大食重鎮也」。贾耽的书798年进呈，晚于732年。"
+        },
+        {
+          "label": "当地语言",
+          "text": "巴士拉的阿拉伯语写作 البصرة（al-Baṣra），见塔巴里《历史》（约915年成书）。"
+        },
+        {
+          "label": "今天",
+          "text": "今说是伊拉克巴士拉。早期的巴士拉在今城西南约15公里，东经 47.73°，北纬 30.40° 是旧城清真寺的位置。"
+        },
+        {
+          "label": "存疑",
+          "text": "末罗是哪里有两说。今说是巴士拉，1911年的旧说认为是旧霍尔木兹，并把贾耽所记的前一站乌剌放在阿曼。"
+        }
+      ]
+    },
+    {
+      "id": "shanguo",
+      "name": "小拂临",
+      "label": "小拂临",
+      "labelSub": "大马士革",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 33.51,
+      "lon": 36.29,
+      "boardX": 171,
+      "boardY": 452,
+      "labelDx": -16,
+      "labelDy": 6,
+      "labelAnchor": "end",
+      "story": "慧超约727年记大食王住在小拂临国，这是732年以前对哈里发驻地叙利亚的称呼。棋盘把它放在今叙利亚大马士革，当时是大食的都城。后来杜环把这一带写作苫国。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "慧超《往五天竺国传》记大食王「見向小拂臨國住也」。杜环《经行记》写作苫国，那是751年以后的写法。"
+        },
+        {
+          "label": "当地语言",
+          "text": "大马士革的阿拉伯语写作 دمشق（Dimashq），见塔巴里《历史》（约915年成书）。"
+        },
+        {
+          "label": "今天",
+          "text": "今叙利亚大马士革。今城在东经 36.31°，北纬 33.51°。"
+        },
+        {
+          "label": "存疑",
+          "text": "小拂临就是大马士革城，这一点是推断。732年的哈里发 Hisham 常住在 Resafa。"
+        }
+      ]
+    },
+    {
+      "id": "fulin",
+      "name": "拂菻",
+      "label": "拂菻",
+      "labelSub": "君士坦丁堡",
+      "active": true,
+      "tier": "anchor",
+      "lat": 41.01,
+      "lon": 28.98,
+      "boardX": 88,
+      "boardY": 235,
+      "labelDx": 14,
+      "labelDy": -14,
+      "labelAnchor": "start",
+      "story": "唐称拂菻，又名大秦，见《旧唐书》卷一九八，慧超写作大拂临。它的都城是君士坦丁堡，今土耳其伊斯坦布尔。719年正月拂菻王托吐火罗大首领向唐献狮子和羚羊。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "《旧唐书》卷一九八记「拂菻國，一名大秦，在西海之上」。玄奘写作拂懔，慧超约727年写作大拂临国。"
+        },
+        {
+          "label": "当地语言",
+          "text": "希腊语叫 Κωνσταντινούπολις，见381年第二次大公会议的法规（原文是属格 Κωνσταντινουπόλεως）。"
+        },
+        {
+          "label": "今天",
+          "text": "今土耳其伊斯坦布尔法提赫区一带。东经 28.98°，北纬 41.01°，取自今地。"
+        },
+        {
+          "label": "存疑",
+          "text": "719年的使团是否真由皇帝利奥三世派出，只是研究者的推测。《旧唐书》只说其主遣吐火罗大首领来献。"
+        }
+      ]
+    },
+    {
+      "id": "kesa",
+      "name": "可萨",
+      "label": "可萨",
+      "labelSub": "伏尔加河口",
+      "active": true,
+      "tier": "other",
+      "lat": 46.3,
+      "lon": 48,
+      "boardX": 313,
+      "boardY": 82,
+      "labelDx": 16,
+      "labelDy": 4,
+      "labelAnchor": "start",
+      "story": "可萨这个名字最早可确定年代的用例出自杜环《经行记》，在751年以后。可萨汗国在北高加索和伏尔加河下游的草原。730年12月可萨军在 Marj Ardabil 击杀大食将领。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "杜环《经行记》记「北接可薩突厥。可薩北又有突厥」，《旧唐书》作突厥之可萨部。可确定年代的用例都晚于732年。"
+        },
+        {
+          "label": "当地语言",
+          "text": "阿拉伯语写作 الخزر（al-Khazar），见塔巴里《历史》（约915年成书）。希腊语 Χάζαροι 见10世纪末的执事利奥《历史》。"
+        },
+        {
+          "label": "今天",
+          "text": "在北高加索和伏尔加河下游的草原。都城的位置至今没有确定，坐标没有查到。"
+        },
+        {
+          "label": "存疑",
+          "text": "732年可萨的都城在哪里不清楚，资料所列的 Samandar 位置未定，年表也互相矛盾。当年可汗的名字同样不可靠。"
+        }
+      ]
+    },
+    {
+      "id": "guangzhou",
+      "name": "广州",
+      "label": "广州",
+      "labelSub": "广东",
+      "active": true,
+      "tier": "anchor",
+      "lat": 23.13,
+      "lon": 113.26,
+      "boardX": 1107,
+      "boardY": 647,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start",
+      "story": "732年这里的正式名称是广州，俗称广府，见《旧唐书》卷四十一和义净的书。今为中国广东省广州市。671年义净从这里搭波斯船主的船南下，719年金刚智由海路到达。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "732年叫广州，俗称广府。《旧唐书》卷四十一记「廣州，中都督府，隋南海郡」。唐代只在742至758年间改称南海郡。"
+        },
+        {
+          "label": "当地语言",
+          "text": "阿拉伯语叫 Khānfū，写作 خانفو，见9世纪伊本·胡尔达兹比赫的《道里邦国志》，晚于732年。"
+        },
+        {
+          "label": "今天",
+          "text": "今中国广东省广州市。东经 113.26°，北纬 23.13° 是今市政府的位置。"
+        },
+        {
+          "label": "存疑",
+          "text": "蕃坊这个词在732年以前的用例没有查到，查到最早的相关记载在9世纪。732年广州长官的姓名也没有查到。"
+        }
+      ]
+    },
+    {
+      "id": "zhanpo",
+      "name": "林邑",
+      "label": "林邑",
+      "labelSub": "占婆",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 15.9,
+      "lon": 108.3,
+      "boardX": 1053,
+      "boardY": 699,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start",
+      "story": "732年唐朝称它林邑，《册府元龟》记731年十月林邑国献象四头。它就是占婆，都城在今越南岘港市的茶荞。至德以后才改称环王，贾耽的海道记录用的是后来的国号。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "《册府元龟》卷九七一记开元十九年「林邑國獻象四」。义净写作占波、瞻波。《新唐书》说至德后更号环王，那是756年以后。"
+        },
+        {
+          "label": "当地语言",
+          "text": "梵语叫 Campā。占人最迟在629年已自称占婆的说法，碑文原件没有核对。"
+        },
+        {
+          "label": "今天",
+          "text": "都城在今越南岘港市维川的茶荞，东经 108.23°，北纬 15.82°。贾耽记的占不劳山是岘港以东海中的占婆岛。"
+        },
+        {
+          "label": "存疑",
+          "text": "环王是至德以后的国号，732年不能用。国王建多达摩的名字见于713年的记载，他的卒年只有一个来源。"
+        }
+      ]
+    },
+    {
+      "id": "foshi",
+      "name": "室利佛逝",
+      "label": "室利佛逝",
+      "labelSub": "巨港",
+      "active": true,
+      "tier": "anchor",
+      "lat": -2.98,
+      "lon": 104.75,
+      "boardX": 1004,
+      "boardY": 837,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start",
+      "story": "义净写作室利佛逝，又作佛逝，见《大唐西域求法高僧传》。今为印度尼西亚南苏门答腊的巨港。671年义净从广州出发，不到二十天到这里，停了六个月学声明。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "义净《大唐西域求法高僧传》卷下记「未隔兩旬，果之佛逝」，又说末罗瑜国今改为室利佛逝。《唐会要》作尸利佛誓。"
+        },
+        {
+          "label": "当地语言",
+          "text": "古马来语叫 śrīvijaya，见巨港出土的格度干武吉碑第10行。碑用帕拉瓦字，纪年683年。"
+        },
+        {
+          "label": "今天",
+          "text": "今印度尼西亚南苏门答腊巨港。今城在东经 104.76°，南纬 2.99°。格度干武吉碑出土于巨港的 Tatang 河畔。"
+        },
+        {
+          "label": "存疑",
+          "text": "732年前后国王的名字只有一个二手来源。《册府元龟》记728年佛誓国王遣使献五色鹦鹉，没有写王名。"
+        }
+      ]
+    },
+    {
+      "id": "jietu",
+      "name": "羯荼",
+      "label": "羯荼",
+      "labelSub": "吉打",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 5.7,
+      "lon": 100.4,
+      "boardX": 951,
+      "boardY": 774,
+      "labelDx": -16,
+      "labelDy": 4,
+      "labelAnchor": "end",
+      "story": "义净写作羯荼，见《大唐西域求法高僧传》。一般认为它在今马来西亚吉打州的布秧谷一带。672年底义净在这里换乘王舶北行。后来贾耽把海峡北岸写作箇罗国。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "义净《大唐西域求法高僧传》卷下记「又十五日到羯荼國」。贾耽的书798年进呈，写作箇罗，见《新唐书》卷四十三下。"
+        },
+        {
+          "label": "当地语言",
+          "text": "印度文献叫 Kataha，阿拉伯人叫 Kalah。这两个名字只有转写，原文字未能确认。"
+        },
+        {
+          "label": "今天",
+          "text": "今马来西亚吉打州布秧谷一带。东经 100.41°，北纬 5.74° 是布秧谷的坐标。"
+        },
+        {
+          "label": "存疑",
+          "text": "羯荼和箇罗是否同一处有分歧。有学者把义净的羯荼放在苏门答腊西北岸，把箇罗放在马来半岛西岸。"
+        }
+      ]
+    },
+    {
+      "id": "shiziguo",
+      "name": "师子国",
+      "label": "师子国",
+      "labelSub": "斯里兰卡",
+      "active": true,
+      "tier": "anchor",
+      "lat": 8.35,
+      "lon": 80.4,
+      "boardX": 707,
+      "boardY": 754,
+      "labelDx": 0,
+      "labelDy": 32,
+      "labelAnchor": "middle",
+      "story": "唐称师子国，法显、慧超都这样写，义净写作师子洲，玄奘写作僧伽罗国。它是今斯里兰卡，古都在阿努拉德普勒。金刚智曾到师子国登楞伽山，然后东行，719年到广州。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "义净《大唐西域求法高僧传》卷下记「到師子洲，觀禮佛牙」。法显、慧超作师子国，玄奘《大唐西域记》卷十一作僧伽罗国。"
+        },
+        {
+          "label": "当地语言",
+          "text": "都城的巴利语名是 Anurādhapura，僧伽罗字写作 අනුරාධපුර，见约5至6世纪的《大史》第十章。"
+        },
+        {
+          "label": "今天",
+          "text": "今斯里兰卡北中省的阿努拉德普勒古城。古城在东经 80.41°，北纬 8.34°。"
+        },
+        {
+          "label": "存疑",
+          "text": "师子国是国名，棋盘把它放在古都。研究者提到的师子国港口是 Mantai。732年在位的国王只有一个来源，不可靠。"
+        }
+      ]
+    },
+    {
+      "id": "danmolidi",
+      "name": "耽摩立底",
+      "label": "耽摩立底",
+      "labelSub": "塔姆卢克",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 22.3,
+      "lon": 87.92,
+      "boardX": 799,
+      "boardY": 653,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start",
+      "story": "义净写作耽摩立底，说它是登船回唐的海口，见《大唐西域求法高僧传》。今为印度西孟加拉邦的塔姆卢克。673年义净从羯荼到这里，住了一年学梵语。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "义净《大唐西域求法高僧传》卷上记「即是海口昇舶歸唐之處」。法显写作多摩梨帝，玄奘写作耽摩栗底。"
+        },
+        {
+          "label": "当地语言",
+          "text": "梵语写作 ताम्रलिप्त（Tāmralipta），见《摩诃婆罗多》大会篇。"
+        },
+        {
+          "label": "今天",
+          "text": "今印度西孟加拉邦塔姆卢克，在鲁普纳拉扬河右岸。今城在东经 87.92°，北纬 22.30°。"
+        },
+        {
+          "label": "存疑",
+          "text": "732年这一带归哪个政权，没有查到可靠的记载。"
+        }
+      ]
+    },
+    {
+      "id": "tiyu",
+      "name": "提䫻",
+      "label": "提䫻",
+      "labelSub": "信德",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 24.75,
+      "lon": 67.6,
+      "boardX": 552,
+      "boardY": 635,
+      "labelDx": 0,
+      "labelDy": 32,
+      "labelAnchor": "middle",
+      "story": "提䫻这个名字只见于贾耽的海道记录，说它有弥兰太河，又叫新头河。贾耽的书798年进呈，晚于732年。一般认为它是印度河口的 Daybul，今巴基斯坦信德省的 Banbhore 遗址。",
+      "record": [
+        {
+          "label": "唐代的名字",
+          "text": "只见于贾耽，《新唐书》卷四十三下记「其國有彌蘭太河，一曰新頭河」。贾耽的书798年进呈，晚于732年。"
+        },
+        {
+          "label": "当地语言",
+          "text": "代布尔的阿拉伯语写作 الديبل（al-Daybul），见雅库比《历史》（约891年）和塔巴里《历史》。"
+        },
+        {
+          "label": "今天",
+          "text": "一般比定为巴基斯坦信德省的 Banbhore 遗址，在卡拉奇以东。遗址在东经 67.52°，北纬 24.75°。"
+        },
+        {
+          "label": "存疑",
+          "text": "提䫻是 Daybul 一说较可信，旧说还有 Taiz 和 Diu。Daybul 的确切位置难定，Banbhore 只是提议之一。"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "changan-liangzhou-a",
+      "from": "changan",
+      "to": "liangzhou",
+      "length": 2,
+      "color": "violet",
+      "type": "normal",
+      "twinGroup": "changan-liangzhou",
+      "waypoints": [
+        {
+          "x": 1029,
+          "y": 408
+        },
+        {
+          "x": 1009,
+          "y": 382
+        },
+        {
+          "x": 991,
+          "y": 355
+        }
+      ]
+    },
+    {
+      "id": "changan-liangzhou-b",
+      "from": "changan",
+      "to": "liangzhou",
+      "length": 2,
+      "color": "obsidian",
+      "type": "normal",
+      "twinGroup": "changan-liangzhou",
+      "waypoints": [
+        {
+          "x": 1042,
+          "y": 399
+        },
+        {
+          "x": 1024,
+          "y": 372
+        },
+        {
+          "x": 1004,
+          "y": 346
+        }
+      ]
+    },
+    {
+      "id": "liangzhou-shazhou-a",
+      "from": "liangzhou",
+      "to": "shazhou",
+      "length": 1,
+      "color": "amber",
+      "type": "normal",
+      "twinGroup": "liangzhou-shazhou",
+      "waypoints": [
+        {
+          "x": 949,
+          "y": 314
+        },
+        {
+          "x": 925,
+          "y": 300
+        },
+        {
+          "x": 901,
+          "y": 282
+        }
+      ]
+    },
+    {
+      "id": "liangzhou-shazhou-b",
+      "from": "liangzhou",
+      "to": "shazhou",
+      "length": 1,
+      "color": "ivory",
+      "type": "normal",
+      "twinGroup": "liangzhou-shazhou",
+      "waypoints": [
+        {
+          "x": 958,
+          "y": 302
+        },
+        {
+          "x": 934,
+          "y": 284
+        },
+        {
+          "x": 910,
+          "y": 270
+        }
+      ]
+    },
+    {
+      "id": "shazhou-xizhou",
+      "from": "shazhou",
+      "to": "xizhou",
+      "length": 1,
+      "color": "cobalt",
+      "type": "normal",
+      "waypoints": [],
+      "story": "据转引的《西州图经》残卷，这条路叫大海道，出柳中县界，向东南到沙州一千三百六十里。"
+    },
+    {
+      "id": "shazhou-yutian",
+      "from": "shazhou",
+      "to": "yutian",
+      "length": 3,
+      "color": "rose",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "xizhou-qiuci",
+      "from": "xizhou",
+      "to": "qiuci",
+      "length": 1,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": [],
+      "story": "这段路经过焉耆。贾耽记从焉耆向西五十里过铁门关，再走二十里到于术守捉城。719年起焉耆是安西四镇之一。"
+    },
+    {
+      "id": "xizhou-suiye",
+      "from": "xizhou",
+      "to": "suiye",
+      "length": 3,
+      "color": "crimson",
+      "type": "normal",
+      "waypoints": [
+        {
+          "x": 771,
+          "y": 192
+        },
+        {
+          "x": 729,
+          "y": 194
+        },
+        {
+          "x": 686,
+          "y": 191
+        }
+      ],
+      "story": "《新唐书》记从西州向北翻金沙岭到北庭，再向西过弓月城、渡伊丽河到碎叶地界，又西行千里到碎叶城。"
+    },
+    {
+      "id": "qiuci-shule",
+      "from": "qiuci",
+      "to": "shule",
+      "length": 1,
+      "color": "rose",
+      "type": "normal",
+      "waypoints": [],
+      "story": "贾耽所记道路在拨换城分岔，一支向西南到疏勒镇。727年慧超从疏勒向东走了一个月，到达龟兹。"
+    },
+    {
+      "id": "qiuci-suiye",
+      "from": "qiuci",
+      "to": "suiye",
+      "length": 1,
+      "color": "emerald",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "贾耽记从拨换向西北翻拔达岭到热海。玄奘翻越凌山，山行四百余里到大清池，再向西北五百余里到素叶水城。"
+    },
+    {
+      "id": "yutian-shule",
+      "from": "yutian",
+      "to": "shule",
+      "length": 1,
+      "color": "crimson",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "changan-luoxie",
+      "from": "changan",
+      "to": "luoxie",
+      "length": 4,
+      "color": "cobalt",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "《新唐书》记下入吐蕃的驿路。从鄯城经石堡城、赤岭、大非川和多处驿站到农歌驿，逻些在农歌东南二百里。"
+    },
+    {
+      "id": "luoxie-qunvcheng",
+      "from": "luoxie",
+      "to": "qunvcheng",
+      "length": 2,
+      "color": "rose",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "这条路经过泥婆罗。《新唐书》记贞观末王玄策在中天竺被劫，吐蕃派兵千人、泥婆罗派七千骑前来。"
+    },
+    {
+      "id": "suiye-kangguo",
+      "from": "suiye",
+      "to": "kangguo",
+      "length": 2,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": [],
+      "story": "这段路经过怛逻斯城。玄奘写作呾逻私城，说它在千泉以西一百四五十里。后来751年高仙芝在此兵败。"
+    },
+    {
+      "id": "shule-kangguo",
+      "from": "shule",
+      "to": "kangguo",
+      "length": 1,
+      "color": "ivory",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "shule-fuhe",
+      "from": "shule",
+      "to": "fuhe",
+      "length": 2,
+      "color": "cobalt",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "慧超约727年反向走过这条路。他从吐火罗东行七日到胡蜜，再十五日过播蜜川到葱岭镇，又步行一月到疏勒。"
+    },
+    {
+      "id": "yutian-jiantuoluo",
+      "from": "yutian",
+      "to": "jiantuoluo",
+      "length": 2,
+      "color": "cobalt",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "kangguo-fuhe",
+      "from": "kangguo",
+      "to": "fuhe",
+      "length": 1,
+      "color": "emerald",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "玄奘从飒秣建向西南走三百余里到史国，再走三百余里进铁门。铁门两旁石壁色如铁，出门就是睹货逻。"
+    },
+    {
+      "id": "kangguo-mulu-a",
+      "from": "kangguo",
+      "to": "mulu",
+      "length": 1,
+      "color": "cobalt",
+      "type": "normal",
+      "twinGroup": "kangguo-mulu",
+      "waypoints": [
+        {
+          "x": 530,
+          "y": 288
+        },
+        {
+          "x": 512,
+          "y": 306
+        },
+        {
+          "x": 492,
+          "y": 321
+        }
+      ],
+      "story": "这段路经过安国，《新唐书》记安国西临乌浒河。732年木鹿是大食呼罗珊省首府，也是东征河中的大本营。"
+    },
+    {
+      "id": "kangguo-mulu-b",
+      "from": "kangguo",
+      "to": "mulu",
+      "length": 1,
+      "color": "obsidian",
+      "type": "normal",
+      "twinGroup": "kangguo-mulu",
+      "waypoints": [
+        {
+          "x": 520,
+          "y": 277
+        },
+        {
+          "x": 500,
+          "y": 292
+        },
+        {
+          "x": 482,
+          "y": 310
+        }
+      ],
+      "story": "这段路经过安国，《新唐书》记安国西临乌浒河。732年木鹿是大食呼罗珊省首府，也是东征河中的大本营。"
+    },
+    {
+      "id": "kangguo-huoxun",
+      "from": "kangguo",
+      "to": "huoxun",
+      "length": 1,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "fuhe-mulu",
+      "from": "fuhe",
+      "to": "mulu",
+      "length": 1,
+      "color": "rose",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "fuhe-jiantuoluo",
+      "from": "fuhe",
+      "to": "jiantuoluo",
+      "length": 1,
+      "color": "ivory",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "这段路穿过雪山。玄奘记梵衍那国在雪山之中，从那里向东入雪山、翻黑岭到迦毕试。慧超约727年说梵衍那王不属别国。"
+    },
+    {
+      "id": "jiantuoluo-qunvcheng",
+      "from": "jiantuoluo",
+      "to": "qunvcheng",
+      "length": 3,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "jiantuoluo-tiyu",
+      "from": "jiantuoluo",
+      "to": "tiyu",
+      "length": 3,
+      "color": "obsidian",
+      "type": "normal",
+      "waypoints": [],
+      "story": "这条路顺着印度河。玄奘记乌铎迦汉荼城南临信度河。贾耽798年进呈的书记提䫻国有弥兰太河，又叫新头河。"
+    },
+    {
+      "id": "qunvcheng-danmolidi",
+      "from": "qunvcheng",
+      "to": "danmolidi",
+      "length": 1,
+      "color": "crimson",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "mulu-laiyi-a",
+      "from": "mulu",
+      "to": "laiyi",
+      "length": 2,
+      "color": "crimson",
+      "type": "normal",
+      "twinGroup": "mulu-laiyi",
+      "waypoints": [
+        {
+          "x": 443,
+          "y": 354
+        },
+        {
+          "x": 416,
+          "y": 370
+        },
+        {
+          "x": 387,
+          "y": 384
+        }
+      ]
+    },
+    {
+      "id": "mulu-laiyi-b",
+      "from": "mulu",
+      "to": "laiyi",
+      "length": 2,
+      "color": "emerald",
+      "type": "normal",
+      "twinGroup": "mulu-laiyi",
+      "waypoints": [
+        {
+          "x": 436,
+          "y": 340
+        },
+        {
+          "x": 407,
+          "y": 354
+        },
+        {
+          "x": 380,
+          "y": 370
+        }
+      ]
+    },
+    {
+      "id": "huoxun-laiyi",
+      "from": "huoxun",
+      "to": "laiyi",
+      "length": 3,
+      "color": "cobalt",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "huoxun-kesa",
+      "from": "huoxun",
+      "to": "kesa",
+      "length": 3,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": [],
+      "story": "《新唐书》说火寻西北抵突厥曷萨，也就是可萨。又说各胡国里只有火寻有牛车，商人乘车往来各国。"
+    },
+    {
+      "id": "laiyi-yajuluo",
+      "from": "laiyi",
+      "to": "yajuluo",
+      "length": 2,
+      "color": "ivory",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "laiyi-fulin",
+      "from": "laiyi",
+      "to": "fulin",
+      "length": 5,
+      "color": "amber",
+      "type": "tunnel",
+      "waypoints": [
+        {
+          "x": 297,
+          "y": 338
+        },
+        {
+          "x": 232,
+          "y": 296
+        },
+        {
+          "x": 163,
+          "y": 259
+        }
+      ]
+    },
+    {
+      "id": "yajuluo-moluo",
+      "from": "yajuluo",
+      "to": "moluo",
+      "length": 1,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": [],
+      "story": "库法建于637至638年，巴士拉636年建为军营，两城同是大食在伊拉克的军镇。732年都归伊拉克总督管辖。"
+    },
+    {
+      "id": "yajuluo-shanguo-a",
+      "from": "yajuluo",
+      "to": "shanguo",
+      "length": 1,
+      "color": "obsidian",
+      "type": "normal",
+      "twinGroup": "yajuluo-shanguo",
+      "waypoints": [
+        {
+          "x": 238,
+          "y": 486
+        },
+        {
+          "x": 214,
+          "y": 478
+        },
+        {
+          "x": 192,
+          "y": 468
+        }
+      ],
+      "story": "杜环记苫国有大川，东流入亚俱罗。杜环751年以后才到这一带，这是晚于732年的记载。"
+    },
+    {
+      "id": "yajuluo-shanguo-b",
+      "from": "yajuluo",
+      "to": "shanguo",
+      "length": 1,
+      "color": "rose",
+      "type": "normal",
+      "twinGroup": "yajuluo-shanguo",
+      "waypoints": [
+        {
+          "x": 243,
+          "y": 471
+        },
+        {
+          "x": 221,
+          "y": 461
+        },
+        {
+          "x": 197,
+          "y": 453
+        }
+      ],
+      "story": "杜环记苫国有大川，东流入亚俱罗。杜环751年以后才到这一带，这是晚于732年的记载。"
+    },
+    {
+      "id": "shanguo-fulin",
+      "from": "shanguo",
+      "to": "fulin",
+      "length": 4,
+      "color": "ivory",
+      "type": "normal",
+      "waypoints": [],
+      "story": "杜环记拂菻在苫国以西，隔山数千里。慧超约727年记大食多次攻打大拂临，都没有成功。"
+    },
+    {
+      "id": "kesa-fulin",
+      "from": "kesa",
+      "to": "fulin",
+      "length": 4,
+      "color": "obsidian",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 265,
+          "y": 132
+        },
+        {
+          "x": 209,
+          "y": 172
+        },
+        {
+          "x": 152,
+          "y": 208
+        }
+      ],
+      "story": "732年拜占庭皇帝利奥三世为儿子君士坦丁娶了可萨可汗的女儿 Tzitzak，她受洗后改名 Irene。"
+    },
+    {
+      "id": "changan-guangzhou",
+      "from": "changan",
+      "to": "guangzhou",
+      "length": 4,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "guangzhou-zhanpo-a",
+      "from": "guangzhou",
+      "to": "zhanpo",
+      "length": 1,
+      "color": "ivory",
+      "type": "ferry",
+      "locomotiveCost": 0,
+      "twinGroup": "guangzhou-zhanpo",
+      "waypoints": [
+        {
+          "x": 1099,
+          "y": 666
+        },
+        {
+          "x": 1086,
+          "y": 679
+        },
+        {
+          "x": 1072,
+          "y": 692
+        }
+      ],
+      "story": "贾耽记从广州走二百里到屯门山，二日到九州石，再二日到象石，又三日到占不劳山。他写在732年约七十年后。"
+    },
+    {
+      "id": "guangzhou-zhanpo-b",
+      "from": "guangzhou",
+      "to": "zhanpo",
+      "length": 1,
+      "color": "crimson",
+      "type": "ferry",
+      "locomotiveCost": 0,
+      "twinGroup": "guangzhou-zhanpo",
+      "waypoints": [
+        {
+          "x": 1088,
+          "y": 654
+        },
+        {
+          "x": 1074,
+          "y": 667
+        },
+        {
+          "x": 1061,
+          "y": 680
+        }
+      ],
+      "story": "贾耽记从广州走二百里到屯门山，二日到九州石，再二日到象石，又三日到占不劳山。他写在732年约七十年后。"
+    },
+    {
+      "id": "zhanpo-foshi-a",
+      "from": "zhanpo",
+      "to": "foshi",
+      "length": 2,
+      "color": "violet",
+      "type": "ferry",
+      "locomotiveCost": 0,
+      "twinGroup": "zhanpo-foshi",
+      "waypoints": [
+        {
+          "x": 1048,
+          "y": 736
+        },
+        {
+          "x": 1037,
+          "y": 771
+        },
+        {
+          "x": 1024,
+          "y": 805
+        }
+      ],
+      "story": "贾耽约七十年后记从占不劳山南行，经古笪国、奔陀浪洲、军突弄山到海峡，南岸是佛逝国。671年义净从广州到佛逝不到二十天。"
+    },
+    {
+      "id": "zhanpo-foshi-b",
+      "from": "zhanpo",
+      "to": "foshi",
+      "length": 2,
+      "color": "obsidian",
+      "type": "ferry",
+      "locomotiveCost": 0,
+      "twinGroup": "zhanpo-foshi",
+      "waypoints": [
+        {
+          "x": 1033,
+          "y": 731
+        },
+        {
+          "x": 1020,
+          "y": 765
+        },
+        {
+          "x": 1009,
+          "y": 800
+        }
+      ],
+      "story": "贾耽约七十年后记从占不劳山南行，经古笪国、奔陀浪洲、军突弄山到海峡，南岸是佛逝国。671年义净从广州到佛逝不到二十天。"
+    },
+    {
+      "id": "foshi-jietu-a",
+      "from": "foshi",
+      "to": "jietu",
+      "length": 1,
+      "color": "rose",
+      "type": "ferry",
+      "locomotiveCost": 0,
+      "twinGroup": "foshi-jietu",
+      "waypoints": [
+        {
+          "x": 985,
+          "y": 826
+        },
+        {
+          "x": 971,
+          "y": 811
+        },
+        {
+          "x": 958,
+          "y": 795
+        }
+      ],
+      "story": "义净记从室利佛逝到末罗瑜，再走十五日到羯荼。贾耽798年进呈的书记出海峡西行三日到葛葛僧祇国，北岸是箇罗国。"
+    },
+    {
+      "id": "foshi-jietu-b",
+      "from": "foshi",
+      "to": "jietu",
+      "length": 1,
+      "color": "amber",
+      "type": "ferry",
+      "locomotiveCost": 0,
+      "twinGroup": "foshi-jietu",
+      "waypoints": [
+        {
+          "x": 997,
+          "y": 816
+        },
+        {
+          "x": 984,
+          "y": 800
+        },
+        {
+          "x": 970,
+          "y": 785
+        }
+      ],
+      "story": "义净记从室利佛逝到末罗瑜，再走十五日到羯荼。贾耽798年进呈的书记出海峡西行三日到葛葛僧祇国，北岸是箇罗国。"
+    },
+    {
+      "id": "jietu-shiziguo",
+      "from": "jietu",
+      "to": "shiziguo",
+      "length": 4,
+      "color": "violet",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [],
+      "story": "贾耽记从葛葛僧祇国经胜邓洲、婆露国、婆国伽蓝洲，再向北四日到师子国。他写在732年约七十年后。"
+    },
+    {
+      "id": "jietu-danmolidi",
+      "from": "jietu",
+      "to": "danmolidi",
+      "length": 3,
+      "color": "ivory",
+      "type": "ferry",
+      "locomotiveCost": 0,
+      "waypoints": [],
+      "story": "672年底义净在羯荼换乘王舶，向北走十多天到裸人国，再走半个月到耽摩立底。"
+    },
+    {
+      "id": "danmolidi-shiziguo",
+      "from": "danmolidi",
+      "to": "shiziguo",
+      "length": 2,
+      "color": "emerald",
+      "type": "ferry",
+      "locomotiveCost": 0,
+      "waypoints": [],
+      "story": "5世纪初法显在多摩梨帝住了两年，然后搭商人的大船，昼夜十四日到师子国。"
+    },
+    {
+      "id": "shiziguo-tiyu",
+      "from": "shiziguo",
+      "to": "tiyu",
+      "length": 3,
+      "color": "amber",
+      "type": "ferry",
+      "locomotiveCost": 0,
+      "waypoints": [],
+      "story": "贾耽记从师子国西行四日过没来国，沿印度西岸向西北到拔䫻国，再走十日到提䫻国。他写在732年约七十年后。"
+    },
+    {
+      "id": "tiyu-moluo",
+      "from": "tiyu",
+      "to": "moluo",
+      "length": 4,
+      "color": "rose",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [],
+      "story": "贾耽约七十年后记从提䫻国西行二十日到提罗卢和国，海中立华表，夜里点火炬。再一日到乌剌国，换小船溯流二日到末罗国。"
+    },
+    {
+      "id": "shiziguo-moluo",
+      "from": "shiziguo",
+      "to": "moluo",
+      "length": 6,
+      "color": "crimson",
+      "type": "ferry",
+      "locomotiveCost": 2,
+      "waypoints": [
+        {
+          "x": 581,
+          "y": 746
+        },
+        {
+          "x": 429,
+          "y": 677
+        },
+        {
+          "x": 418,
+          "y": 623
+        }
+      ],
+      "story": "贾耽只记沿岸绕行的海路。研究者指出，他不知道从印度南端直航波斯湾的常规航线。贾耽写在732年约七十年后。"
+    }
+  ]
+}

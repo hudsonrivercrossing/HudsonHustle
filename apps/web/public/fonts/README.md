@@ -49,6 +49,16 @@ smaller name under each, its name, its route type names and its own words for th
 image. After adding or renaming a station, cut them again with
 `scripts/config/western-regions-font-subset.mjs` and paste the range it prints into both rules.
 
+## Chinese names on the Eurasia map
+
+| File | Family | Weights it serves | Source |
+|---|---|---|---|
+| `lxgw-wenkai-eurasia-ring-regular.woff2` | LXGW WenKai (霞鹜文楷) Regular | 100–500 | https://github.com/lxgw/LxgwWenKai v1.530 |
+| `lxgw-wenkai-eurasia-ring-medium.woff2` | LXGW WenKai (霞鹜文楷) Medium | 600–900 | https://github.com/lxgw/LxgwWenKai v1.530 |
+
+These hold the 151 Chinese characters the Eurasia map shows on the board, cut the same way as the Western
+Regions files, with `scripts/config/eurasia-ring-font-subset.mjs`.
+
 ## Japanese names on the Japan map
 
 | File | Family | Weights it serves | Source |
