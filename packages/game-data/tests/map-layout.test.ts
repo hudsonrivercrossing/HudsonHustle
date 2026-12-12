@@ -779,7 +779,8 @@ describe("quotes on a map", () => {
     const map = getHudsonHustleMapByConfigId("xiyou");
     expect(map.cities.filter((city) => !city.quote)).toEqual([]);
     expect(map.routes.filter((route) => !route.quote)).toEqual([]);
-    expect(map.cities.find((city) => city.id === "liushahe")?.quote).toBe("八百流沙界，三千弱水深。鹅毛飘不起，芦花定底沉。（第 22 回）");
+    expect(map.cities.find((city) => city.id === "liushahe")?.quote).toEqual({ text: "八百流沙界，三千弱水深。鹅毛飘不起，芦花定底沉。", where: "流沙河岸石碑", source: "第 22 回" });
+    expect(map.routes.find((route) => route.id === "putuoshan-wuzhuangguan")?.quote?.speaker).toBe("观音菩萨");
   });
 
   it("leaves a map without quotes as it was", () => {

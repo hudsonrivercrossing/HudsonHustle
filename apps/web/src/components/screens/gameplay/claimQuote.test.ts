@@ -4,12 +4,12 @@ import { claimQuoteFromEvents } from "./claimQuote";
 
 const config = {
   cities: [
-    { id: "a", name: "流沙河", quote: "八百流沙界，三千弱水深。" },
+    { id: "a", name: "流沙河", quote: { text: "八百流沙界，三千弱水深。", where: "流沙河岸石碑", source: "第 22 回" } },
     { id: "b", name: "五庄观" },
     { id: "c", name: "白虎岭" }
   ],
   routes: [
-    { id: "a-b", from: "a", to: "b", quote: "师徒们了悟真如，顿开尘锁。" },
+    { id: "a-b", from: "a", to: "b", quote: { text: "我这净瓶底的甘露水，善治得仙树灵苗。", speaker: "观音菩萨", source: "第 26 回" } },
     { id: "b-c", from: "b", to: "c" }
   ]
 } as unknown as MapConfig;
@@ -26,13 +26,13 @@ describe("claimQuoteFromEvents", () => {
       playerName: "Beau",
       seatColor: "signal-red",
       place: "流沙河 → 五庄观",
-      quote: "师徒们了悟真如，顿开尘锁。"
+      quote: { text: "我这净瓶底的甘露水，善治得仙树灵苗。", speaker: "观音菩萨", source: "第 26 回" }
     });
   });
 
   it("gives the station's line when a station is built", () => {
     const found = claimQuoteFromEvents([event(3, { type: "station_built", playerId: "p1", cityId: "a" })], config, players);
-    expect(found).toMatchObject({ playerName: "Ava", place: "流沙河", quote: "八百流沙界，三千弱水深。" });
+    expect(found).toMatchObject({ playerName: "Ava", place: "流沙河", quote: { text: "八百流沙界，三千弱水深。", where: "流沙河岸石碑", source: "第 22 回" } });
   });
 
   it("is silent for a route or station with no line, and for a tunnel that failed", () => {

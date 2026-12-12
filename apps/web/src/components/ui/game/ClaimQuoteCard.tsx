@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import type { PlaceQuote } from "@hudson-hustle/game-core";
 
 export interface ClaimQuoteView {
   /** Changes for every claim, so the same line twice in a row still shows. */
@@ -8,7 +9,7 @@ export interface ClaimQuoteView {
   color: string;
   /** "A → B" for a route, the station's name for a station. */
   place: string;
-  quote: string;
+  quote: PlaceQuote;
 }
 
 interface ClaimQuoteCardProps {
@@ -21,8 +22,9 @@ export const CLAIM_QUOTE_SHOWN_MS = 3200;
 
 /**
  * A line from the map's source text, shown to everyone at the table when a route is claimed or a
- * station built. It sits over the board without taking clicks from it, leaves by itself, and can be
- * closed sooner: claims happen every other turn, so the table is never made to wait for it.
+ * station built: the words, who says them, and where they are from. It sits over the board without
+ * taking clicks from it, leaves by itself, and can be closed sooner: claims happen every other turn,
+ * so the table is never made to wait for it.
  */
 export function ClaimQuoteCard({ view, onDone }: ClaimQuoteCardProps): JSX.Element {
   useEffect(() => {
@@ -30,22 +32,29 @@ export function ClaimQuoteCard({ view, onDone }: ClaimQuoteCardProps): JSX.Eleme
     return () => window.clearTimeout(timeout);
   }, [view.key]);
 
-  // A quote may end with where it is from, in brackets: that goes on a line of its own.
-  const [, words, source] = /^(.*?)\s*([（(][^（()）]*[）)])$/s.exec(view.quote) ?? [null, view.quote, null];
+  const { text, speaker, where, source } = view.quote;
+  const from = speaker ?? where;
 
   return (
-    <div className="claim-quote" role="status" style={{ ["--seat-color" as string]: view.color }}>
-      <div key={view.key} className="claim-quote__card">
-        <p className="claim-quote__eyebrow">
+    <div className="claim-quote" role="status" style={{ ["--seat-color" as string]: view.color, ["--shown" as string]: `${CLAIM_QUOTE_SHOWN_MS}ms` }}>
+      <figure key={view.key} className="claim-quote__card">
+        <figcaption className="claim-quote__eyebrow">
           <span className="claim-quote__seat" aria-hidden="true" />
-          {view.playerName} · {view.place}
-        </p>
-        <p className="claim-quote__text">{words}</p>
-        {source ? <p className="claim-quote__source">{source.slice(1, -1)}</p> : null}
+          <span className="claim-quote__player">{view.playerName}</span>
+          <span className="claim-quote__place">{view.place}</span>
+        </figcaption>
+        <blockquote className="claim-quote__text">{text}</blockquote>
+        {from || source ? (
+          <p className="claim-quote__from">
+            {from ? <span className={speaker ? "claim-quote__speaker" : "claim-quote__where"}>{from}</span> : null}
+            {source ? <span className="claim-quote__source">{source}</span> : null}
+          </p>
+        ) : null}
+        <span className="claim-quote__timer" aria-hidden="true" />
         <button type="button" className="claim-quote__close" aria-label="Close" onClick={onDone}>
           ×
         </button>
-      </div>
+      </figure>
     </div>
   );
 }
