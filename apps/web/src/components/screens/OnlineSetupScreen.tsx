@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import type { HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
+import { hudsonHustleCurrentConfigId, type HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
 import type { BotDifficulty, ReconnectState, RoomSummary } from "@hudson-hustle/game-core";
 import { StateSurface } from "../ui/primitives/StateSurface";
 import {
@@ -50,7 +50,12 @@ export function OnlineSetupScreen({
   onJoinRoom
 }: OnlineSetupScreenProps): JSX.Element {
   const setupHeroImageUrl = "/setup/landing-bg.webp";
-  const latestConfigId = releasedConfigs.at(-1)?.configId ?? "v0.4-flushing-newark-airport";
+  // A new room starts on the game's current map, as a local game does. The list is in name order, so
+  // its last entry is whichever map sorts last, not the newest; it is only the fallback.
+  const latestConfigId =
+    releasedConfigs.find((config) => config.configId === hudsonHustleCurrentConfigId)?.configId ??
+    releasedConfigs.at(-1)?.configId ??
+    hudsonHustleCurrentConfigId;
 
   // Create form state
   const [hostName, setHostName] = useState("Host");

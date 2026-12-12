@@ -22,7 +22,55 @@ const WIDTH = board.width;
 const HEIGHT = board.height;
 const SCALE = 2;
 
-const ink = { paper: "#efe4c8", paperEdge: "#e2d3ad", range: "#c9b48a", rangeLine: "#a48d62", sand: "#e6cf96", sandDot: "#c2a25c", plateau: "#e6d9b8", water: "#8fb3b0", waterLine: "#5f8f8f", grid: "#cdbb93", name: "#6f5b3a", faint: "#9c865c", red: "#8a3b24" };
+// The mineral colours of a Dunhuang wall: plaster buff for the ground, earth red (土红), azurite (石青),
+// malachite (石绿), white and ink. No other map in the game is painted in these.
+const ink = { paper: "#e2c79c", paperEdge: "#cfae7c", red: "#a3422a", redDeep: "#7c2f1e", blue: "#2c5d88", blueDeep: "#1f4567", green: "#4c8c6b", greenDeep: "#356b50", white: "#f6ecd6", ochre: "#b98a4a", ink: "#2b2017", grid: "#b99a6a" };
+
+/** A fixed scatter, so the sheet is the same every time it is drawn. */
+function scatter(seed) {
+  let state = seed;
+  return () => {
+    state = (state * 1664525 + 1013904223) % 4294967296;
+    return state / 4294967296;
+  };
+}
+function inside(x, y, ring) {
+  let hit = false;
+  for (let a = 0, b = ring.length - 1; a < ring.length; b = a++) {
+    const [ax, ay] = ring[a];
+    const [bx, by] = ring[b];
+    if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) hit = !hit;
+  }
+  return hit;
+}
+/** Points on a jittered grid that fall inside any of the rings, in board units. */
+function fill(rings, step, random) {
+  const boards = rings.map((ring) => ring.map(([lon, lat]) => { const p = project(lon, lat); return [p.x, p.y]; }));
+  const points = [];
+  for (const ring of boards) {
+    const xs = ring.map((p) => p[0]);
+    const ys = ring.map((p) => p[1]);
+    for (let y = Math.max(0, Math.min(...ys)); y <= Math.min(HEIGHT, Math.max(...ys)); y += step * 0.72) {
+      for (let x = Math.max(0, Math.min(...xs)); x <= Math.min(WIDTH, Math.max(...xs)); x += step) {
+        const px = x + (random() - 0.5) * step * 0.8;
+        const py = y + (random() - 0.5) * step * 0.5;
+        if (inside(px, py, ring)) points.push([px, py]);
+      }
+    }
+  }
+  return points.sort((a, b) => a[1] - b[1]);
+}
+/** One peak as the early Tang painters drew them: a blue shoulder behind, a green face in front, a white edge. */
+function peak(x, y, size, tall) {
+  const w = size;
+  const h = size * (tall ? 1.25 : 0.95);
+  const back = `M${x - w * 0.15} ${y}L${x + w * 0.32} ${y - h * 0.82}L${x + w * 0.78} ${y}Z`;
+  const front = `M${x - w * 0.6} ${y}L${x - w * 0.05} ${y - h}L${x + w * 0.5} ${y}Z`;
+  const fold = `M${x - w * 0.05} ${y - h}L${x + w * 0.08} ${y - h * 0.45}L${x - w * 0.1} ${y}`;
+  return `<path d="${back}" fill="${ink.blue}" stroke="${ink.white}" stroke-width="0.7" stroke-linejoin="round"/><path d="${front}" fill="${ink.green}" stroke="${ink.white}" stroke-width="0.8" stroke-linejoin="round"/><path d="${fold}" fill="none" stroke="${ink.greenDeep}" stroke-width="0.8"/>`;
+}
+/** A dune: one short arc of earth red. */
+const dune = (x, y, size) => `<path d="M${x - size} ${y}Q${x} ${y - size * 0.75} ${x + size} ${y}" fill="none" stroke="${ink.red}" stroke-width="1" stroke-linecap="round" opacity="0.5"/>`;
 
 const point = ([lon, lat]) => { const p = project(lon, lat); return `${p.x.toFixed(1)},${p.y.toFixed(1)}`; };
 const pathOf = (lines, close) => lines.map((line) => `M${line.map(point).join("L")}${close ? "Z" : ""}`).join("");
@@ -31,6 +79,8 @@ const pathOf = (lines, close) => lines.map((line) => `M${line.map(point).join("L
 const RANGES = new Set(["TIAN SHAN", "KUNLUN MOUNTAINS", "ALTUN MTS.", "QUILIAN MOUNTAINS", "PAMIRS", "HINDU KUSH", "KARAKORAM RA.", "HIMALAYAS", "ALTAY MOUNTAINS", "Borohoro Mts.", "Alataw Mts.", "Karatau Range", "Qinling Mountains", "Yin Mts.", "Kopet Dag Mts .", "Paropamisus Ra.", "Sulaiman Ra.", "Tarbagatay Ra.", "Hangayn Mts.", "Salt Ra.", "Siwalik Hills", "Lüliang Mts."]);
 const DESERTS = new Set(["TAKLIMAKAN DESERT", "GOBI DESERT", "GARAGUM DESERT", "QIZILQUM DESERT", "Mu Us Desert", "BETPAQDALA DESERT", "Rigestan", "Margo Desert", "THAR DESERT", "LUT DESERT"]);
 const PLATEAUS = new Set(["PLATEAU OF TIBET"]);
+/** The great ranges are painted with bigger, closer peaks. */
+const HIGH_RANGES = new Set(["TIAN SHAN", "KUNLUN MOUNTAINS", "PAMIRS", "HINDU KUSH", "KARAKORAM RA.", "HIMALAYAS", "QUILIAN MOUNTAINS"]);
 
 // Tang names for the land, by longitude and latitude. size: 1 large, 2 medium, 3 small.
 export const landNames = [
@@ -92,85 +142,107 @@ export const sheetDate = "开元二十年 · 公元七三二年";
 export const sheetNote = ["南北向比例为东西向的一点七八倍", "罗布泊、咸海按当时的水面画"];
 
 function basemapSvg() {
+  const random = scatter(732);
   const parts = [];
   parts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH * SCALE}" height="${HEIGHT * SCALE}" viewBox="0 0 ${WIDTH} ${HEIGHT}" font-family="'Kaiti SC','STKaiti','Songti SC',serif">`);
   parts.push(`<defs>
-    <radialGradient id="paper" cx="50%" cy="45%" r="75%"><stop offset="0%" stop-color="${ink.paper}"/><stop offset="100%" stop-color="${ink.paperEdge}"/></radialGradient>
-    <pattern id="sand" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.8" fill="${ink.sandDot}"/><circle cx="6.5" cy="6.5" r="0.8" fill="${ink.sandDot}"/></pattern>
-    <pattern id="peaks" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M1 10 L5 3 L9 10 M9 6 L12 1.5 L15 6" fill="none" stroke="${ink.rangeLine}" stroke-width="1" stroke-linejoin="round"/></pattern>
+    <radialGradient id="paper" cx="50%" cy="45%" r="78%"><stop offset="0%" stop-color="${ink.paper}"/><stop offset="100%" stop-color="${ink.paperEdge}"/></radialGradient>
+    <filter id="plaster" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.03" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.16  0 0 0 0.55 -0.12"/></filter>
   </defs>`);
-  parts.push(`<rect width="${WIDTH}" height="${HEIGHT}" fill="url(#paper)"/>`);
+  parts.push(`<rect width="${WIDTH}" height="${HEIGHT}" fill="url(#paper)"/><rect width="${WIDTH}" height="${HEIGHT}" filter="url(#plaster)" opacity="0.5"/>`);
 
+  // The high plateau, a cool wash; the deserts, earth red with dunes.
   for (const region of geo.regions) {
-    if (PLATEAUS.has(region.name)) parts.push(`<path d="${pathOf(region.lines, true)}" fill="${ink.plateau}" opacity="0.55"/>`);
+    if (PLATEAUS.has(region.name)) parts.push(`<path d="${pathOf(region.lines, true)}" fill="${ink.green}" opacity="0.1"/>`);
   }
   for (const region of geo.regions) {
-    if (DESERTS.has(region.name)) parts.push(`<path d="${pathOf(region.lines, true)}" fill="${ink.sand}" opacity="0.5"/><path d="${pathOf(region.lines, true)}" fill="url(#sand)" opacity="0.7"/>`);
+    if (!DESERTS.has(region.name)) continue;
+    parts.push(`<path d="${pathOf(region.lines, true)}" fill="${ink.red}" opacity="0.2"/>`);
+    for (const [x, y] of fill(region.lines, 26, random)) parts.push(dune(x, y, 5 + random() * 3));
   }
-  for (const playa of geo.playas) parts.push(`<path d="${pathOf(playa.lines, true)}" fill="${ink.sand}" opacity="0.45"/>`);
-  for (const region of geo.regions) {
-    if (RANGES.has(region.name)) parts.push(`<path d="${pathOf(region.lines, true)}" fill="${ink.range}" opacity="0.38"/><path d="${pathOf(region.lines, true)}" fill="url(#peaks)" opacity="0.8"/>`);
-  }
+  for (const playa of geo.playas) parts.push(`<path d="${pathOf(playa.lines, true)}" fill="${ink.white}" opacity="0.4"/>`);
 
   for (const river of geo.rivers) {
-    const width = river.rank <= 3 ? 2.2 : river.rank <= 6 ? 1.6 : 1.1;
-    parts.push(`<path d="${pathOf(river.lines, false)}" fill="none" stroke="${ink.waterLine}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>`);
+    const width = river.rank <= 3 ? 2.6 : river.rank <= 6 ? 1.9 : 1.3;
+    parts.push(`<path d="${pathOf(river.lines, false)}" fill="none" stroke="${ink.blue}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>`);
   }
   // The historic lakes go under the present ones, so the Aral Sea is whole and Lop Nur holds water.
-  for (const lake of [...geo.historicLakes, ...geo.lakes]) parts.push(`<path d="${pathOf(lake.lines, true)}" fill="${ink.water}" stroke="${ink.waterLine}" stroke-width="0.8"/>`);
+  for (const lake of [...geo.historicLakes, ...geo.lakes]) parts.push(`<path d="${pathOf(lake.lines, true)}" fill="${ink.blue}" stroke="${ink.blueDeep}" stroke-width="1"/><path d="${pathOf(lake.lines, true)}" fill="none" stroke="${ink.white}" stroke-width="0.6" opacity="0.5" transform="translate(0 -1.2)"/>`);
+
+  // The ranges, peak by peak, far ones first.
+  const peaks = [];
+  for (const region of geo.regions) {
+    if (!RANGES.has(region.name)) continue;
+    const high = HIGH_RANGES.has(region.name);
+    for (const [x, y] of fill(region.lines, high ? 27 : 31, random)) peaks.push([x, y, (high ? 16 : 12) + random() * 6, random() > 0.6]);
+  }
+  peaks.sort((a, b) => a[1] - b[1]);
+  parts.push(`<g opacity="0.72">${peaks.map(([x, y, size, tall]) => peak(x, y, size, tall)).join("")}</g>`);
 
   // Graticule every five degrees, numbered along the top and the left edge.
   for (let lon = 65; lon <= 110; lon += 5) {
     const top = project(lon, 47.5);
-    const bottom = project(lon, 26.5);
-    parts.push(`<line x1="${top.x}" y1="0" x2="${bottom.x}" y2="${HEIGHT}" stroke="${ink.grid}" stroke-width="0.7" stroke-dasharray="2 4"/>`);
-    parts.push(`<text x="${top.x + 3}" y="13" font-size="10" fill="${ink.faint}">东经 ${lon}°</text>`);
+    parts.push(`<line x1="${top.x}" y1="0" x2="${top.x}" y2="${HEIGHT}" stroke="${ink.ink}" stroke-width="0.6" stroke-dasharray="1 5" opacity="0.45"/>`);
+    parts.push(`<text x="${top.x + 3}" y="33" font-size="10" fill="${ink.ink}" opacity="0.7">东经 ${lon}°</text>`);
   }
   for (let lat = 30; lat <= 45; lat += 5) {
     const left = project(57, lat);
-    parts.push(`<line x1="0" y1="${left.y}" x2="${WIDTH}" y2="${left.y}" stroke="${ink.grid}" stroke-width="0.7" stroke-dasharray="2 4"/>`);
-    parts.push(`<text x="5" y="${left.y - 4}" font-size="10" fill="${ink.faint}">北纬 ${lat}°</text>`);
+    parts.push(`<line x1="0" y1="${left.y}" x2="${WIDTH}" y2="${left.y}" stroke="${ink.ink}" stroke-width="0.6" stroke-dasharray="1 5" opacity="0.45"/>`);
+    parts.push(`<text x="24" y="${left.y - 4}" font-size="10" fill="${ink.ink}" opacity="0.7">北纬 ${lat}°</text>`);
   }
 
+  const halo = `stroke="${ink.paper}" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round"`;
   for (const realm of realmNames) {
     const p = project(realm.lon, realm.lat);
-    parts.push(`<text x="${p.x}" y="${p.y}" font-size="21" text-anchor="middle" letter-spacing="9" fill="${ink.red}" opacity="0.34">${realm.text}</text>`);
+    parts.push(`<text x="${p.x}" y="${p.y}" font-size="21" text-anchor="middle" letter-spacing="9" fill="${ink.redDeep}" opacity="0.62" ${halo}>${realm.text}</text>`);
   }
   for (const name of landNames) {
     const p = project(name.lon, name.lat);
     const size = name.size === 1 ? 20 : name.size === 2 ? 16 : 13;
-    parts.push(`<text x="${p.x}" y="${p.y}" font-size="${size}" text-anchor="middle" letter-spacing="${name.size === 3 ? 2 : 6}" fill="${name.water ? ink.waterLine : ink.name}" ${name.water ? 'font-style="italic"' : ""} opacity="0.9">${name.text}</text>`);
+    parts.push(`<text x="${p.x}" y="${p.y}" font-size="${size}" text-anchor="middle" letter-spacing="${name.size === 3 ? 2 : 6}" fill="${name.water ? ink.blueDeep : ink.ink}" ${name.water ? 'font-style="italic"' : ""} ${halo}>${name.text}</text>`);
   }
   for (const place of placeNames) {
     const p = project(place.lon, place.lat);
     parts.push(place.ruin
-      ? `<path d="M${p.x - 3} ${p.y - 3}L${p.x + 3} ${p.y + 3}M${p.x + 3} ${p.y - 3}L${p.x - 3} ${p.y + 3}" stroke="${ink.name}" stroke-width="1.2"/>`
-      : `<circle cx="${p.x}" cy="${p.y}" r="2.4" fill="none" stroke="${ink.name}" stroke-width="1.1"/>`);
-    parts.push(`<text x="${p.x + place.dx}" y="${p.y + place.dy}" font-size="12" text-anchor="${place.dx < -10 ? "end" : place.dx > 4 ? "start" : "middle"}" fill="${ink.name}">${place.text}</text>`);
+      ? `<path d="M${p.x - 3} ${p.y - 3}L${p.x + 3} ${p.y + 3}M${p.x + 3} ${p.y - 3}L${p.x - 3} ${p.y + 3}" stroke="${ink.ink}" stroke-width="1.3"/>`
+      : `<circle cx="${p.x}" cy="${p.y}" r="2.6" fill="${ink.white}" stroke="${ink.ink}" stroke-width="1.1"/>`);
+    parts.push(`<text x="${p.x + place.dx}" y="${p.y + place.dy}" font-size="12" text-anchor="${place.dx < -10 ? "end" : place.dx > 4 ? "start" : "middle"}" fill="${ink.ink}" ${halo}>${place.text}</text>`);
   }
   for (const note of edgeNotes) {
     const p = project(note.lon, note.lat);
-    parts.push(`<text x="${p.x}" y="${p.y}" font-size="13" text-anchor="${note.anchor}" fill="${ink.red}" opacity="0.85">${note.text}</text>`);
+    parts.push(`<text x="${p.x}" y="${p.y}" font-size="13" text-anchor="${note.anchor}" fill="${ink.redDeep}" ${halo}>${note.text}</text>`);
   }
 
-  // Title, date and the two scale bars, on the empty plateau.
-  const box = { x: 392, y: 668, width: 262, height: 178 };
+  // The title as a mural's inscription panel: a tall red-edged strip read from the top down, with the
+  // two scale bars beside it.
+  const strip = { x: 404, y: 652, width: 64, height: 204 };
   const east = 300 * UNITS_PER_KM;
   const north = 300 * UNITS_PER_KM * STRETCH;
-  parts.push(`<g transform="translate(${box.x} ${box.y})">
-    <rect width="${box.width}" height="${box.height}" fill="${ink.paper}" opacity="0.82" stroke="${ink.name}" stroke-width="1.2"/>
-    <rect x="4" y="4" width="${box.width - 8}" height="${box.height - 8}" fill="none" stroke="${ink.name}" stroke-width="0.5"/>
-    <text x="22" y="62" font-size="50" letter-spacing="10" fill="${ink.red}">${sheetTitle}</text>
-    <text x="22" y="88" font-size="14" letter-spacing="2" fill="${ink.name}">${sheetDate}</text>
-    <line x1="22" y1="112" x2="${22 + east}" y2="112" stroke="${ink.name}" stroke-width="2"/>
-    <line x1="22" y1="107" x2="22" y2="117" stroke="${ink.name}" stroke-width="1.5"/><line x1="${22 + east}" y1="107" x2="${22 + east}" y2="117" stroke="${ink.name}" stroke-width="1.5"/>
-    <text x="${22 + east / 2}" y="128" font-size="11" text-anchor="middle" fill="${ink.name}">东西 三百公里</text>
-    <line x1="${box.width - 26}" y1="${box.height - 16 - north}" x2="${box.width - 26}" y2="${box.height - 16}" stroke="${ink.name}" stroke-width="2"/>
-    <line x1="${box.width - 31}" y1="${box.height - 16 - north}" x2="${box.width - 21}" y2="${box.height - 16 - north}" stroke="${ink.name}" stroke-width="1.5"/><line x1="${box.width - 31}" y1="${box.height - 16}" x2="${box.width - 21}" y2="${box.height - 16}" stroke="${ink.name}" stroke-width="1.5"/>
-    <text x="${box.width - 36}" y="${box.height - 20}" font-size="11" text-anchor="end" fill="${ink.name}">南北 三百公里</text>
-    ${sheetNote.map((line, index) => `<text x="22" y="${150 + index * 15}" font-size="10.5" fill="${ink.name}">${line}</text>`).join("")}
+  parts.push(`<g transform="translate(${strip.x} ${strip.y})">
+    <rect width="${strip.width}" height="${strip.height}" fill="${ink.white}" stroke="${ink.redDeep}" stroke-width="3"/>
+    <rect x="5" y="5" width="${strip.width - 10}" height="${strip.height - 10}" fill="none" stroke="${ink.red}" stroke-width="0.8"/>
+    <text x="${strip.width / 2}" y="18" font-size="46" fill="${ink.redDeep}" style="writing-mode: vertical-rl" text-anchor="start" letter-spacing="6">${sheetTitle}</text>
+    <text x="${strip.width / 2}" y="124" font-size="13" fill="${ink.ink}" style="writing-mode: vertical-rl" text-anchor="start" letter-spacing="1">${sheetDate.split(" · ")[0]}</text>
   </g>`);
-  parts.push(`<rect x="6" y="6" width="${WIDTH - 12}" height="${HEIGHT - 12}" fill="none" stroke="${ink.name}" stroke-width="1.5" opacity="0.6"/>`);
+  const key = { x: strip.x + strip.width + 14, y: strip.y + 40 };
+  parts.push(`<g transform="translate(${key.x} ${key.y})" fill="${ink.ink}">
+    <line x1="0" y1="${north}" x2="${east}" y2="${north}" stroke="${ink.ink}" stroke-width="2"/>
+    <line x1="0" y1="${north - 5}" x2="0" y2="${north + 5}" stroke="${ink.ink}" stroke-width="1.5"/><line x1="${east}" y1="${north - 5}" x2="${east}" y2="${north + 5}" stroke="${ink.ink}" stroke-width="1.5"/>
+    <line x1="0" y1="0" x2="0" y2="${north}" stroke="${ink.ink}" stroke-width="2"/><line x1="-5" y1="0" x2="5" y2="0" stroke="${ink.ink}" stroke-width="1.5"/>
+    <text x="${east + 8}" y="${north + 4}" font-size="11" ${halo}>东西三百公里</text>
+    <text x="10" y="12" font-size="11" ${halo}>南北三百公里</text>
+    <text x="10" y="${north - 46}" font-size="10.5" ${halo}>${sheetDate.split(" · ")[1]}</text>
+    ${sheetNote.map((line, index) => `<text x="10" y="${north - 30 + index * 14}" font-size="10.5" ${halo}>${line}</text>`).join("")}
+  </g>`);
+
+  // The frame: a band of earth red set with pearls, the border the Sogdian weavers and the cave painters shared.
+  const band = 16;
+  const pearls = [];
+  for (let x = band * 1.5; x < WIDTH - band; x += 14) pearls.push([x, band / 2], [x, HEIGHT - band / 2]);
+  for (let y = band * 1.5; y < HEIGHT - band; y += 14) pearls.push([band / 2, y], [WIDTH - band / 2, y]);
+  parts.push(`<path d="M0 0H${WIDTH}V${HEIGHT}H0ZM${band} ${band}V${HEIGHT - band}H${WIDTH - band}V${band}Z" fill="${ink.red}" fill-rule="evenodd"/>`);
+  parts.push(pearls.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="${ink.white}" stroke="${ink.redDeep}" stroke-width="0.8"/>`).join(""));
+  parts.push(`<rect x="${band}" y="${band}" width="${WIDTH - band * 2}" height="${HEIGHT - band * 2}" fill="none" stroke="${ink.ink}" stroke-width="1.4"/>`);
   parts.push("</svg>");
   return parts.join("\n");
 }

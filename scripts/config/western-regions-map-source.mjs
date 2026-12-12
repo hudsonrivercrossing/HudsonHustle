@@ -99,6 +99,7 @@ export const routeTable = [
   R("lanzhou", "liangzhou"),
   R("lingzhou", "liangzhou"),
   R("lanzhou", "shanzhou"),
+  R("changan", "shanzhou", "normal", { via: [[105.9, 34.2], [103.9, 34.9]] }),
   // 河西走廊、居延、青海道
   R("liangzhou", "ganzhou", "normal", { twin: "liangzhou-ganzhou", bend: 9, suffix: "a" }),
   R("liangzhou", "ganzhou", "normal", { twin: "liangzhou-ganzhou", bend: -9, suffix: "b" }),
@@ -108,7 +109,7 @@ export const routeTable = [
   R("lingzhou", "juyan", "ferry"),
   R("juyan", "yizhou", "ferry"),
   R("shanzhou", "shicheng", "ferry", { bend: -22 }),
-  R("shanzhou", "luoxie", "tunnel"),
+  R("shanzhou", "luoxie", "tunnel", { color: "gray" }),
   // 进西域
   R("shazhou", "yizhou", "ferry"),
   R("shazhou", "xizhou", "ferry"),
@@ -121,12 +122,12 @@ export const routeTable = [
   R("xizhou", "qiuci", "normal", { bend: -10 }),
   R("xizhou", "shicheng", "ferry"),
   R("qiuci", "bohuan"),
-  R("bohuan", "shule"),
+  R("bohuan", "shule", "normal", { bend: 32, len: 2 }),
   R("bohuan", "yutian", "ferry"),
   R("shicheng", "yutian", "ferry", { bend: 12 }),
   R("yutian", "shule"),
   R("shule", "congling", "tunnel"),
-  R("yutian", "congling"),
+  R("yutian", "congling", "normal", { bend: -26, len: 2 }),
   // 天山北道、七河
   R("tingzhou", "suiye", "normal", { bend: 18 }),
   R("bohuan", "suiye", "tunnel"),
@@ -138,9 +139,9 @@ export const routeTable = [
   R("bahanna", "kangguo"),
   R("kangguo", "anguo", "normal", { twin: "kangguo-anguo", bend: 9, suffix: "a" }),
   R("kangguo", "anguo", "normal", { twin: "kangguo-anguo", bend: -9, suffix: "b" }),
-  R("anguo", "mulu", "ferry"),
+  R("anguo", "mulu", "ferry", { bend: 22, len: 2 }),
   R("kangguo", "fuhe", "tunnel"),
-  R("fuhe", "mulu"),
+  R("fuhe", "mulu", "normal", { bend: -22, len: 2 }),
   R("congling", "fuhe", "tunnel"),
   // 天竺的门口
   R("fuhe", "jiantuoluo", "tunnel"),
@@ -240,12 +241,12 @@ export const vocabulary = {
   cards: { ivory: "丝绢", crimson: "胡锦", emerald: "于阗玉", cobalt: "青金石", violet: "葡萄酒", amber: "香药", obsidian: "骏马", rose: "珊瑚" }
 };
 
-/** The rows of a station's record, in the order a reader asks them. */
+/** The rows of a station's record, in the order a reader asks them: the `card` written for players, not the research notes beside it. */
 const recordOf = (entry) => [
-  { label: "唐代的名字", text: entry.tang },
-  { label: "当地语言", text: entry.local },
-  { label: "今天", text: entry.today },
-  { label: "把握", text: entry.confidence }
+  { label: "唐代的名字", text: entry.card.name },
+  { label: "当地语言", text: entry.card.local },
+  { label: "今天", text: entry.card.today },
+  { label: "存疑", text: entry.card.doubt }
 ];
 
 const routeId = (route) => `${route.from}-${route.to}${route.suffix ? `-${route.suffix}` : ""}`;
@@ -305,16 +306,17 @@ export const longTickets = [
 export const regularTickets = [
   T("changan", "shazhou"), T("changan", "ganzhou"), T("changan", "juyan"), T("changan", "luoxie"), T("lanzhou", "shicheng"),
   T("lanzhou", "yizhou"), T("lingzhou", "shazhou"), T("liangzhou", "xizhou"), T("ganzhou", "tingzhou"),
-  T("ganzhou", "shicheng"), T("shanzhou", "yizhou"), 
-  T("shazhou", "qiuci"), T("shazhou", "yutian"), T("yizhou", "shicheng"), T("yizhou", "suiye"),
+  T("shanzhou", "yizhou"), 
+  T("shazhou", "qiuci"), T("shazhou", "yutian"), T("yizhou", "suiye"),
   T("xizhou", "shule"), T("xizhou", "suiye"), T("xizhou", "yutian"), T("tingzhou", "bohuan"), T("tingzhou", "shiguo"),
   T("qiuci", "yutian"), 
-  T("shicheng", "shule"), T("shule", "fuhe"), T("shule", "geshimi"),
-  T("yutian", "fuhe"), T("yutian", "geshimi"), T("congling", "kangguo"), T("congling", "jiantuoluo"),
+  T("shicheng", "shule"), T("shule", "geshimi"),
+  T("yutian", "fuhe"), T("yutian", "geshimi"), T("congling", "kangguo"), 
   
-  T("bahanna", "fuhe"), T("kangguo", "jiantuoluo"), T("mulu", "jiantuoluo"),
+  T("kangguo", "jiantuoluo"), T("mulu", "jiantuoluo"),
   T("fuhe", "geshimi"),
-  T("lanzhou", "xizhou"), T("lingzhou", "shicheng"), T("liangzhou", "qiuci"), T("juyan", "qiuci"), T("shanzhou", "xizhou"), T("yizhou", "shule"), T("tingzhou", "yutian"), T("xizhou", "bahanna"), T("shicheng", "fuhe"), T("qiuci", "kangguo"), T("bohuan", "anguo"), T("suiye", "mulu"), T("suiye", "fuhe"), T("shiguo", "jiantuoluo"), T("anguo", "geshimi"), T("mulu", "congling"), T("lanzhou", "qiuci"), T("ganzhou", "yutian")
+  T("lanzhou", "xizhou"), T("lingzhou", "shicheng"), T("liangzhou", "qiuci"), T("juyan", "qiuci"), T("shanzhou", "xizhou"), T("yizhou", "shule"), T("tingzhou", "yutian"), T("xizhou", "bahanna"), T("shicheng", "fuhe"), T("qiuci", "kangguo"), T("bohuan", "anguo"), T("suiye", "mulu"), T("suiye", "fuhe"), T("shiguo", "jiantuoluo"), T("anguo", "geshimi"), T("mulu", "congling"), T("lanzhou", "qiuci"), T("ganzhou", "yutian"),
+  T("changan", "xizhou"), T("changan", "shicheng"), T("lanzhou", "shule"), T("lingzhou", "qiuci"), T("juyan", "suiye"), T("shanzhou", "yutian"), T("yizhou", "kangguo"), T("xizhou", "fuhe"), T("tingzhou", "jiantuoluo"), T("shazhou", "bahanna"), T("shazhou", "shiguo"), T("ganzhou", "shule"), T("shicheng", "kangguo"), T("qiuci", "mulu"), T("luoxie", "xizhou"), T("liangzhou", "yutian")
 ];
 
 /** The fewest spaces, and the fewest routes, between every two stations. */

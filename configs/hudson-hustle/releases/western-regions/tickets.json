@@ -13,7 +13,7 @@
       "id": "t-changan-jiantuoluo",
       "from": "changan",
       "to": "jiantuoluo",
-      "points": 16,
+      "points": 17,
       "notes": []
     },
     {
@@ -27,14 +27,14 @@
       "id": "t-lingzhou-mulu",
       "from": "lingzhou",
       "to": "mulu",
-      "points": 14,
+      "points": 16,
       "notes": []
     },
     {
       "id": "t-tingzhou-fuhe",
       "from": "tingzhou",
       "to": "fuhe",
-      "points": 9,
+      "points": 10,
       "notes": []
     },
     {
@@ -55,7 +55,7 @@
       "id": "t-shanzhou-geshimi",
       "from": "shanzhou",
       "to": "geshimi",
-      "points": 12,
+      "points": 13,
       "notes": []
     }
   ],
@@ -124,13 +124,6 @@
       "notes": []
     },
     {
-      "id": "t-ganzhou-shicheng",
-      "from": "ganzhou",
-      "to": "shicheng",
-      "points": 4,
-      "notes": []
-    },
-    {
       "id": "t-shanzhou-yizhou",
       "from": "shanzhou",
       "to": "yizhou",
@@ -152,13 +145,6 @@
       "notes": []
     },
     {
-      "id": "t-yizhou-shicheng",
-      "from": "yizhou",
-      "to": "shicheng",
-      "points": 4,
-      "notes": []
-    },
-    {
       "id": "t-yizhou-suiye",
       "from": "yizhou",
       "to": "suiye",
@@ -169,7 +155,7 @@
       "id": "t-xizhou-shule",
       "from": "xizhou",
       "to": "shule",
-      "points": 4,
+      "points": 5,
       "notes": []
     },
     {
@@ -215,13 +201,6 @@
       "notes": []
     },
     {
-      "id": "t-shule-fuhe",
-      "from": "shule",
-      "to": "fuhe",
-      "points": 4,
-      "notes": []
-    },
-    {
       "id": "t-shule-geshimi",
       "from": "shule",
       "to": "geshimi",
@@ -232,34 +211,20 @@
       "id": "t-yutian-fuhe",
       "from": "yutian",
       "to": "fuhe",
-      "points": 4,
+      "points": 5,
       "notes": []
     },
     {
       "id": "t-yutian-geshimi",
       "from": "yutian",
       "to": "geshimi",
-      "points": 4,
+      "points": 5,
       "notes": []
     },
     {
       "id": "t-congling-kangguo",
       "from": "congling",
       "to": "kangguo",
-      "points": 4,
-      "notes": []
-    },
-    {
-      "id": "t-congling-jiantuoluo",
-      "from": "congling",
-      "to": "jiantuoluo",
-      "points": 4,
-      "notes": []
-    },
-    {
-      "id": "t-bahanna-fuhe",
-      "from": "bahanna",
-      "to": "fuhe",
       "points": 4,
       "notes": []
     },
@@ -274,7 +239,7 @@
       "id": "t-mulu-jiantuoluo",
       "from": "mulu",
       "to": "jiantuoluo",
-      "points": 4,
+      "points": 5,
       "notes": []
     },
     {
@@ -323,7 +288,7 @@
       "id": "t-yizhou-shule",
       "from": "yizhou",
       "to": "shule",
-      "points": 5,
+      "points": 6,
       "notes": []
     },
     {
@@ -337,35 +302,35 @@
       "id": "t-xizhou-bahanna",
       "from": "xizhou",
       "to": "bahanna",
-      "points": 5,
+      "points": 6,
       "notes": []
     },
     {
       "id": "t-shicheng-fuhe",
       "from": "shicheng",
       "to": "fuhe",
-      "points": 7,
+      "points": 8,
       "notes": []
     },
     {
       "id": "t-qiuci-kangguo",
       "from": "qiuci",
       "to": "kangguo",
-      "points": 5,
+      "points": 6,
       "notes": []
     },
     {
       "id": "t-bohuan-anguo",
       "from": "bohuan",
       "to": "anguo",
-      "points": 5,
+      "points": 6,
       "notes": []
     },
     {
       "id": "t-suiye-mulu",
       "from": "suiye",
       "to": "mulu",
-      "points": 5,
+      "points": 6,
       "notes": []
     },
     {
@@ -386,14 +351,14 @@
       "id": "t-anguo-geshimi",
       "from": "anguo",
       "to": "geshimi",
-      "points": 6,
+      "points": 7,
       "notes": []
     },
     {
       "id": "t-mulu-congling",
       "from": "mulu",
       "to": "congling",
-      "points": 4,
+      "points": 5,
       "notes": []
     },
     {
@@ -408,6 +373,118 @@
       "from": "ganzhou",
       "to": "yutian",
       "points": 7,
+      "notes": []
+    },
+    {
+      "id": "t-changan-xizhou",
+      "from": "changan",
+      "to": "xizhou",
+      "points": 9,
+      "notes": []
+    },
+    {
+      "id": "t-changan-shicheng",
+      "from": "changan",
+      "to": "shicheng",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-lanzhou-shule",
+      "from": "lanzhou",
+      "to": "shule",
+      "points": 11,
+      "notes": []
+    },
+    {
+      "id": "t-lingzhou-qiuci",
+      "from": "lingzhou",
+      "to": "qiuci",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-juyan-suiye",
+      "from": "juyan",
+      "to": "suiye",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-shanzhou-yutian",
+      "from": "shanzhou",
+      "to": "yutian",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-yizhou-kangguo",
+      "from": "yizhou",
+      "to": "kangguo",
+      "points": 9,
+      "notes": []
+    },
+    {
+      "id": "t-xizhou-fuhe",
+      "from": "xizhou",
+      "to": "fuhe",
+      "points": 9,
+      "notes": []
+    },
+    {
+      "id": "t-tingzhou-jiantuoluo",
+      "from": "tingzhou",
+      "to": "jiantuoluo",
+      "points": 11,
+      "notes": []
+    },
+    {
+      "id": "t-shazhou-bahanna",
+      "from": "shazhou",
+      "to": "bahanna",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-shazhou-shiguo",
+      "from": "shazhou",
+      "to": "shiguo",
+      "points": 9,
+      "notes": []
+    },
+    {
+      "id": "t-ganzhou-shule",
+      "from": "ganzhou",
+      "to": "shule",
+      "points": 9,
+      "notes": []
+    },
+    {
+      "id": "t-shicheng-kangguo",
+      "from": "shicheng",
+      "to": "kangguo",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-qiuci-mulu",
+      "from": "qiuci",
+      "to": "mulu",
+      "points": 9,
+      "notes": []
+    },
+    {
+      "id": "t-luoxie-xizhou",
+      "from": "luoxie",
+      "to": "xizhou",
+      "points": 13,
+      "notes": []
+    },
+    {
+      "id": "t-liangzhou-yutian",
+      "from": "liangzhou",
+      "to": "yutian",
+      "points": 8,
       "notes": []
     }
   ]
