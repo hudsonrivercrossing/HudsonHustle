@@ -49,3 +49,16 @@ names and the names written on its basemap (102 characters, about 25 KB each). A
 a basemap name, cut them again with `scripts/config/japan-font-subset.mjs` and paste the unicode-range it
 prints into `src/styles/fonts.css`. Klee One is the Japanese face LXGW WenKai was derived from, so the
 two sit together; it is under the SIL Open Font License 1.1 (`klee-one-OFL.txt`).
+
+## Chinese names on the Journey to the West map
+
+| File | Family | Weights it serves | Source |
+|---|---|---|---|
+| `lxgw-wenkai-xiyou-regular.woff2` | LXGW WenKai (霞鹜文楷) Regular | 100–500 | https://github.com/lxgw/LxgwWenKai v1.530 |
+| `lxgw-wenkai-xiyou-medium.woff2` | LXGW WenKai (霞鹜文楷) Medium | 600–900 | https://github.com/lxgw/LxgwWenKai v1.530 |
+
+These hold the 113 Chinese characters the Journey to the West map shows: its station names, its name, its
+route type names and the names written on its basemap (about 26 KB each). The lines of story shown for a
+station, a route or a ticket are not in the subset and are drawn in the system's Chinese font. After adding
+a station or a basemap name, cut them again with `scripts/config/xiyou-font-subset.mjs` and paste the range
+it prints into both rules in `src/styles/fonts.css`.

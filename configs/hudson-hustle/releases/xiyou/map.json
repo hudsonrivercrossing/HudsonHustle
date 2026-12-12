@@ -1,0 +1,1056 @@
+{
+  "schemaVersion": 1,
+  "mapId": "xiyou-v1",
+  "name": "西游记 · 十万八千里",
+  "board": {
+    "width": 1200,
+    "height": 900,
+    "padX": 90,
+    "padY": 90
+  },
+  "typeLabelOverrides": {
+    "ferry": "筋斗云",
+    "tunnel": "劫难"
+  },
+  "stations": [
+    {
+      "id": "changan",
+      "name": "长安",
+      "label": "长安",
+      "active": true,
+      "tier": "anchor",
+      "lat": 29.7,
+      "lon": 85.8,
+      "boardX": 1030,
+      "boardY": 455,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start",
+      "story": "大唐的都城。水陆大会上观音显了本相，玄奘领旨西行；多年后带着真经回到这里。（第 12–13、100 回）"
+    },
+    {
+      "id": "wuxingshan",
+      "name": "五行山",
+      "label": "五行山",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 40,
+      "lon": 76.3,
+      "boardX": 915,
+      "boardY": 300,
+      "labelDx": 14,
+      "labelDy": -14,
+      "labelAnchor": "start",
+      "story": "如来翻掌化作五行山，把大闹天宫的猴王压在山下五百年。唐僧揭去山顶的金字帖，收他做了大徒弟。（第 7、14 回）"
+    },
+    {
+      "id": "gaolaozhuang",
+      "name": "高老庄",
+      "label": "高老庄",
+      "active": true,
+      "tier": "other",
+      "lat": 29.7,
+      "lon": 75.4,
+      "boardX": 905,
+      "boardY": 455,
+      "labelDx": 14,
+      "labelDy": 28,
+      "labelAnchor": "start",
+      "story": "乌斯藏国界上的庄子。高太公招的女婿渐渐现了猪相，悟空变作小姐等他上门，收了八戒。（第 18–19 回）"
+    },
+    {
+      "id": "liushahe",
+      "name": "流沙河",
+      "label": "流沙河",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 19.3,
+      "lon": 77.1,
+      "boardX": 925,
+      "boardY": 610,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start",
+      "story": "八百里流沙河，鹅毛也浮不起。木叉带着红葫芦来，悟净项下的九个骷髅结成法船，渡了师父。（第 22 回）"
+    },
+    {
+      "id": "wuzhuangguan",
+      "name": "五庄观",
+      "label": "五庄观",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 18,
+      "lon": 66.3,
+      "boardX": 795,
+      "boardY": 630,
+      "labelDx": 12,
+      "labelDy": 30,
+      "labelAnchor": "start",
+      "story": "万寿山镇元大仙的道观。人参果被偷，果树被推倒，悟空访遍海上三岛，最后请来观音的甘露。（第 24–26 回）"
+    },
+    {
+      "id": "baihuling",
+      "name": "白虎岭",
+      "label": "白虎岭",
+      "active": true,
+      "tier": "other",
+      "lat": 28,
+      "lon": 64.2,
+      "boardX": 770,
+      "boardY": 480,
+      "labelDx": 14,
+      "labelDy": 28,
+      "labelAnchor": "start",
+      "story": "尸魔三次变化来哄唐僧，三次被悟空打杀。唐僧写下一纸贬书，把悟空赶回了花果山。（第 27 回）"
+    },
+    {
+      "id": "baoxiangguo",
+      "name": "宝象国",
+      "label": "宝象国",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 38,
+      "lon": 65.8,
+      "boardX": 790,
+      "boardY": 330,
+      "labelDx": 14,
+      "labelDy": -14,
+      "labelAnchor": "start",
+      "story": "公主被黄袍怪摄在碗子山波月洞十三年。唐僧被变作一只老虎，八戒只得去花果山请回悟空。（第 28–31 回）"
+    },
+    {
+      "id": "pingdingshan",
+      "name": "平顶山",
+      "label": "平顶山",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 40,
+      "lon": 54.6,
+      "boardX": 655,
+      "boardY": 300,
+      "labelDx": 14,
+      "labelDy": -14,
+      "labelAnchor": "start",
+      "story": "莲花洞的金角、银角两个魔头，带着葫芦、净瓶、宝剑、扇子和幌金绳——原是给老君看炉的两个童子。（第 32–35 回）"
+    },
+    {
+      "id": "wujiguo",
+      "name": "乌鸡国",
+      "label": "乌鸡国",
+      "active": true,
+      "tier": "other",
+      "lat": 30,
+      "lon": 53.3,
+      "boardX": 640,
+      "boardY": 450,
+      "labelDx": 14,
+      "labelDy": 28,
+      "labelAnchor": "start",
+      "story": "国王被推在御花园的井里三年，夜里到宝林寺向唐僧托梦。悟空上兜率宫讨来一粒还魂丹。（第 36–39 回）"
+    },
+    {
+      "id": "huoyundong",
+      "name": "火云洞",
+      "label": "火云洞",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 19.7,
+      "lon": 55,
+      "boardX": 660,
+      "boardY": 605,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start",
+      "story": "号山枯松涧，圣婴大王红孩儿的三昧真火，龙王的雨也浇不灭。观音借来天罡刀化作莲台收了他。（第 40–42 回）"
+    },
+    {
+      "id": "chechiguo",
+      "name": "车迟国",
+      "label": "车迟国",
+      "active": true,
+      "tier": "other",
+      "lat": 17.7,
+      "lon": 44.2,
+      "boardX": 530,
+      "boardY": 635,
+      "labelDx": -12,
+      "labelDy": 30,
+      "labelAnchor": "end",
+      "story": "虎力、鹿力、羊力三位国师当道，和尚都在做苦工。求雨、坐禅、隔板猜枚，又赌砍头、剖腹、下油锅。（第 44–46 回）"
+    },
+    {
+      "id": "tongtianhe",
+      "name": "通天河",
+      "label": "通天河",
+      "active": true,
+      "tier": "anchor",
+      "lat": 27.7,
+      "lon": 42.5,
+      "boardX": 510,
+      "boardY": 485,
+      "labelDx": 14,
+      "labelDy": 28,
+      "labelAnchor": "start",
+      "story": "径过八百里，亘古少人行。陈家庄年年献童男童女给灵感大王；观音提着竹篮收了金鱼。老鼋驮他们过河，回程又把他们淬下水去。（第 47–49、99 回）"
+    },
+    {
+      "id": "nverguo",
+      "name": "女儿国",
+      "label": "女儿国",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 37.7,
+      "lon": 43.8,
+      "boardX": 525,
+      "boardY": 335,
+      "labelDx": 14,
+      "labelDy": -14,
+      "labelAnchor": "start",
+      "story": "西梁女国。误饮了子母河的水，要去解阳山取落胎泉；女王要招唐僧为夫，出了城他又被蝎子精摄去。（第 53–55 回）"
+    },
+    {
+      "id": "huoyanshan",
+      "name": "火焰山",
+      "label": "火焰山",
+      "active": true,
+      "tier": "anchor",
+      "lat": 40,
+      "lon": 32.9,
+      "boardX": 395,
+      "boardY": 300,
+      "labelDx": 14,
+      "labelDy": -14,
+      "labelAnchor": "start",
+      "story": "八百里火焰，四周寸草不生。悟空三调芭蕉扇，与牛魔王赌斗变化，连扇四十九扇，才断绝了火根。（第 59–61 回）"
+    },
+    {
+      "id": "jisaiguo",
+      "name": "祭赛国",
+      "label": "祭赛国",
+      "active": true,
+      "tier": "other",
+      "lat": 29.7,
+      "lon": 31.7,
+      "boardX": 380,
+      "boardY": 455,
+      "labelDx": 14,
+      "labelDy": 28,
+      "labelAnchor": "start",
+      "story": "金光寺塔上的宝贝被盗，一寺的和尚蒙冤带枷。唐僧扫塔，悟空拿住两个小妖，往碧波潭讨回舍利。（第 62–63 回）"
+    },
+    {
+      "id": "zhuziguo",
+      "name": "朱紫国",
+      "label": "朱紫国",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 19.3,
+      "lon": 33.3,
+      "boardX": 400,
+      "boardY": 610,
+      "labelDx": 14,
+      "labelDy": -14,
+      "labelAnchor": "start",
+      "story": "金圣宫娘娘被赛太岁摄去，国王一病三年。悟空揭了黄榜，悬丝诊脉，再去麒麟山獬豸洞会那妖王。（第 68–71 回）"
+    },
+    {
+      "id": "shituoling",
+      "name": "狮驼岭",
+      "label": "狮驼岭",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 18,
+      "lon": 22.9,
+      "boardX": 275,
+      "boardY": 630,
+      "labelDx": 12,
+      "labelDy": 30,
+      "labelAnchor": "start",
+      "story": "八百里狮驼岭，青狮、白象、大鹏三个魔头。悟空以为师父已被吃了，上灵山去见如来。（第 74–77 回）"
+    },
+    {
+      "id": "biqiuguo",
+      "name": "比丘国",
+      "label": "比丘国",
+      "active": true,
+      "tier": "other",
+      "lat": 27.7,
+      "lon": 21.3,
+      "boardX": 255,
+      "boardY": 485,
+      "labelDx": 14,
+      "labelDy": 28,
+      "labelAnchor": "start",
+      "story": "国丈要一千一百一十一个小儿的心肝做药引。悟空连夜把鹅笼摄走，南极寿星来领回了他的白鹿。（第 78–79 回）"
+    },
+    {
+      "id": "wudidong",
+      "name": "无底洞",
+      "label": "无底洞",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 37.7,
+      "lon": 22.3,
+      "boardX": 268,
+      "boardY": 335,
+      "labelDx": 14,
+      "labelDy": -14,
+      "labelAnchor": "start",
+      "story": "陷空山的老鼠精，洞里周围有三百余里。悟空拿着她供的牌位上天，告了托塔李天王一状。（第 80–83 回）"
+    },
+    {
+      "id": "tianzhuguo",
+      "name": "天竺国",
+      "label": "天竺国",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 31.7,
+      "lon": 13.8,
+      "boardX": 165,
+      "boardY": 425,
+      "labelDx": -14,
+      "labelDy": -12,
+      "labelAnchor": "end",
+      "story": "真公主被风刮到布金禅寺，在彩楼上抛绣球招驸马的是月宫的玉兔。太阴星君亲自来收她回去。（第 93–95 回）"
+    },
+    {
+      "id": "lingshan",
+      "name": "灵山",
+      "label": "灵山",
+      "active": true,
+      "tier": "anchor",
+      "lat": 24,
+      "lon": 5,
+      "boardX": 60,
+      "boardY": 540,
+      "labelDx": 0,
+      "labelDy": 34,
+      "labelAnchor": "middle",
+      "story": "凌云渡上一只无底的船，唐僧脱了凡胎。雷音寺里先传的是无字白本，回头才换了有字的真经。（第 98 回）"
+    },
+    {
+      "id": "sanxingdong",
+      "name": "三星洞",
+      "label": "三星洞",
+      "active": true,
+      "tier": "other",
+      "lat": 50,
+      "lon": 10,
+      "boardX": 120,
+      "boardY": 150,
+      "labelDx": 0,
+      "labelDy": -18,
+      "labelAnchor": "middle",
+      "story": "西牛贺洲，灵台方寸山，斜月三星洞。须菩提祖师给石猴取名孙悟空，传他七十二般变化和筋斗云。（第 1–2 回）"
+    },
+    {
+      "id": "huaguoshan",
+      "name": "花果山",
+      "label": "花果山",
+      "active": true,
+      "tier": "anchor",
+      "lat": 40.7,
+      "lon": 94.6,
+      "boardX": 1135,
+      "boardY": 290,
+      "labelDx": -4,
+      "labelDy": -18,
+      "labelAnchor": "middle",
+      "story": "东胜神洲傲来国。山顶的仙石迸出一个石猴，跳进水帘洞做了美猴王，后来竖起“齐天大圣”的旗。（第 1–7 回）"
+    },
+    {
+      "id": "penglai",
+      "name": "蓬莱",
+      "label": "蓬莱",
+      "active": true,
+      "tier": "other",
+      "lat": 52.7,
+      "lon": 90.8,
+      "boardX": 1090,
+      "boardY": 110,
+      "labelDx": 0,
+      "labelDy": -18,
+      "labelAnchor": "middle",
+      "story": "东洋大海上的仙境，福、禄、寿三星在松荫下着棋。悟空为医活人参果树，先到这里求方。（第 26 回）"
+    },
+    {
+      "id": "longgong",
+      "name": "东海龙宫",
+      "label": "东海龙宫",
+      "active": true,
+      "tier": "other",
+      "lat": 25.3,
+      "lon": 95,
+      "boardX": 1140,
+      "boardY": 520,
+      "labelDx": -14,
+      "labelDy": 30,
+      "labelAnchor": "middle",
+      "story": "悟空来讨兵器，拿走了重一万三千五百斤的天河定底神珍铁，又向四海龙王要了一身披挂。（第 3 回）"
+    },
+    {
+      "id": "tiangong",
+      "name": "天宫",
+      "label": "天宫",
+      "active": true,
+      "tier": "anchor",
+      "lat": 54,
+      "lon": 50,
+      "boardX": 600,
+      "boardY": 90,
+      "labelDx": 0,
+      "labelDy": -18,
+      "labelAnchor": "middle",
+      "story": "弼马温、蟠桃园、兜率宫的金丹、八卦炉。后来路上每逢难处，悟空总要到南天门来查一查妖精的来历。（第 4–7 回）"
+    },
+    {
+      "id": "putuoshan",
+      "name": "普陀山",
+      "label": "普陀山",
+      "active": true,
+      "tier": "anchor",
+      "lat": 4.3,
+      "lon": 54.2,
+      "boardX": 650,
+      "boardY": 835,
+      "labelDx": 0,
+      "labelDy": 34,
+      "labelAnchor": "middle",
+      "story": "南海落伽山，观音的道场。取经人是她寻来的，三个徒弟是她安排的，悟空一路上来得最多的也是这里。（第 8、17、26、42、49 回）"
+    },
+    {
+      "id": "difu",
+      "name": "地府",
+      "label": "地府",
+      "active": true,
+      "tier": "other",
+      "lat": 13.3,
+      "lon": 87.5,
+      "boardX": 1050,
+      "boardY": 700,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start",
+      "story": "幽冥界。悟空睡里被勾到这里，一笔勾了猴属的生死簿；后来唐太宗也来走过一遭。（第 3、10–11 回）"
+    }
+  ],
+  "routes": [
+    {
+      "id": "changan-wuxingshan",
+      "from": "changan",
+      "to": "wuxingshan",
+      "length": 3,
+      "color": "crimson",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "出长安，过法门寺、巩州、河州卫，在双叉岭折了两个从人，才到两界山下。（第 13–14 回）"
+    },
+    {
+      "id": "wuxingshan-gaolaozhuang",
+      "from": "wuxingshan",
+      "to": "gaolaozhuang",
+      "length": 2,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": [],
+      "story": "鹰愁涧收了白龙马，观音院丢了袈裟又讨回，然后是高老庄。（第 15–18 回）"
+    },
+    {
+      "id": "gaolaozhuang-liushahe",
+      "from": "gaolaozhuang",
+      "to": "liushahe",
+      "length": 3,
+      "color": "cobalt",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "浮屠山受了乌巢禅师的《心经》，黄风岭吃了三昧神风的亏，前面是流沙河。（第 19–22 回）"
+    },
+    {
+      "id": "liushahe-wuzhuangguan",
+      "from": "liushahe",
+      "to": "wuzhuangguan",
+      "length": 2,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": [],
+      "story": "黎山老母和观音、普贤、文殊化作母女试禅心，八戒被吊在树上一夜。（第 23 回）"
+    },
+    {
+      "id": "wuzhuangguan-baihuling",
+      "from": "wuzhuangguan",
+      "to": "baihuling",
+      "length": 2,
+      "color": "rose",
+      "type": "normal",
+      "waypoints": [],
+      "story": "医活了果树，与镇元大仙结为兄弟，辞别上路。（第 26–27 回）"
+    },
+    {
+      "id": "baihuling-baoxiangguo",
+      "from": "baihuling",
+      "to": "baoxiangguo",
+      "length": 3,
+      "color": "obsidian",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "悟空走后，唐僧在黑松林里自己撞进了黄袍怪的波月洞。（第 28 回）"
+    },
+    {
+      "id": "baoxiangguo-pingdingshan",
+      "from": "baoxiangguo",
+      "to": "pingdingshan",
+      "length": 2,
+      "color": "ivory",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "值日功曹变作樵夫来报信：前面平顶山莲花洞，妖精画了和尚的图像，专等唐僧。（第 32 回）"
+    },
+    {
+      "id": "pingdingshan-wujiguo",
+      "from": "pingdingshan",
+      "to": "wujiguo",
+      "length": 2,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": [],
+      "story": "还了老君五件宝贝，走到敕建宝林寺借宿。（第 35–36 回）"
+    },
+    {
+      "id": "wujiguo-huoyundong",
+      "from": "wujiguo",
+      "to": "huoyundong",
+      "length": 3,
+      "color": "crimson",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "山坳里吊着一个赤条条的小儿叫救命，唐僧非要悟空背他。（第 40 回）"
+    },
+    {
+      "id": "huoyundong-chechiguo",
+      "from": "huoyundong",
+      "to": "chechiguo",
+      "length": 2,
+      "color": "obsidian",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "中间隔着黑水河。鼍龙变作艄公把唐僧摄下水去，西海龙王的太子来拿了他。（第 43 回）"
+    },
+    {
+      "id": "chechiguo-tongtianhe",
+      "from": "chechiguo",
+      "to": "tongtianhe",
+      "length": 2,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": [],
+      "story": "离了车迟国一路向西，天晚时听见水声，路旁石碑上写着“通天河”。（第 47 回）"
+    },
+    {
+      "id": "tongtianhe-nverguo",
+      "from": "tongtianhe",
+      "to": "nverguo",
+      "length": 3,
+      "color": "ivory",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "老鼋驮过了河；金兜山的独角兕大王用一个白圈子套走了所有的兵器，老君来牵回他的青牛。（第 49–52 回）"
+    },
+    {
+      "id": "nverguo-huoyanshan",
+      "from": "nverguo",
+      "to": "huoyanshan",
+      "length": 2,
+      "color": "crimson",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "毒敌山的蝎子精；悟空打死强盗又被赶走，六耳猕猴假扮他，二猴一路打到如来面前。（第 55–58 回）"
+    },
+    {
+      "id": "huoyanshan-jisaiguo",
+      "from": "huoyanshan",
+      "to": "jisaiguo",
+      "length": 2,
+      "color": "cobalt",
+      "type": "normal",
+      "waypoints": [],
+      "story": "过了火焰山，秋末冬初到祭赛国，城里的和尚披枷戴锁沿门乞化。（第 62 回）"
+    },
+    {
+      "id": "jisaiguo-zhuziguo",
+      "from": "jisaiguo",
+      "to": "zhuziguo",
+      "length": 2,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": [],
+      "story": "八百里荆棘岭的木仙庵，小雷音寺的黄眉，七绝山的稀柿衕。（第 64–67 回）"
+    },
+    {
+      "id": "zhuziguo-shituoling",
+      "from": "zhuziguo",
+      "to": "shituoling",
+      "length": 2,
+      "color": "gray",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "盘丝洞的七个女妖，黄花观的百眼魔君。（第 72–73 回）"
+    },
+    {
+      "id": "shituoling-biqiuguo",
+      "from": "shituoling",
+      "to": "biqiuguo",
+      "length": 3,
+      "color": "emerald",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "如来收了大鹏，文殊、普贤各领回坐骑，出了狮驼国向西。（第 77–78 回）"
+    },
+    {
+      "id": "biqiuguo-wudidong",
+      "from": "biqiuguo",
+      "to": "wudidong",
+      "length": 2,
+      "color": "rose",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "黑松林里又绑着一个喊救命的女子，唐僧又要救。（第 80 回）"
+    },
+    {
+      "id": "wudidong-tianzhuguo",
+      "from": "wudidong",
+      "to": "tianzhuguo",
+      "length": 2,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": [],
+      "story": "灭法国、隐雾山，再往前的凤仙郡、玉华州、金平府已是天竺的外郡。（第 84–93 回）"
+    },
+    {
+      "id": "tianzhuguo-lingshan",
+      "from": "tianzhuguo",
+      "to": "lingshan",
+      "length": 3,
+      "color": "crimson",
+      "type": "normal",
+      "waypoints": [],
+      "story": "铜台府寇员外斋僧，离灵山只有八百里了。（第 96–98 回）"
+    },
+    {
+      "id": "changan-gaolaozhuang",
+      "from": "changan",
+      "to": "gaolaozhuang",
+      "length": 2,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": [],
+      "story": "近道（小说里没有）。观音东来寻取经人，也是先过福陵山、再过五行山到的长安。（第 8 回）"
+    },
+    {
+      "id": "gaolaozhuang-baihuling",
+      "from": "gaolaozhuang",
+      "to": "baihuling",
+      "length": 2,
+      "color": "gray",
+      "type": "normal",
+      "waypoints": [],
+      "story": "近道（小说里没有）。"
+    },
+    {
+      "id": "wuzhuangguan-huoyundong",
+      "from": "wuzhuangguan",
+      "to": "huoyundong",
+      "length": 2,
+      "color": "gray",
+      "type": "normal",
+      "waypoints": [],
+      "story": "近道（小说里没有）。"
+    },
+    {
+      "id": "pingdingshan-nverguo",
+      "from": "pingdingshan",
+      "to": "nverguo",
+      "length": 2,
+      "color": "gray",
+      "type": "normal",
+      "waypoints": [],
+      "story": "近道（小说里没有）。"
+    },
+    {
+      "id": "chechiguo-zhuziguo",
+      "from": "chechiguo",
+      "to": "zhuziguo",
+      "length": 2,
+      "color": "gray",
+      "type": "normal",
+      "waypoints": [],
+      "story": "近道（小说里没有）。"
+    },
+    {
+      "id": "jisaiguo-biqiuguo",
+      "from": "jisaiguo",
+      "to": "biqiuguo",
+      "length": 2,
+      "color": "gray",
+      "type": "normal",
+      "waypoints": [],
+      "story": "近道（小说里没有）。"
+    },
+    {
+      "id": "biqiuguo-tianzhuguo",
+      "from": "biqiuguo",
+      "to": "tianzhuguo",
+      "length": 2,
+      "color": "obsidian",
+      "type": "normal",
+      "waypoints": [],
+      "story": "近道（小说里没有）。"
+    },
+    {
+      "id": "shituoling-lingshan",
+      "from": "shituoling",
+      "to": "lingshan",
+      "length": 4,
+      "color": "violet",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [],
+      "story": "悟空一个筋斗云上灵山，如来带着文殊、普贤同来狮驼国。（第 77 回）"
+    },
+    {
+      "id": "sanxingdong-lingshan",
+      "from": "sanxingdong",
+      "to": "lingshan",
+      "length": 4,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": [],
+      "story": "同在西牛贺洲。这条路小说里没有。"
+    },
+    {
+      "id": "sanxingdong-wudidong",
+      "from": "sanxingdong",
+      "to": "wudidong",
+      "length": 3,
+      "color": "ivory",
+      "type": "normal",
+      "waypoints": [],
+      "story": "这条路小说里没有，是为了西边多一条走法。"
+    },
+    {
+      "id": "huaguoshan-changan",
+      "from": "huaguoshan",
+      "to": "changan",
+      "length": 3,
+      "color": "ivory",
+      "type": "normal",
+      "waypoints": [],
+      "story": "猴王撑着木筏漂到南赡部洲，在人间学了八九年的言语礼数。（第 1 回）"
+    },
+    {
+      "id": "huaguoshan-longgong",
+      "from": "huaguoshan",
+      "to": "longgong",
+      "length": 2,
+      "color": "cobalt",
+      "type": "normal",
+      "waypoints": [],
+      "story": "水帘洞铁板桥下的水直通东海龙宫。（第 3 回）"
+    },
+    {
+      "id": "penglai-huaguoshan",
+      "from": "penglai",
+      "to": "huaguoshan",
+      "length": 3,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": [],
+      "story": "都在东洋大海上。悟空求医树的方子，头一处找的就是蓬莱。（第 26 回）"
+    },
+    {
+      "id": "huaguoshan-difu",
+      "from": "huaguoshan",
+      "to": "difu",
+      "length": 4,
+      "color": "obsidian",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "两个勾死人把悟空的魂灵索到幽冥界，他一路棒打出来。（第 3 回）"
+    },
+    {
+      "id": "changan-difu",
+      "from": "changan",
+      "to": "difu",
+      "length": 3,
+      "color": "violet",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "唐太宗的魂到阴司走了一遭，崔判官替他添了二十年阳寿。（第 10–11 回）"
+    },
+    {
+      "id": "huaguoshan-tiangong",
+      "from": "huaguoshan",
+      "to": "tiangong",
+      "length": 6,
+      "color": "crimson",
+      "type": "ferry",
+      "locomotiveCost": 2,
+      "waypoints": [
+        {
+          "x": 1010,
+          "y": 216
+        },
+        {
+          "x": 878,
+          "y": 162
+        },
+        {
+          "x": 743,
+          "y": 116
+        }
+      ],
+      "story": "太白金星两次来招安：头一次做弼马温，第二次是有官无禄的齐天大圣。（第 3–4 回）"
+    },
+    {
+      "id": "penglai-tiangong",
+      "from": "penglai",
+      "to": "tiangong",
+      "length": 5,
+      "color": "violet",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 968,
+          "y": 95
+        },
+        {
+          "x": 845,
+          "y": 88
+        },
+        {
+          "x": 723,
+          "y": 85
+        }
+      ],
+      "story": "这条路小说里没有，是为了花果山上天多一条走法。"
+    },
+    {
+      "id": "tiangong-wuxingshan",
+      "from": "tiangong",
+      "to": "wuxingshan",
+      "length": 5,
+      "color": "rose",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [],
+      "story": "悟空一路打到灵霄殿外，如来把他压在五行山下。（第 7 回）"
+    },
+    {
+      "id": "tiangong-pingdingshan",
+      "from": "tiangong",
+      "to": "pingdingshan",
+      "length": 4,
+      "color": "cobalt",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [],
+      "story": "太上老君来讨还五件宝贝，领回两个童子。（第 35 回）"
+    },
+    {
+      "id": "tiangong-nverguo",
+      "from": "tiangong",
+      "to": "nverguo",
+      "length": 5,
+      "color": "amber",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [],
+      "story": "悟空到东天门光明宫请昴日星官，一声鸡叫，蝎子精现了原身。（第 55 回）"
+    },
+    {
+      "id": "tiangong-wudidong",
+      "from": "tiangong",
+      "to": "wudidong",
+      "length": 6,
+      "color": "obsidian",
+      "type": "ferry",
+      "locomotiveCost": 2,
+      "waypoints": [
+        {
+          "x": 530,
+          "y": 169
+        },
+        {
+          "x": 449,
+          "y": 233
+        },
+        {
+          "x": 364,
+          "y": 292
+        }
+      ],
+      "story": "悟空告了御状，李天王和哪吒带兵下陷空山。（第 83 回）"
+    },
+    {
+      "id": "putuoshan-liushahe",
+      "from": "putuoshan",
+      "to": "liushahe",
+      "length": 5,
+      "color": "emerald",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 737,
+          "y": 801
+        },
+        {
+          "x": 809,
+          "y": 749
+        },
+        {
+          "x": 875,
+          "y": 689
+        }
+      ],
+      "story": "悟空到南海，观音叫木叉带着葫芦去唤悟净。（第 22 回）"
+    },
+    {
+      "id": "putuoshan-wuzhuangguan",
+      "from": "putuoshan",
+      "to": "wuzhuangguan",
+      "length": 4,
+      "color": "ivory",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [],
+      "story": "观音带着净瓶里的甘露水来到五庄观，果树又活了。（第 26 回）"
+    },
+    {
+      "id": "putuoshan-huoyundong",
+      "from": "putuoshan",
+      "to": "huoyundong",
+      "length": 4,
+      "color": "rose",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [],
+      "story": "悟空被真火烧得不轻，八戒又被捉，只得亲自到南海请观音。（第 42 回）"
+    },
+    {
+      "id": "putuoshan-zhuziguo",
+      "from": "putuoshan",
+      "to": "zhuziguo",
+      "length": 5,
+      "color": "cobalt",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [],
+      "story": "观音赶来救下赛太岁——那是她跨的金毛犼。（第 71 回）"
+    },
+    {
+      "id": "longgong-putuoshan",
+      "from": "longgong",
+      "to": "putuoshan",
+      "length": 6,
+      "color": "gray",
+      "type": "ferry",
+      "locomotiveCost": 2,
+      "waypoints": [
+        {
+          "x": 1142,
+          "y": 539
+        },
+        {
+          "x": 1146,
+          "y": 566
+        },
+        {
+          "x": 1151,
+          "y": 597
+        },
+        {
+          "x": 1154,
+          "y": 630
+        },
+        {
+          "x": 1155,
+          "y": 662
+        },
+        {
+          "x": 1152,
+          "y": 690
+        },
+        {
+          "x": 1147,
+          "y": 714
+        },
+        {
+          "x": 1140,
+          "y": 738
+        },
+        {
+          "x": 1131,
+          "y": 760
+        },
+        {
+          "x": 1118,
+          "y": 780
+        },
+        {
+          "x": 1102,
+          "y": 799
+        },
+        {
+          "x": 1080,
+          "y": 815
+        },
+        {
+          "x": 1052,
+          "y": 829
+        },
+        {
+          "x": 1017,
+          "y": 841
+        },
+        {
+          "x": 979,
+          "y": 850
+        },
+        {
+          "x": 938,
+          "y": 858
+        },
+        {
+          "x": 898,
+          "y": 863
+        },
+        {
+          "x": 860,
+          "y": 866
+        },
+        {
+          "x": 822,
+          "y": 865
+        },
+        {
+          "x": 781,
+          "y": 861
+        },
+        {
+          "x": 741,
+          "y": 854
+        },
+        {
+          "x": 704,
+          "y": 846
+        },
+        {
+          "x": 673,
+          "y": 839
+        }
+      ],
+      "story": "从东洋大海到南海。悟空在东海借不来能灭火的雨，转头就去了落伽山。（第 41–42 回）"
+    }
+  ]
+}

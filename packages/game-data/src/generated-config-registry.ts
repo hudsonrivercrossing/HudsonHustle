@@ -47,6 +47,11 @@ import releaseV05RiverCrossingsMeta from "../../../configs/hudson-hustle/release
 import releaseV05RiverCrossingsRules from "../../../configs/hudson-hustle/releases/v0.5-river-crossings/rules.json" with { type: "json" };
 import releaseV05RiverCrossingsTickets from "../../../configs/hudson-hustle/releases/v0.5-river-crossings/tickets.json" with { type: "json" };
 import releaseV05RiverCrossingsVisuals from "../../../configs/hudson-hustle/releases/v0.5-river-crossings/visuals.json" with { type: "json" };
+import releaseXiyouMap from "../../../configs/hudson-hustle/releases/xiyou/map.json" with { type: "json" };
+import releaseXiyouMeta from "../../../configs/hudson-hustle/releases/xiyou/meta.json" with { type: "json" };
+import releaseXiyouRules from "../../../configs/hudson-hustle/releases/xiyou/rules.json" with { type: "json" };
+import releaseXiyouTickets from "../../../configs/hudson-hustle/releases/xiyou/tickets.json" with { type: "json" };
+import releaseXiyouVisuals from "../../../configs/hudson-hustle/releases/xiyou/visuals.json" with { type: "json" };
 import type { RegisteredConfigBundle, SnapshotMap, SnapshotMeta, SnapshotRules, SnapshotTickets, SnapshotVisuals } from "./config-types.js";
 
 export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfigBundle> = {
@@ -139,5 +144,15 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     tickets: releaseV05RiverCrossingsTickets as SnapshotTickets,
     rules: releaseV05RiverCrossingsRules as SnapshotRules,
     visuals: releaseV05RiverCrossingsVisuals as SnapshotVisuals
+  },
+  "xiyou": {
+    configId: "xiyou",
+    configPath: "configs/hudson-hustle/releases/xiyou",
+    mode: "release",
+    meta: releaseXiyouMeta as SnapshotMeta,
+    map: releaseXiyouMap as SnapshotMap,
+    tickets: releaseXiyouTickets as SnapshotTickets,
+    rules: releaseXiyouRules as SnapshotRules,
+    visuals: releaseXiyouVisuals as SnapshotVisuals
   }
 };
