@@ -146,6 +146,8 @@ export interface SnapshotMapStation {
   notes?: string[];
   /** Shown to the player beside the station, route or ticket. `notes` are for whoever edits the map. */
   story?: string;
+  /** A line from the map's source text, shown to the whole table when the station is built on or the route claimed. */
+  quote?: string;
 }
 
 export interface SnapshotMapRoute {
@@ -161,6 +163,8 @@ export interface SnapshotMapRoute {
   notes?: string[];
   /** Shown to the player beside the station, route or ticket. `notes` are for whoever edits the map. */
   story?: string;
+  /** A line from the map's source text, shown to the whole table when the station is built on or the route claimed. */
+  quote?: string;
 }
 
 export interface SnapshotMap {

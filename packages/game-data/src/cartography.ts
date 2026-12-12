@@ -129,7 +129,8 @@ export function projectGeoDiagramCities(
         labelDx: city.labelDx,
         labelDy: city.labelDy,
         labelAnchor: city.labelAnchor,
-        ...(city.story ? { story: city.story } : {})
+        ...(city.story ? { story: city.story } : {}),
+        ...(city.quote ? { quote: city.quote } : {})
       };
     }),
     bounds: projector.bounds

@@ -21,5 +21,6 @@ export { TableSeats, type TableSeat } from "./TableSeats";
 export { TableSupply } from "./TableSupply";
 export { TableTickets, TicketChoice } from "./TableTickets";
 export { LOCOMOTIVE_COLOR, TrainCardFace } from "./TrainCardFace";
+export { ClaimQuoteCard, type ClaimQuoteView } from "./ClaimQuoteCard";
 export { TunnelRevealMoment, type TunnelRevealView } from "./TunnelRevealMoment";
 export { TurnAnnouncement } from "./TurnAnnouncement";

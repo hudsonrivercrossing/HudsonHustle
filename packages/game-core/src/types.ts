@@ -33,6 +33,8 @@ export interface CityDef {
   labelAnchor?: "start" | "middle" | "end";
   /** A line of background for the player: history or the map's story. It changes no rule. */
   story?: string;
+  /** A line from the map's source text, shown to the whole table when this is claimed. It changes no rule. */
+  quote?: string;
 }
 
 export interface RouteDef {
@@ -48,6 +50,8 @@ export interface RouteDef {
   waypoints?: Array<{ x: number; y: number }>;
   /** A line of background for the player: history or the map's story. It changes no rule. */
   story?: string;
+  /** A line from the map's source text, shown to the whole table when this is claimed. It changes no rule. */
+  quote?: string;
 }
 
 export interface TicketDef {

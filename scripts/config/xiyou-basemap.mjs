@@ -3,9 +3,12 @@
 //   pnpm --filter @hudson-hustle/game-data build
 //   node scripts/config/xiyou-basemap.mjs                   writes apps/web/public/basemaps/xiyou-v1.webp
 //   node scripts/config/xiyou-basemap.mjs --preview out.png also draws the routes on top, to check by eye
-// Nothing here is real geography. The land is one continent running from the West (left) to the shore
-// of the Eastern Ocean (right); Heaven is a bank of cloud along the top, the Southern Sea lies along
-// the bottom. Hills, rivers and names are placed next to the stations as xiyou-map-source.mjs has them.
+// Nothing here is real geography. It follows what the novel says of its world and no more: four
+// continents (ch. 1), of which the story happens on three. Xiniuhezhou is the west and middle of the
+// sheet; Nanzhanbuzhou, which in the novel is only the Tang, is the east end, with the gulf of the Western
+// Ocean and the Two Realms Mountain between them; Dongshengshenzhou is the far shore of the Eastern Ocean,
+// with Huaguoshan an island off it; Beijuluzhou, where nothing happens, is a strip beyond the Northern
+// Sea. Heaven is a bank of cloud along the top and the Southern Sea lies along the bottom. Hills, rivers and names are placed next to the stations as xiyou-map-source.mjs has them.
 // The drawing is an SVG rendered by the Chromium that Playwright installs; `cwebp` writes the file.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -53,13 +56,24 @@ const continent = [
   [360, 752], [260, 770], [160, 758], [70, 772], [-40, 764]
 ];
 const islands = [
-  { name: "huaguoshan", at: [1136, 292], rx: 50, ry: 44 },
+  { name: "huaguoshan", at: [1134, 292], rx: 42, ry: 42 },
   { name: "penglai", at: [1092, 112], rx: 40, ry: 28 },
+  { name: "fangzhang", at: [1162, 144], rx: 13, ry: 9 },
+  { name: "yingzhou", at: [1156, 190], rx: 12, ry: 8 },
   { name: "putuoshan", at: [652, 836], rx: 50, ry: 30 }
+];
+// 傲来国: the mainland of the eastern continent, across the water east of Huaguoshan (ch. 3).
+const eastShore = [[1240, 196], [1180, 206], [1186, 260], [1192, 320], [1176, 372], [1172, 440], [1178, 500], [1240, 508]];
+// Water drawn over the continent. The Western Ocean lies between Nanzhanbuzhou and Xiniuhezhou (ch. 1),
+// yet the pilgrims walk from one to the other, so it is a gulf that stops short of the Two Realms Mountain.
+// The Northern Sea cuts off a strip of land along the top for Beijuluzhou, of which the novel says nothing.
+const gulfs = [
+  [[942, 800], [940, 720], [952, 660], [962, 640], [984, 630], [1004, 646], [1000, 700], [1010, 740], [1004, 800]],
+  [[-40, 42], [120, 39], [290, 45], [420, 40], [462, 53], [420, 66], [290, 72], [120, 66], [-40, 69]]
 ];
 
 const rivers = [
-  { name: "liusha", width: 13, line: [[990, 520], [968, 560], [962, 610], [975, 660], [960, 710], [972, 762]] },
+  { name: "liusha", width: 12, line: [[874, 512], [858, 566], [866, 626], [852, 696], [862, 764]] },
   { name: "tongtian", width: 15, line: [[452, 200], [470, 290], [455, 380], [468, 470], [450, 560], [472, 650], [458, 760]] },
   { name: "heishui", width: 7, line: [[600, 520], [590, 580], [602, 640], [594, 700], [604, 758]] },
   { name: "zimu", width: 5, line: [[452, 380], [500, 392], [548, 380], [590, 392]] },
@@ -69,6 +83,7 @@ const rivers = [
 // Hills: a line of peaks is scattered around each, `spread` units to either side. `tint` colours a range.
 const ranges = [
   { spread: 20, count: 30, line: [[880, 262], [915, 250], [950, 268]] }, // 五行山
+  { spread: 13, count: 34, line: [[958, 290], [972, 350], [976, 420], [970, 500], [980, 560], [976, 610]] }, // 两界山：大唐的西界
   { spread: 22, count: 34, line: [[838, 400], [850, 440], [836, 500], [846, 550]] }, // 黄风岭、福陵山
   { spread: 18, count: 26, line: [[730, 540], [742, 500], [728, 440]] }, // 白虎岭
   { spread: 22, count: 34, line: [[700, 250], [660, 240], [610, 262]] }, // 平顶山
@@ -90,18 +105,40 @@ const ranges = [
 export const sheetTitle = "西游记";
 export const sheetSubtitle = "十万八千里";
 export const names = [
-  { text: "西 牛 贺 洲", x: 40, y: 742, size: 24, rotate: 0, tone: "continent" },
-  { text: "南 赡 部 洲", x: 996, y: 528, size: 20, rotate: 90, tone: "continent" },
-  { text: "东 胜 神 洲", x: 1180, y: 132, size: 18, rotate: 90, tone: "continent" },
-  { text: "北 俱 芦 洲", x: 262, y: 34, size: 20, rotate: 0, tone: "continent" },
-  { text: "东 洋 大 海", x: 1182, y: 548, size: 18, rotate: 90, tone: "water" },
+  // The four continents, each with what the Buddha says of its people in chapter 8.
+  { text: "西牛贺洲", x: 30, y: 716, size: 28, rotate: 0, tone: "title" },
+  { text: "不贪不杀 · 养气潜灵", x: 32, y: 738, size: 13, rotate: 0, tone: "verdict" },
+  { text: "南赡部洲", x: 905, y: 148, size: 20, rotate: 0, tone: "title" },
+  { text: "贪淫乐祸 · 多杀多争", x: 905, y: 166, size: 11, rotate: 0, tone: "verdict" },
+  { text: "东胜神洲", x: 1084, y: 36, size: 20, rotate: 0, tone: "title" },
+  { text: "敬天礼地 · 心爽气平", x: 1084, y: 54, size: 11, rotate: 0, tone: "verdict" },
+  { text: "北俱芦洲", x: 60, y: 32, size: 20, rotate: 0, tone: "title" },
+  { text: "虽好杀生 · 只因糊口", x: 152, y: 31, size: 12, rotate: 0, tone: "verdict" },
+  // The four seas
+  { text: "东 洋 大 海", x: 1174, y: 604, size: 16, rotate: 90, tone: "water" },
   { text: "南 海", x: 400, y: 842, size: 20, rotate: 0, tone: "water" },
-  { text: "三 十 三 天", x: 860, y: 34, size: 18, rotate: 0, tone: "heaven" },
-  { text: "幽冥界", x: 1010, y: 740, size: 14, rotate: 0, tone: "land" },
+  { text: "西洋大海", x: 968, y: 668, size: 13, rotate: 90, tone: "water" },
+  { text: "北 海", x: 286, y: 62, size: 13, rotate: 0, tone: "water" },
+  // Heaven: the Tushita Palace is above the thirty-three heavens (ch. 5)
+  { text: "兜率宫", x: 706, y: 22, size: 13, rotate: 0, tone: "sight" },
+  { text: "三 十 三 天", x: 860, y: 38, size: 18, rotate: 0, tone: "heaven" },
+  { text: "灵霄殿", x: 520, y: 58, size: 13, rotate: 0, tone: "sight" },
+  { text: "蟠桃园", x: 742, y: 70, size: 13, rotate: 0, tone: "sight" },
+  { text: "南天门", x: 512, y: 100, size: 13, rotate: 0, tone: "sight" },
+  { text: "东天门", x: 948, y: 74, size: 13, rotate: 0, tone: "sight" },
+  { text: "西天门", x: 430, y: 122, size: 13, rotate: 0, tone: "sight" },
+  // The Eastern Ocean and its islands
+  { text: "傲来国", x: 1178, y: 396, size: 13, rotate: 90, tone: "land" },
+  { text: "方丈", x: 1146, y: 128, size: 12, rotate: 0, tone: "land" },
+  { text: "瀛洲", x: 1142, y: 214, size: 12, rotate: 0, tone: "land" },
+  // The Tang and the Underworld
   { text: "大 唐", x: 1000, y: 392, size: 18, rotate: 0, tone: "land" },
+  { text: "幽冥界", x: 1040, y: 742, size: 14, rotate: 0, tone: "land" },
   { text: "两界山", x: 962, y: 258, size: 13, rotate: 0, tone: "sight" },
   { text: "鹰愁涧", x: 968, y: 362, size: 13, rotate: 0, tone: "sight" },
-  { text: "黄风岭", x: 826, y: 566, size: 13, rotate: 0, tone: "sight" },
+  // Along the road
+  { text: "乌斯藏", x: 818, y: 394, size: 14, rotate: 0, tone: "land" },
+  { text: "黄风岭", x: 800, y: 560, size: 13, rotate: 0, tone: "sight" },
   { text: "号山", x: 716, y: 706, size: 13, rotate: 0, tone: "sight" },
   { text: "黑水河", x: 566, y: 716, size: 13, rotate: 0, tone: "sight" },
   { text: "子母河", x: 562, y: 410, size: 13, rotate: 0, tone: "sight" },
@@ -110,9 +147,10 @@ export const names = [
   { text: "盘丝洞", x: 316, y: 584, size: 13, rotate: 0, tone: "sight" },
   { text: "陷空山", x: 292, y: 384, size: 13, rotate: 0, tone: "sight" },
   { text: "凌云渡", x: 108, y: 622, size: 13, rotate: 0, tone: "sight" },
+  { text: "雷音寺", x: 22, y: 606, size: 13, rotate: 0, tone: "sight" },
+  // The Southern Sea
   { text: "落伽山", x: 556, y: 852, size: 13, rotate: 0, tone: "sight" },
-  { text: "南天门", x: 512, y: 96, size: 13, rotate: 0, tone: "sight" },
-  { text: "兜率宫", x: 652, y: 58, size: 13, rotate: 0, tone: "sight" }
+  { text: "紫竹林", x: 556, y: 872, size: 13, rotate: 0, tone: "sight" }
 ];
 
 function pointOnLine(line, t) {
@@ -174,10 +212,10 @@ function cloud(x, y, w) {
 
 /** Heaven: a bank of cloud along the top of the sheet, thickest around the Heavenly Palace. */
 function heaven() {
-  let out = `<path d="M240,-10 H990 V96 Q900,150 800,132 Q700,176 600,160 Q500,178 420,140 Q330,150 240,100 Z" fill="#f3ead0" opacity="0.6" filter="url(#soft)"/>`;
+  let out = `<path d="M400,-10 H990 V96 Q900,150 800,132 Q700,176 600,160 Q500,170 430,120 Z" fill="#f3ead0" opacity="0.6" filter="url(#soft)"/>`;
   for (let i = 0; i < 46; i += 1) {
-    const x = 270 + random() * 700;
-    const near = 1 - Math.min(1, Math.abs(x - 600) / 420);
+    const x = 430 + random() * 540;
+    const near = 1 - Math.min(1, Math.abs(x - 620) / 380);
     const y = 30 + random() * (70 + near * 60);
     out += cloud(x, y, 44 + random() * 46);
   }
@@ -187,7 +225,8 @@ function heaven() {
 const tones = {
   water: { fill: "#3f646b", opacity: 0.75, style: "italic" },
   land: { fill: "#5f4a2c", opacity: 0.6, style: "normal" },
-  continent: { fill: "#6d5836", opacity: 0.4, style: "normal" },
+  title: { fill: "#4d3a20", opacity: 0.72, style: "normal" },
+  verdict: { fill: "#5f4a2c", opacity: 0.62, style: "normal" },
   heaven: { fill: "#6d5836", opacity: 0.55, style: "normal" },
   sight: { fill: "#6b4a2c", opacity: 0.72, style: "normal" }
 };
@@ -204,6 +243,7 @@ function nameMarks() {
 
 export function basemapSvg() {
   const land = smoothPath(continent, true);
+  const gulfMarks = gulfs.map((gulf) => smoothPath(gulf, true));
   const isles = islands.map((island) => `<ellipse cx="${island.at[0]}" cy="${island.at[1]}" rx="${island.rx}" ry="${island.ry}"/>`).join("");
   const riverMarks = rivers
     .map((river) => {
@@ -226,6 +266,7 @@ export function basemapSvg() {
       <feDisplacementMap in="SourceGraphic" in2="wobble" scale="5"/>
     </filter>
     <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+    <clipPath id="land"><path d="${land}"/></clipPath>
     <clipPath id="sea"><path clip-rule="evenodd" d="M-60,-60 H${WIDTH + 60} V${HEIGHT + 60} H-60 Z ${land}"/></clipPath>
     <radialGradient id="edge" cx="50%" cy="50%" r="75%"><stop offset="62%" stop-color="#5a4424" stop-opacity="0"/><stop offset="100%" stop-color="#5a4424" stop-opacity="0.2"/></radialGradient>
     <radialGradient id="shade" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#3d3226" stop-opacity="0.5"/><stop offset="100%" stop-color="#3d3226" stop-opacity="0"/></radialGradient>
@@ -237,7 +278,8 @@ export function basemapSvg() {
       <path d="${land}" fill="#6f8f8c" opacity="0.5" filter="url(#soft)"/>
       <path d="${land}" fill="#eddfb6"/>
       <path d="${land}" fill="none" stroke="#5c4a30" stroke-width="1.6" opacity="0.7"/>
-      <g fill="#eddfb6" stroke="#5c4a30" stroke-width="1.4">${isles}</g>
+      <g fill="#eddfb6" stroke="#5c4a30" stroke-width="1.4">${isles}<path d="${smoothPath(eastShore, true)}"/></g>
+      ${gulfMarks.map((d) => `<path d="${d}" fill="#b9cdc2"/><path d="${d}" fill="none" stroke="#5c4a30" stroke-width="1.5" opacity="0.7" clip-path="url(#land)"/>`).join("")}
       <ellipse cx="1050" cy="704" rx="70" ry="52" fill="url(#shade)"/>
       ${riverMarks}
       ${peaks()}

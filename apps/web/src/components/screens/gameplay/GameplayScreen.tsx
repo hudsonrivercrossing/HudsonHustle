@@ -14,6 +14,7 @@ import {
 import type { getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";
 import {
   BoardMap,
+  ClaimQuoteCard,
   EndgameGrid,
   FloatingBuildPanel,
   GameOverLayer,
@@ -48,6 +49,7 @@ import { useCardFlight } from "./useCardFlight";
 import { useDrawnCardHighlight } from "./useDrawnCardHighlight";
 import { useFullScreen, useScreenAwake } from "./useImmersive";
 import { buzzFor, useBoardFollow, usePanHint, usePhoneTable } from "./phoneTable";
+import { useClaimQuote } from "./claimQuote";
 import { useTunnelReveal } from "./useTunnelReveal";
 
 /** The pause between one line of the final count and the next. */
@@ -205,6 +207,7 @@ export function GameplayScreen({
   const drawnFace = useDrawnCardHighlight(viewer.id, viewer.hand);
   const { markSource } = useCardFlight(drawnFace, (face) => (face === "locomotive" ? LOCOMOTIVE_COLOR : visuals.palettes.cards[face]));
   const tunnel = useTunnelReveal(game, config);
+  const claimQuote = useClaimQuote(game, config, visuals.palettes.players);
 
   const playerIdsKey = game.players.map((player) => player.id).join("|");
   const seats = useMemo(() => {
@@ -472,6 +475,8 @@ export function GameplayScreen({
         color={playerPalette[viewer.color]}
       />
       {tunnel.reveal ? <TunnelRevealMoment reveal={tunnel.reveal} cardPalette={cardPalette} onDone={tunnel.dismiss} /> : null}
+      {/* After the tunnel has turned its cards over, not on top of it. */}
+      {claimQuote.view && !tunnel.reveal ? <ClaimQuoteCard view={claimQuote.view} onDone={claimQuote.dismiss} /> : null}
 
       {game.phase === "gameOver" ? (
         <GameOverLayer

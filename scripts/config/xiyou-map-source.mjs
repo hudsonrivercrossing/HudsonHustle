@@ -203,6 +203,103 @@ export const routeStories = {
   "longgong>putuoshan": "从东洋大海到南海。悟空在东海借不来能灭火的雨，转头就去了落伽山。（第 41–42 回）"
 };
 
+/**
+ * A line of the novel for each station, shown to the whole table when a station is built there: the
+ * words and the chapter they are from. Each is one unbroken passage of the hundred-chapter text on
+ * zh.wikisource.org, changed only from traditional to simplified characters and to modern punctuation.
+ */
+export const stationQuotes = {
+  changan: ["谁肯领朕旨意，上西天拜佛求经？", 12],
+  wuxingshan: ["拜毕，上前将六个金字轻轻揭下。只闻得一阵香风，劈手把压帖儿刮在空中", 14],
+  gaolaozhuang: ["此处乃是乌斯藏国界之地，唤做高老庄。一庄人家有大半姓高，故此唤做高老庄。", 18],
+  liushahe: ["八百流沙界，三千弱水深。鹅毛飘不起，芦花定底沉。", 22],
+  wuzhuangguan: ["长生不老神仙府；与天同寿道人家。", 24],
+  baihuling: ["猴头，执此为照，再不要你做徒弟了；如再与你相见，我就堕了阿鼻地狱。", 27],
+  baoxiangguo: ["那里有座城，叫做宝象国。我是那国王的第三个公主，乳名叫做百花羞。", 29],
+  pingdingshan: ["我也不与你交兵，我且叫你一声，你敢应我么？", 34],
+  wujiguo: ["他陡起凶心，扑通的把寡人推下井内，将石板盖住井口", 37],
+  huoyundong: ["这火不是燧人钻木，又不是老子炮丹，非天火，非野火，乃是妖魔修炼成真三昧火。", 41],
+  chechiguo: ["会砍下头来，又能安上；剖腹剜心，还再长完；滚油锅里，又能洗澡。", 46],
+  tongtianhe: ["三个大字乃“通天河”，十个小字乃“径过八百里，亘古少行人”。", 47],
+  nverguo: ["我们这一国尽是女人，更无男子，故此见了你们欢喜。", 53],
+  huoyanshan: ["却有八百里火焰，四周围寸草不生。若过得山，就是铜脑盖，铁身躯，也要化成汁哩。", 59],
+  jisaiguo: ["我当时离了长安，在法门寺里立愿：上西方逢庙烧香，遇寺拜佛，见塔扫塔。", 62],
+  zhuziguo: ["若见不得生人面啊，我会悬丝诊脉。", 68],
+  shituoling: ["此山叫做八百里狮驼岭。中间有座狮驼洞。洞里有三个魔头。", 74],
+  biqiuguo: ["单用着一千一百一十一个小儿的心肝，煎汤服药。", 78],
+  wudidong: ["大圣伏在洞边上，仔细往下看处，咦！深啊，周围足有三百余里。", 82],
+  tianzhuguo: ["与你对敌的这个妖邪，是我广寒宫捣玄霜仙药之玉兔也。", 95],
+  lingshan: ["那船儿来得至近，原来是一只无底的船儿。", 98],
+  sanxingdong: ["此山叫做灵台方寸山，山中有座斜月三星洞", 1],
+  huaguoshan: ["碣上有一行楷书大字，镌着“花果山福地，水帘洞洞天”。", 1],
+  penglai: ["见白云洞外，松阴之下，有三个老儿围棋，观局者是寿星，对局者是福星、禄星。", 26],
+  longgong: ["紧挨箍有镌成的一行字，唤做：“如意金箍棒，重一万三千五百斤。”", 3],
+  tiangong: ["常言道：‘皇帝轮流做，明年到我家。’只教他搬出去，将天宫让与我，便罢了", 7],
+  putuoshan: ["他是落伽山上慈悲主，潮音洞里活观音。", 8],
+  difu: ["那城上有一铁牌，牌上有三个大字，乃“幽冥界”。", 3]
+};
+
+/**
+ * The same for each route, shown when the route is claimed. A route the novel does not have takes a
+ * line about the road or the country from a chapter set at one of its two ends.
+ */
+export const routeQuotes = {
+  "changan>wuxingshan": ["此山唤做两界山，东半边属我大唐所管，西半边乃是鞑靼的地界。", 13],
+  "wuxingshan>gaolaozhuang": ["我记得此处叫做蛇盘山鹰愁涧，想必是涧里水响。", 15],
+  "gaolaozhuang>liushahe": ["路途虽远，终须有到之日，却只是魔瘴难消。", 19],
+  "liushahe>wuzhuangguan": ["只听得林深处高声叫道：“师父啊，绷杀我了，救我一救，下次再不敢了。”", 23],
+  "wuzhuangguan>baihuling": ["那镇元子与行者结为兄弟，两人情投意合，决不肯放，又安排管待，一连住了五六日。", 27],
+  "baihuling>baoxiangguo": ["仔细看处，原来是一座宝塔，金顶放光。", 28],
+  "baoxiangguo>pingdingshan": ["那西进的长老，暂停片时，我有一言奉告：此山有一伙毒魔狠怪，专吃你东来西去的人哩。", 32],
+  "pingdingshan>wujiguo": ["把这青天为屋瓦，日月作窗棂，四山五岳为梁柱，天地犹如一敞厅。", 36],
+  "wujiguo>huoyundong": ["赤条条的身上无衣，将麻绳捆了手足，高吊在那松树梢头，口口声声只叫：“救人，救人！”", 40],
+  "huoyundong>chechiguo": ["唐僧下马道：“徒弟，这水怎么如此浑黑？”八戒道：“是那家泼了靛缸了。”", 43],
+  "chechiguo>tongtianhe": ["又行不多时，只听得滔滔浪响。八戒道：“罢了，来到尽头路了。”", 47],
+  "tongtianhe>nverguo": ["那老鼋又叫：“大圣，不要打船，我送你师徒过去。”", 49],
+  "nverguo>huoyanshan": ["人有二心生祸灾，天涯海角致疑猜。", 58],
+  "huoyanshan>jisaiguo": ["不一日行过了八百之程，师徒们散诞逍遥，向西而去。正值秋末冬初时序", 62],
+  "jisaiguo>zhuziguo": ["那岭上荆棘丫叉，薜萝牵绕，虽是有道路的痕迹，左右却都是荆刺棘针。", 64],
+  "zhuziguo>shituoling": ["那叫做盘丝岭。岭下有洞，叫做盘丝洞。洞里有七个妖精。", 72],
+  "shituoling>biqiuguo": ["请如来收了众怪，解脱三藏师徒之难，离狮驼城西行。又经数月，早值冬天。", 78],
+  "biqiuguo>wudidong": ["附葛攀藤，近前观之。只见那大树上绑着一个女子", 80],
+  "wudidong>tianzhuguo": ["此处乃天竺外郡，地名凤仙郡。连年干旱，郡侯差我等在此出榜，招求法师祈雨救民也。", 87],
+  "tianzhuguo>lingshan": ["此间到灵山只有八百里路，苦不远也。", 96],
+  "changan>gaolaozhuang": ["师徒们行了五七日荒路，忽一日天色将晚，远远的望见一村人家。", 18],
+  "gaolaozhuang>baihuling": ["万古常含元气老，千峰巍列日光寒。", 27],
+  "wuzhuangguan>huoyundong": ["根接昆仑脉，顶摩霄汉中。白鹤每来栖桧柏，玄猿时复挂藤萝。", 24],
+  "pingdingshan>nverguo": ["说不尽沿路饥餐渴饮，夜住晓行。却又值三春景候", 32],
+  "chechiguo>zhuziguo": ["真个是迎风冒雪，戴月披星。行够多时，又值早春天气。", 44],
+  "jisaiguo>biqiuguo": ["野菊残英落，新梅嫩蕊生。村村纳禾稼，处处食香羹。", 62],
+  "biqiuguo>tianzhuguo": ["唐僧四众餐风宿水，一路平宁，行有半个多月。忽一日，见座高山。", 93],
+  "shituoling>lingshan": ["急翻身，驾起筋斗云，径投天竺，那里消一个时辰，早望见灵山不远。", 77],
+  "sanxingdong>lingshan": ["果然西方佛地，与他处不同：见了些琪花瑶草，古柏苍松", 98],
+  "sanxingdong>wudidong": ["出深林，找上路径，过一山坡，约有七八里远，果然望见一座洞府。", 1],
+  "huaguoshan>changan": ["飘洋过海寻仙道，立志潜心建大功。", 1],
+  "huaguoshan>longgong": ["我们这铁板桥下，水通东海龙宫。", 3],
+  "penglai>huaguoshan": ["急纵筋斗云，别了五庄观，径上东洋大海。在半空中，快如掣电，疾如流星，早到蓬莱仙境。", 26],
+  "huaguoshan>difu": ["我老孙超出三界外，不在五行中，已不伏他管辖，怎么朦胧，又敢来勾我？", 3],
+  "changan>difu": ["陛下宽心勿虑，还有二十年阳寿。此一来已是对案明白，请返本还阳。", 11],
+  "huaguoshan>tiangong": ["玉帝传旨道：“就除他做个弼马温罢。”", 4],
+  "penglai>tiangong": ["金光万道滚红霓，瑞气千条喷紫雾。", 4],
+  "tiangong>wuxingshan": ["被佛祖翻掌一扑，把这猴王推出西天门外，将五指化作金、木、水、火、土五座联山", 7],
+  "tiangong>pingdingshan": ["一个是我看金炉的童子，一个是我看银炉的童子。只因他偷了我的宝贝，走下界来", 35],
+  "tiangong>nverguo": ["你去东天门里光明宫告求昴日星官，方能降伏。", 55],
+  "tiangong>wudidong": ["等老孙执此牌位，径上天堂玉帝前告个御状，教天王爷儿们还我师父。", 83],
+  "putuoshan>liushahe": ["你可将此葫芦，同孙悟空到流沙河水面上，只叫‘悟净’，他就出来了。", 22],
+  "putuoshan>wuzhuangguan": ["我这净瓶底的甘露水，善治得仙树灵苗。", 26],
+  "putuoshan>huoyundong": ["菩萨听说，心中大怒道：“那泼妖敢变我的模样？”恨了一声，将手中宝珠、净瓶往海心里扑的一掼。", 42],
+  "putuoshan>zhuziguo": ["他是我跨的个金毛犼。因牧童盹睡，失于防守，这孽畜咬断铁索走来", 71],
+  "longgong>putuoshan": ["慌得他去请四海龙王助雨，又不能灭得我三昧真火，被我烧了一个小发昏", 42]
+};
+
+/** The quote as the table shows it: a passage cut off mid-sentence ends in an ellipsis, then the chapter. */
+function quoteOf(table, key) {
+  if (!table[key]) throw new Error(`no quote for ${key}`);
+  const [text, chapter] = table[key];
+  const cut = text.replace(/[，、；：]$/, "");
+  return `${cut}${/[。！？”’]$/.test(cut) ? "" : "……"}（第 ${chapter} 回）`;
+}
+
 const stationById = new Map(stations.map((station) => [station.id, station]));
 
 /** A smooth line through the given points, as closely spaced waypoints (the two ends left out). */
@@ -265,7 +362,8 @@ export function buildMap() {
       labelDx: station.dx,
       labelDy: station.dy,
       labelAnchor: station.anchor,
-      story: storyOf(stationStories, station.id)
+      story: storyOf(stationStories, station.id),
+      quote: quoteOf(stationQuotes, station.id)
     })),
     routes: routes.map((route) => ({
       id: routeId(route),
@@ -277,7 +375,8 @@ export function buildMap() {
       ...(route.loco !== undefined ? { locomotiveCost: route.loco } : {}),
       ...(route.twin ? { twinGroup: route.twin } : {}),
       waypoints: waypointsFor(route),
-      story: storyOf(routeStories, `${route.from}>${route.to}`)
+      story: storyOf(routeStories, `${route.from}>${route.to}`),
+      quote: quoteOf(routeQuotes, `${route.from}>${route.to}`)
     }))
   };
 }

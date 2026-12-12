@@ -131,8 +131,98 @@
   }
 }
 
+/* A line of the map's own text when a route is claimed or a station built. It lies over the board
+   below the turn banner and lets clicks through everywhere but on the card itself. */
+.claim-quote {
+  position: fixed;
+  inset: 148px 0 auto;
+  z-index: var(--z-toast);
+  display: grid;
+  justify-items: center;
+  padding: 0 var(--space-stack-lg);
+  pointer-events: none;
+}
+
+.claim-quote__card {
+  position: relative;
+  display: grid;
+  gap: var(--space-stack-sm);
+  width: min(460px, 100%);
+  padding: var(--space-stack-lg) var(--space-stack-xl) var(--space-stack-lg) var(--space-stack-lg);
+  border-radius: var(--radius-md);
+  background: var(--hud-paper-bright);
+  box-shadow: 0 10px 30px var(--hud-shadow);
+  color: var(--hud-ink);
+  pointer-events: auto;
+  animation: moment-rise 250ms var(--easing-enter) both;
+}
+
+.claim-quote__eyebrow,
+.claim-quote__text,
+.claim-quote__source {
+  margin: 0;
+}
+
+.claim-quote__source {
+  justify-self: end;
+  color: var(--hud-ink-soft);
+  font-size: var(--type-xs);
+}
+
+.claim-quote__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-stack-sm);
+  color: var(--hud-ink-soft);
+  font-size: var(--type-xs);
+  font-weight: var(--weight-bold);
+}
+
+.claim-quote__seat {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--seat-color);
+}
+
+.claim-quote__text {
+  font-family: var(--font-display);
+  font-size: var(--type-lg);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.claim-quote__close {
+  position: absolute;
+  inset: 0 0 auto auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--hud-ink-soft);
+  font-size: var(--type-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.claim-quote__close:focus-visible {
+  outline: 2px solid var(--hud-ink);
+  outline-offset: -6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .claim-quote__close:hover {
+    color: var(--hud-ink);
+  }
+}
+
 /* With reduced motion nothing is staged: the cards and the verdict are simply there. */
 @media (prefers-reduced-motion: reduce) {
+  .claim-quote__card,
   .turn-announcement,
   .tunnel-moment,
   .tunnel-moment__card,

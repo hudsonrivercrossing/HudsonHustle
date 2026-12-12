@@ -39,7 +39,8 @@ function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfi
     labelDx: station.labelDx,
     labelDy: station.labelDy,
     labelAnchor: station.labelAnchor,
-    ...(station.story ? { story: station.story } : {})
+    ...(station.story ? { story: station.story } : {}),
+    ...(station.quote ? { quote: station.quote } : {})
   }));
   const { cities } = projectGeoDiagramCities(geoCities, boardFrame);
 
@@ -65,7 +66,8 @@ function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfi
       ...(route.locomotiveCost !== undefined ? { locomotiveCost: route.locomotiveCost } : {}),
       ...(route.twinGroup ? { twinGroup: route.twinGroup } : {}),
       ...(route.waypoints ? { waypoints: route.waypoints } : {}),
-      ...(route.story ? { story: route.story } : {})
+      ...(route.story ? { story: route.story } : {}),
+      ...(route.quote ? { quote: route.quote } : {})
     })),
     tickets: [
       ...bundle.tickets.long.map((ticket) => ({
