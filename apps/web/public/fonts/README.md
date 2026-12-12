@@ -37,6 +37,18 @@ characters, so the files are fetched only when one of them is on screen. After a
 basemap name, cut them again with `scripts/config/china-font-subset.mjs` and paste the range it prints
 into both rules.
 
+## Chinese names on the Western Regions map
+
+| File | Family | Weights it serves | Source |
+|---|---|---|---|
+| `lxgw-wenkai-western-regions-regular.woff2` | LXGW WenKai (霞鹜文楷) Regular | 100–500 | https://github.com/lxgw/LxgwWenKai v1.530 |
+| `lxgw-wenkai-western-regions-medium.woff2` | LXGW WenKai (霞鹜文楷) Medium | 600–900 | https://github.com/lxgw/LxgwWenKai v1.530 |
+
+These hold the 101 Chinese characters the Western Regions map shows on the board: its station names, the
+smaller name under each, its name and its route type names. The names on its basemap are part of the
+image. After adding or renaming a station, cut them again with
+`scripts/config/western-regions-font-subset.mjs` and paste the range it prints into both rules.
+
 ## Japanese names on the Japan map
 
 | File | Family | Weights it serves | Source |

@@ -140,6 +140,7 @@
 /* A line of background about the place: quieter than the prompt, never in the way of the decision. */
 .detail-card__story {
   margin: 0;
+  font-family: var(--font-prose);
   color: var(--ink-soft);
   font-size: var(--type-sm);
   font-style: italic;
