@@ -20,6 +20,7 @@
 @import './styles/game/board-map.css';
 @import './styles/game/topbar.css';
 @import './styles/game/train-card.css';
+@import './styles/game/card-swatch.css';
 @import './styles/game/table-hand.css';
 @import './styles/game/table-supply.css';
 @import './styles/game/table-tickets.css';

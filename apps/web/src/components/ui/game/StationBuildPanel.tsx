@@ -1,6 +1,7 @@
 import type { MapConfig, PlaceRecordRow, TrainCardColor } from "@hudson-hustle/game-core";
 import { ChoiceChipButton } from "../primitives/ChoiceChipButton";
 import { SurfaceCard } from "../primitives/SurfaceCard";
+import { CardSwatch } from "./CardSwatch";
 import { useMapWords } from "./mapWords";
 
 interface CityDef {
@@ -68,6 +69,7 @@ export function StationBuildPanel({
           options.map((color) => (
             <ChoiceChipButton
               key={color}
+              className="choice-chip-button--card"
               style={{ ["--choice-chip-accent" as string]: cardPalette[color] }}
               disabled={disabled}
               onMouseEnter={() => onPaymentPreviewEnter({ color, totalCost: stationCost })}
@@ -76,6 +78,7 @@ export function StationBuildPanel({
               onBlur={onPaymentPreviewLeave}
               onClick={() => onBuild(color)}
             >
+              <CardSwatch face={color} color={cardPalette[color]} />
               Build {words.card(color)}
             </ChoiceChipButton>
           ))

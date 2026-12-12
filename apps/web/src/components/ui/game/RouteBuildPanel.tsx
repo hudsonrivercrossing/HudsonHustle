@@ -2,6 +2,7 @@ import type { MapConfig, RouteDef, TrainCardColor } from "@hudson-hustle/game-co
 import { getCityName } from "@hudson-hustle/game-core";
 import { ChoiceChipButton } from "../primitives/ChoiceChipButton";
 import { SurfaceCard } from "../primitives/SurfaceCard";
+import { CardSwatch } from "./CardSwatch";
 import { useMapWords } from "./mapWords";
 
 interface RouteBuildPanelProps {
@@ -57,6 +58,7 @@ export function RouteBuildPanel({
           options.map((color) => (
             <ChoiceChipButton
               key={color}
+              className="choice-chip-button--card"
               style={{ ["--choice-chip-accent" as string]: cardPalette[color] }}
               disabled={disabled}
               onMouseEnter={() => onPaymentPreviewEnter({ color, totalCost: route.length, minimumLocomotives: route.locomotiveCost ?? 0 })}
@@ -65,6 +67,7 @@ export function RouteBuildPanel({
               onBlur={onPaymentPreviewLeave}
               onClick={() => onClaim(color)}
             >
+              <CardSwatch face={color} color={cardPalette[color]} />
               Claim {words.card(color)}
             </ChoiceChipButton>
           ))
