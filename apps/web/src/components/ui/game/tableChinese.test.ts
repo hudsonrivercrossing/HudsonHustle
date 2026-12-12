@@ -1,0 +1,103 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { coachHints } from "../../shared/coachHints";
+import { mapWords } from "./mapWords";
+
+const xiyou = mapWords(
+  { train: "脚力", locomotive: "七十二变", ticket: "通关文牒", station: "土地庙", cards: { crimson: "袈裟", rose: "蟠桃", ivory: "人参果" } },
+  { lang: "zh-Hans", typeLabels: { tunnel: "劫难", ferry: "筋斗云" } }
+);
+const plain = mapWords(undefined, { lang: "zh" });
+
+/** Every file of the table's own code, tests left out. */
+function sources(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const file = path.join(dir, name);
+    if (statSync(file).isDirectory()) return sources(file);
+    return /\.tsx?$/.test(name) && !/\.test\./.test(name) ? [file] : [];
+  });
+}
+
+describe("a table in Chinese", () => {
+  it("has Chinese for every sentence the components say outright", () => {
+    const said = new Set<string>();
+    for (const file of sources(path.join(process.cwd(), "src/components"))) {
+      const text = readFileSync(file, "utf8");
+      // reword("...") and reword(x ? "..." : "..."): the sentences written straight into the code.
+      for (const call of text.matchAll(/reword\(([^()`]*)\)/g)) {
+        // A string that something is compared with is not a sentence.
+        const spoken = call[1].replace(/===\s*"[^"]*"/g, "");
+        for (const literal of spoken.matchAll(/"((?:[^"\\]|\\.)*)"/g)) said.add(literal[1].replace(/\\'/g, "'"));
+      }
+    }
+    expect(said.size).toBeGreaterThan(60);
+    expect([...said].filter((sentence) => plain.reword(sentence) === sentence && /[A-Za-z]{2}/.test(sentence))).toEqual([]);
+  });
+
+  it("has Chinese for every tip", () => {
+    const lines = Object.values(coachHints).flatMap((hint) => [hint.eyebrow, hint.title, hint.body]);
+    expect(lines.filter((line) => /[A-Za-z]{3}/.test(plain.reword(line)))).toEqual([]);
+  });
+
+  it("uses the map's own words where it has them and the usual Chinese ones where it has not", () => {
+    expect(xiyou.reword("Draw tickets")).toBe("抽通关文牒");
+    expect(plain.reword("Draw tickets")).toBe("抽车票");
+    expect(xiyou.reword("Draw cards, claim a route, build a station, or draw tickets.")).toBe("抽牌、占线路、建土地庙，或者抽通关文牒。");
+    expect(xiyou.card("crimson")).toBe("袈裟");
+    expect(xiyou.card("emerald")).toBe("翠绿");
+    expect(xiyou.cardFace("locomotive")).toBe("七十二变");
+    expect(plain.cardFace("locomotive")).toBe("百搭");
+    expect(`${36} ${xiyou.train(36)} · ${3} ${xiyou.station(3)}`).toBe("36 脚力 · 3 土地庙");
+  });
+
+  it("says whose turn it is and how long is left", () => {
+    expect(xiyou.reword("Ava's turn")).toBe("轮到 Ava");
+    expect(xiyou.reword("Waiting for Beau")).toBe("等 Beau 行动");
+    expect(xiyou.reword("45s left")).toBe("还剩 45 秒");
+    expect(xiyou.reword("Ava, choose starting tickets")).toBe("Ava，选开局的通关文牒");
+    expect(xiyou.reword("Keep 2 tickets")).toBe("留 2 张通关文牒");
+    expect(xiyou.reword("End turn — pass to Beau")).toBe("结束回合，交给 Beau");
+  });
+
+  it("says what just happened", () => {
+    expect(xiyou.reword("Ava claimed 长安 → 五行山 for 4 points, paying 2 extra cards for the tunnel.")).toBe("Ava 占了 长安 → 五行山，得 4 分，过劫难多付了 2 张。");
+    expect(xiyou.reword("Ava claimed 普陀山 → 五庄观 for 7 points.")).toBe("Ava 占了 普陀山 → 五庄观，得 7 分。");
+    expect(xiyou.reword("Ava claimed 比丘国 → 无底洞 for 2 points, with no extra cost for the tunnel.")).toBe("Ava 占了 比丘国 → 无底洞，得 2 分，劫难没有加价。");
+    expect(xiyou.reword("Beau could not cover the tunnel surcharge on 长安 → 地府 (1 extra card needed).")).toBe("Beau 付不出 长安 → 地府 的劫难加价（还差 1 张）。");
+    expect(xiyou.reword("Beau built a station in 通天河.")).toBe("Beau 在 通天河 建了土地庙。");
+    expect(xiyou.reword("Ava took crimson and locomotive from the market and drew 1 card from the deck.")).toBe("Ava 从明牌里拿了袈裟、七十二变，又从牌堆抽了 1 张。");
+    expect(xiyou.reword("Ava drew 2 cards from the deck.")).toBe("Ava 从牌堆抽了 2 张。");
+    expect(xiyou.reword("Beau triggered the final round.")).toBe("Beau 触发了最后一轮。");
+  });
+
+  it("says what a route costs and why it cannot be claimed", () => {
+    expect(xiyou.reword("Costs 4 cards ivory, at least 1 locomotive among them.")).toBe("要 4 张人参果，其中至少 1 张七十二变。");
+    expect(xiyou.reword("Costs 2 cards rose. Locomotives count as any color. A tunnel can cost up to 3 more.")).toBe("要 2 张蟠桃。七十二变可以当任何牌。劫难最多再加 3 张。");
+    expect(xiyou.reword("Costs 2 cards of any one color. Locomotives count as any color.")).toBe("要 2 张同一种牌，哪种都行。七十二变可以当任何牌。");
+    expect(xiyou.reword("Not enough cards yet. You hold 1 rose and 0 locomotives.")).toBe("牌还不够。你有 1 张蟠桃和 0 张七十二变。");
+    expect(xiyou.reword("Already claimed by Beau.")).toBe("已经被 Beau 占了。");
+    expect(xiyou.reword("This route needs 6 trains and you have 4 left.")).toBe("这条线路要 6 脚力，你只剩 4。");
+  });
+
+  it("reads out the final count", () => {
+    expect(xiyou.reword("Ava wins")).toBe("Ava 获胜");
+    expect(xiyou.reword("Ava, Beau and Cy tie")).toBe("Ava、Beau 和 Cy 并列");
+    expect(xiyou.reword("92 points, 7 ahead of Beau.")).toBe("92 分，领先 Beau 7 分。");
+    expect(xiyou.reword("3 unused stations")).toBe("没用掉的土地庙 3 个");
+    expect(xiyou.reword("3 trains = 4 points")).toBe("3 脚力 = 4 分");
+  });
+
+  it("leaves a sentence it does not know as it was", () => {
+    expect(xiyou.reword("An entirely new sentence.")).toBe("An entirely new sentence.");
+  });
+});
+
+describe("a table that is not in Chinese", () => {
+  it("is untouched by any of this", () => {
+    const usual = mapWords(undefined);
+    expect(usual.reword("Draw tickets")).toBe("Draw tickets");
+    expect(usual.reword("Ava's turn")).toBe("Ava's turn");
+    expect(mapWords(undefined, { lang: "ja" }).reword("Menu")).toBe("Menu");
+  });
+});

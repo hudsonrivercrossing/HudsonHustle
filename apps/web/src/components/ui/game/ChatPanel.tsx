@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Panel } from "../primitives/Panel";
 import { SectionHeader } from "../primitives/SectionHeader";
+import { useMapWords } from "./mapWords";
 
 interface ChatMessage {
   id: string;
@@ -23,6 +24,7 @@ const MAX_MESSAGE_LENGTH = 280;
 
 /** The room's chat: what was said, newest at the bottom and kept in view, and a line to say something. */
 export function ChatPanel({ messages = [], ownSeatId = null, onSendMessage, canSend = true, className = "" }: ChatPanelProps): JSX.Element {
+  const words = useMapWords();
   const [draft, setDraft] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
   const text = draft.trim();
@@ -48,13 +50,13 @@ export function ChatPanel({ messages = [], ownSeatId = null, onSendMessage, canS
           pinnedToEnd.current = true;
         }}
       >
-        <SectionHeader title="Chat" variant="compact" />
+        <SectionHeader title={words.reword("Chat")} variant="compact" />
         <div
           ref={listRef}
           className="chat-panel__messages"
           role="log"
           aria-live="polite"
-          aria-label="Chat messages"
+          aria-label={words.reword("Chat messages")}
           tabIndex={messages.length > 0 ? 0 : undefined}
           onScroll={(event) => {
             const list = event.currentTarget;
@@ -64,7 +66,7 @@ export function ChatPanel({ messages = [], ownSeatId = null, onSendMessage, canS
           {messages.length > 0 ? (
             messages.map((msg) => (
               <p key={msg.id} className={msg.seatId && msg.seatId === ownSeatId ? "chat-panel__message chat-panel__message--own" : "chat-panel__message"}>
-                <strong>{msg.seatId && msg.seatId === ownSeatId ? "You" : msg.playerName}</strong> <span>{msg.message}</span>
+                <strong>{msg.seatId && msg.seatId === ownSeatId ? words.reword("You") : msg.playerName}</strong> <span>{msg.message}</span>
               </p>
             ))
           ) : (
@@ -75,8 +77,8 @@ export function ChatPanel({ messages = [], ownSeatId = null, onSendMessage, canS
           <div className="chat-panel__composer">
             <input
               type="text"
-              placeholder={canSend ? "Message the table" : "Reconnecting…"}
-              aria-label="Message"
+              placeholder={words.reword(canSend ? "Message the table" : "Reconnecting…")}
+              aria-label={words.reword("Message")}
               value={draft}
               maxLength={MAX_MESSAGE_LENGTH}
               autoComplete="off"

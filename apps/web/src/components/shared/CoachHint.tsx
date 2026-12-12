@@ -112,15 +112,17 @@ export function CoachHint({ moment, resetToken = 0 }: CoachHintProps): JSX.Eleme
     <>
       {ring ? <div className="table-tip__ring" style={ring} aria-hidden="true" /> : null}
       <aside ref={tipRef} className="table-tip" role="status" aria-live="polite" style={phoneTop === null ? undefined : { top: phoneTop }}>
-        <p className="table-tip__eyebrow">Tip · {words.reword(hint.eyebrow)}</p>
+        <p className="table-tip__eyebrow">
+          {words.reword("Tip")} · {words.reword(hint.eyebrow)}
+        </p>
         <h2 className="table-tip__title">{words.reword(hint.title)}</h2>
         <p className="table-tip__body">{words.reword(hint.body)}</p>
         <footer className="table-tip__actions">
           <button type="button" className="table-tip__dismiss" onClick={() => setSeen(markMomentSeen(active))}>
-            Got it
+            {words.reword("Got it")}
           </button>
           <button type="button" className="table-tip__off" onClick={() => setSeen(turnOffTips())}>
-            Turn off tips
+            {words.reword("Turn off tips")}
           </button>
         </footer>
       </aside>

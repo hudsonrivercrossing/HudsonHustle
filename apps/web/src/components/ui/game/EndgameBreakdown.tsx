@@ -18,7 +18,7 @@ export function EndgameBreakdown({ ledger, revealStepMs, totalBeat }: EndgameBre
   return (
     <dl className="endgame-breakdown">
       <div className="endgame-breakdown__row" style={at()}>
-        <dt>Routes claimed</dt>
+        <dt>{words.reword("Routes claimed")}</dt>
         <dd>{signed(ledger.routePoints)}</dd>
       </div>
       {ledger.completed.map((ticket) => (
@@ -35,26 +35,26 @@ export function EndgameBreakdown({ ledger, revealStepMs, totalBeat }: EndgameBre
           <dt>
             <span className="endgame-breakdown__mark" aria-hidden="true">✕</span>
             {ticket.label}
-            <span className="endgame-breakdown__note"> (not connected)</span>
+            <span className="endgame-breakdown__note">{words.reword(" (not connected)")}</span>
           </dt>
           <dd>{signed(-ticket.points)}</dd>
         </div>
       ))}
       <div className="endgame-breakdown__row" style={at()}>
         <dt>
-          {ledger.stationsLeft} unused {words.station(ledger.stationsLeft)}
+          {words.reword(`${ledger.stationsLeft} unused ${ledger.stationsLeft === 1 ? "station" : "stations"}`)}
         </dt>
         <dd>{signed(ledger.stationBonus)}</dd>
       </div>
       <div className="endgame-breakdown__row" style={at()}>
         <dt>
-          Longest line
+          {words.reword("Longest line")}
           <span className="endgame-breakdown__note"> ({ledger.longestLength} {words.train(2)})</span>
         </dt>
         <dd>{signed(ledger.longestBonus)}</dd>
       </div>
       <div className="endgame-breakdown__row endgame-breakdown__row--total" style={{ animationDelay: `${totalBeat * revealStepMs}ms` }}>
-        <dt>Total</dt>
+        <dt>{words.reword("Total")}</dt>
         <dd>{ledger.total}</dd>
       </div>
     </dl>

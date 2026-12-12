@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useDialogFocus } from "../primitives/useDialogFocus";
+import { useMapWords } from "./mapWords";
 
 interface FloatingBuildPanelProps {
   children: ReactNode;
@@ -28,6 +29,7 @@ function visibleHeight(): number {
 }
 
 export function FloatingBuildPanel({ children, onClose, anchor = null, sheet = false, className = "" }: FloatingBuildPanelProps): JSX.Element {
+  const words = useMapWords();
   const ref = useRef<HTMLDivElement | null>(null);
   const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
 
@@ -109,7 +111,7 @@ export function FloatingBuildPanel({ children, onClose, anchor = null, sheet = f
       ref={ref}
       className={["floating-build-panel", sheet ? "floating-build-panel--sheet" : "", className].filter(Boolean).join(" ")}
       role="dialog"
-      aria-label="Build options"
+      aria-label={words.reword("Build options")}
       style={style}
     >
       {grip ? <div className="floating-build-panel__grip" aria-hidden="true" {...grip} /> : null}
@@ -120,7 +122,7 @@ export function FloatingBuildPanel({ children, onClose, anchor = null, sheet = f
       <button
         type="button"
         className="floating-build-panel__close"
-        aria-label="Close build panel"
+        aria-label={words.reword("Close build panel")}
         onClick={onClose}
       >
         ✕

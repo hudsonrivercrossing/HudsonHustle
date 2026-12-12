@@ -377,6 +377,8 @@ export function buildMap() {
     schemaVersion: 1,
     mapId: "xiyou-v1",
     name: "西游记 · 十万八千里",
+    // The table is in Chinese on this map: every sentence, not only the names.
+    lang: "zh-Hans",
     board,
     typeLabelOverrides: { ferry: "筋斗云", tunnel: "劫难" },
     vocabulary,

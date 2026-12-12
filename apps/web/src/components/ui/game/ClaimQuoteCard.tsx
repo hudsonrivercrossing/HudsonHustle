@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import type { PlaceQuote } from "@hudson-hustle/game-core";
+import { useMapWords } from "./mapWords";
 
 export interface ClaimQuoteView {
   /** Changes for every claim, so the same line twice in a row still shows. */
@@ -27,6 +28,7 @@ export const CLAIM_QUOTE_SHOWN_MS = 3200;
  * so the table is never made to wait for it.
  */
 export function ClaimQuoteCard({ view, onDone }: ClaimQuoteCardProps): JSX.Element {
+  const words = useMapWords();
   useEffect(() => {
     const timeout = window.setTimeout(onDone, CLAIM_QUOTE_SHOWN_MS);
     return () => window.clearTimeout(timeout);
@@ -51,7 +53,7 @@ export function ClaimQuoteCard({ view, onDone }: ClaimQuoteCardProps): JSX.Eleme
           </p>
         ) : null}
         <span className="claim-quote__timer" aria-hidden="true" />
-        <button type="button" className="claim-quote__close" aria-label="Close" onClick={onDone}>
+        <button type="button" className="claim-quote__close" aria-label={words.reword("Close")} onClick={onDone}>
           ×
         </button>
       </figure>

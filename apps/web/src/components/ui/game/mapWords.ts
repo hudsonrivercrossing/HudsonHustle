@@ -1,6 +1,7 @@
 import type { MapVocabulary, TrainCardFace } from "@hudson-hustle/game-core";
 import { createContext, useContext } from "react";
 import { formatCardLabel } from "./formatCardLabel";
+import { toChinese, type ChineseHelpers } from "./tableChinese";
 
 /** What the table calls its pieces on one map. A map with no vocabulary of its own gets the usual words. */
 export interface MapWords {
@@ -14,7 +15,7 @@ export interface MapWords {
   ticket(count: number): string;
   /** The piece a player builds in a city, not the city itself. */
   station(count: number): string;
-  /** A sentence written with the usual words, said in the map's. "Station" means two things in the
+  /** A sentence written with the usual words, said in the map's, and in Chinese on a Chinese table. "Station" means two things in the
       usual words: the piece a player builds, which the map may rename, and a city on the board, which
       it may not. The sentences that mean a city all say "two stations" (a ticket's two ends), so that
       phrase is left as it is and every other "station" is taken to be the piece. */
@@ -33,8 +34,48 @@ const usualWords: MapWords = {
   reword: (text) => text
 };
 
-/** The words for a map. A word the map does not give keeps its usual form; a word it gives is used for one and for many. */
-export function mapWords(vocabulary: MapVocabulary | undefined): MapWords {
+/** What the pieces and the cards are called in Chinese on a map that has no words of its own for them. */
+const chineseNouns = { train: "车厢", locomotive: "机车牌", ticket: "车票", station: "车站", tunnel: "隧道", ferry: "渡轮" };
+const chineseCards: Record<string, string> = { crimson: "绯红", amber: "琥珀", emerald: "翠绿", cobalt: "钴蓝", violet: "紫罗兰", obsidian: "墨黑", ivory: "象牙", rose: "玫瑰" };
+
+/** Where a map is played in Chinese: its language, and what it calls its tunnels and ferries. */
+export interface MapWordsSetting {
+  lang?: string;
+  typeLabels?: Record<string, string>;
+}
+
+/**
+ * The words of a table in Chinese: the map's own words for its pieces where it has them, the usual
+ * Chinese ones where it has not, and every sentence the table knows in Chinese said in Chinese.
+ */
+function chineseWords(vocabulary: MapVocabulary | undefined, typeLabels: Record<string, string> | undefined): MapWords {
+  const card = (face: string): string => (face === "locomotive" ? (vocabulary?.locomotive ?? chineseNouns.locomotive) : (vocabulary?.cards?.[face as keyof NonNullable<MapVocabulary["cards"]>] ?? chineseCards[face] ?? face));
+  const helpers: ChineseHelpers = {
+    train: vocabulary?.train ?? chineseNouns.train,
+    locomotive: vocabulary?.locomotive ?? chineseNouns.locomotive,
+    ticket: vocabulary?.ticket ?? chineseNouns.ticket,
+    station: vocabulary?.station ?? chineseNouns.station,
+    tunnel: typeLabels?.tunnel ?? chineseNouns.tunnel,
+    ferry: typeLabels?.ferry ?? chineseNouns.ferry,
+    card: (color) => card(color.toLowerCase())
+  };
+  return {
+    card,
+    cardFace: (face) => (face === "locomotive" ? (vocabulary?.locomotive ?? "百搭") : card(face)),
+    train: () => helpers.train,
+    locomotive: () => helpers.locomotive,
+    ticket: () => helpers.ticket,
+    station: () => helpers.station,
+    reword: (text) => toChinese(text, helpers) ?? text
+  };
+}
+
+/**
+ * The words for a map. A word the map does not give keeps its usual form; a word it gives is used for
+ * one and for many. A map whose language is Chinese has its whole table in Chinese.
+ */
+export function mapWords(vocabulary: MapVocabulary | undefined, setting: MapWordsSetting = {}): MapWords {
+  if (setting.lang?.toLowerCase().startsWith("zh")) return chineseWords(vocabulary, setting.typeLabels);
   if (!vocabulary) return usualWords;
   const card = (face: TrainCardFace): string | undefined => (face === "locomotive" ? vocabulary.locomotive : vocabulary.cards?.[face]);
   const replacements: Array<[RegExp, string]> = [];

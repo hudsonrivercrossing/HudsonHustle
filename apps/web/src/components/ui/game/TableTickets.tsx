@@ -32,7 +32,7 @@ export function TableTickets({
   const hasStories = ticketProgress.some((entry) => entry.ticket.story);
 
   return (
-    <section className="table-tickets" aria-label={`Your tickets: ${connected} of ${ticketProgress.length} connected`}>
+    <section className="table-tickets" aria-label={words.reword(`Your tickets: ${connected} of ${ticketProgress.length} connected`)}>
       <ul className="table-tickets__list">
         {[...open, ...done].map(({ ticket, completed }) => {
           const pinned = pinnedTicketId === ticket.id;
@@ -46,7 +46,7 @@ export function TableTickets({
                   focusedTicketId === ticket.id || pinned ? "ticket-stub--focused" : ""
                 ].filter(Boolean).join(" ")}
                 aria-pressed={pinned}
-                aria-label={`${getCityName(config, ticket.from)} to ${getCityName(config, ticket.to)}, ${ticket.points} points, ${completed ? "connected" : "not connected yet"}. Show on the map.`}
+                aria-label={words.reword(`${getCityName(config, ticket.from)} to ${getCityName(config, ticket.to)}, ${ticket.points} points, ${completed ? "connected" : "not connected yet"}. Show on the map.`)}
                 onMouseEnter={() => onFocusTicket?.(ticket)}
                 onMouseLeave={() => onFocusTicket?.(null)}
                 onFocus={() => onFocusTicket?.(ticket)}
@@ -59,7 +59,7 @@ export function TableTickets({
                 </span>
                 <span className="ticket-stub__end">
                   <span className="ticket-stub__points">{ticket.points}</span>
-                  {completed ? <span className="ticket-stub__stamp">Done</span> : null}
+                  {completed ? <span className="ticket-stub__stamp">{words.reword("Done")}</span> : null}
                 </span>
               </button>
             </li>
@@ -68,7 +68,7 @@ export function TableTickets({
       </ul>
       {onDrawTickets ? (
         <button type="button" className="table-tickets__deck" disabled={drawTicketsDisabled} onClick={onDrawTickets}>
-          Draw {words.ticket(2)}
+          {words.reword("Draw tickets")}
         </button>
       ) : null}
       {hasStories ? <p className="table-tickets__story">{story}</p> : null}
@@ -99,7 +99,7 @@ export function TicketChoice({ title, tickets, config, minimumKeep, selectedIds,
       <header className="ticket-choice__header">
         <h2 className="ticket-choice__title">{title}</h2>
         <p className="ticket-choice__rule">
-          Keep at least {minimumKeep}. A {words.ticket(1)} you keep and do not connect costs its points.
+          {words.reword(`Keep at least ${minimumKeep}. A ticket you keep and do not connect costs its points.`)}
         </p>
       </header>
       <ul className="table-tickets__list">
@@ -116,7 +116,7 @@ export function TicketChoice({ title, tickets, config, minimumKeep, selectedIds,
                   focusedTicketId === ticket.id ? "ticket-stub--focused" : ""
                 ].filter(Boolean).join(" ")}
                 aria-pressed={selected}
-                aria-label={`${getCityName(config, ticket.from)} to ${getCityName(config, ticket.to)}, ${ticket.points} points. ${selected ? "Keeping" : "Returning"}.`}
+                aria-label={words.reword(`${getCityName(config, ticket.from)} to ${getCityName(config, ticket.to)}, ${ticket.points} points. ${selected ? "Keeping" : "Returning"}.`)}
                 onMouseEnter={() => onFocusTicket?.(ticket)}
                 onMouseLeave={() => onFocusTicket?.(null)}
                 onFocus={() => onFocusTicket?.(ticket)}
@@ -129,7 +129,7 @@ export function TicketChoice({ title, tickets, config, minimumKeep, selectedIds,
                 </span>
                 <span className="ticket-stub__end">
                   <span className="ticket-stub__points">{ticket.points}</span>
-                  <span className="ticket-stub__stamp">{selected ? "Keep" : "Return"}</span>
+                  <span className="ticket-stub__stamp">{words.reword(selected ? "Keep" : "Return")}</span>
                 </span>
               </button>
             </li>
@@ -137,7 +137,7 @@ export function TicketChoice({ title, tickets, config, minimumKeep, selectedIds,
         })}
       </ul>
       <button type="button" className="ticket-choice__confirm" disabled={kept < minimumKeep} onClick={onConfirm}>
-        Keep {kept} {words.ticket(kept)}
+        {words.reword(`Keep ${kept} ${kept === 1 ? "ticket" : "tickets"}`)}
       </button>
       {hasStories ? <p className="table-tickets__story">{story}</p> : null}
     </section>
