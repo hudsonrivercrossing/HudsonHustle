@@ -7,21 +7,21 @@
       "from": "changan",
       "to": "shule",
       "points": 13,
-      "notes": []
+      "story": "732年疏勒是唐安西四镇之一，设疏勒都督府。727年慧超路过，记这里有汉军驻守。"
     },
     {
       "id": "t-changan-suiye",
       "from": "changan",
       "to": "suiye",
       "points": 14,
-      "notes": []
+      "story": "碎叶679年起列入唐安西四镇，719年退出。732年它在突骑施苏禄手中，不归京师管。"
     },
     {
       "id": "t-luoxie-qiuci",
       "from": "luoxie",
       "to": "qiuci",
       "points": 15,
-      "notes": []
+      "story": "《新唐书》小勃律条引吐蕃的话：我非谋尔国，假道攻四镇尔。龟兹是统四镇的安西都护府治所。"
     },
     {
       "id": "t-lingzhou-bahanna",
@@ -79,14 +79,14 @@
       "from": "changan",
       "to": "juyan",
       "points": 6,
-      "notes": []
+      "story": "这张过所只查到同城一端：《新唐书》记从甘州删丹沿河东北行千里到同城守捉。"
     },
     {
       "id": "t-changan-luoxie",
       "from": "changan",
       "to": "luoxie",
       "points": 9,
-      "notes": []
+      "story": "710年金城公主到逻些。730年吐蕃使者名悉猎到京师请和，玄宗在宣政殿接见。"
     },
     {
       "id": "t-lanzhou-shicheng",
@@ -142,28 +142,28 @@
       "from": "shazhou",
       "to": "yutian",
       "points": 5,
-      "notes": []
+      "story": "这张过所只查到于阗一端：644年玄奘东归经此，还记下沮末、楼兰两处故地。到沙州一段没有查到。"
     },
     {
       "id": "t-yizhou-suiye",
       "from": "yizhou",
       "to": "suiye",
       "points": 6,
-      "notes": []
+      "story": "玄奘过莫贺延碛先到伊吾，约629至630年在素叶城见到突厥叶护可汗。两地之间的行程没有逐段查到。"
     },
     {
       "id": "t-xizhou-shule",
       "from": "xizhou",
       "to": "shule",
       "points": 5,
-      "notes": []
+      "story": "安西都护府最初设在西州，658年迁到龟兹。732年疏勒是它所统的四镇之一。"
     },
     {
       "id": "t-xizhou-suiye",
       "from": "xizhou",
       "to": "suiye",
       "points": 5,
-      "notes": []
+      "story": "《新唐书》记从西州交河县北越金沙岭到北庭，再西行过弓月城、渡伊丽河，到碎叶城。"
     },
     {
       "id": "t-xizhou-yutian",
@@ -184,35 +184,35 @@
       "from": "tingzhou",
       "to": "shiguo",
       "points": 7,
-      "notes": []
+      "story": "《新唐书》记从庭州西行过弓月城、渡伊丽河到碎叶城。碎叶到石国一段，玄奘记过呾逻私城。"
     },
     {
       "id": "t-qiuci-yutian",
       "from": "qiuci",
       "to": "yutian",
       "points": 4,
-      "notes": []
+      "story": "732年龟兹和于阗同在安西四镇之列。龟兹是安西都护府治所，于阗设毗沙都督府。"
     },
     {
       "id": "t-shicheng-shule",
       "from": "shicheng",
       "to": "shule",
       "points": 5,
-      "notes": []
+      "story": "644年玄奘东归经过佉沙和瞿萨旦那，即疏勒和于阗。他还记纳缚波故国即楼兰地，贾耽说石城镇就是汉楼兰国。"
     },
     {
       "id": "t-shule-geshimi",
       "from": "shule",
       "to": "geshimi",
       "points": 4,
-      "notes": []
+      "story": "《新唐书》记张孝嵩派疏勒副使张思礼率四千人救小勃律。小勃律往南五百里是个失蜜。"
     },
     {
       "id": "t-yutian-fuhe",
       "from": "yutian",
       "to": "fuhe",
       "points": 5,
-      "notes": []
+      "story": "玄奘两端都到过：约630年到缚喝，644年东归经过于阗。归途另查到瓦罕经大龙池到朅盘陀一段。"
     },
     {
       "id": "t-yutian-geshimi",
@@ -233,7 +233,7 @@
       "from": "kangguo",
       "to": "jiantuoluo",
       "points": 5,
-      "notes": []
+      "story": "玄奘约630年从飒秣建经史国出铁门入睹货逻。《大唐西域记》还记了梵衍那翻黑岭到迦毕试一段，卷二有健驮逻国。"
     },
     {
       "id": "t-mulu-jiantuoluo",
@@ -247,7 +247,7 @@
       "from": "fuhe",
       "to": "geshimi",
       "points": 4,
-      "notes": []
+      "story": "慧超约726年从个失蜜走一个月到建驮罗。他的行记还记了吐火罗的王城，说那里有大寔兵马镇守。"
     },
     {
       "id": "t-lanzhou-xizhou",
@@ -317,7 +317,7 @@
       "from": "qiuci",
       "to": "kangguo",
       "points": 6,
-      "notes": []
+      "story": "玄奘630年前后经过屈支，即龟兹。《大唐西域记》卷一还记了凌山、素叶水城、呾逻私城和飒秣建，即康国。"
     },
     {
       "id": "t-bohuan-anguo",
@@ -331,14 +331,14 @@
       "from": "suiye",
       "to": "mulu",
       "points": 6,
-      "notes": []
+      "story": "732年碎叶在突骑施苏禄手中，木鹿是大食呼罗珊省首府。731年两军在隘路交战，大食伤亡惨重。"
     },
     {
       "id": "t-suiye-fuhe",
       "from": "suiye",
       "to": "fuhe",
       "points": 5,
-      "notes": []
+      "story": "玄奘约629至630年在素叶城见过突厥叶护可汗，约630年到缚喝国。他还记了呾逻私城、飒秣建和铁门。"
     },
     {
       "id": "t-shiguo-jiantuoluo",
@@ -359,7 +359,7 @@
       "from": "mulu",
       "to": "congling",
       "points": 5,
-      "notes": []
+      "story": "慧超约727年记胡蜜属大食所管，东行十五日到葱岭镇就属汉。732年木鹿是大食呼罗珊省首府。"
     },
     {
       "id": "t-lanzhou-qiuci",
@@ -380,7 +380,7 @@
       "from": "changan",
       "to": "xizhou",
       "points": 9,
-      "notes": []
+      "story": "640年唐平定高昌国（《旧唐书》记早一年），在其地设西州。安西都护府最初设在这里，658年才迁往龟兹。"
     },
     {
       "id": "t-changan-shicheng",
@@ -422,7 +422,7 @@
       "from": "yizhou",
       "to": "kangguo",
       "points": 9,
-      "notes": []
+      "story": "玄奘过莫贺延碛先到伊吾。他后来到过飒秣建，即康国。两地之间的行程没有逐段查到。"
     },
     {
       "id": "t-xizhou-fuhe",
@@ -471,7 +471,7 @@
       "from": "qiuci",
       "to": "mulu",
       "points": 9,
-      "notes": []
+      "story": "龟兹是唐安西都护府治所，727年慧超记汉兵大都集于此。732年木鹿是大食呼罗珊省首府，东征河中的大本营。"
     },
     {
       "id": "t-luoxie-xizhou",

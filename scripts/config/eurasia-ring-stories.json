@@ -4,7 +4,7 @@
       "story": "732年长安的正式名称是京兆府，通称京师，见《旧唐书·地理志一》。今为中国陕西省西安市，唐城遗址在今城区之下。730年吐蕃使者名悉猎到京师请和，玄宗在宣政殿接见。",
       "card": {
         "name": "732年的正式名称是京兆府，通称京师。《旧唐书·地理志一》记「開元元年，改雍州為京兆府」。西京这个名字742年才有，732年还不用。",
-        "local": "粟特语叫 Khumdān，转写 ʾxwmt(ʾ)n，见约313年的粟特文古信札。阿拉伯语写作 خمدان，见9世纪的《道里邦国志》。",
+        "local": "粟特语叫 Khumdān（转写 ʾxwmtʾn），见约313年的古信札。叙利亚文写作 ܟܘܡܕܐܢ，见781年的景教碑。阿拉伯语写作 خمدان。",
         "today": "今中国陕西省西安市，唐城遗址在今城区之下。大明宫遗址在东经 108.96°，北纬 34.29°。",
         "doubt": "Khumdān 一名的语源有争议。另外732年四、五月玄宗在东都，十二月才回到京师。"
       }
@@ -76,7 +76,7 @@
       "story": "唐称逻些，又作逻娑，是吐蕃都城，见《旧唐书·吐蕃传上》。今为中国西藏拉萨市。古藏文写作Ra-sa，710年金城公主到此；732年赞普并不住在这里，宫帐逐年迁徙。",
       "card": {
         "name": "唐称逻些，又作逻娑，是吐蕃都城。《旧唐书·吐蕃传上》记「其國都城號為邏些城」。",
-        "local": "古藏文写作 ར་ས（Ra-sa），见敦煌写本《吐蕃大事纪年》710年条。8世纪还不写作 Lha-sa。",
+        "local": "古藏文写作 ར་ས（Ra-sa），见《吐蕃大事纪年》710年条。732年的阙特勤碑称吐蕃为 𐱅𐰇𐰯𐰇𐱅（Tüpüt）。",
         "today": "今中国西藏拉萨市城关区。大昭寺在东经 91.05°，北纬 29.65°，是今存寺院的坐标。",
         "doubt": "8世纪的写法是 Ra-sa，不是 Lha-sa。732年赞普赤德祖赞不住在这里，《古藏文编年史》记他夏冬各居别处。"
       }
@@ -85,7 +85,7 @@
       "story": "唐称康国，玄奘写作飒秣建，见《大唐西域记》卷一。今为乌兹别克斯坦撒马尔罕，古城即阿弗拉西阿卜遗址。712年后康国受大食节制，国王乌勒伽曾向唐求兵，唐廷没有答应。",
       "card": {
         "name": "唐称康国，玄奘写作飒秣建。《大唐西域记》卷一记「行五百餘里至颯秣建國」。《新唐书》又作萨末鞬。",
-        "local": "阿拉伯语写作 سمرقند，见塔巴里《历史》（约915年成书）。粟特语转写 smʾrknδc 见穆格山文书，粟特文原字形未能确认。",
+        "local": "阿拉伯语写作 سمرقند，见塔巴里《历史》（约915年成书）。732年的阙特勤碑称粟特地方为 𐰽𐰆𐰍𐰑（Soγd）。粟特文原字形未能确认。",
         "today": "今乌兹别克斯坦撒马尔罕，古城就是阿弗拉西阿卜遗址。遗址在东经 66.99°，北纬 39.67°。",
         "doubt": "732年城里是阿拉伯驻军做主，还是粟特王乌勒伽做主，各家说法不一。米国是否就是片治肯特也有分歧。"
       }
@@ -94,7 +94,7 @@
       "story": "唐称缚喝，见《大唐西域记》卷一。今为阿富汗巴尔赫省的巴尔赫镇。玄奘约630年到此，记有佛寺百余所、僧人三千多；慧超约726年来时，王城已由大食兵马镇守。",
       "card": {
         "name": "唐称缚喝，属吐火罗。《大唐西域记》卷一记「人皆謂之小王舍城也」，说有佛寺百余所。慧超约726年记王城名为缚底那。",
-        "local": "阿拉伯语写作 بلخ（Balkh），见塔巴里《历史》（约915年成书）。巴克特里亚语 βαχλο 只见于二手来源，没有查到出自哪件文书。",
+        "local": "叙利亚文写作 ܒܠܚ，见781年的景教碑。阿拉伯语写作 بلخ，见塔巴里《历史》（约915年成书）。巴克特里亚语 βαχλο 没有查到文书出处。",
         "today": "今阿富汗巴尔赫省巴尔赫镇。东经 66.90°，北纬 36.76° 是今镇的坐标。",
         "doubt": "慧超所记的王城名有缚底那、缚底耶两种写法。玄奘记僧人三千多，有的资料误作三万。总督重建此城的年份有725、726两说。"
       }
@@ -361,6 +361,160 @@
     "shiziguo-moluo": {
       "story": "贾耽只记沿岸绕行的海路。研究者指出，他不知道从印度南端直航波斯湾的常规航线。贾耽写在732年约七十年后。",
       "basis": "Hirth & Rockhill 1911 指出贾耽不知道奎隆直航波斯湾的常规航线，只记沿岸绕行。奎隆港732年是否已存在存疑，所以这里只说印度南端。直航的日数文件中没有。贾耽生于730年，《皇华四达记》798年进呈，所记是8世纪后期的航路。"
+    },
+    "changan-liangzhou": {
+      "story": "《元和郡县图志》记凉州到上都“取秦州路二千里”。《通典》记武威郡去西京二千一十里。",
+      "basis": "“至上都取秦州路二千里”，《元和郡县图志》卷四十凉州，https://zh.wikisource.org/wiki/元和郡縣圖志/卷40；“去西京二千一十里”，《通典》卷一七四武威郡，https://zh.wikisource.org/wiki/通典/卷174"
+    },
+    "liangzhou-shazhou": {
+      "story": "《元和郡县图志》分四段记：凉州到甘州五百里，甘州到肃州四百里，肃州到瓜州四百八十里，瓜州到沙州三百里。",
+      "basis": "“東至涼州五百里。西至肅州四百里”（甘州）；“東南至肅州四百八十里。西至沙州三百里”（瓜州），《元和郡县图志》卷四十，https://zh.wikisource.org/wiki/元和郡縣圖志/卷40"
+    },
+    "shazhou-yutian": {
+      "story": "贾耽记这条南道出阳关，沿蒲昌海南岸到石城镇，再经播仙镇到于阗。石城镇以西四段相加一千五百里。",
+      "basis": "“又一路自沙州壽昌縣西十里至陽關故城……三百里至于闐”，《新唐书》卷四十三下，https://zh.wikisource.org/wiki/新唐書/卷043下；“西至石城鎮一千五百里”，《元和郡县图志》卷四十沙州，https://zh.wikisource.org/wiki/元和郡縣圖志/卷40"
+    },
+    "yutian-shule": {
+      "story": "贾耽记于阗西五十里有苇关，再经郅支满城、双渠、演渡州到疏勒镇，后四段相加一千一百八十里。",
+      "basis": "“六百二十里至郅支滿城……又北八十里至疏勒鎮”，《新唐书》卷四十三下，https://zh.wikisource.org/wiki/新唐書/卷043下"
+    },
+    "shule-kangguo": {
+      "story": "隋代裴矩记西域中道从疏勒过葱岭，经钹汗、苏对沙那国到康国。钹汗当即拔汗那，《新唐书》作鏺汗。",
+      "basis": "“其中道從高昌、焉耆、龜茲、疏勒、度蔥嶺，又經鈸汗、蘇對沙那國、康國”，《隋书》卷六十七裴矩传，https://zh.wikisource.org/wiki/隋書/卷67 二审：研究稿（西域图 shule-bahanna 把握栏）：文库本《隋书》字作“鈸汗”；“寧遠者，本拔汗那，或曰鏺汗”，《新唐书》卷二二一下。"
+    },
+    "yutian-jiantuoluo": {
+      "story": "北魏宋云519年七月底到朱驹波，经汉盘陀翻葱岭，又过钵和、嚈哒、乌场等国，520年四月中旬才进乾陀罗国。",
+      "basis": "“神龜二年七月二十九日入朱駒波國”“至正光元年四月中旬，入乾陀羅國”，《洛阳伽蓝记》卷五，https://zh.wikisource.org/wiki/洛陽伽藍記/卷五 二审：研究稿把握栏：翻葱岭后还经钵和、嚈哒、乌场等国，不是一条直路。“519年离开于阗”没有引文，删去；“八月初入漢盤陀國界”见西域图 yutian-congling 引文。"
+    },
+    "kangguo-huoxun": {
+      "story": "《大唐西域记》的里数从捕喝国即安国算起，不从康国：西四百多里到伐地国，再西南五百多里到货利习弥伽国，《新唐书》作六百里。",
+      "basis": "“西四百餘里至伐地國”“從此西南五百餘里至貨利習彌伽國”“順縛芻河兩岸”，《大唐西域记》卷一，https://zh.wikisource.org/wiki/大唐西域記/01；“東南六百里距戊地”，《新唐书》卷二二一下火寻，https://zh.wikisource.org/wiki/新唐書/卷221下 二审：研究稿把握栏：里数从捕喝（安国）算起，不是从康国；伐地到货利习弥，玄奘作五百余里，《新唐书》作六百里。"
+    },
+    "fuhe-mulu": {
+      "story": "据英文维基一家之说，709年屈底波调木鹿驻军约一万二千人开往缚喝。慧超约726年记缚喝王城有大寔兵马镇守。",
+      "basis": "“take the garrison of Merv, some 12,000 men, and head to Balkh”，英文维基 Qutayba ibn Muslim，https://en.wikipedia.org/wiki/Qutayba_ibn_Muslim；“見今大寔兵馬。在彼鎮押”，慧超《往五天竺国传》吐火罗条，https://zh.wikisource.org/wiki/徃五天竺國傳 二审：研究稿把握栏：709年事只有维基一个来源。“秋”“吐火罗反叛”“弟弟”不在引文内，删去。"
+    },
+    "jiantuoluo-qunvcheng": {
+      "story": "5世纪初法显到过揵陀卫国，后来辗转多地，经摩头罗国到恒水边的罽饶夷城。罽饶夷即曲女城，此说取自维基。",
+      "basis": "“到揵陀衛國”“到一國，國名摩頭羅”“東南行七由延，到罽饒夷城。城接恒水”，《佛国记》，https://zh.wikisource.org/wiki/佛國記；罽饶夷即曲女城，见中文维基“曲女城”，https://zh.wikipedia.org/wiki/曲女城 二审：研究稿把握栏：五世纪初的行程，中间还经多地；罽饶夷即曲女城取自维基。“东晋”“弗楼沙”“渡新头河”不在引文内，删去。"
+    },
+    "qunvcheng-danmolidi": {
+      "story": "义净673年到耽摩立底，住了一年，随数百商人取正西路去中天竺。他记的六十多驿是到那烂陀，不是到曲女城。",
+      "basis": "“去莫訶菩提及那爛陀可六十餘驛”“取正西路，商人數百，詣中天矣”，义净《大唐西域求法高僧传》卷下，https://zh.wikisource.org/wiki/大唐西域求法高僧傳/卷下 二审：研究稿把握栏：义净量的是到那烂陀和莫诃菩提，不是到曲女城。"
+    },
+    "mulu-laiyi": {
+      "story": "据英文维基，萨珊王 Yazdegerd III 637年后先退到赖伊，再去木鹿。《旧唐书》记波斯王奔吐火罗，未到就被大食兵所杀，没写地名。",
+      "basis": "“Yazdegerd III went to Rey and from there moved to Merv”，英文维基 Muslim conquest of Persia，https://en.wikipedia.org/wiki/Muslim_conquest_of_Persia；“遂奔吐火羅，未至，亦為大食兵所殺”，《旧唐书》卷一九八波斯，https://zh.wikisource.org/wiki/舊唐書/卷198 二审：研究稿把握栏：637年和赖伊、木鹿两个地名只见于维基，《旧唐书》没有写地名。“伊嗣俟”“末代”“兵败”不在引文内，删去。"
+    },
+    "laiyi-yajuluo": {
+      "story": "慧超约726年记从波斯国北行十日入山到大寔国，指哪两座城并不清楚。英文维基记大食将领 Ahnaf 曾从库法取道赖伊行军。",
+      "basis": "“又從波斯國。北行十日入山至大寔國”，慧超《往五天竺国传》，https://zh.wikisource.org/wiki/徃五天竺國傳；“Ahnaf marched from Kufa and took a short and less frequented route via Rey and Nishapur”，英文维基 Muslim conquest of Persia，https://en.wikipedia.org/wiki/Muslim_conquest_of_Persia 二审：研究稿把握栏：慧超的“波斯”“大寔”指哪座城并不清楚，不能确指赖伊到库法。“651年”“征呼罗珊”不在引文内，删去。"
+    },
+    "changan-guangzhou": {
+      "story": "《元和郡县图志》记广州到上都“取郴州路四千二百一十里”，另有翻大庾岭的一条路。",
+      "basis": "“西北至上都取郴州路四千二百一十里”，《元和郡县图志》卷三十四广州，https://zh.wikisource.org/wiki/元和郡縣圖志/卷34；“在京師東南五千四百四十七里”，《旧唐书》卷四十一广州，https://zh.wikisource.org/wiki/舊唐書/卷41"
+    }
+  },
+  "tickets": {
+    "changan-fulin": {
+      "story": "这张过所的一端拂菻：719年正月其主托吐火罗大首领向唐献狮子、羚羊各二，同年又派大德僧来朝贡。",
+      "basis": "scripts/config/eurasia-ring-stories.json 拂菻 story；docs/map/eurasia-ring-names/ring.md §14《旧唐书》卷一九八“開元七年正月，其主遣吐火羅大首領獻獅子、羚羊各二”“又遣大德僧來朝貢”。 二审：规则2：文件没有写使者到的是长安，改为明说只涉及拂菻一端；“拂菻王”依《旧唐书》改“其主”。"
+    },
+    "guangzhou-moluo": {
+      "story": "后来贾耽记广州通海夷道，从广州出发，过佛逝国、师子国、提䫻国，到大食重镇末罗国。",
+      "basis": "贾耽“广州通海夷道”（《新唐书》卷四十三下），docs/map/eurasia-ring-names/ring.md 海道表；scripts/config/eurasia-ring-stories.json 相关 routes。贾耽的书798年进呈，晚于732年，故写“后来”。"
+    },
+    "guangzhou-laiyi": {
+      "story": "慧超约727年记波斯人泛舶到汉地，直至广州，取绫绢丝绵。671年义净在广州搭的是波斯舶主的船。",
+      "basis": "docs/map/eurasia-ring-names/ring.md §1 背景：慧超“亦汎舶漢地。直至廣州。取綾絹絲綿之類”，义净“與波斯舶主期會南行”。scripts/config/eurasia-ring-stories.json 波斯、广州 story。"
+    },
+    "changan-xizhou": {
+      "story": "640年唐平定高昌国（《旧唐书》记早一年），在其地设西州。安西都护府最初设在这里，658年才迁往龟兹。",
+      "basis": "scripts/config/western-regions-stories.json 西州 story；docs/map/western-regions-names/tarim.md §2 背景“贞观十四年（640）侯君集平麴氏高昌，置西州；安西都护府初治西州，显庆三年（658）徙龟兹”。说的是两端的关系，不是一次行程。 二审：stories.json 西州 doubt：平高昌《旧唐书》记贞观十三年、《新唐书》记十四年，原句未说明，补上。"
+    },
+    "changan-yutian": {
+      "story": "732年于阗是唐安西四镇之一，设毗沙都督府。644年玄奘东归经过这里。",
+      "basis": "scripts/config/eurasia-ring-stories.json 于阗 story；docs/map/western-regions-names/tarim.md §10“732 年建置：羁縻都督府（毗沙）＋四镇之一”“玄奘 644 年东归经此”。"
+    },
+    "changan-kangguo": {
+      "story": "这张过所的一端康国：《新唐书》记其王乌勒伽与大食屡战不胜，来向唐求兵，天子没有答应。",
+      "basis": "docs/map/western-regions-names/west.md §3《新唐书》“其王烏勒伽與大食亟戰不勝，來乞師，天子不許”；scripts/config/eurasia-ring-stories.json 康国 story。 二审：规则2：文件没有写求兵的使者到长安，改为明说只涉及康国一端。"
+    },
+    "changan-foshi": {
+      "story": "这张过所的一端佛誓：728年十一月其王遣使献五色鹦鹉，695年唐廷有敕给尸利佛誓等国使者五个月粮。",
+      "basis": "docs/map/eurasia-ring-names/ring.md §4《册府》开元十六年十一月“佛誓國王遣使獻五色鸚鵡”，《唐会要》卷一百证圣元年敕。 二审：规则2：文件没有写使者到长安，改为明说只涉及佛誓一端；敕文并列尸利佛誓、真腊、诃陵，补“等国”。出处《册府元龟》卷九七一、《唐会要》卷一百。"
+    },
+    "liangzhou-luoxie": {
+      "story": "《元和郡县图志》说凉州城内的赤水军前拒吐蕃、北临突厥。逻些是吐蕃都城。",
+      "basis": "docs/map/western-regions-names/east.md §5 背景《元和志》卷四十“赤水军在凉州城内，前拒吐蕃北臨突厥者也”；scripts/config/eurasia-ring-stories.json 逻些 story。说的是两端关系。"
+    },
+    "shazhou-kangguo": {
+      "story": "斯坦因1907年在敦煌附近烽燧发现粟特文古信札，约写于313年，其中第2号信提到撒马尔罕。",
+      "basis": "docs/map/western-regions-names/east.md §8 背景“粟特文古信札 1907 年由斯坦因在敦煌附近烽燧发现，年代约 313–314 年”；docs/map/western-regions-names/west.md §3“粟特古信札第 2 号（约 313 年）提到撒马尔罕”。"
+    },
+    "yutian-qunvcheng": {
+      "story": "玄奘记戒日王在曲女城设法会，644年他东归经过于阗。两地之间的归程没有逐段查到。",
+      "basis": "docs/map/western-regions-names/east.md §15、docs/map/eurasia-ring-names/ring.md §18（《大唐西域记》卷五）；docs/map/western-regions-names/tarim.md §10、§11。曲女城到葱岭之间的归程文件中没有。 二审：原句“只查到葱岭以东一段”不准：文件有的是瓦罕经大龙池到朅盘陀一段，瓦罕在葱岭以西；改写。"
+    },
+    "mulu-yajuluo": {
+      "story": "后来杜环随高仙芝西征，记下末禄国和大食王所都的亚俱罗，再搭商船从广州回国。",
+      "basis": "docs/map/western-regions-names/west.md 附录(b)《通典》卷一百九十一、一百九十三；scripts/config/eurasia-ring-stories.json 木鹿、亚俱罗 story。杜环751年西行、762年回国，晚于732年，故写“后来”。原文没有直接写被俘。"
+    },
+    "yajuluo-fulin": {
+      "story": "后来杜环记苫国有大川东流入亚俱罗，拂菻在苫国以西，隔山数千里。",
+      "basis": "scripts/config/eurasia-ring-stories.json routes yajuluo-shanguo、shanguo-fulin（杜环《经行记》，《通典》卷一九三引）。晚于732年。"
+    },
+    "yajuluo-kesa": {
+      "story": "730年12月可萨军在 Marj Ardabil 击杀大食将领。732年亚俱罗归大食的伊拉克总督管辖。",
+      "basis": "docs/map/eurasia-ring-names/ring.md §17（en.wikipedia Arab–Khazar wars、Battle of Marj Ardabil）、§12；scripts/config/eurasia-ring-stories.json 可萨 story、routes yajuluo-moluo。说的是两端关系。"
+    },
+    "guangzhou-jietu": {
+      "story": "义净671年从广州搭船到佛逝，停六个月，后转向羯荼，672年底在羯荼换乘王舶北行。",
+      "basis": "docs/map/eurasia-ring-names/ring.md §4、§5（义净《大唐西域求法高僧传》卷下“未隔兩旬，果之佛逝。經停六月”“復停兩月，轉向羯荼”）；scripts/config/eurasia-ring-stories.json 室利佛逝、羯荼 story。"
+    },
+    "guangzhou-danmolidi": {
+      "story": "义净671年从广州出发，经佛逝、羯荼、裸人国，673年到耽摩立底，住了一年学梵语。",
+      "basis": "docs/map/eurasia-ring-names/ring.md §4、§5、§7，海道补充；scripts/config/eurasia-ring-stories.json routes jietu-danmolidi、耽摩立底 story。"
+    },
+    "zhanpo-shiziguo": {
+      "story": "后来贾耽记的海道从占不劳山南下，过海峡，经婆国伽蓝洲再向北四日到师子国。",
+      "basis": "贾耽“广州通海夷道”（《新唐书》卷四十三下），docs/map/eurasia-ring-names/ring.md 海道表；scripts/config/eurasia-ring-stories.json 相关 routes。贾耽的书798年进呈，晚于732年，故写“后来”。 占不劳山“在環王國東二百里海中”。"
+    },
+    "foshi-shiziguo": {
+      "story": "金刚智游师子国、登楞伽山，然后东行，经佛誓、裸人等二十余国，719年到广州。",
+      "basis": "docs/map/eurasia-ring-names/ring.md §4、§6《宋高僧传》卷一“次復遊師子國，登楞伽山”“東行佛誓、躶人等二十餘國”；scripts/config/eurasia-ring-stories.json 师子国 story。"
+    },
+    "foshi-danmolidi": {
+      "story": "义净从室利佛逝到末罗瑜，转向羯荼，672年底换乘王舶，经裸人国，673年到耽摩立底。",
+      "basis": "docs/map/eurasia-ring-names/ring.md §4、§5、§7；scripts/config/eurasia-ring-stories.json routes foshi-jietu、jietu-danmolidi（义净《大唐西域求法高僧传》卷下）。"
+    },
+    "jietu-tiyu": {
+      "story": "后来贾耽记的海道从箇罗国一带经师子国、没来国到提䫻国。羯荼与箇罗是否同一处有分歧。",
+      "basis": "贾耽“广州通海夷道”（《新唐书》卷四十三下），docs/map/eurasia-ring-names/ring.md 海道表；scripts/config/eurasia-ring-stories.json 相关 routes。贾耽的书798年进呈，晚于732年，故写“后来”。 scripts/config/eurasia-ring-stories.json 羯荼 doubt。"
+    },
+    "guangzhou-tiyu": {
+      "story": "后来贾耽记广州通海夷道，从广州出发，过佛逝国、师子国、没来国，沿天竺西境到提䫻国。",
+      "basis": "贾耽“广州通海夷道”（《新唐书》卷四十三下），docs/map/eurasia-ring-names/ring.md 海道表；scripts/config/eurasia-ring-stories.json 相关 routes。贾耽的书798年进呈，晚于732年，故写“后来”。"
+    },
+    "zhanpo-moluo": {
+      "story": "后来贾耽记的海道过占不劳山，经师子国、提䫻国、乌剌国，换小船溯流二日到末罗国。",
+      "basis": "贾耽“广州通海夷道”（《新唐书》卷四十三下），docs/map/eurasia-ring-names/ring.md 海道表；scripts/config/eurasia-ring-stories.json 相关 routes。贾耽的书798年进呈，晚于732年，故写“后来”。"
+    },
+    "foshi-tiyu": {
+      "story": "后来贾耽记海峡南岸是佛逝国，由此西出海峡，经师子国、没来国到提䫻国。",
+      "basis": "贾耽“广州通海夷道”（《新唐书》卷四十三下），docs/map/eurasia-ring-names/ring.md 海道表；scripts/config/eurasia-ring-stories.json 相关 routes。贾耽的书798年进呈，晚于732年，故写“后来”。"
+    },
+    "jietu-moluo": {
+      "story": "后来贾耽记的海道从箇罗国一带经师子国、提䫻国到末罗国。羯荼与箇罗是否同一处有分歧。",
+      "basis": "贾耽“广州通海夷道”（《新唐书》卷四十三下），docs/map/eurasia-ring-names/ring.md 海道表；scripts/config/eurasia-ring-stories.json 相关 routes。贾耽的书798年进呈，晚于732年，故写“后来”。 scripts/config/eurasia-ring-stories.json 羯荼 doubt。"
+    },
+    "changan-shiziguo": {
+      "story": "这张过所的一端师子国：《新唐书》记后来天宝初年其王尸罗迷迦再次遣使到唐。",
+      "basis": "docs/map/eurasia-ring-names/ring.md §6“《新唐书》只记‘天寶初，王屍羅迷迦再遣使’，《唐会要》系于天宝五载”。晚于732年，故写“后来”，不写年份。 二审：规则2：文件没有写使者到长安，改为明说只涉及师子国一端。"
+    },
+    "suiye-shanguo": {
+      "story": "慧超约727年记大食王住在小拂临国。732年碎叶在突骑施苏禄手中，731年突骑施与大食军在隘路大战。",
+      "basis": "scripts/config/eurasia-ring-stories.json 小拂临、碎叶 story；docs/map/western-regions-names/west.md §3“731 年 7 月隘路之战”。说的是两端关系。"
     }
   }
 }
