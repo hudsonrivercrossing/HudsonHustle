@@ -7,7 +7,7 @@ const descriptions: Record<BotDifficulty, string> = {
   hard: "Finishes long tickets and uses stations to get through."
 };
 
-const labels: Record<BotDifficulty, string> = { easy: "Easy", standard: "Standard", hard: "Hard" };
+export const botDifficultyLabels: Record<BotDifficulty, string> = { easy: "Easy", standard: "Standard", hard: "Hard" };
 
 interface BotDifficultyFieldProps {
   value: BotDifficulty;
@@ -21,7 +21,7 @@ export function BotDifficultyField({ value, onChange }: BotDifficultyFieldProps)
       <select value={value} onChange={(event) => onChange(event.target.value as BotDifficulty)}>
         {botDifficulties.map((difficulty) => (
           <option key={difficulty} value={difficulty}>
-            {labels[difficulty]}
+            {botDifficultyLabels[difficulty]}
           </option>
         ))}
       </select>

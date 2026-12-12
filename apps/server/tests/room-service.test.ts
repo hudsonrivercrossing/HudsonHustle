@@ -129,7 +129,7 @@ describe("RoomService", () => {
     });
     expect(created.snapshot.room.seats[1]).toMatchObject({
       seatId: "seat-2",
-      playerName: "Bot 1",
+      playerName: "Henry Hudson",
       controllerType: "bot",
       ready: true,
       connected: true
@@ -141,7 +141,7 @@ describe("RoomService", () => {
     });
     expect(created.snapshot.room.seats[3]).toMatchObject({
       seatId: "seat-4",
-      playerName: "Bot 3",
+      playerName: "Nellie Bly",
       controllerType: "bot",
       ready: true,
       connected: true
@@ -1203,7 +1203,7 @@ describe("RoomService", () => {
       });
 
       expect(afterTimeout.room.activeSeatId).toBe(joined.seatId);
-      expect(afterTimeout.game?.players.find((player) => player.name === "Bot 1")).toBeTruthy();
+      expect(afterTimeout.game?.players.find((player) => player.name === "Henry Hudson")).toBeTruthy();
       expect(latestDeadlineAt).not.toBeNull();
       expect((latestDeadlineAt ?? 0)).toBeGreaterThan(Date.now());
     } finally {
@@ -1368,5 +1368,20 @@ describe("RoomService", () => {
 
     expect(afterReconnect.room.seats.find((seat) => seat.seatId === joined.seatId)?.connected).toBe(true);
     expect(afterReconnect.room.seats.find((seat) => seat.seatId === "seat-2")?.controllerType).toBe("bot");
+  });
+});
+
+describe("bot seat names", () => {
+  it("names bots for the map and the difficulty", async () => {
+    const service = new RoomService(new MemoryRoomRepository(), hudsonHustleReleasedConfigs);
+    const created = await service.createRoom({
+      hostName: "Ava",
+      playerCount: 3,
+      configId: "henan",
+      turnTimeLimitSeconds: 0,
+      botSeatIds: ["seat-2", "seat-3"],
+      botDifficulty: "hard"
+    });
+    expect(created.snapshot.room.seats.map((seat) => seat.playerName)).toEqual(["Ava", "老子", "岳飞"]);
   });
 });

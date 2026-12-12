@@ -190,6 +190,7 @@ export const cardColorPalette: Record<string, string> = activeHudsonHustleConfig
 
 export const playerColorPalette: Record<string, string> = activeHudsonHustleConfig.visuals.palettes.players;
 
+export { botName, botNameConfigIds } from "./bot-names.js";
 export { projectGeoDiagramCities } from "./cartography.js";
 export { buildBasemapProtectedZones } from "./basemap-protection.js";
 export { findSnapshotProblems } from "./map-validation.js";
