@@ -7,23 +7,24 @@
   "basedOn": null,
   "createdAt": "2026-12-12",
   "updatedAt": "2026-12-12T00:00:00.000Z",
-  "summary": "China: 27 provincial capitals and 3 far-west junctions from Harbin to Kashgar, Lhasa, Hong Kong, Macau and Taipei, with sea crossings and plateau tunnels as the special routes.",
+  "summary": "China: 25 provincial capitals and 3 far-west junctions from Harbin to Kashgar, Lhasa, Hong Kong and Taipei, with sea crossings and plateau tunnels as the special routes.",
   "designGoals": [
     "Use the standard outline of China unstretched, so every station sits where its city is and the crowded east and the empty west play differently: short cheap routes in the east, long expensive ones in the west.",
-    "No single hub: Beijing, Zhengzhou, Wuhan, Guangzhou, Chengdu and Lanzhou each run a region.",
-    "Sea crossings (to Hainan, Taiwan, Macau and across the Bohai strait) need a locomotive; the lines onto the Tibetan plateau and through the Qinling are tunnels.",
+    "Zhengzhou is the 米-shaped hub it is in life, with seven spokes; Beijing, Wuhan, Guangzhou, Chengdu and Lanzhou each run a region around it.",
+    "Sea crossings (to Hainan, Taiwan and across the Bohai strait) need a locomotive; the lines onto the Tibetan plateau, through the Qinling and across Yunnan–Guizhou are tunnels.",
     "Run 10% to 20% longer and harder than the Henan map, measured with the simulator.",
     "Reuse the standard rules unchanged; only the number of trains per player is set for this map."
   ],
   "changeSummary": [
-    "First version: 30 stations, 53 routes, 8 long and 50 regular tickets, 34 trains per player.",
+    "First version: 28 stations, 54 routes, 8 long and 53 regular tickets, 33 trains per player.",
     "map.json and tickets.json are written by scripts/config/china-map-source.mjs; a ticket is worth the fewest spaces between its two stations.",
     "The basemap is drawn by scripts/config/china-basemap.mjs."
   ],
   "playtestFocus": [
-    "Whether the nine one-space routes in the east make eastern tickets too cheap.",
+    "Whether the ten one-space routes in the east make eastern tickets too cheap.",
     "Whether the far west (Kashgar, Urumqi, Lhasa) is worth the trains it costs.",
-    "Whether Guangzhou, with seven routes, is too strong.",
+    "Whether Zhengzhou, with seven routes, is too strong.",
+    "Two- and three-player games finish tickets more easily than on the Henan map; see notes.md.",
     "Which stations and routes can be removed; notes.md marks the candidates."
   ]
 }

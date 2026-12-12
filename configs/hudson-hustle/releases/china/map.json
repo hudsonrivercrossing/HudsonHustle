@@ -107,9 +107,9 @@
       "lon": 113.65,
       "boardX": 776,
       "boardY": 478,
-      "labelDx": 14,
-      "labelDy": -12,
-      "labelAnchor": "start"
+      "labelDx": -22,
+      "labelDy": -4,
+      "labelAnchor": "end"
     },
     {
       "id": "xian",
@@ -121,9 +121,9 @@
       "lon": 108.94,
       "boardX": 668,
       "boardY": 502,
-      "labelDx": 18,
-      "labelDy": 20,
-      "labelAnchor": "start"
+      "labelDx": 10,
+      "labelDy": -30,
+      "labelAnchor": "middle"
     },
     {
       "id": "wuhan",
@@ -189,8 +189,8 @@
       "tier": "first-ring",
       "lat": 26.08,
       "lon": 119.3,
-      "boardX": 912,
-      "boardY": 682,
+      "boardX": 910,
+      "boardY": 680,
       "labelDx": -14,
       "labelDy": -12,
       "labelAnchor": "end"
@@ -207,20 +207,6 @@
       "boardY": 452,
       "labelDx": -16,
       "labelDy": 32,
-      "labelAnchor": "end"
-    },
-    {
-      "id": "xining",
-      "name": "西宁",
-      "label": "西宁",
-      "active": true,
-      "tier": "first-ring",
-      "lat": 36.62,
-      "lon": 101.78,
-      "boardX": 504,
-      "boardY": 444,
-      "labelDx": -4,
-      "labelDy": 30,
       "labelAnchor": "end"
     },
     {
@@ -317,8 +303,8 @@
       "lon": 106.55,
       "boardX": 641,
       "boardY": 604,
-      "labelDx": 12,
-      "labelDy": -18,
+      "labelDx": 14,
+      "labelDy": 24,
       "labelAnchor": "start"
     },
     {
@@ -392,20 +378,6 @@
       "labelAnchor": "start"
     },
     {
-      "id": "macau",
-      "name": "澳门",
-      "label": "澳门",
-      "active": true,
-      "tier": "other",
-      "lat": 22.19,
-      "lon": 113.55,
-      "boardX": 771,
-      "boardY": 817,
-      "labelDx": 10,
-      "labelDy": 30,
-      "labelAnchor": "end"
-    },
-    {
       "id": "haikou",
       "name": "海口",
       "label": "海口",
@@ -427,8 +399,8 @@
       "tier": "anchor",
       "lat": 25.04,
       "lon": 121.56,
-      "boardX": 967,
-      "boardY": 699,
+      "boardX": 970,
+      "boardY": 700,
       "labelDx": 16,
       "labelDy": 6,
       "labelAnchor": "start"
@@ -536,15 +508,6 @@
       "waypoints": []
     },
     {
-      "id": "taiyuan-xian",
-      "from": "taiyuan",
-      "to": "xian",
-      "length": 2,
-      "color": "rose",
-      "type": "normal",
-      "waypoints": []
-    },
-    {
       "id": "jinan-nanjing",
       "from": "jinan",
       "to": "nanjing",
@@ -569,6 +532,42 @@
       "length": 2,
       "color": "violet",
       "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "zhengzhou-nanjing",
+      "from": "zhengzhou",
+      "to": "nanjing",
+      "length": 2,
+      "color": "ivory",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "zhengzhou-jinan",
+      "from": "zhengzhou",
+      "to": "jinan",
+      "length": 1,
+      "color": "crimson",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "zhengzhou-taiyuan",
+      "from": "zhengzhou",
+      "to": "taiyuan",
+      "length": 1,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "zhengzhou-chongqing",
+      "from": "zhengzhou",
+      "to": "chongqing",
+      "length": 3,
+      "color": "obsidian",
+      "type": "tunnel",
       "waypoints": []
     },
     {
@@ -690,16 +689,16 @@
       "type": "normal",
       "waypoints": [
         {
-          "x": 931,
-          "y": 580
+          "x": 930,
+          "y": 579
         },
         {
           "x": 919,
-          "y": 613
+          "y": 611
         },
         {
-          "x": 912,
-          "y": 646
+          "x": 910,
+          "y": 644
         }
       ]
     },
@@ -777,57 +776,11 @@
       ]
     },
     {
-      "id": "xining-lanzhou-a",
-      "from": "xining",
-      "to": "lanzhou",
-      "length": 1,
-      "color": "gray",
-      "type": "normal",
-      "twinGroup": "xining-lanzhou",
-      "waypoints": [
-        {
-          "x": 520,
-          "y": 438
-        },
-        {
-          "x": 536,
-          "y": 439
-        },
-        {
-          "x": 551,
-          "y": 442
-        }
-      ]
-    },
-    {
-      "id": "xining-lanzhou-b",
-      "from": "xining",
-      "to": "lanzhou",
-      "length": 1,
-      "color": "violet",
-      "type": "normal",
-      "twinGroup": "xining-lanzhou",
-      "waypoints": [
-        {
-          "x": 519,
-          "y": 454
-        },
-        {
-          "x": 534,
-          "y": 457
-        },
-        {
-          "x": 550,
-          "y": 458
-        }
-      ]
-    },
-    {
-      "id": "golmud-xining",
+      "id": "golmud-lanzhou",
       "from": "golmud",
-      "to": "xining",
-      "length": 2,
-      "color": "emerald",
+      "to": "lanzhou",
+      "length": 3,
+      "color": "crimson",
       "type": "normal",
       "waypoints": []
     },
@@ -1089,38 +1042,6 @@
       "waypoints": []
     },
     {
-      "id": "guangzhou-macau",
-      "from": "guangzhou",
-      "to": "macau",
-      "length": 1,
-      "color": "gray",
-      "type": "normal",
-      "waypoints": []
-    },
-    {
-      "id": "hongkong-macau",
-      "from": "hongkong",
-      "to": "macau",
-      "length": 1,
-      "color": "gray",
-      "type": "ferry",
-      "locomotiveCost": 1,
-      "waypoints": [
-        {
-          "x": 815,
-          "y": 789
-        },
-        {
-          "x": 799,
-          "y": 794
-        },
-        {
-          "x": 783,
-          "y": 801
-        }
-      ]
-    },
-    {
       "id": "guangzhou-haikou",
       "from": "guangzhou",
       "to": "haikou",
@@ -1145,16 +1066,16 @@
       "locomotiveCost": 1,
       "waypoints": [
         {
-          "x": 819,
-          "y": 832
+          "x": 813,
+          "y": 821
         },
         {
-          "x": 792,
-          "y": 852
+          "x": 785,
+          "y": 839
         },
         {
-          "x": 761,
-          "y": 864
+          "x": 756,
+          "y": 854
         }
       ]
     },
@@ -1162,24 +1083,11 @@
       "id": "fuzhou-taipei",
       "from": "fuzhou",
       "to": "taipei",
-      "length": 2,
+      "length": 1,
       "color": "rose",
       "type": "ferry",
       "locomotiveCost": 1,
-      "waypoints": [
-        {
-          "x": 934,
-          "y": 648
-        },
-        {
-          "x": 954,
-          "y": 632
-        },
-        {
-          "x": 970,
-          "y": 652
-        }
-      ]
+      "waypoints": []
     },
     {
       "id": "taipei-shanghai",
@@ -1191,12 +1099,12 @@
       "locomotiveCost": 2,
       "waypoints": [
         {
-          "x": 978,
+          "x": 980,
           "y": 660
         },
         {
-          "x": 976,
-          "y": 622
+          "x": 978,
+          "y": 623
         },
         {
           "x": 970,

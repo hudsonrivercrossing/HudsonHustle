@@ -3,7 +3,7 @@
 //   pnpm --filter @hudson-hustle/game-data build
 //   node scripts/config/china-basemap.mjs                   writes apps/web/public/basemaps/china-rivers-and-mountains-v1.webp
 //   node scripts/config/china-basemap.mjs --preview out.png   also draws the routes on top, to check by eye
-//   node scripts/config/china-basemap.mjs --style qinglv --out other.webp   another look (paper, qinglv, ink)
+//   node scripts/config/china-basemap.mjs --style paper --out other.webp   another look (qinglv is the default; paper, ink)
 // The outline is never drawn by hand and never stretched: scripts/config/china-outline.json holds the
 // boundary data already projected to board units by china-outline-import.mjs, and this file only
 // strokes and fills it. Rivers, ranges and names are decoration, placed by longitude and latitude
@@ -29,7 +29,7 @@ const SCALE = 4 / 3; // rendered at 1600 x 1200
 /** The South China Sea inset: where it sits on the board and what it shows. */
 export const inset = { x: 1042, y: 648, width: 148, height: 242, lon: [106.4, 120.2], lat: [2.5, 24.5] };
 
-// Three looks for the same sheet. `paper` is the one the map ships with; the others are kept so the
+// Three looks for the same sheet. `qinglv` (blue-green) is the one the map ships with; the others are kept so the
 // look can be changed without touching the geography.
 export const styles = {
   paper: { ink: "#4a3a28", paper: "#efe6d0", sea: "#d6e2df", land: "#f7f0dc", neighbour: "#eadfc5", water: "#7fa3ad", hill: "#4a3a28", seaText: "#5f8590", grain: "0.35 0.27 0.16" },
@@ -108,11 +108,13 @@ export const names = [
   N("合肥", 117.28, 31.86, "city", { dx: -7, dy: -4, anchor: "end" }),
   N("杭州", 120.15, 30.27, "city", { dx: -7, dy: 12, anchor: "end" }),
   N("南昌", 115.86, 28.68, "city", { dx: 7, dy: 12 }),
+  N("西宁", 101.78, 36.62, "city", { dx: -7, dy: 4, anchor: "end" }),
   N("银川", 106.23, 38.49, "city", { dx: -7, dy: 4, anchor: "end" }),
   N("大连", 121.62, 38.91, "city", { dx: 7, dy: -3 }),
   N("烟台", 121.4, 37.5, "city", { dx: 7, dy: 11 }),
   N("湛江", 110.36, 21.27, "city", { dx: -7, dy: 4, anchor: "end" }),
   N("高雄", 120.31, 22.63, "city", { dx: 7, dy: 10 }),
+  N("澳门", 113.55, 22.19, "city", { dx: -6, dy: 11, anchor: "end" }),
   N("三亚", 109.51, 18.25, "city", { dx: -7, dy: 4, anchor: "end" }),
   N("珠穆朗玛峰", 86.93, 27.99, "sight", { dx: 9, dy: 6 }),
   N("钓鱼岛", 123.47, 25.74, "sight", { dx: 6, dy: -4, size: 10 }),
@@ -158,7 +160,7 @@ export function insetPoint(lon, lat) {
   ];
 }
 
-export function basemapSvg(styleName = "paper") {
+export function basemapSvg(styleName = "qinglv") {
   if (!existsSync(outlinePath)) {
     throw new Error("scripts/config/china-outline.json is missing; make it with china-outline-import.mjs");
   }
@@ -260,7 +262,7 @@ async function boardOverlay() {
 async function main() {
   const previewIndex = process.argv.indexOf("--preview");
   const styleIndex = process.argv.indexOf("--style");
-  const styleName = styleIndex === -1 ? "paper" : process.argv[styleIndex + 1];
+  const styleName = styleIndex === -1 ? "qinglv" : process.argv[styleIndex + 1];
   if (!styles[styleName]) throw new Error(`--style takes one of ${Object.keys(styles).join(", ")}`);
   let svg = basemapSvg(styleName);
   if (previewIndex !== -1) {

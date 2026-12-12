@@ -6,7 +6,7 @@
       "id": "t-kashgar-taipei",
       "from": "kashgar",
       "to": "taipei",
-      "points": 21,
+      "points": 19,
       "notes": []
     },
     {
@@ -20,7 +20,7 @@
       "id": "t-urumqi-taipei",
       "from": "urumqi",
       "to": "taipei",
-      "points": 19,
+      "points": 17,
       "notes": []
     },
     {
@@ -41,14 +41,14 @@
       "id": "t-harbin-haikou",
       "from": "harbin",
       "to": "haikou",
-      "points": 14,
+      "points": 13,
       "notes": []
     },
     {
       "id": "t-fuzhou-dunhuang",
       "from": "fuzhou",
       "to": "dunhuang",
-      "points": 15,
+      "points": 13,
       "notes": []
     },
     {
@@ -78,14 +78,14 @@
       "id": "t-beijing-kunming",
       "from": "beijing",
       "to": "kunming",
-      "points": 9,
+      "points": 10,
       "notes": []
     },
     {
       "id": "t-beijing-lhasa",
       "from": "beijing",
       "to": "lhasa",
-      "points": 11,
+      "points": 12,
       "notes": []
     },
     {
@@ -113,7 +113,7 @@
       "id": "t-harbin-wuhan",
       "from": "harbin",
       "to": "wuhan",
-      "points": 9,
+      "points": 8,
       "notes": []
     },
     {
@@ -127,14 +127,14 @@
       "id": "t-shenyang-guangzhou",
       "from": "shenyang",
       "to": "guangzhou",
-      "points": 10,
+      "points": 9,
       "notes": []
     },
     {
       "id": "t-shenyang-haikou",
       "from": "shenyang",
       "to": "haikou",
-      "points": 12,
+      "points": 11,
       "notes": []
     },
     {
@@ -145,10 +145,10 @@
       "notes": []
     },
     {
-      "id": "t-hohhot-wuhan",
+      "id": "t-hohhot-guangzhou",
       "from": "hohhot",
-      "to": "wuhan",
-      "points": 7,
+      "to": "guangzhou",
+      "points": 10,
       "notes": []
     },
     {
@@ -159,59 +159,59 @@
       "notes": []
     },
     {
-      "id": "t-taiyuan-shanghai",
+      "id": "t-taiyuan-haikou",
       "from": "taiyuan",
-      "to": "shanghai",
-      "points": 7,
-      "notes": []
-    },
-    {
-      "id": "t-taiyuan-guiyang",
-      "from": "taiyuan",
-      "to": "guiyang",
-      "points": 7,
-      "notes": []
-    },
-    {
-      "id": "t-jinan-guangzhou",
-      "from": "jinan",
-      "to": "guangzhou",
-      "points": 7,
-      "notes": []
-    },
-    {
-      "id": "t-jinan-chengdu",
-      "from": "jinan",
-      "to": "chengdu",
+      "to": "haikou",
       "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-taiyuan-kunming",
+      "from": "taiyuan",
+      "to": "kunming",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-jinan-kunming",
+      "from": "jinan",
+      "to": "kunming",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-jinan-lhasa",
+      "from": "jinan",
+      "to": "lhasa",
+      "points": 10,
       "notes": []
     },
     {
       "id": "t-jinan-haikou",
       "from": "jinan",
       "to": "haikou",
+      "points": 8,
+      "notes": []
+    },
+    {
+      "id": "t-shenyang-kunming",
+      "from": "shenyang",
+      "to": "kunming",
+      "points": 11,
+      "notes": []
+    },
+    {
+      "id": "t-zhengzhou-lhasa",
+      "from": "zhengzhou",
+      "to": "lhasa",
       "points": 9,
       "notes": []
     },
     {
-      "id": "t-zhengzhou-kunming",
-      "from": "zhengzhou",
-      "to": "kunming",
-      "points": 7,
-      "notes": []
-    },
-    {
-      "id": "t-zhengzhou-macau",
-      "from": "zhengzhou",
-      "to": "macau",
-      "points": 6,
-      "notes": []
-    },
-    {
-      "id": "t-zhengzhou-taipei",
-      "from": "zhengzhou",
-      "to": "taipei",
-      "points": 8,
+      "id": "t-shanghai-lhasa",
+      "from": "shanghai",
+      "to": "lhasa",
+      "points": 12,
       "notes": []
     },
     {
@@ -232,7 +232,7 @@
       "id": "t-xian-taipei",
       "from": "xian",
       "to": "taipei",
-      "points": 10,
+      "points": 8,
       "notes": []
     },
     {
@@ -264,17 +264,17 @@
       "notes": []
     },
     {
-      "id": "t-nanjing-kunming",
+      "id": "t-nanjing-urumqi",
       "from": "nanjing",
-      "to": "kunming",
-      "points": 7,
+      "to": "urumqi",
+      "points": 13,
       "notes": []
     },
     {
       "id": "t-nanjing-golmud",
       "from": "nanjing",
       "to": "golmud",
-      "points": 11,
+      "points": 9,
       "notes": []
     },
     {
@@ -285,10 +285,10 @@
       "notes": []
     },
     {
-      "id": "t-shanghai-chengdu",
+      "id": "t-shanghai-dunhuang",
       "from": "shanghai",
-      "to": "chengdu",
-      "points": 7,
+      "to": "dunhuang",
+      "points": 11,
       "notes": []
     },
     {
@@ -299,10 +299,10 @@
       "notes": []
     },
     {
-      "id": "t-shanghai-xining",
+      "id": "t-shanghai-lanzhou",
       "from": "shanghai",
-      "to": "xining",
-      "points": 10,
+      "to": "lanzhou",
+      "points": 7,
       "notes": []
     },
     {
@@ -316,7 +316,7 @@
       "id": "t-fuzhou-lanzhou",
       "from": "fuzhou",
       "to": "lanzhou",
-      "points": 11,
+      "points": 9,
       "notes": []
     },
     {
@@ -330,14 +330,14 @@
       "id": "t-lanzhou-taipei",
       "from": "lanzhou",
       "to": "taipei",
-      "points": 12,
+      "points": 10,
       "notes": []
     },
     {
-      "id": "t-xining-kunming",
-      "from": "xining",
+      "id": "t-lanzhou-kunming",
+      "from": "lanzhou",
       "to": "kunming",
-      "points": 8,
+      "points": 7,
       "notes": []
     },
     {
@@ -369,9 +369,9 @@
       "notes": []
     },
     {
-      "id": "t-chengdu-macau",
+      "id": "t-chengdu-hongkong",
       "from": "chengdu",
-      "to": "macau",
+      "to": "hongkong",
       "points": 7,
       "notes": []
     },
@@ -386,7 +386,7 @@
       "id": "t-taiyuan-taipei",
       "from": "taiyuan",
       "to": "taipei",
-      "points": 10,
+      "points": 7,
       "notes": []
     },
     {

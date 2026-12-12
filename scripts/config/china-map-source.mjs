@@ -3,8 +3,8 @@
 // The basemap is the standard outline of China in one projection, never stretched, so a station sits
 // where its city is on that sheet: `project` turns longitude and latitude into board units, and each
 // station is then placed by hand a few units away from that point to leave room for names and routes
-// (`realX`, `realY` keep the true point). Hong Kong and Macau are 15 units apart on the sheet and are
-// pushed out to sea; the basemap draws a leader line from each back to its real place.
+// (`realX`, `realY` keep the true point). The basemap draws a leader line back to the real place for
+// the station moved farthest (Hong Kong).
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -50,16 +50,15 @@ export const stations = [
   S("taiyuan", "太原", "first-ring", 112.55, 37.87, 730, 410, -16, 6, "end"),
   S("jinan", "济南", "first-ring", 117.0, 36.65, 849, 439, 16, 16, "start"),
   // Centre and east
-  S("zhengzhou", "郑州", "anchor", 113.65, 34.75, 776, 478, 14, -12, "start"),
-  S("xian", "西安", "anchor", 108.94, 34.34, 668, 502, 18, 20, "start"),
+  S("zhengzhou", "郑州", "anchor", 113.65, 34.75, 776, 478, -22, -4, "end"),
+  S("xian", "西安", "anchor", 108.94, 34.34, 668, 502, 10, -30, "middle"),
   S("wuhan", "武汉", "anchor", 114.3, 30.59, 788, 586, -14, -12, "end"),
   S("changsha", "长沙", "first-ring", 112.94, 28.23, 766, 648, -14, -10, "end"),
   S("nanjing", "南京", "first-ring", 118.8, 32.06, 888, 544, 12, -18, "start"),
   S("shanghai", "上海", "anchor", 121.47, 31.23, 950, 550, 16, 6, "start"),
-  S("fuzhou", "福州", "first-ring", 119.3, 26.08, 912, 682, -14, -12, "end"),
+  S("fuzhou", "福州", "first-ring", 119.3, 26.08, 910, 680, -14, -12, "end"),
   // West
   S("lanzhou", "兰州", "anchor", 103.83, 36.06, 566, 452, -16, 32, "end"),
-  S("xining", "西宁", "first-ring", 101.78, 36.62, 504, 444, -4, 30, "end"),
   S("urumqi", "乌鲁木齐", "anchor", 87.62, 43.83, 298, 237, 0, -20, "middle"),
   S("kashgar", "喀什", "other", 75.99, 39.47, 70, 294, 0, -20, "middle"),
   S("dunhuang", "敦煌", "other", 94.66, 40.14, 410, 339, 16, -18, "start"),
@@ -67,16 +66,15 @@ export const stations = [
   S("lhasa", "拉萨", "anchor", 91.13, 29.65, 310, 595, -16, 6, "end"),
   // South-west
   S("chengdu", "成都", "anchor", 104.07, 30.67, 571, 588, -14, -12, "end"),
-  S("chongqing", "重庆", "first-ring", 106.55, 29.56, 641, 604, 12, -18, "start"),
+  S("chongqing", "重庆", "first-ring", 106.55, 29.56, 641, 604, 14, 24, "start"),
   S("guiyang", "贵阳", "first-ring", 106.71, 26.58, 637, 712, 0, 32, "middle"),
   S("kunming", "昆明", "first-ring", 102.71, 25.04, 530, 736, -16, 24, "end"),
   S("nanning", "南宁", "first-ring", 108.32, 22.82, 675, 786, 0, 32, "middle"),
   // South coast and the islands
   S("guangzhou", "广州", "anchor", 113.26, 23.13, 785, 756, 26, 8, "start"),
   S("hongkong", "香港", "anchor", 114.17, 22.3, 835, 793, 14, 22, "start"),
-  S("macau", "澳门", "other", 113.55, 22.19, 771, 817, 10, 30, "end"),
   S("haikou", "海口", "first-ring", 110.33, 20.03, 720, 858, -16, 6, "end"),
-  S("taipei", "台北", "anchor", 121.56, 25.04, 967, 699, 16, 6, "start")
+  S("taipei", "台北", "anchor", 121.56, 25.04, 970, 700, 16, 6, "start")
 ];
 
 // from, to, length, colour, type, options: { twin, suffix, bend, via, loco }
@@ -95,11 +93,14 @@ export const routes = [
   R("beijing", "jinan", 2, "amber"),
   R("beijing", "zhengzhou", 3, "cobalt"),
   R("hohhot", "lanzhou", 4, "emerald"),
-  R("taiyuan", "xian", 2, "rose"),
   // Centre and east
   R("jinan", "nanjing", 2, "obsidian"),
   R("zhengzhou", "xian", 2, "emerald"),
   R("zhengzhou", "wuhan", 2, "violet"),
+  R("zhengzhou", "nanjing", 2, "ivory"),
+  R("zhengzhou", "jinan", 1, "crimson"),
+  R("zhengzhou", "taiyuan", 1, "amber"),
+  R("zhengzhou", "chongqing", 3, "obsidian", "tunnel"),
   R("nanjing", "shanghai", 1, "emerald", "normal", { twin: "nanjing-shanghai", bend: 9, suffix: "a" }),
   R("nanjing", "shanghai", 1, "cobalt", "normal", { twin: "nanjing-shanghai", bend: -9, suffix: "b" }),
   R("nanjing", "wuhan", 2, "rose"),
@@ -113,9 +114,7 @@ export const routes = [
   // West
   R("lanzhou", "xian", 2, "cobalt", "normal", { twin: "lanzhou-xian", bend: 10, suffix: "a" }),
   R("lanzhou", "xian", 2, "amber", "normal", { twin: "lanzhou-xian", bend: -10, suffix: "b" }),
-  R("xining", "lanzhou", 1, "gray", "normal", { twin: "xining-lanzhou", bend: 9, suffix: "a" }),
-  R("xining", "lanzhou", 1, "violet", "normal", { twin: "xining-lanzhou", bend: -9, suffix: "b" }),
-  R("golmud", "xining", 2, "emerald"),
+  R("golmud", "lanzhou", 3, "crimson"),
   R("dunhuang", "lanzhou", 4, "obsidian"),
   R("dunhuang", "golmud", 2, "ivory"),
   R("urumqi", "dunhuang", 3, "crimson"),
@@ -137,11 +136,9 @@ export const routes = [
   R("nanning", "guangzhou", 2, "ivory"),
   // The sea
   R("guangzhou", "hongkong", 1, "gray"),
-  R("guangzhou", "macau", 1, "gray"),
-  R("hongkong", "macau", 1, "gray", "ferry", { loco: 1, bend: -12 }),
   R("guangzhou", "haikou", 2, "rose", "ferry", { loco: 1, via: [[110.36, 21.27]] }),
-  R("hongkong", "haikou", 2, "violet", "ferry", { loco: 1, bend: 30 }),
-  R("fuzhou", "taipei", 2, "rose", "ferry", { loco: 1, via: [{ x: 934, y: 648 }, { x: 954, y: 632 }, { x: 970, y: 652 }] }),
+  R("hongkong", "haikou", 2, "violet", "ferry", { loco: 1, bend: 16 }),
+  R("fuzhou", "taipei", 1, "rose", "ferry", { loco: 1 }),
   R("taipei", "shanghai", 3, "amber", "ferry", { loco: 2, bend: -18 }),
   R("taipei", "hongkong", 3, "gray", "ferry", { loco: 2 })
 ];
@@ -230,16 +227,16 @@ export const regularTickets = [
   T("shenyang", "guangzhou"),
   T("shenyang", "haikou"),
   T("shenyang", "taipei"),
-  T("hohhot", "wuhan"),
+  T("hohhot", "guangzhou"),
   T("hohhot", "kunming"),
-  T("taiyuan", "shanghai"),
-  T("taiyuan", "guiyang"),
-  T("jinan", "guangzhou"),
-  T("jinan", "chengdu"),
+  T("taiyuan", "haikou"),
+  T("taiyuan", "kunming"),
+  T("jinan", "kunming"),
+  T("jinan", "lhasa"),
   T("jinan", "haikou"),
-  T("zhengzhou", "kunming"),
-  T("zhengzhou", "macau"),
-  T("zhengzhou", "taipei"),
+  T("shenyang", "kunming"),
+  T("zhengzhou", "lhasa"),
+  T("shanghai", "lhasa"),
   T("xian", "haikou"),
   T("xian", "urumqi"),
   T("xian", "taipei"),
@@ -247,22 +244,22 @@ export const regularTickets = [
   T("wuhan", "golmud"),
   T("changsha", "lanzhou"),
   T("changsha", "golmud"),
-  T("nanjing", "kunming"),
+  T("nanjing", "urumqi"),
   T("nanjing", "golmud"),
   T("nanjing", "haikou"),
-  T("shanghai", "chengdu"),
+  T("shanghai", "dunhuang"),
   T("shanghai", "haikou"),
-  T("shanghai", "xining"),
+  T("shanghai", "lanzhou"),
   T("fuzhou", "chongqing"),
   T("fuzhou", "lanzhou"),
   T("lanzhou", "kashgar"),
   T("lanzhou", "taipei"),
-  T("xining", "kunming"),
+  T("lanzhou", "kunming"),
   T("dunhuang", "guangzhou"),
   T("dunhuang", "kunming"),
   T("golmud", "guiyang"),
   T("chengdu", "taipei"),
-  T("chengdu", "macau"),
+  T("chengdu", "hongkong"),
   T("chengdu", "haikou"),
   T("taiyuan", "taipei"),
   T("kunming", "taipei"),
