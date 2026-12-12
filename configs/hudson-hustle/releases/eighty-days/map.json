@@ -71,7 +71,7 @@
       "labelDx": 14,
       "labelDy": -14,
       "labelAnchor": "start",
-      "story": "The heel of Italy. Since 1871 the Indian Mail comes here by rail, and the Mongolia waits at the quay."
+      "story": "The heel of Italy. The Indian Mail now comes here by rail, and the Mongolia waits at the quay."
     },
     {
       "id": "gibraltar",
@@ -296,7 +296,7 @@
       "labelDx": -14,
       "labelDy": 6,
       "labelAnchor": "end",
-      "story": "A treaty port on the Yangtze. The Tankadere meets the American steamer off its mouth."
+      "story": "A treaty port near the mouth of the Yangtze. The Tankadere meets the American steamer three miles out."
     },
     {
       "id": "yokohama",
@@ -416,7 +416,7 @@
       "labelDx": -14,
       "labelDy": 6,
       "labelAnchor": "end",
-      "story": "The cotton port of the Gulf, with steamers for Havana and the Isthmus."
+      "story": "The cotton port of the Gulf, a hundred miles up the Mississippi."
     },
     {
       "id": "new-york",
@@ -728,7 +728,7 @@
       "color": "obsidian",
       "type": "ferry",
       "waypoints": [],
-      "story": "The Cape mail, on the last stretch to Table Bay."
+      "story": "The last stretch of the old road, to Table Bay."
     },
     {
       "id": "cape-town-mauritius",
@@ -828,7 +828,7 @@
       "type": "ferry",
       "locomotiveCost": 1,
       "waypoints": [],
-      "story": "The main line of the P. & O. to the Far East, which leaves Bombay to one side."
+      "story": "The P. & O. road to Ceylon and the Far East, which leaves Bombay to one side."
     },
     {
       "id": "bombay-allahabad",
@@ -1304,7 +1304,7 @@
       "color": "violet",
       "type": "normal",
       "waypoints": [],
-      "story": "The southern trunk lines to the Atlantic."
+      "story": "By ferry over the Mississippi, which has no bridge here yet, and the trunk lines east."
     },
     {
       "id": "st-louis-new-orleans",
@@ -1314,7 +1314,7 @@
       "color": "ivory",
       "type": "normal",
       "waypoints": [],
-      "story": "Down the Mississippi, by rail or by river boat."
+      "story": "Down the Mississippi, the steamboats' own river."
     },
     {
       "id": "new-orleans-aspinwall",

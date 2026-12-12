@@ -9,7 +9,7 @@
 - `map.json` 和 `tickets.json` 由 `scripts/config/eighty-days-map-source.mjs` 写出。站点、线路、车票都在那个文件的表里，改完运行 `node scripts/config/eighty-days-map-source.mjs`，再 `pnpm config:registry`。
 - 车票分值等于两站之间最少要占的格数，脚本自动算；两站之间有直达线路的车票会被脚本拒绝，所以没有“一条线就能完成”的车票。
 - 每个站点、每条线路、每张车票都带一句英文说明（`story` 字段）：点站点或线路时显示在建造面板里，指到或选中车票时显示在车票栏下方。站点和线路的说明在源表的 `stationStories` 和 `routeStories` 里，缺一条脚本会报错。这个字段是可选的，另外三张图没有填，界面不受影响。
-- 说明里凡是讲小说情节的句子，都已对照原文逐条核对（2026-12-12），改掉了一处错误（Tankadere 号拦下的是去横滨的美国轮船，不是 General Grant 号）和几处不严的措辞。讲当时史实的句子（各港口、各航线是什么）没有逐条核对，属于常识性描述。
+- 说明里讲小说情节的句子已对照原文逐条核对，讲史实的句子已联网核对（都在 2026-12-12），来源和没找到来源的几条见下文。
 - 底图由 `scripts/config/eighty-days-basemap.mjs` 画出，海岸线数据在 `scripts/config/eighty-days-coastlines.mjs`。挪了站点要重画底图。
 - 改完跑 `pnpm --filter @hudson-hustle/game-data test`。
 
@@ -48,9 +48,33 @@
 
 [原文](https://www.gutenberg.org/ebooks/103)
 
-**仍然没有核对的**，都是小说之外的史实：
+说明文字里的史实，另行联网核对过（2026-12-12）。有来源确认的：
 
-- Galle 在科伦坡建港之前是锡兰的邮轮停靠港；马德拉斯—加尔各答 1872 年没有沿海铁路、靠轮船；Union Line 的开普邮轮停靠圣赫勒拿；孟买—马德拉斯铁路接轨的年份。
+- P&O 自 1870 年 12 月起在布林迪西接“印度邮件”：[P&O Heritage](https://www.pandosnco.co.uk/indianmail.html)
+- 直布罗陀在运河通航后成为加煤港：[Port of Gibraltar](https://en.wikipedia.org/wiki/Port_of_Gibraltar)
+- 东印度商船回程停靠圣赫勒拿：[Saint Helena](https://en.wikipedia.org/wiki/Saint_Helena)
+- 毛里求斯是以蔗糖为主的英国殖民地：[British Mauritius](https://en.wikipedia.org/wiki/British_Mauritius)
+- 孟买线与马德拉斯铁路 1871 年在 Raichur 接轨：[Raichur railway station](https://en.wikipedia.org/wiki/Raichur_railway_station)
+- 马德拉斯—加尔各答沿海铁路到 1901 年才贯通：[Howrah–Chennai main line](https://en.wikipedia.org/wiki/Howrah%E2%80%93Chennai_main_line)
+- Galle 的地位保持到 1873 年科伦坡建人工港：[Galle Harbour](https://en.wikipedia.org/wiki/Galle_Harbour)
+- 巴达维亚是荷属东印度首府；1866 年运茶竞赛的快船经 Anjer 过巽他海峡：[Batavia](https://en.wikipedia.org/wiki/Batavia,_Dutch_East_Indies)
+- 上海在长江口南岸、黄浦江上，1842 年《南京条约》开埠：[Shanghai](https://en.wikipedia.org/wiki/Shanghai)
+- 夏威夷 1872 年是独立王国，1867 年起有旧金山—檀香山定期邮轮：[Hawaiian Kingdom](https://en.wikipedia.org/wiki/Hawaiian_Kingdom)
+- 1852 年起有中国契约劳工到夏威夷的甘蔗种植园（第一批从厦门出发）：[University of Hawaii](https://evols.library.manoa.hawaii.edu/handle/10524/330)
+- 太平洋邮轮 1848 年为巴拿马—旧金山航线成立；纽约—Aspinwall 由 U.S. Mail Steamship Company 经营：[U.S. Mail Steamship Company](https://en.wikipedia.org/wiki/U.S._Mail_Steamship_Company)
+- 圣路易斯 1874 年 Eads 桥通车前靠渡轮过密西西比河：[Ohio and Mississippi Railway](https://en.wikipedia.org/wiki/Ohio_and_Mississippi_Railway)
+- 芝加哥大火在 1871 年 10 月：[Great Chicago Fire](https://en.wikipedia.org/wiki/Great_Chicago_Fire)
+- 好望角旧称“风暴角”；加尔各答到 1911 年为英属印度首府；孟买因向中国出口鸦片和原棉而兴起。
+
+**没有找到 1872 年当年直接来源的**，这些线路在设计上保留，但说明文字已经改成不下断言的写法：
+
+- 开普邮轮 1872 年是否停靠圣赫勒拿（找到的是 1857 年和 1876 年以后）。
+- 法国邮船的毛里求斯线开通年份和走法。
+- 马德拉斯—加尔各答的沿海轮船（只有 P&O 1857 年合同的间接依据）。
+- P&O 1870 年前后远东干线的确切停靠顺序（1845、1857 年的合同都经 Galle，孟买另有苏伊士线）。
+- 奥马哈—圣路易斯的铁路（找到 Council Bluffs—St. Joseph 1868 年通车、堪萨斯城 1869 年有桥，St. Joseph—圣路易斯一段没有查到）。
+- 圣路易斯—新奥尔良 1872 年是否有全程铁路。
+- 新奥尔良到哈瓦那或 Aspinwall 的轮船（只找到 1850 年代的）。
 - 为可玩性做的虚构：开普邮轮实际从南安普敦出发、停靠马德拉而不是直布罗陀；毛里求斯—巴达维亚没有定期邮轮，这条线代表的是帆船时代经巽他海峡的航路。
 
 ## 平衡数据
