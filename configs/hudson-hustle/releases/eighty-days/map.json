@@ -1,0 +1,1466 @@
+{
+  "schemaVersion": 1,
+  "mapId": "eighty-days-v1",
+  "name": "Eighty Days · 1872",
+  "board": {
+    "width": 1200,
+    "height": 900,
+    "padX": 90,
+    "padY": 90
+  },
+  "typeLabelOverrides": {
+    "ferry": "Mail Steamer",
+    "tunnel": "The Unforeseen"
+  },
+  "stations": [
+    {
+      "id": "london",
+      "name": "London",
+      "label": "London",
+      "active": true,
+      "tier": "anchor",
+      "lat": 51.5,
+      "lon": -0.1,
+      "boardX": 80,
+      "boardY": 75,
+      "labelDx": 14,
+      "labelDy": -14,
+      "labelAnchor": "start",
+      "story": "The Reform Club, Pall Mall. Mr. Fogg stakes £20,000 that he will be back here in eighty days."
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "label": "Paris",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 48.9,
+      "lon": 2.3,
+      "boardX": 140,
+      "boardY": 172,
+      "labelDx": 16,
+      "labelDy": -10,
+      "labelAnchor": "start",
+      "story": "Passepartout's own city, crossed in eighty minutes between two stations, in a driving rain."
+    },
+    {
+      "id": "marseille",
+      "name": "Marseille",
+      "label": "Marseille",
+      "active": true,
+      "tier": "other",
+      "lat": 43.3,
+      "lon": 5.4,
+      "boardX": 132,
+      "boardY": 288,
+      "labelDx": 10,
+      "labelDy": 32,
+      "labelAnchor": "end",
+      "story": "Home port of the Messageries Maritimes, the French mail line to Egypt, India and China."
+    },
+    {
+      "id": "brindisi",
+      "name": "Brindisi",
+      "label": "Brindisi",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 40.6,
+      "lon": 17.9,
+      "boardX": 228,
+      "boardY": 292,
+      "labelDx": 14,
+      "labelDy": -14,
+      "labelAnchor": "start",
+      "story": "The heel of Italy. The Indian Mail now comes here by rail, and the Mongolia waits at the quay."
+    },
+    {
+      "id": "gibraltar",
+      "name": "Gibraltar",
+      "label": "Gibraltar",
+      "active": true,
+      "tier": "other",
+      "lat": 36.1,
+      "lon": -5.4,
+      "boardX": 45,
+      "boardY": 355,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start",
+      "story": "The Rock at the gate of the Mediterranean, and a coaling station on the way south."
+    },
+    {
+      "id": "suez",
+      "name": "Suez",
+      "label": "Suez",
+      "active": true,
+      "tier": "anchor",
+      "lat": 30,
+      "lon": 32.5,
+      "boardX": 300,
+      "boardY": 440,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start",
+      "story": "The canal is three years old. Detective Fix watches the quay for a bank robber from London."
+    },
+    {
+      "id": "aden",
+      "name": "Aden",
+      "label": "Aden",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 12.8,
+      "lon": 45,
+      "boardX": 335,
+      "boardY": 632,
+      "labelDx": -14,
+      "labelDy": 6,
+      "labelAnchor": "end",
+      "story": "The Mongolia takes on coal at Steamer Point, fifteen hours ahead of time."
+    },
+    {
+      "id": "st-helena",
+      "name": "St. Helena",
+      "label": "St. Helena",
+      "active": true,
+      "tier": "other",
+      "lat": -15.9,
+      "lon": -5.7,
+      "boardX": 45,
+      "boardY": 720,
+      "labelDx": 16,
+      "labelDy": 0,
+      "labelAnchor": "start",
+      "story": "A speck in the South Atlantic where Cape-bound ships watered, and where Napoleon died."
+    },
+    {
+      "id": "cape-town",
+      "name": "Cape Town",
+      "label": "Cape Town",
+      "active": true,
+      "tier": "other",
+      "lat": -33.9,
+      "lon": 18.4,
+      "boardX": 170,
+      "boardY": 838,
+      "labelDx": 0,
+      "labelDy": 34,
+      "labelAnchor": "middle",
+      "story": "Until the canal opened, every ship for India turned the corner of Africa here."
+    },
+    {
+      "id": "mauritius",
+      "name": "Mauritius",
+      "label": "Mauritius",
+      "active": true,
+      "tier": "other",
+      "lat": -20.2,
+      "lon": 57.5,
+      "boardX": 345,
+      "boardY": 818,
+      "labelDx": -10,
+      "labelDy": -16,
+      "labelAnchor": "end",
+      "story": "A British sugar island, and a French mail station in the middle of the Indian Ocean."
+    },
+    {
+      "id": "bombay",
+      "name": "Bombay",
+      "label": "Bombay",
+      "active": true,
+      "tier": "anchor",
+      "lat": 18.9,
+      "lon": 72.8,
+      "boardX": 458,
+      "boardY": 545,
+      "labelDx": -14,
+      "labelDy": -8,
+      "labelAnchor": "end",
+      "story": "Passepartout walks into the pagoda on Malabar Hill with his shoes on, and pays for it later."
+    },
+    {
+      "id": "allahabad",
+      "name": "Allahabad",
+      "label": "Allahabad",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 25.4,
+      "lon": 81.8,
+      "boardX": 510,
+      "boardY": 405,
+      "labelDx": 0,
+      "labelDy": -18,
+      "labelAnchor": "middle",
+      "story": "Where the rails begin again. Mr. Fogg arrives on an elephant, with Aouda saved from the pyre."
+    },
+    {
+      "id": "calcutta",
+      "name": "Calcutta",
+      "label": "Calcutta",
+      "active": true,
+      "tier": "anchor",
+      "lat": 22.6,
+      "lon": 88.4,
+      "boardX": 565,
+      "boardY": 502,
+      "labelDx": -14,
+      "labelDy": 10,
+      "labelAnchor": "end",
+      "story": "A court-room, £2,000 of bail left behind for the pagoda, and the Rangoon caught an hour before she sails."
+    },
+    {
+      "id": "madras",
+      "name": "Madras",
+      "label": "Madras",
+      "active": true,
+      "tier": "other",
+      "lat": 13.1,
+      "lon": 80.3,
+      "boardX": 528,
+      "boardY": 645,
+      "labelDx": -14,
+      "labelDy": 14,
+      "labelAnchor": "end",
+      "story": "The old Company port on the Coromandel coast, reached from Bombay by the new line across the Deccan."
+    },
+    {
+      "id": "galle",
+      "name": "Galle",
+      "label": "Galle",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 6,
+      "lon": 80.2,
+      "boardX": 508,
+      "boardY": 755,
+      "labelDx": -20,
+      "labelDy": 30,
+      "labelAnchor": "start",
+      "story": "Point de Galle, at the southern tip of Ceylon: the cross-roads of the eastern mail steamers."
+    },
+    {
+      "id": "singapore",
+      "name": "Singapore",
+      "label": "Singapore",
+      "active": true,
+      "tier": "anchor",
+      "lat": 1.3,
+      "lon": 103.8,
+      "boardX": 625,
+      "boardY": 768,
+      "labelDx": 12,
+      "labelDy": -8,
+      "labelAnchor": "start",
+      "story": "The Rangoon stops to coal. Mr. Fogg and Aouda take a carriage out among the palms."
+    },
+    {
+      "id": "batavia",
+      "name": "Batavia",
+      "label": "Batavia",
+      "active": true,
+      "tier": "other",
+      "lat": -6.1,
+      "lon": 106.8,
+      "boardX": 675,
+      "boardY": 868,
+      "labelDx": 16,
+      "labelDy": 8,
+      "labelAnchor": "start",
+      "story": "Capital of the Dutch East Indies, beside the Sunda Strait that the tea clippers ran for home."
+    },
+    {
+      "id": "hong-kong",
+      "name": "Hong Kong",
+      "label": "Hong Kong",
+      "active": true,
+      "tier": "anchor",
+      "lat": 22.3,
+      "lon": 114.2,
+      "boardX": 685,
+      "boardY": 545,
+      "labelDx": 16,
+      "labelDy": 10,
+      "labelAnchor": "start",
+      "story": "The last British soil on the way east. Fix gets Passepartout drunk, and the Carnatic sails early."
+    },
+    {
+      "id": "shanghai",
+      "name": "Shanghai",
+      "label": "Shanghai",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 31.2,
+      "lon": 121.5,
+      "boardX": 703,
+      "boardY": 425,
+      "labelDx": -14,
+      "labelDy": 6,
+      "labelAnchor": "end",
+      "story": "A treaty port near the mouth of the Yangtze. The Tankadere meets the American steamer three miles out."
+    },
+    {
+      "id": "yokohama",
+      "name": "Yokohama",
+      "label": "Yokohama",
+      "active": true,
+      "tier": "anchor",
+      "lat": 35.4,
+      "lon": 139.6,
+      "boardX": 758,
+      "boardY": 312,
+      "labelDx": -12,
+      "labelDy": -10,
+      "labelAnchor": "end",
+      "story": "Passepartout, alone and hungry, joins the Long Noses of a Japanese acrobat troupe."
+    },
+    {
+      "id": "honolulu",
+      "name": "Honolulu",
+      "label": "Honolulu",
+      "active": true,
+      "tier": "other",
+      "lat": 21.3,
+      "lon": -157.9,
+      "boardX": 822,
+      "boardY": 585,
+      "labelDx": 0,
+      "labelDy": 34,
+      "labelAnchor": "middle",
+      "story": "The Sandwich Islands, half-way house of the Pacific, ruled by its own king in 1872."
+    },
+    {
+      "id": "san-francisco",
+      "name": "San Francisco",
+      "label": "San Francisco",
+      "active": true,
+      "tier": "anchor",
+      "lat": 37.8,
+      "lon": -122.4,
+      "boardX": 880,
+      "boardY": 375,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start",
+      "story": "Landed on the 3rd of December, and straight into an election meeting that ends in fists."
+    },
+    {
+      "id": "salt-lake-city",
+      "name": "Salt Lake City",
+      "label": "Salt Lake",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 40.8,
+      "lon": -111.9,
+      "boardX": 962,
+      "boardY": 252,
+      "labelDx": -14,
+      "labelDy": -2,
+      "labelAnchor": "end",
+      "story": "The Mormon capital. An elder lectures on the train, and the party sees the town in two hours."
+    },
+    {
+      "id": "omaha",
+      "name": "Omaha",
+      "label": "Omaha",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 41.3,
+      "lon": -96,
+      "boardX": 1045,
+      "boardY": 290,
+      "labelDx": -14,
+      "labelDy": 38,
+      "labelAnchor": "end",
+      "story": "End of the Union Pacific on the Missouri. Mr. Fogg arrives by sledge, under sail, across the snow."
+    },
+    {
+      "id": "chicago",
+      "name": "Chicago",
+      "label": "Chicago",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 41.9,
+      "lon": -87.6,
+      "boardX": 1105,
+      "boardY": 190,
+      "labelDx": 0,
+      "labelDy": -18,
+      "labelAnchor": "middle",
+      "story": "Rebuilt already after the fire of 1871. Mr. Fogg only changes trains."
+    },
+    {
+      "id": "st-louis",
+      "name": "St. Louis",
+      "label": "St. Louis",
+      "active": true,
+      "tier": "other",
+      "lat": 38.6,
+      "lon": -90.2,
+      "boardX": 1085,
+      "boardY": 400,
+      "labelDx": -14,
+      "labelDy": 26,
+      "labelAnchor": "end",
+      "story": "The great river city, where the lines of the West meet the Mississippi steamboats."
+    },
+    {
+      "id": "new-orleans",
+      "name": "New Orleans",
+      "label": "New Orleans",
+      "active": true,
+      "tier": "other",
+      "lat": 30,
+      "lon": -90.1,
+      "boardX": 1080,
+      "boardY": 520,
+      "labelDx": -14,
+      "labelDy": 6,
+      "labelAnchor": "end",
+      "story": "The cotton port of the Gulf, a hundred miles up the Mississippi."
+    },
+    {
+      "id": "new-york",
+      "name": "New York",
+      "label": "New York",
+      "active": true,
+      "tier": "anchor",
+      "lat": 40.7,
+      "lon": -74,
+      "boardX": 1160,
+      "boardY": 300,
+      "labelDx": -16,
+      "labelDy": 6,
+      "labelAnchor": "end",
+      "story": "The China has sailed forty-five minutes ago. Mr. Fogg looks along the Hudson for another ship."
+    },
+    {
+      "id": "aspinwall",
+      "name": "Aspinwall",
+      "label": "Aspinwall",
+      "active": true,
+      "tier": "other",
+      "lat": 9.4,
+      "lon": -79.9,
+      "boardX": 1110,
+      "boardY": 690,
+      "labelDx": 0,
+      "labelDy": 34,
+      "labelAnchor": "middle",
+      "story": "Atlantic end of the Panama Railroad. Before 1869 this was the quick way to California."
+    }
+  ],
+  "routes": [
+    {
+      "id": "london-paris-a",
+      "from": "london",
+      "to": "paris",
+      "length": 2,
+      "color": "cobalt",
+      "type": "normal",
+      "twinGroup": "london-paris",
+      "waypoints": [
+        {
+          "x": 105,
+          "y": 93
+        },
+        {
+          "x": 122,
+          "y": 116
+        },
+        {
+          "x": 135,
+          "y": 141
+        }
+      ],
+      "story": "By Dover and Calais: left London at 8.45 p.m. on Wednesday the 2nd of October."
+    },
+    {
+      "id": "london-paris-b",
+      "from": "london",
+      "to": "paris",
+      "length": 2,
+      "color": "rose",
+      "type": "normal",
+      "twinGroup": "london-paris",
+      "waypoints": [
+        {
+          "x": 85,
+          "y": 106
+        },
+        {
+          "x": 98,
+          "y": 131
+        },
+        {
+          "x": 115,
+          "y": 154
+        }
+      ],
+      "story": "By Dover and Calais: left London at 8.45 p.m. on Wednesday the 2nd of October."
+    },
+    {
+      "id": "paris-brindisi",
+      "from": "paris",
+      "to": "brindisi",
+      "length": 3,
+      "color": "ivory",
+      "type": "normal",
+      "waypoints": [],
+      "story": "Through the Mont Cenis tunnel, opened in 1871, and down the length of Italy by Turin."
+    },
+    {
+      "id": "paris-marseille",
+      "from": "paris",
+      "to": "marseille",
+      "length": 2,
+      "color": "gray",
+      "type": "normal",
+      "waypoints": [],
+      "story": "The express to the south, for the French mail boats."
+    },
+    {
+      "id": "brindisi-suez",
+      "from": "brindisi",
+      "to": "suez",
+      "length": 3,
+      "color": "emerald",
+      "type": "ferry",
+      "waypoints": [],
+      "story": "The Mongolia of the Peninsular and Oriental Company, due at Suez on the 9th of October."
+    },
+    {
+      "id": "marseille-suez",
+      "from": "marseille",
+      "to": "suez",
+      "length": 4,
+      "color": "violet",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 140,
+          "y": 299
+        },
+        {
+          "x": 150,
+          "y": 315
+        },
+        {
+          "x": 163,
+          "y": 333
+        },
+        {
+          "x": 176,
+          "y": 352
+        },
+        {
+          "x": 191,
+          "y": 370
+        },
+        {
+          "x": 205,
+          "y": 385
+        },
+        {
+          "x": 221,
+          "y": 397
+        },
+        {
+          "x": 239,
+          "y": 408
+        },
+        {
+          "x": 257,
+          "y": 419
+        },
+        {
+          "x": 275,
+          "y": 427
+        },
+        {
+          "x": 289,
+          "y": 435
+        }
+      ],
+      "story": "The Messageries Maritimes, the French rival of the P. & O."
+    },
+    {
+      "id": "london-gibraltar",
+      "from": "london",
+      "to": "gibraltar",
+      "length": 4,
+      "color": "amber",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 74,
+          "y": 83
+        },
+        {
+          "x": 65,
+          "y": 93
+        },
+        {
+          "x": 54,
+          "y": 105
+        },
+        {
+          "x": 44,
+          "y": 119
+        },
+        {
+          "x": 35,
+          "y": 134
+        },
+        {
+          "x": 28,
+          "y": 150
+        },
+        {
+          "x": 24,
+          "y": 167
+        },
+        {
+          "x": 22,
+          "y": 186
+        },
+        {
+          "x": 20,
+          "y": 207
+        },
+        {
+          "x": 20,
+          "y": 227
+        },
+        {
+          "x": 21,
+          "y": 247
+        },
+        {
+          "x": 22,
+          "y": 265
+        },
+        {
+          "x": 24,
+          "y": 282
+        },
+        {
+          "x": 28,
+          "y": 300
+        },
+        {
+          "x": 33,
+          "y": 317
+        },
+        {
+          "x": 38,
+          "y": 333
+        },
+        {
+          "x": 42,
+          "y": 345
+        }
+      ],
+      "story": "Out of the Channel and across the Bay of Biscay: the first leg of the old way round."
+    },
+    {
+      "id": "gibraltar-st-helena",
+      "from": "gibraltar",
+      "to": "st-helena",
+      "length": 5,
+      "color": "gray",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 41,
+          "y": 375
+        },
+        {
+          "x": 36,
+          "y": 403
+        },
+        {
+          "x": 30,
+          "y": 436
+        },
+        {
+          "x": 24,
+          "y": 472
+        },
+        {
+          "x": 20,
+          "y": 507
+        },
+        {
+          "x": 18,
+          "y": 540
+        },
+        {
+          "x": 20,
+          "y": 572
+        },
+        {
+          "x": 24,
+          "y": 607
+        },
+        {
+          "x": 30,
+          "y": 642
+        },
+        {
+          "x": 36,
+          "y": 674
+        },
+        {
+          "x": 41,
+          "y": 700
+        }
+      ],
+      "story": "Down the coast of Africa and across the Line, the long way that the canal has just made old."
+    },
+    {
+      "id": "st-helena-cape-town",
+      "from": "st-helena",
+      "to": "cape-town",
+      "length": 3,
+      "color": "obsidian",
+      "type": "ferry",
+      "waypoints": [],
+      "story": "The last stretch of the old road, to Table Bay."
+    },
+    {
+      "id": "cape-town-mauritius",
+      "from": "cape-town",
+      "to": "mauritius",
+      "length": 3,
+      "color": "crimson",
+      "type": "ferry",
+      "waypoints": [],
+      "story": "Round the Cape of Storms and up into the Indian Ocean."
+    },
+    {
+      "id": "mauritius-galle",
+      "from": "mauritius",
+      "to": "galle",
+      "length": 3,
+      "color": "gray",
+      "type": "ferry",
+      "waypoints": [],
+      "story": "From the sugar island north to Ceylon, to join the eastern mails."
+    },
+    {
+      "id": "mauritius-batavia",
+      "from": "mauritius",
+      "to": "batavia",
+      "length": 6,
+      "color": "ivory",
+      "type": "ferry",
+      "locomotiveCost": 2,
+      "waypoints": [],
+      "story": "Across the empty south of the Indian Ocean to the Sunda Strait, the clippers' road to China."
+    },
+    {
+      "id": "suez-aden-a",
+      "from": "suez",
+      "to": "aden",
+      "length": 3,
+      "color": "crimson",
+      "type": "ferry",
+      "twinGroup": "suez-aden",
+      "waypoints": [
+        {
+          "x": 321,
+          "y": 486
+        },
+        {
+          "x": 331,
+          "y": 533
+        },
+        {
+          "x": 338,
+          "y": 582
+        }
+      ],
+      "story": "Thirteen hundred and ten miles of the Red Sea. Mr. Fogg plays whist and seldom comes on deck."
+    },
+    {
+      "id": "suez-aden-b",
+      "from": "suez",
+      "to": "aden",
+      "length": 3,
+      "color": "obsidian",
+      "type": "ferry",
+      "twinGroup": "suez-aden",
+      "waypoints": [
+        {
+          "x": 297,
+          "y": 490
+        },
+        {
+          "x": 304,
+          "y": 539
+        },
+        {
+          "x": 314,
+          "y": 586
+        }
+      ],
+      "story": "Thirteen hundred and ten miles of the Red Sea. Mr. Fogg plays whist and seldom comes on deck."
+    },
+    {
+      "id": "aden-bombay",
+      "from": "aden",
+      "to": "bombay",
+      "length": 3,
+      "color": "amber",
+      "type": "ferry",
+      "waypoints": [],
+      "story": "Across the Arabian Sea with a fair wind: the Mongolia reaches Bombay two days early."
+    },
+    {
+      "id": "aden-galle",
+      "from": "aden",
+      "to": "galle",
+      "length": 4,
+      "color": "cobalt",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [],
+      "story": "The P. & O. road to Ceylon and the Far East, which leaves Bombay to one side."
+    },
+    {
+      "id": "bombay-allahabad",
+      "from": "bombay",
+      "to": "allahabad",
+      "length": 3,
+      "color": "rose",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "The newspapers said the line was finished. It stops at the hamlet of Kholby, fifty miles short."
+    },
+    {
+      "id": "allahabad-calcutta",
+      "from": "allahabad",
+      "to": "calcutta",
+      "length": 2,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": [],
+      "story": "Down the valley of the Ganges by Benares, the two days gained already lost."
+    },
+    {
+      "id": "bombay-madras",
+      "from": "bombay",
+      "to": "madras",
+      "length": 2,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": [],
+      "story": "Across the Deccan to the Coromandel coast."
+    },
+    {
+      "id": "madras-calcutta",
+      "from": "madras",
+      "to": "calcutta",
+      "length": 3,
+      "color": "gray",
+      "type": "ferry",
+      "waypoints": [],
+      "story": "Up the Bay of Bengal by coasting steamer."
+    },
+    {
+      "id": "madras-galle",
+      "from": "madras",
+      "to": "galle",
+      "length": 2,
+      "color": "gray",
+      "type": "ferry",
+      "waypoints": [],
+      "story": "A short run down the coast to Ceylon."
+    },
+    {
+      "id": "galle-singapore",
+      "from": "galle",
+      "to": "singapore",
+      "length": 3,
+      "color": "rose",
+      "type": "ferry",
+      "waypoints": [
+        {
+          "x": 514,
+          "y": 749
+        },
+        {
+          "x": 523,
+          "y": 739
+        },
+        {
+          "x": 533,
+          "y": 728
+        },
+        {
+          "x": 544,
+          "y": 717
+        },
+        {
+          "x": 556,
+          "y": 710
+        },
+        {
+          "x": 566,
+          "y": 708
+        },
+        {
+          "x": 576,
+          "y": 713
+        },
+        {
+          "x": 588,
+          "y": 722
+        },
+        {
+          "x": 599,
+          "y": 735
+        },
+        {
+          "x": 610,
+          "y": 748
+        },
+        {
+          "x": 619,
+          "y": 760
+        }
+      ],
+      "story": "The P. & O. main line, round Acheen Head and down the Strait of Malacca."
+    },
+    {
+      "id": "calcutta-singapore",
+      "from": "calcutta",
+      "to": "singapore",
+      "length": 4,
+      "color": "obsidian",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [],
+      "story": "The Rangoon of the P. & O., across the Bay of Bengal."
+    },
+    {
+      "id": "singapore-batavia",
+      "from": "singapore",
+      "to": "batavia",
+      "length": 2,
+      "color": "gray",
+      "type": "ferry",
+      "waypoints": [],
+      "story": "Across the Line to Java and the Dutch."
+    },
+    {
+      "id": "singapore-hong-kong",
+      "from": "singapore",
+      "to": "hong-kong",
+      "length": 4,
+      "color": "amber",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [],
+      "story": "The Rangoon in a gale in the China Sea, and a day lost."
+    },
+    {
+      "id": "batavia-hong-kong",
+      "from": "batavia",
+      "to": "hong-kong",
+      "length": 5,
+      "color": "emerald",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 683,
+          "y": 852
+        },
+        {
+          "x": 696,
+          "y": 831
+        },
+        {
+          "x": 710,
+          "y": 806
+        },
+        {
+          "x": 723,
+          "y": 778
+        },
+        {
+          "x": 733,
+          "y": 750
+        },
+        {
+          "x": 738,
+          "y": 722
+        },
+        {
+          "x": 735,
+          "y": 692
+        },
+        {
+          "x": 727,
+          "y": 659
+        },
+        {
+          "x": 715,
+          "y": 624
+        },
+        {
+          "x": 703,
+          "y": 592
+        },
+        {
+          "x": 692,
+          "y": 565
+        }
+      ],
+      "story": "Up the China Sea from Java, keeping Singapore out of it."
+    },
+    {
+      "id": "hong-kong-shanghai",
+      "from": "hong-kong",
+      "to": "shanghai",
+      "length": 2,
+      "color": "gray",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "The pilot-boat Tankadere, twenty tons, through a typhoon."
+    },
+    {
+      "id": "shanghai-yokohama",
+      "from": "shanghai",
+      "to": "yokohama",
+      "length": 2,
+      "color": "crimson",
+      "type": "ferry",
+      "waypoints": [],
+      "story": "The American steamer for Nagasaki and Yokohama, stopped off Shanghai with a gun and a flag at half-mast."
+    },
+    {
+      "id": "hong-kong-yokohama",
+      "from": "hong-kong",
+      "to": "yokohama",
+      "length": 4,
+      "color": "cobalt",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 693,
+          "y": 535
+        },
+        {
+          "x": 704,
+          "y": 523
+        },
+        {
+          "x": 717,
+          "y": 507
+        },
+        {
+          "x": 730,
+          "y": 490
+        },
+        {
+          "x": 742,
+          "y": 471
+        },
+        {
+          "x": 750,
+          "y": 452
+        },
+        {
+          "x": 755,
+          "y": 430
+        },
+        {
+          "x": 757,
+          "y": 404
+        },
+        {
+          "x": 758,
+          "y": 376
+        },
+        {
+          "x": 758,
+          "y": 350
+        },
+        {
+          "x": 758,
+          "y": 328
+        }
+      ],
+      "story": "The Carnatic. Passepartout is on board; his master is not."
+    },
+    {
+      "id": "yokohama-san-francisco",
+      "from": "yokohama",
+      "to": "san-francisco",
+      "length": 6,
+      "color": "gray",
+      "type": "ferry",
+      "locomotiveCost": 2,
+      "waypoints": [
+        {
+          "x": 760,
+          "y": 297
+        },
+        {
+          "x": 764,
+          "y": 275
+        },
+        {
+          "x": 767,
+          "y": 250
+        },
+        {
+          "x": 772,
+          "y": 225
+        },
+        {
+          "x": 778,
+          "y": 204
+        },
+        {
+          "x": 785,
+          "y": 190
+        },
+        {
+          "x": 794,
+          "y": 182
+        },
+        {
+          "x": 805,
+          "y": 177
+        },
+        {
+          "x": 817,
+          "y": 176
+        },
+        {
+          "x": 830,
+          "y": 180
+        },
+        {
+          "x": 841,
+          "y": 187
+        },
+        {
+          "x": 850,
+          "y": 200
+        },
+        {
+          "x": 857,
+          "y": 222
+        },
+        {
+          "x": 864,
+          "y": 253
+        },
+        {
+          "x": 869,
+          "y": 288
+        },
+        {
+          "x": 874,
+          "y": 324
+        },
+        {
+          "x": 877,
+          "y": 354
+        }
+      ],
+      "story": "The General Grant of the Pacific Mail, a paddle-steamer: twenty-two days and the 180th meridian."
+    },
+    {
+      "id": "yokohama-honolulu",
+      "from": "yokohama",
+      "to": "honolulu",
+      "length": 5,
+      "color": "violet",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [],
+      "story": "The southern track across the Pacific, by the Sandwich Islands."
+    },
+    {
+      "id": "honolulu-san-francisco",
+      "from": "honolulu",
+      "to": "san-francisco",
+      "length": 4,
+      "color": "ivory",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [],
+      "story": "The island steamer to the Golden Gate."
+    },
+    {
+      "id": "san-francisco-salt-lake-city",
+      "from": "san-francisco",
+      "to": "salt-lake-city",
+      "length": 3,
+      "color": "obsidian",
+      "type": "tunnel",
+      "waypoints": [],
+      "story": "The Central Pacific over the Sierra Nevada. A herd of buffalo stops the train for three hours."
+    },
+    {
+      "id": "salt-lake-city-omaha",
+      "from": "salt-lake-city",
+      "to": "omaha",
+      "length": 3,
+      "color": "crimson",
+      "type": "tunnel",
+      "waypoints": [
+        {
+          "x": 967,
+          "y": 244
+        },
+        {
+          "x": 973,
+          "y": 232
+        },
+        {
+          "x": 981,
+          "y": 218
+        },
+        {
+          "x": 989,
+          "y": 205
+        },
+        {
+          "x": 998,
+          "y": 196
+        },
+        {
+          "x": 1005,
+          "y": 195
+        },
+        {
+          "x": 1012,
+          "y": 203
+        },
+        {
+          "x": 1020,
+          "y": 219
+        },
+        {
+          "x": 1028,
+          "y": 239
+        },
+        {
+          "x": 1035,
+          "y": 260
+        },
+        {
+          "x": 1041,
+          "y": 278
+        }
+      ],
+      "story": "The Union Pacific. A shaky bridge at Medicine Bow, the Sioux at Fort Kearney, and a sledge with sails."
+    },
+    {
+      "id": "omaha-chicago",
+      "from": "omaha",
+      "to": "chicago",
+      "length": 2,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": [],
+      "story": "The Chicago and Rock Island Railroad, running directly east."
+    },
+    {
+      "id": "chicago-new-york",
+      "from": "chicago",
+      "to": "new-york",
+      "length": 2,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": [],
+      "story": "The last nine hundred miles of rail, run at full speed."
+    },
+    {
+      "id": "omaha-st-louis",
+      "from": "omaha",
+      "to": "st-louis",
+      "length": 2,
+      "color": "cobalt",
+      "type": "normal",
+      "waypoints": [],
+      "story": "Down the Missouri valley to the Mississippi."
+    },
+    {
+      "id": "st-louis-new-york",
+      "from": "st-louis",
+      "to": "new-york",
+      "length": 2,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": [],
+      "story": "By ferry over the Mississippi, which has no bridge here yet, and the trunk lines east."
+    },
+    {
+      "id": "st-louis-new-orleans",
+      "from": "st-louis",
+      "to": "new-orleans",
+      "length": 2,
+      "color": "ivory",
+      "type": "normal",
+      "waypoints": [],
+      "story": "Down the Mississippi, the steamboats' own river."
+    },
+    {
+      "id": "new-orleans-aspinwall",
+      "from": "new-orleans",
+      "to": "aspinwall",
+      "length": 3,
+      "color": "rose",
+      "type": "ferry",
+      "waypoints": [],
+      "story": "Across the Gulf and the Caribbean to the Isthmus."
+    },
+    {
+      "id": "new-york-aspinwall",
+      "from": "new-york",
+      "to": "aspinwall",
+      "length": 5,
+      "color": "obsidian",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 1163,
+          "y": 322
+        },
+        {
+          "x": 1167,
+          "y": 352
+        },
+        {
+          "x": 1172,
+          "y": 388
+        },
+        {
+          "x": 1176,
+          "y": 427
+        },
+        {
+          "x": 1178,
+          "y": 465
+        },
+        {
+          "x": 1176,
+          "y": 500
+        },
+        {
+          "x": 1169,
+          "y": 534
+        },
+        {
+          "x": 1158,
+          "y": 571
+        },
+        {
+          "x": 1144,
+          "y": 608
+        },
+        {
+          "x": 1130,
+          "y": 641
+        },
+        {
+          "x": 1118,
+          "y": 669
+        }
+      ],
+      "story": "The Atlantic half of the old Panama route to California."
+    },
+    {
+      "id": "san-francisco-aspinwall",
+      "from": "san-francisco",
+      "to": "aspinwall",
+      "length": 6,
+      "color": "gray",
+      "type": "ferry",
+      "locomotiveCost": 2,
+      "waypoints": [
+        {
+          "x": 883,
+          "y": 394
+        },
+        {
+          "x": 886,
+          "y": 421
+        },
+        {
+          "x": 889,
+          "y": 453
+        },
+        {
+          "x": 894,
+          "y": 486
+        },
+        {
+          "x": 901,
+          "y": 518
+        },
+        {
+          "x": 910,
+          "y": 545
+        },
+        {
+          "x": 921,
+          "y": 568
+        },
+        {
+          "x": 935,
+          "y": 591
+        },
+        {
+          "x": 950,
+          "y": 611
+        },
+        {
+          "x": 966,
+          "y": 630
+        },
+        {
+          "x": 983,
+          "y": 646
+        },
+        {
+          "x": 1000,
+          "y": 660
+        },
+        {
+          "x": 1018,
+          "y": 670
+        },
+        {
+          "x": 1039,
+          "y": 677
+        },
+        {
+          "x": 1061,
+          "y": 682
+        },
+        {
+          "x": 1081,
+          "y": 685
+        },
+        {
+          "x": 1098,
+          "y": 688
+        }
+      ],
+      "story": "The Pacific Mail's first line, down the coast to Panama and over the Isthmus by rail."
+    }
+  ]
+}

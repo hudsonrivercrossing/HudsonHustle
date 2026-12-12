@@ -37,7 +37,8 @@ function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfi
     boardY: station.boardY,
     labelDx: station.labelDx,
     labelDy: station.labelDy,
-    labelAnchor: station.labelAnchor
+    labelAnchor: station.labelAnchor,
+    ...(station.story ? { story: station.story } : {})
   }));
   const { cities } = projectGeoDiagramCities(geoCities, boardFrame);
 
@@ -61,7 +62,8 @@ function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfi
       type: route.type,
       ...(route.locomotiveCost !== undefined ? { locomotiveCost: route.locomotiveCost } : {}),
       ...(route.twinGroup ? { twinGroup: route.twinGroup } : {}),
-      ...(route.waypoints ? { waypoints: route.waypoints } : {})
+      ...(route.waypoints ? { waypoints: route.waypoints } : {}),
+      ...(route.story ? { story: route.story } : {})
     })),
     tickets: [
       ...bundle.tickets.long.map((ticket) => ({
@@ -69,14 +71,16 @@ function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfi
         from: ticket.from,
         to: ticket.to,
         points: ticket.points,
-        bucket: "long" as const
+        bucket: "long" as const,
+        ...(ticket.story ? { story: ticket.story } : {})
       })),
       ...bundle.tickets.regular.map((ticket) => ({
         id: ticket.id,
         from: ticket.from,
         to: ticket.to,
         points: ticket.points,
-        bucket: "regular" as const
+        bucket: "regular" as const,
+        ...(ticket.story ? { story: ticket.story } : {})
       }))
     ]
   };

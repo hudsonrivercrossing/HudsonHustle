@@ -137,6 +137,16 @@
   font-weight: var(--weight-semibold);
 }
 
+/* A line of background about the place: quieter than the prompt, never in the way of the decision. */
+.detail-card__story {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--type-sm);
+  font-style: italic;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
 .detail-card__decision-shelf::before {
   content: "";
   position: absolute;

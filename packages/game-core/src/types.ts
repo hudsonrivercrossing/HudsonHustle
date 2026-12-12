@@ -29,6 +29,8 @@ export interface CityDef {
   labelDx?: number;
   labelDy?: number;
   labelAnchor?: "start" | "middle" | "end";
+  /** A line of background for the player: history or the map's story. It changes no rule. */
+  story?: string;
 }
 
 export interface RouteDef {
@@ -42,6 +44,8 @@ export interface RouteDef {
   twinGroup?: string;
   offset?: number;
   waypoints?: Array<{ x: number; y: number }>;
+  /** A line of background for the player: history or the map's story. It changes no rule. */
+  story?: string;
 }
 
 export interface TicketDef {
@@ -50,6 +54,8 @@ export interface TicketDef {
   to: string;
   points: number;
   bucket: TicketBucket;
+  /** A line of background for the player: history or the map's story. It changes no rule. */
+  story?: string;
 }
 
 export interface MapConfig {

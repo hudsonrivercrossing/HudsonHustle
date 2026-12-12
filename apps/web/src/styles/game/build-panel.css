@@ -85,6 +85,13 @@
   gap: 4px;
 }
 
+.floating-build-panel .detail-card__story {
+  font-size: var(--type-xs);
+  line-height: 1.35;
+  color: color-mix(in oklch, var(--hud-paper-solid) 68%, transparent);
+  margin: 0 0 var(--space-stack-sm);
+}
+
 .floating-build-panel .detail-card__prompt {
   font-size: var(--type-xs);
   line-height: 1.3;

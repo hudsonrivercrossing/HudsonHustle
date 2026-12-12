@@ -112,6 +112,17 @@
   outline-offset: 2px;
 }
 
+/* The story behind the ticket under the pointer or pinned. It keeps room for three lines, so nothing moves when one appears. */
+.table-tickets__story {
+  min-height: calc(3 * 1.45em);
+  margin: 0;
+  color: var(--hud-paper-soft);
+  font-size: var(--type-sm);
+  font-style: italic;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
 /* Choosing from tickets just dealt. */
 .ticket-choice {
   display: grid;

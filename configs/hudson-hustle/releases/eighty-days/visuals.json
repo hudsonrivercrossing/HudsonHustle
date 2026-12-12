@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "visualSetId": "eighty-days-v1-visuals",
+  "boardStyle": "graph-first-transit-nostalgia",
+  "theme": "warm-transit-nostalgia",
+  "backdropMode": "muted",
+  "boardLabelMode": "station-only",
+  "backdrop": {
+    "image": {
+      "href": "/basemaps/eighty-days-1872-v1.webp",
+      "opacity": 1,
+      "preserveAspectRatio": "none"
+    },
+    "landAreas": [],
+    "waterAreas": [],
+    "shorelines": [],
+    "regionLabels": [],
+    "generatedBy": {
+      "recipeId": "eighty-days-1872-v1",
+      "generatorVersion": "scripts/config/eighty-days-basemap.mjs",
+      "acceptedAt": "2026-12-11",
+      "notes": [
+        "Drawn by script, not by an image model: simplified coastlines bent to the board positions of the stations, in the manner of an engraved sea chart of the 1870s.",
+        "Coasts, sea names, ship names and Mr. Fogg's day count are part of the image; nothing in it is playable."
+      ]
+    }
+  },
+  "palettes": {
+    "cards": {
+      "crimson": "#c95d72",
+      "amber": "#d6a436",
+      "emerald": "#2f988c",
+      "cobalt": "#4769d0",
+      "violet": "#8659c4",
+      "obsidian": "#39414f",
+      "ivory": "#efe2c7",
+      "rose": "#db82a5",
+      "locomotive": "#f5efe2"
+    },
+    "players": {
+      "harbor-blue": "#0f7b86",
+      "signal-red": "#c44c2d",
+      "path-green": "#2f8b57",
+      "ferry-gold": "#b58b1f"
+    }
+  },
+  "notes": [
+    "The basemap is one image. Regenerate it with node scripts/config/eighty-days-basemap.mjs after moving a station."
+  ]
+}
