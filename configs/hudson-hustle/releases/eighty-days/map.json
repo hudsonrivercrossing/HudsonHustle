@@ -233,9 +233,9 @@
       "lon": 103.8,
       "boardX": 625,
       "boardY": 768,
-      "labelDx": -4,
-      "labelDy": 30,
-      "labelAnchor": "end"
+      "labelDx": 12,
+      "labelDy": -8,
+      "labelAnchor": "start"
     },
     {
       "id": "batavia",
@@ -345,8 +345,8 @@
       "lon": -96,
       "boardX": 1045,
       "boardY": 290,
-      "labelDx": -12,
-      "labelDy": 22,
+      "labelDx": -14,
+      "labelDy": 38,
       "labelAnchor": "end"
     },
     {
@@ -374,7 +374,7 @@
       "boardX": 1085,
       "boardY": 400,
       "labelDx": -14,
-      "labelDy": 8,
+      "labelDy": 26,
       "labelAnchor": "end"
     },
     {
@@ -923,47 +923,47 @@
       "locomotiveCost": 1,
       "waypoints": [
         {
-          "x": 680,
+          "x": 683,
           "y": 852
         },
         {
-          "x": 688,
+          "x": 696,
           "y": 831
         },
         {
-          "x": 697,
+          "x": 710,
           "y": 806
         },
         {
-          "x": 706,
+          "x": 723,
           "y": 778
         },
         {
-          "x": 713,
+          "x": 733,
           "y": 750
         },
         {
-          "x": 716,
+          "x": 738,
           "y": 722
         },
         {
-          "x": 715,
+          "x": 735,
           "y": 692
         },
         {
-          "x": 710,
+          "x": 727,
           "y": 659
         },
         {
-          "x": 703,
+          "x": 715,
           "y": 624
         },
         {
-          "x": 696,
+          "x": 703,
           "y": 592
         },
         {
-          "x": 689,
+          "x": 692,
           "y": 565
         }
       ]

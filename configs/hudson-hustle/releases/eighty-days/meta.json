@@ -17,7 +17,7 @@
     "Reuse the standard rules unchanged; only the number of trains per player is set for this map."
   ],
   "changeSummary": [
-    "First version.",
+    "First version: 29 stations, 42 routes (27 Mail Steamers, 14 of them needing locomotives; 4 routes of The Unforeseen; 2 double routes), 7 long and 48 regular tickets, 32 trains per player.",
     "map.json and tickets.json are written by scripts/config/eighty-days-map-source.mjs; a ticket is worth the fewest spaces between its two stations.",
     "The basemap is drawn by scripts/config/eighty-days-basemap.mjs."
   ],

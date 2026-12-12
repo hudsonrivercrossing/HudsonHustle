@@ -37,7 +37,7 @@ export const stations = [
   S("madras", "Madras", "other", 13.1, 80.3, 528, 645, -14, 14, "end"),
   S("galle", "Galle", "first-ring", 6.0, 80.2, 508, 755, -20, 30, "start"),
   // The Far East
-  S("singapore", "Singapore", "anchor", 1.3, 103.8, 625, 768, -4, 30, "end"),
+  S("singapore", "Singapore", "anchor", 1.3, 103.8, 625, 768, 12, -8, "start"),
   S("batavia", "Batavia", "other", -6.1, 106.8, 675, 868, 16, 8, "start"),
   S("hong-kong", "Hong Kong", "anchor", 22.3, 114.2, 685, 545, 16, 10, "start"),
   S("shanghai", "Shanghai", "first-ring", 31.2, 121.5, 703, 425, -14, 6, "end"),
@@ -47,9 +47,9 @@ export const stations = [
   // America
   S("san-francisco", "San Francisco", "anchor", 37.8, -122.4, 880, 375, 16, 6, "start"),
   S("salt-lake-city", "Salt Lake City", "first-ring", 40.8, -111.9, 962, 252, -14, -2, "end", "Salt Lake"),
-  S("omaha", "Omaha", "first-ring", 41.3, -96.0, 1045, 290, -12, 22, "end"),
+  S("omaha", "Omaha", "first-ring", 41.3, -96.0, 1045, 290, -14, 38, "end"),
   S("chicago", "Chicago", "first-ring", 41.9, -87.6, 1105, 190, 0, -18, "middle"),
-  S("st-louis", "St. Louis", "other", 38.6, -90.2, 1085, 400, -14, 8, "end"),
+  S("st-louis", "St. Louis", "other", 38.6, -90.2, 1085, 400, -14, 26, "end"),
   S("new-orleans", "New Orleans", "other", 30.0, -90.1, 1080, 520, -14, 6, "end"),
   S("new-york", "New York", "anchor", 40.7, -74.0, 1160, 300, -16, 6, "end"),
   S("aspinwall", "Aspinwall", "other", 9.4, -79.9, 1110, 690, 0, 34, "middle")
@@ -92,7 +92,7 @@ export const routes = [
   sea("calcutta", "singapore", 4, "obsidian"),
   sea("singapore", "batavia", 2, "gray"),
   sea("singapore", "hong-kong", 4, "amber"),
-  sea("batavia", "hong-kong", 5, "emerald", { via: [[716, 722]] }),
+  sea("batavia", "hong-kong", 5, "emerald", { via: [[738, 722]] }),
   sea("hong-kong", "shanghai", 2, "gray", { type: "tunnel" }),
   sea("shanghai", "yokohama", 2, "crimson"),
   sea("hong-kong", "yokohama", 4, "cobalt", { via: [[750, 452]] }),
