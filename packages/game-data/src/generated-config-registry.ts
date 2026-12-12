@@ -22,6 +22,11 @@ import releaseEightyDaysMeta from "../../../configs/hudson-hustle/releases/eight
 import releaseEightyDaysRules from "../../../configs/hudson-hustle/releases/eighty-days/rules.json" with { type: "json" };
 import releaseEightyDaysTickets from "../../../configs/hudson-hustle/releases/eighty-days/tickets.json" with { type: "json" };
 import releaseEightyDaysVisuals from "../../../configs/hudson-hustle/releases/eighty-days/visuals.json" with { type: "json" };
+import releaseEurasiaRingMap from "../../../configs/hudson-hustle/releases/eurasia-ring/map.json" with { type: "json" };
+import releaseEurasiaRingMeta from "../../../configs/hudson-hustle/releases/eurasia-ring/meta.json" with { type: "json" };
+import releaseEurasiaRingRules from "../../../configs/hudson-hustle/releases/eurasia-ring/rules.json" with { type: "json" };
+import releaseEurasiaRingTickets from "../../../configs/hudson-hustle/releases/eurasia-ring/tickets.json" with { type: "json" };
+import releaseEurasiaRingVisuals from "../../../configs/hudson-hustle/releases/eurasia-ring/visuals.json" with { type: "json" };
 import releaseHenanMap from "../../../configs/hudson-hustle/releases/henan/map.json" with { type: "json" };
 import releaseHenanMeta from "../../../configs/hudson-hustle/releases/henan/meta.json" with { type: "json" };
 import releaseHenanRules from "../../../configs/hudson-hustle/releases/henan/rules.json" with { type: "json" };
@@ -94,6 +99,16 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     tickets: releaseEightyDaysTickets as SnapshotTickets,
     rules: releaseEightyDaysRules as SnapshotRules,
     visuals: releaseEightyDaysVisuals as SnapshotVisuals
+  },
+  "eurasia-ring": {
+    configId: "eurasia-ring",
+    configPath: "configs/hudson-hustle/releases/eurasia-ring",
+    mode: "release",
+    meta: releaseEurasiaRingMeta as SnapshotMeta,
+    map: releaseEurasiaRingMap as SnapshotMap,
+    tickets: releaseEurasiaRingTickets as SnapshotTickets,
+    rules: releaseEurasiaRingRules as SnapshotRules,
+    visuals: releaseEurasiaRingVisuals as SnapshotVisuals
   },
   "henan": {
     configId: "henan",

@@ -1,0 +1,896 @@
+{
+  "schemaVersion": 1,
+  "mapId": "eurasia-ring-v1",
+  "name": "丝路 · 陆与海",
+  "board": {
+    "width": 1200,
+    "height": 900,
+    "padX": 60,
+    "padY": 60
+  },
+  "typeLabelOverrides": {
+    "ferry": "海道",
+    "tunnel": "雪岭"
+  },
+  "vocabulary": {
+    "train": "商旅",
+    "locomotive": "向导",
+    "ticket": "过所",
+    "station": "邸店",
+    "placeRecord": "地名卡",
+    "cards": {
+      "ivory": "丝绢",
+      "crimson": "胡锦",
+      "emerald": "于阗玉",
+      "cobalt": "青金石",
+      "violet": "葡萄酒",
+      "amber": "香药",
+      "obsidian": "骏马",
+      "rose": "珊瑚"
+    }
+  },
+  "stations": [
+    {
+      "id": "changan",
+      "name": "长安",
+      "label": "长安",
+      "labelSub": "西安",
+      "active": true,
+      "tier": "anchor",
+      "lat": 34.27,
+      "lon": 108.94,
+      "boardX": 1055,
+      "boardY": 430,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "liangzhou",
+      "name": "凉州",
+      "label": "凉州",
+      "labelSub": "武威",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 37.93,
+      "lon": 102.64,
+      "boardX": 978,
+      "boardY": 324,
+      "labelDx": 14,
+      "labelDy": -14,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "shazhou",
+      "name": "沙州",
+      "label": "沙州",
+      "labelSub": "敦煌",
+      "active": true,
+      "tier": "anchor",
+      "lat": 40.14,
+      "lon": 94.66,
+      "boardX": 881,
+      "boardY": 260,
+      "labelDx": 12,
+      "labelDy": 30,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "xizhou",
+      "name": "西州",
+      "label": "西州",
+      "labelSub": "高昌",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 42.86,
+      "lon": 89.19,
+      "boardX": 814,
+      "boardY": 175,
+      "labelDx": 0,
+      "labelDy": -20,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "qiuci",
+      "name": "龟兹",
+      "label": "龟兹",
+      "labelSub": "库车",
+      "active": true,
+      "tier": "anchor",
+      "lat": 41.72,
+      "lon": 82.96,
+      "boardX": 739,
+      "boardY": 214,
+      "labelDx": 0,
+      "labelDy": -20,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "shule",
+      "name": "疏勒",
+      "label": "疏勒",
+      "labelSub": "喀什",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 39.47,
+      "lon": 75.99,
+      "boardX": 648,
+      "boardY": 285,
+      "labelDx": 14,
+      "labelDy": 28,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "yutian",
+      "name": "于阗",
+      "label": "于阗",
+      "labelSub": "和田",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 37.11,
+      "lon": 79.93,
+      "boardX": 712,
+      "boardY": 364,
+      "labelDx": 14,
+      "labelDy": 26,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "suiye",
+      "name": "碎叶",
+      "label": "碎叶",
+      "labelSub": "托克马克",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 42.8,
+      "lon": 75.2,
+      "boardX": 644,
+      "boardY": 173,
+      "labelDx": 0,
+      "labelDy": -20,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "luoxie",
+      "name": "逻些",
+      "label": "逻些",
+      "labelSub": "拉萨",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 29.65,
+      "lon": 91.13,
+      "boardX": 838,
+      "boardY": 564,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "kangguo",
+      "name": "康国",
+      "label": "康国",
+      "labelSub": "撒马尔罕",
+      "active": true,
+      "tier": "anchor",
+      "lat": 39.67,
+      "lon": 66.98,
+      "boardX": 544,
+      "boardY": 266,
+      "labelDx": 0,
+      "labelDy": -20,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "fuhe",
+      "name": "缚喝",
+      "label": "缚喝",
+      "labelSub": "巴尔赫",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 36.76,
+      "lon": 66.9,
+      "boardX": 553,
+      "boardY": 368,
+      "labelDx": 16,
+      "labelDy": 22,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "mulu",
+      "name": "木鹿",
+      "label": "木鹿",
+      "labelSub": "梅尔夫",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 37.66,
+      "lon": 61.83,
+      "boardX": 468,
+      "boardY": 332,
+      "labelDx": -6,
+      "labelDy": 30,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "huoxun",
+      "name": "火寻",
+      "label": "火寻",
+      "labelSub": "花剌子模",
+      "active": true,
+      "tier": "other",
+      "lat": 41.5,
+      "lon": 60.6,
+      "boardX": 457,
+      "boardY": 207,
+      "labelDx": 0,
+      "labelDy": -20,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "jiantuoluo",
+      "name": "健驮逻",
+      "label": "健驮逻",
+      "labelSub": "犍陀罗",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 34.02,
+      "lon": 72.43,
+      "boardX": 619,
+      "boardY": 449,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "qunvcheng",
+      "name": "曲女城",
+      "label": "曲女城",
+      "labelSub": "卡瑙季",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 27.06,
+      "lon": 79.92,
+      "boardX": 702,
+      "boardY": 618,
+      "labelDx": 16,
+      "labelDy": -8,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "laiyi",
+      "name": "赖伊",
+      "label": "赖伊",
+      "labelSub": "德黑兰南郊",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 35.59,
+      "lon": 51.44,
+      "boardX": 355,
+      "boardY": 392,
+      "labelDx": 0,
+      "labelDy": -20,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "yajuluo",
+      "name": "亚俱罗",
+      "label": "亚俱罗",
+      "labelSub": "库法",
+      "active": true,
+      "tier": "anchor",
+      "lat": 32.03,
+      "lon": 44.4,
+      "boardX": 264,
+      "boardY": 487,
+      "labelDx": -16,
+      "labelDy": 4,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "moluo",
+      "name": "末罗",
+      "label": "末罗",
+      "labelSub": "巴士拉",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 30.5,
+      "lon": 47.78,
+      "boardX": 329,
+      "boardY": 583,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "shanguo",
+      "name": "苫国",
+      "label": "苫国",
+      "labelSub": "大马士革",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 33.51,
+      "lon": 36.29,
+      "boardX": 171,
+      "boardY": 452,
+      "labelDx": -16,
+      "labelDy": 6,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "fulin",
+      "name": "拂菻",
+      "label": "拂菻",
+      "labelSub": "君士坦丁堡",
+      "active": true,
+      "tier": "anchor",
+      "lat": 41.01,
+      "lon": 28.98,
+      "boardX": 88,
+      "boardY": 235,
+      "labelDx": 14,
+      "labelDy": -14,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "kesa",
+      "name": "可萨",
+      "label": "可萨",
+      "labelSub": "伏尔加河口",
+      "active": true,
+      "tier": "other",
+      "lat": 46.3,
+      "lon": 48,
+      "boardX": 313,
+      "boardY": 82,
+      "labelDx": 16,
+      "labelDy": 4,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "guangzhou",
+      "name": "广州",
+      "label": "广州",
+      "labelSub": "番禺",
+      "active": true,
+      "tier": "anchor",
+      "lat": 23.13,
+      "lon": 113.26,
+      "boardX": 1107,
+      "boardY": 647,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "zhanpo",
+      "name": "林邑",
+      "label": "林邑",
+      "labelSub": "占婆",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 15.9,
+      "lon": 108.3,
+      "boardX": 1053,
+      "boardY": 699,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "foshi",
+      "name": "室利佛逝",
+      "label": "室利佛逝",
+      "labelSub": "巨港",
+      "active": true,
+      "tier": "anchor",
+      "lat": -2.98,
+      "lon": 104.75,
+      "boardX": 1004,
+      "boardY": 837,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "jietu",
+      "name": "羯荼",
+      "label": "羯荼",
+      "labelSub": "吉打",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 5.7,
+      "lon": 100.4,
+      "boardX": 951,
+      "boardY": 774,
+      "labelDx": -16,
+      "labelDy": 4,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "shiziguo",
+      "name": "师子国",
+      "label": "师子国",
+      "labelSub": "斯里兰卡",
+      "active": true,
+      "tier": "anchor",
+      "lat": 8.35,
+      "lon": 80.4,
+      "boardX": 707,
+      "boardY": 754,
+      "labelDx": 0,
+      "labelDy": 32,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "danmolidi",
+      "name": "耽摩立底",
+      "label": "耽摩立底",
+      "labelSub": "塔姆卢克",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 22.3,
+      "lon": 87.92,
+      "boardX": 799,
+      "boardY": 653,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "tiyu",
+      "name": "提䫻",
+      "label": "提䫻",
+      "labelSub": "信德",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 24.75,
+      "lon": 67.6,
+      "boardX": 552,
+      "boardY": 635,
+      "labelDx": 0,
+      "labelDy": 32,
+      "labelAnchor": "middle"
+    }
+  ],
+  "routes": [
+    {
+      "id": "changan-liangzhou",
+      "from": "changan",
+      "to": "liangzhou",
+      "length": 2,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "liangzhou-shazhou",
+      "from": "liangzhou",
+      "to": "shazhou",
+      "length": 1,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "shazhou-xizhou",
+      "from": "shazhou",
+      "to": "xizhou",
+      "length": 1,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "shazhou-yutian",
+      "from": "shazhou",
+      "to": "yutian",
+      "length": 3,
+      "color": "rose",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "xizhou-qiuci",
+      "from": "xizhou",
+      "to": "qiuci",
+      "length": 1,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "xizhou-suiye",
+      "from": "xizhou",
+      "to": "suiye",
+      "length": 3,
+      "color": "crimson",
+      "type": "normal",
+      "waypoints": [
+        {
+          "x": 771,
+          "y": 192
+        },
+        {
+          "x": 729,
+          "y": 194
+        },
+        {
+          "x": 686,
+          "y": 191
+        }
+      ]
+    },
+    {
+      "id": "qiuci-shule",
+      "from": "qiuci",
+      "to": "shule",
+      "length": 1,
+      "color": "obsidian",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "qiuci-suiye",
+      "from": "qiuci",
+      "to": "suiye",
+      "length": 1,
+      "color": "ivory",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "yutian-shule",
+      "from": "yutian",
+      "to": "shule",
+      "length": 1,
+      "color": "ivory",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "changan-luoxie",
+      "from": "changan",
+      "to": "luoxie",
+      "length": 4,
+      "color": "cobalt",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "luoxie-qunvcheng",
+      "from": "luoxie",
+      "to": "qunvcheng",
+      "length": 2,
+      "color": "ivory",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "suiye-kangguo",
+      "from": "suiye",
+      "to": "kangguo",
+      "length": 2,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "shule-kangguo",
+      "from": "shule",
+      "to": "kangguo",
+      "length": 1,
+      "color": "crimson",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "shule-fuhe",
+      "from": "shule",
+      "to": "fuhe",
+      "length": 2,
+      "color": "cobalt",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "yutian-jiantuoluo",
+      "from": "yutian",
+      "to": "jiantuoluo",
+      "length": 2,
+      "color": "crimson",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "kangguo-fuhe",
+      "from": "kangguo",
+      "to": "fuhe",
+      "length": 1,
+      "color": "rose",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "kangguo-mulu",
+      "from": "kangguo",
+      "to": "mulu",
+      "length": 1,
+      "color": "cobalt",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "kangguo-huoxun",
+      "from": "kangguo",
+      "to": "huoxun",
+      "length": 1,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "fuhe-mulu",
+      "from": "fuhe",
+      "to": "mulu",
+      "length": 1,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "fuhe-jiantuoluo",
+      "from": "fuhe",
+      "to": "jiantuoluo",
+      "length": 1,
+      "color": "ivory",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "jiantuoluo-qunvcheng",
+      "from": "jiantuoluo",
+      "to": "qunvcheng",
+      "length": 3,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "jiantuoluo-tiyu",
+      "from": "jiantuoluo",
+      "to": "tiyu",
+      "length": 3,
+      "color": "obsidian",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "qunvcheng-danmolidi",
+      "from": "qunvcheng",
+      "to": "danmolidi",
+      "length": 1,
+      "color": "rose",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "mulu-laiyi",
+      "from": "mulu",
+      "to": "laiyi",
+      "length": 2,
+      "color": "rose",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "huoxun-laiyi",
+      "from": "huoxun",
+      "to": "laiyi",
+      "length": 3,
+      "color": "cobalt",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "huoxun-kesa",
+      "from": "huoxun",
+      "to": "kesa",
+      "length": 3,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "laiyi-yajuluo",
+      "from": "laiyi",
+      "to": "yajuluo",
+      "length": 2,
+      "color": "obsidian",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "laiyi-fulin",
+      "from": "laiyi",
+      "to": "fulin",
+      "length": 5,
+      "color": "amber",
+      "type": "tunnel",
+      "waypoints": [
+        {
+          "x": 297,
+          "y": 338
+        },
+        {
+          "x": 232,
+          "y": 296
+        },
+        {
+          "x": 163,
+          "y": 259
+        }
+      ]
+    },
+    {
+      "id": "yajuluo-moluo",
+      "from": "yajuluo",
+      "to": "moluo",
+      "length": 1,
+      "color": "cobalt",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "yajuluo-shanguo",
+      "from": "yajuluo",
+      "to": "shanguo",
+      "length": 1,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "shanguo-fulin",
+      "from": "shanguo",
+      "to": "fulin",
+      "length": 4,
+      "color": "ivory",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "kesa-fulin",
+      "from": "kesa",
+      "to": "fulin",
+      "length": 4,
+      "color": "obsidian",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 265,
+          "y": 132
+        },
+        {
+          "x": 209,
+          "y": 172
+        },
+        {
+          "x": 152,
+          "y": 208
+        }
+      ]
+    },
+    {
+      "id": "changan-guangzhou",
+      "from": "changan",
+      "to": "guangzhou",
+      "length": 4,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "guangzhou-zhanpo",
+      "from": "guangzhou",
+      "to": "zhanpo",
+      "length": 1,
+      "color": "obsidian",
+      "type": "ferry",
+      "locomotiveCost": 0,
+      "waypoints": []
+    },
+    {
+      "id": "zhanpo-foshi",
+      "from": "zhanpo",
+      "to": "foshi",
+      "length": 2,
+      "color": "emerald",
+      "type": "ferry",
+      "locomotiveCost": 0,
+      "waypoints": []
+    },
+    {
+      "id": "foshi-jietu",
+      "from": "foshi",
+      "to": "jietu",
+      "length": 1,
+      "color": "cobalt",
+      "type": "ferry",
+      "locomotiveCost": 0,
+      "waypoints": []
+    },
+    {
+      "id": "jietu-shiziguo",
+      "from": "jietu",
+      "to": "shiziguo",
+      "length": 4,
+      "color": "violet",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": []
+    },
+    {
+      "id": "jietu-danmolidi",
+      "from": "jietu",
+      "to": "danmolidi",
+      "length": 3,
+      "color": "ivory",
+      "type": "ferry",
+      "locomotiveCost": 0,
+      "waypoints": []
+    },
+    {
+      "id": "danmolidi-shiziguo",
+      "from": "danmolidi",
+      "to": "shiziguo",
+      "length": 2,
+      "color": "emerald",
+      "type": "ferry",
+      "locomotiveCost": 0,
+      "waypoints": []
+    },
+    {
+      "id": "shiziguo-tiyu",
+      "from": "shiziguo",
+      "to": "tiyu",
+      "length": 3,
+      "color": "amber",
+      "type": "ferry",
+      "locomotiveCost": 0,
+      "waypoints": []
+    },
+    {
+      "id": "tiyu-moluo",
+      "from": "tiyu",
+      "to": "moluo",
+      "length": 4,
+      "color": "rose",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": []
+    },
+    {
+      "id": "shiziguo-moluo",
+      "from": "shiziguo",
+      "to": "moluo",
+      "length": 6,
+      "color": "crimson",
+      "type": "ferry",
+      "locomotiveCost": 2,
+      "waypoints": [
+        {
+          "x": 581,
+          "y": 746
+        },
+        {
+          "x": 429,
+          "y": 677
+        },
+        {
+          "x": 418,
+          "y": 623
+        }
+      ]
+    }
+  ]
+}
