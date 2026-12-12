@@ -237,14 +237,14 @@ describe("tunnels when the deck runs dry", () => {
       { type: "claim_route", routeId: tunnel.id, color: tunnel.color as never },
       hudsonHustleMap
     );
-    expect(state.events?.find((event) => event.type === "route_claimed")).toMatchObject({ routeId: tunnel.id, tunnel: { cards: [other], extraCost: 0 } });
+    expect(state.events?.find((event) => event.type === "route_claimed")).toMatchObject({ routeId: tunnel.id, tunnel: { cards: [other], extraCost: 0, color: tunnel.color } });
   });
 
   it("puts the reveal on the failure event when the surcharge cannot be paid", () => {
     const matching = [1, 2, 3].map((index) => ({ id: `m${index}`, color: tunnel.color as never }));
     const state = reduceGame(readyToClaim(matching, []), { type: "claim_route", routeId: tunnel.id, color: tunnel.color as never }, hudsonHustleMap);
     expect(state.routeClaims).toHaveLength(0);
-    expect(state.events?.find((event) => event.type === "tunnel_failed")).toMatchObject({ routeId: tunnel.id, tunnel: { extraCost: 3 } });
+    expect(state.events?.find((event) => event.type === "tunnel_failed")).toMatchObject({ routeId: tunnel.id, tunnel: { extraCost: 3, color: tunnel.color } });
   });
 
   it("still reshuffles the discard pile to reveal three when it can", () => {

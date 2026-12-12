@@ -207,6 +207,9 @@ export function GameplayScreen({
   const drawnFace = useDrawnCardHighlight(viewer.id, viewer.hand);
   const { markSource } = useCardFlight(drawnFace, (face) => (face === "locomotive" ? LOCOMOTIVE_COLOR : visuals.palettes.cards[face]));
   const tunnel = useTunnelReveal(game, config);
+  // A tunnel claim is drawn on the board, and scored, only once its cards have turned over.
+  const heldRouteKey = tunnel.held.map((held) => held.routeId).join("|");
+  const heldPointsOf = (playerId: string) => tunnel.held.filter((held) => held.playerId === playerId).reduce((sum, held) => sum + held.points, 0);
 
   const playerIdsKey = game.players.map((player) => player.id).join("|");
   const seats = useMemo(() => {
@@ -218,10 +221,10 @@ export function GameplayScreen({
       trainsLeft: player.trainsLeft,
       stationsLeft: player.stationsLeft,
       ticketCount: player.tickets.length,
-      score: player.score,
+      score: player.score - heldPointsOf(player.id),
       avatarName: avatars[index] ?? null
     }));
-  }, [avatarSeed, game.players, game.routeClaims, playerIdsKey]);
+  }, [avatarSeed, game.players, game.routeClaims, playerIdsKey, heldRouteKey]);
 
   const ticketProgress = useMemo(
     () => getTicketProgress(game, config, viewer.id).sort((left, right) => Number(left.completed) - Number(right.completed)),
@@ -257,13 +260,20 @@ export function GameplayScreen({
     () => ({
       players: game.players.map((player) => ({ id: player.id, name: player.name, color: player.color })),
       activePlayerIndex: game.activePlayerIndex,
-      routeClaims: game.routeClaims,
+      routeClaims: heldRouteKey ? game.routeClaims.filter((claim) => !tunnel.held.some((held) => held.routeId === claim.routeId)) : game.routeClaims,
       stations: game.stations
     }),
-    [game.players, game.activePlayerIndex, game.routeClaims, game.stations]
+    [game.players, game.activePlayerIndex, game.routeClaims, game.stations, heldRouteKey]
   );
   const scoreKey = game.players.map((player) => `${player.id}:${player.score}`).join("|");
-  const boardScores = useMemo(() => game.players.map((player) => ({ playerId: player.id, score: player.score })), [scoreKey]);
+  const boardScores = useMemo(
+    () =>
+      game.players.map((player) => ({
+        playerId: player.id,
+        score: player.score - heldPointsOf(player.id)
+      })),
+    [scoreKey, heldRouteKey]
+  );
   const selectRoute = useCallback((routeId: string, position?: { x: number; y: number }) => {
     setSelectedRouteId(routeId);
     setSelectedCityId(null);
@@ -290,7 +300,7 @@ export function GameplayScreen({
   // something the player must not miss (a refused move, the clock) pops up over the table.
   const latestNews = notifications.filter((notification) => notification.tone !== "warning").at(-1)?.message ?? null;
   const [lastMove, setLastMove] = useState<string | null>(null);
-  if (latestNews && latestNews !== lastMove) {
+  if (latestNews && latestNews !== lastMove && !tunnel.playing) {
     setLastMove(latestNews);
   }
 
@@ -478,7 +488,9 @@ export function GameplayScreen({
         turnKey={`${game.activePlayerIndex}:${game.events.filter((event) => event.type === "turn_started").at(-1)?.seq ?? 0}`}
         color={playerPalette[viewer.color]}
       />
-      {tunnel.reveal ? <TunnelRevealMoment reveal={tunnel.reveal} cardPalette={cardPalette} onDone={tunnel.dismiss} /> : null}
+      {tunnel.reveal ? (
+        <TunnelRevealMoment key={tunnel.reveal.key} reveal={tunnel.reveal} cardPalette={cardPalette} onSettle={tunnel.settle} onDone={tunnel.dismiss} />
+      ) : null}
 
       {game.phase === "gameOver" ? (
         <GameOverLayer

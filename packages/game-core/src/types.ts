@@ -197,6 +197,8 @@ export type GameMove = Extract<
 export interface TunnelReveal {
   cards: TrainCardFace[];
   extraCost: number;
+  /** The colour the claim was paid in: the one that, with locomotives, adds to the cost. Absent on events recorded before it was kept. */
+  color?: TrainCardColor;
 }
 
 type GameEventBody =
