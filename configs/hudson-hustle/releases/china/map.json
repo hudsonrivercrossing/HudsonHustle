@@ -1,0 +1,1218 @@
+{
+  "schemaVersion": 1,
+  "mapId": "china-v1",
+  "name": "中国 · 万里山河",
+  "board": {
+    "width": 1200,
+    "height": 900,
+    "padX": 60,
+    "padY": 60
+  },
+  "typeLabelOverrides": {
+    "ferry": "跨海通道",
+    "tunnel": "高原隧道"
+  },
+  "stations": [
+    {
+      "id": "harbin",
+      "name": "哈尔滨",
+      "label": "哈尔滨",
+      "active": true,
+      "tier": "anchor",
+      "lat": 45.75,
+      "lon": 126.63,
+      "boardX": 964,
+      "boardY": 176,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "shenyang",
+      "name": "沈阳",
+      "label": "沈阳",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 41.8,
+      "lon": 123.43,
+      "boardX": 929,
+      "boardY": 283,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "beijing",
+      "name": "北京",
+      "label": "北京",
+      "active": true,
+      "tier": "anchor",
+      "lat": 39.9,
+      "lon": 116.4,
+      "boardX": 812,
+      "boardY": 334,
+      "labelDx": -6,
+      "labelDy": -18,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "hohhot",
+      "name": "呼和浩特",
+      "label": "呼和浩特",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 40.84,
+      "lon": 111.75,
+      "boardX": 704,
+      "boardY": 322,
+      "labelDx": 30,
+      "labelDy": 34,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "taiyuan",
+      "name": "太原",
+      "label": "太原",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 37.87,
+      "lon": 112.55,
+      "boardX": 730,
+      "boardY": 410,
+      "labelDx": -16,
+      "labelDy": 6,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "jinan",
+      "name": "济南",
+      "label": "济南",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 36.65,
+      "lon": 117,
+      "boardX": 849,
+      "boardY": 439,
+      "labelDx": 16,
+      "labelDy": 16,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "zhengzhou",
+      "name": "郑州",
+      "label": "郑州",
+      "active": true,
+      "tier": "anchor",
+      "lat": 34.75,
+      "lon": 113.65,
+      "boardX": 776,
+      "boardY": 478,
+      "labelDx": 14,
+      "labelDy": -12,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "xian",
+      "name": "西安",
+      "label": "西安",
+      "active": true,
+      "tier": "anchor",
+      "lat": 34.34,
+      "lon": 108.94,
+      "boardX": 668,
+      "boardY": 502,
+      "labelDx": 18,
+      "labelDy": 20,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "wuhan",
+      "name": "武汉",
+      "label": "武汉",
+      "active": true,
+      "tier": "anchor",
+      "lat": 30.59,
+      "lon": 114.3,
+      "boardX": 788,
+      "boardY": 586,
+      "labelDx": -14,
+      "labelDy": -12,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "changsha",
+      "name": "长沙",
+      "label": "长沙",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 28.23,
+      "lon": 112.94,
+      "boardX": 766,
+      "boardY": 648,
+      "labelDx": -14,
+      "labelDy": -10,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "nanjing",
+      "name": "南京",
+      "label": "南京",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 32.06,
+      "lon": 118.8,
+      "boardX": 888,
+      "boardY": 544,
+      "labelDx": 12,
+      "labelDy": -18,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "shanghai",
+      "name": "上海",
+      "label": "上海",
+      "active": true,
+      "tier": "anchor",
+      "lat": 31.23,
+      "lon": 121.47,
+      "boardX": 950,
+      "boardY": 550,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "fuzhou",
+      "name": "福州",
+      "label": "福州",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 26.08,
+      "lon": 119.3,
+      "boardX": 912,
+      "boardY": 682,
+      "labelDx": -14,
+      "labelDy": -12,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "lanzhou",
+      "name": "兰州",
+      "label": "兰州",
+      "active": true,
+      "tier": "anchor",
+      "lat": 36.06,
+      "lon": 103.83,
+      "boardX": 566,
+      "boardY": 452,
+      "labelDx": -16,
+      "labelDy": 32,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "xining",
+      "name": "西宁",
+      "label": "西宁",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 36.62,
+      "lon": 101.78,
+      "boardX": 504,
+      "boardY": 444,
+      "labelDx": -4,
+      "labelDy": 30,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "urumqi",
+      "name": "乌鲁木齐",
+      "label": "乌鲁木齐",
+      "active": true,
+      "tier": "anchor",
+      "lat": 43.83,
+      "lon": 87.62,
+      "boardX": 298,
+      "boardY": 237,
+      "labelDx": 0,
+      "labelDy": -20,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "kashgar",
+      "name": "喀什",
+      "label": "喀什",
+      "active": true,
+      "tier": "other",
+      "lat": 39.47,
+      "lon": 75.99,
+      "boardX": 70,
+      "boardY": 294,
+      "labelDx": 0,
+      "labelDy": -20,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "dunhuang",
+      "name": "敦煌",
+      "label": "敦煌",
+      "active": true,
+      "tier": "other",
+      "lat": 40.14,
+      "lon": 94.66,
+      "boardX": 410,
+      "boardY": 339,
+      "labelDx": 16,
+      "labelDy": -18,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "golmud",
+      "name": "格尔木",
+      "label": "格尔木",
+      "active": true,
+      "tier": "other",
+      "lat": 36.4,
+      "lon": 94.9,
+      "boardX": 394,
+      "boardY": 448,
+      "labelDx": 16,
+      "labelDy": -14,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "lhasa",
+      "name": "拉萨",
+      "label": "拉萨",
+      "active": true,
+      "tier": "anchor",
+      "lat": 29.65,
+      "lon": 91.13,
+      "boardX": 310,
+      "boardY": 595,
+      "labelDx": -16,
+      "labelDy": 6,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "chengdu",
+      "name": "成都",
+      "label": "成都",
+      "active": true,
+      "tier": "anchor",
+      "lat": 30.67,
+      "lon": 104.07,
+      "boardX": 571,
+      "boardY": 588,
+      "labelDx": -14,
+      "labelDy": -12,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "chongqing",
+      "name": "重庆",
+      "label": "重庆",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 29.56,
+      "lon": 106.55,
+      "boardX": 641,
+      "boardY": 604,
+      "labelDx": 12,
+      "labelDy": -18,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "guiyang",
+      "name": "贵阳",
+      "label": "贵阳",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 26.58,
+      "lon": 106.71,
+      "boardX": 637,
+      "boardY": 712,
+      "labelDx": 0,
+      "labelDy": 32,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "kunming",
+      "name": "昆明",
+      "label": "昆明",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 25.04,
+      "lon": 102.71,
+      "boardX": 530,
+      "boardY": 736,
+      "labelDx": -16,
+      "labelDy": 24,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "nanning",
+      "name": "南宁",
+      "label": "南宁",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 22.82,
+      "lon": 108.32,
+      "boardX": 675,
+      "boardY": 786,
+      "labelDx": 0,
+      "labelDy": 32,
+      "labelAnchor": "middle"
+    },
+    {
+      "id": "guangzhou",
+      "name": "广州",
+      "label": "广州",
+      "active": true,
+      "tier": "anchor",
+      "lat": 23.13,
+      "lon": 113.26,
+      "boardX": 785,
+      "boardY": 756,
+      "labelDx": 26,
+      "labelDy": 8,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "hongkong",
+      "name": "香港",
+      "label": "香港",
+      "active": true,
+      "tier": "anchor",
+      "lat": 22.3,
+      "lon": 114.17,
+      "boardX": 835,
+      "boardY": 793,
+      "labelDx": 14,
+      "labelDy": 22,
+      "labelAnchor": "start"
+    },
+    {
+      "id": "macau",
+      "name": "澳门",
+      "label": "澳门",
+      "active": true,
+      "tier": "other",
+      "lat": 22.19,
+      "lon": 113.55,
+      "boardX": 771,
+      "boardY": 817,
+      "labelDx": 10,
+      "labelDy": 30,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "haikou",
+      "name": "海口",
+      "label": "海口",
+      "active": true,
+      "tier": "first-ring",
+      "lat": 20.03,
+      "lon": 110.33,
+      "boardX": 720,
+      "boardY": 858,
+      "labelDx": -16,
+      "labelDy": 6,
+      "labelAnchor": "end"
+    },
+    {
+      "id": "taipei",
+      "name": "台北",
+      "label": "台北",
+      "active": true,
+      "tier": "anchor",
+      "lat": 25.04,
+      "lon": 121.56,
+      "boardX": 967,
+      "boardY": 699,
+      "labelDx": 16,
+      "labelDy": 6,
+      "labelAnchor": "start"
+    }
+  ],
+  "routes": [
+    {
+      "id": "harbin-shenyang",
+      "from": "harbin",
+      "to": "shenyang",
+      "length": 2,
+      "color": "obsidian",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "harbin-hohhot",
+      "from": "harbin",
+      "to": "hohhot",
+      "length": 6,
+      "color": "gray",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "dunhuang-hohhot",
+      "from": "dunhuang",
+      "to": "hohhot",
+      "length": 6,
+      "color": "rose",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "shenyang-beijing",
+      "from": "shenyang",
+      "to": "beijing",
+      "length": 2,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "shenyang-jinan",
+      "from": "shenyang",
+      "to": "jinan",
+      "length": 3,
+      "color": "gray",
+      "type": "ferry",
+      "locomotiveCost": 2,
+      "waypoints": [
+        {
+          "x": 909,
+          "y": 360
+        },
+        {
+          "x": 911,
+          "y": 395
+        }
+      ]
+    },
+    {
+      "id": "beijing-hohhot",
+      "from": "beijing",
+      "to": "hohhot",
+      "length": 2,
+      "color": "ivory",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "beijing-taiyuan",
+      "from": "beijing",
+      "to": "taiyuan",
+      "length": 2,
+      "color": "crimson",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "beijing-jinan",
+      "from": "beijing",
+      "to": "jinan",
+      "length": 2,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "beijing-zhengzhou",
+      "from": "beijing",
+      "to": "zhengzhou",
+      "length": 3,
+      "color": "cobalt",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "hohhot-lanzhou",
+      "from": "hohhot",
+      "to": "lanzhou",
+      "length": 4,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "taiyuan-xian",
+      "from": "taiyuan",
+      "to": "xian",
+      "length": 2,
+      "color": "rose",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "jinan-nanjing",
+      "from": "jinan",
+      "to": "nanjing",
+      "length": 2,
+      "color": "obsidian",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "zhengzhou-xian",
+      "from": "zhengzhou",
+      "to": "xian",
+      "length": 2,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "zhengzhou-wuhan",
+      "from": "zhengzhou",
+      "to": "wuhan",
+      "length": 2,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "nanjing-shanghai-a",
+      "from": "nanjing",
+      "to": "shanghai",
+      "length": 1,
+      "color": "emerald",
+      "type": "normal",
+      "twinGroup": "nanjing-shanghai",
+      "waypoints": [
+        {
+          "x": 904,
+          "y": 538
+        },
+        {
+          "x": 920,
+          "y": 538
+        },
+        {
+          "x": 935,
+          "y": 541
+        }
+      ]
+    },
+    {
+      "id": "nanjing-shanghai-b",
+      "from": "nanjing",
+      "to": "shanghai",
+      "length": 1,
+      "color": "cobalt",
+      "type": "normal",
+      "twinGroup": "nanjing-shanghai",
+      "waypoints": [
+        {
+          "x": 903,
+          "y": 553
+        },
+        {
+          "x": 918,
+          "y": 556
+        },
+        {
+          "x": 934,
+          "y": 556
+        }
+      ]
+    },
+    {
+      "id": "nanjing-wuhan",
+      "from": "nanjing",
+      "to": "wuhan",
+      "length": 2,
+      "color": "rose",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "wuhan-changsha-a",
+      "from": "wuhan",
+      "to": "changsha",
+      "length": 1,
+      "color": "gray",
+      "type": "normal",
+      "twinGroup": "wuhan-changsha",
+      "waypoints": [
+        {
+          "x": 790,
+          "y": 604
+        },
+        {
+          "x": 785,
+          "y": 620
+        },
+        {
+          "x": 779,
+          "y": 635
+        }
+      ]
+    },
+    {
+      "id": "wuhan-changsha-b",
+      "from": "wuhan",
+      "to": "changsha",
+      "length": 1,
+      "color": "emerald",
+      "type": "normal",
+      "twinGroup": "wuhan-changsha",
+      "waypoints": [
+        {
+          "x": 775,
+          "y": 599
+        },
+        {
+          "x": 769,
+          "y": 614
+        },
+        {
+          "x": 764,
+          "y": 630
+        }
+      ]
+    },
+    {
+      "id": "wuhan-chongqing",
+      "from": "wuhan",
+      "to": "chongqing",
+      "length": 3,
+      "color": "ivory",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "shanghai-fuzhou",
+      "from": "shanghai",
+      "to": "fuzhou",
+      "length": 2,
+      "color": "crimson",
+      "type": "normal",
+      "waypoints": [
+        {
+          "x": 931,
+          "y": 580
+        },
+        {
+          "x": 919,
+          "y": 613
+        },
+        {
+          "x": 912,
+          "y": 646
+        }
+      ]
+    },
+    {
+      "id": "changsha-guangzhou",
+      "from": "changsha",
+      "to": "guangzhou",
+      "length": 2,
+      "color": "cobalt",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "changsha-guiyang",
+      "from": "changsha",
+      "to": "guiyang",
+      "length": 2,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "fuzhou-guangzhou",
+      "from": "fuzhou",
+      "to": "guangzhou",
+      "length": 3,
+      "color": "violet",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "lanzhou-xian-a",
+      "from": "lanzhou",
+      "to": "xian",
+      "length": 2,
+      "color": "cobalt",
+      "type": "normal",
+      "twinGroup": "lanzhou-xian",
+      "waypoints": [
+        {
+          "x": 595,
+          "y": 457
+        },
+        {
+          "x": 621,
+          "y": 468
+        },
+        {
+          "x": 646,
+          "y": 482
+        }
+      ]
+    },
+    {
+      "id": "lanzhou-xian-b",
+      "from": "lanzhou",
+      "to": "xian",
+      "length": 2,
+      "color": "amber",
+      "type": "normal",
+      "twinGroup": "lanzhou-xian",
+      "waypoints": [
+        {
+          "x": 588,
+          "y": 472
+        },
+        {
+          "x": 613,
+          "y": 486
+        },
+        {
+          "x": 639,
+          "y": 497
+        }
+      ]
+    },
+    {
+      "id": "xining-lanzhou-a",
+      "from": "xining",
+      "to": "lanzhou",
+      "length": 1,
+      "color": "gray",
+      "type": "normal",
+      "twinGroup": "xining-lanzhou",
+      "waypoints": [
+        {
+          "x": 520,
+          "y": 438
+        },
+        {
+          "x": 536,
+          "y": 439
+        },
+        {
+          "x": 551,
+          "y": 442
+        }
+      ]
+    },
+    {
+      "id": "xining-lanzhou-b",
+      "from": "xining",
+      "to": "lanzhou",
+      "length": 1,
+      "color": "violet",
+      "type": "normal",
+      "twinGroup": "xining-lanzhou",
+      "waypoints": [
+        {
+          "x": 519,
+          "y": 454
+        },
+        {
+          "x": 534,
+          "y": 457
+        },
+        {
+          "x": 550,
+          "y": 458
+        }
+      ]
+    },
+    {
+      "id": "golmud-xining",
+      "from": "golmud",
+      "to": "xining",
+      "length": 2,
+      "color": "emerald",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "dunhuang-lanzhou",
+      "from": "dunhuang",
+      "to": "lanzhou",
+      "length": 4,
+      "color": "obsidian",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "dunhuang-golmud",
+      "from": "dunhuang",
+      "to": "golmud",
+      "length": 2,
+      "color": "ivory",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "urumqi-dunhuang",
+      "from": "urumqi",
+      "to": "dunhuang",
+      "length": 3,
+      "color": "crimson",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "urumqi-kashgar",
+      "from": "urumqi",
+      "to": "kashgar",
+      "length": 5,
+      "color": "amber",
+      "type": "normal",
+      "waypoints": [
+        {
+          "x": 249,
+          "y": 283
+        },
+        {
+          "x": 193,
+          "y": 302
+        },
+        {
+          "x": 135,
+          "y": 312
+        }
+      ]
+    },
+    {
+      "id": "kashgar-golmud",
+      "from": "kashgar",
+      "to": "golmud",
+      "length": 6,
+      "color": "gray",
+      "type": "normal",
+      "waypoints": [
+        {
+          "x": 85,
+          "y": 326
+        },
+        {
+          "x": 125,
+          "y": 370
+        },
+        {
+          "x": 235,
+          "y": 369
+        },
+        {
+          "x": 288,
+          "y": 356
+        }
+      ]
+    },
+    {
+      "id": "golmud-lhasa",
+      "from": "golmud",
+      "to": "lhasa",
+      "length": 3,
+      "color": "amber",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "chengdu-lhasa",
+      "from": "chengdu",
+      "to": "lhasa",
+      "length": 5,
+      "color": "crimson",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "kunming-lhasa",
+      "from": "kunming",
+      "to": "lhasa",
+      "length": 5,
+      "color": "cobalt",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "chengdu-xian-a",
+      "from": "chengdu",
+      "to": "xian",
+      "length": 2,
+      "color": "violet",
+      "type": "tunnel",
+      "twinGroup": "chengdu-xian",
+      "waypoints": [
+        {
+          "x": 590,
+          "y": 560
+        },
+        {
+          "x": 613,
+          "y": 538
+        },
+        {
+          "x": 638,
+          "y": 517
+        }
+      ]
+    },
+    {
+      "id": "chengdu-xian-b",
+      "from": "chengdu",
+      "to": "xian",
+      "length": 2,
+      "color": "ivory",
+      "type": "tunnel",
+      "twinGroup": "chengdu-xian",
+      "waypoints": [
+        {
+          "x": 601,
+          "y": 573
+        },
+        {
+          "x": 626,
+          "y": 552
+        },
+        {
+          "x": 649,
+          "y": 530
+        }
+      ]
+    },
+    {
+      "id": "chengdu-chongqing-a",
+      "from": "chengdu",
+      "to": "chongqing",
+      "length": 1,
+      "color": "amber",
+      "type": "normal",
+      "twinGroup": "chengdu-chongqing",
+      "waypoints": [
+        {
+          "x": 590,
+          "y": 584
+        },
+        {
+          "x": 608,
+          "y": 587
+        },
+        {
+          "x": 625,
+          "y": 592
+        }
+      ]
+    },
+    {
+      "id": "chengdu-chongqing-b",
+      "from": "chengdu",
+      "to": "chongqing",
+      "length": 1,
+      "color": "cobalt",
+      "type": "normal",
+      "twinGroup": "chengdu-chongqing",
+      "waypoints": [
+        {
+          "x": 587,
+          "y": 600
+        },
+        {
+          "x": 604,
+          "y": 605
+        },
+        {
+          "x": 622,
+          "y": 608
+        }
+      ]
+    },
+    {
+      "id": "chengdu-kunming",
+      "from": "chengdu",
+      "to": "kunming",
+      "length": 3,
+      "color": "emerald",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "chongqing-guiyang",
+      "from": "chongqing",
+      "to": "guiyang",
+      "length": 2,
+      "color": "emerald",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "guiyang-kunming",
+      "from": "guiyang",
+      "to": "kunming",
+      "length": 2,
+      "color": "crimson",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "guiyang-guangzhou",
+      "from": "guiyang",
+      "to": "guangzhou",
+      "length": 3,
+      "color": "obsidian",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "nanning-kunming",
+      "from": "nanning",
+      "to": "kunming",
+      "length": 3,
+      "color": "obsidian",
+      "type": "tunnel",
+      "waypoints": []
+    },
+    {
+      "id": "nanning-guangzhou",
+      "from": "nanning",
+      "to": "guangzhou",
+      "length": 2,
+      "color": "ivory",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "guangzhou-hongkong",
+      "from": "guangzhou",
+      "to": "hongkong",
+      "length": 1,
+      "color": "gray",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "guangzhou-macau",
+      "from": "guangzhou",
+      "to": "macau",
+      "length": 1,
+      "color": "gray",
+      "type": "normal",
+      "waypoints": []
+    },
+    {
+      "id": "hongkong-macau",
+      "from": "hongkong",
+      "to": "macau",
+      "length": 1,
+      "color": "gray",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 815,
+          "y": 789
+        },
+        {
+          "x": 799,
+          "y": 794
+        },
+        {
+          "x": 783,
+          "y": 801
+        }
+      ]
+    },
+    {
+      "id": "guangzhou-haikou",
+      "from": "guangzhou",
+      "to": "haikou",
+      "length": 2,
+      "color": "rose",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 724,
+          "y": 817
+        }
+      ]
+    },
+    {
+      "id": "hongkong-haikou",
+      "from": "hongkong",
+      "to": "haikou",
+      "length": 2,
+      "color": "violet",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 819,
+          "y": 832
+        },
+        {
+          "x": 792,
+          "y": 852
+        },
+        {
+          "x": 761,
+          "y": 864
+        }
+      ]
+    },
+    {
+      "id": "fuzhou-taipei",
+      "from": "fuzhou",
+      "to": "taipei",
+      "length": 2,
+      "color": "rose",
+      "type": "ferry",
+      "locomotiveCost": 1,
+      "waypoints": [
+        {
+          "x": 934,
+          "y": 648
+        },
+        {
+          "x": 954,
+          "y": 632
+        },
+        {
+          "x": 970,
+          "y": 652
+        }
+      ]
+    },
+    {
+      "id": "taipei-shanghai",
+      "from": "taipei",
+      "to": "shanghai",
+      "length": 3,
+      "color": "amber",
+      "type": "ferry",
+      "locomotiveCost": 2,
+      "waypoints": [
+        {
+          "x": 978,
+          "y": 660
+        },
+        {
+          "x": 976,
+          "y": 622
+        },
+        {
+          "x": 970,
+          "y": 585
+        }
+      ]
+    },
+    {
+      "id": "taipei-hongkong",
+      "from": "taipei",
+      "to": "hongkong",
+      "length": 3,
+      "color": "gray",
+      "type": "ferry",
+      "locomotiveCost": 2,
+      "waypoints": []
+    }
+  ]
+}

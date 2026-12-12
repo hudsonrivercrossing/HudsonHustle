@@ -12,6 +12,11 @@ import releaseBerlinMeta from "../../../configs/hudson-hustle/releases/berlin/me
 import releaseBerlinRules from "../../../configs/hudson-hustle/releases/berlin/rules.json" with { type: "json" };
 import releaseBerlinTickets from "../../../configs/hudson-hustle/releases/berlin/tickets.json" with { type: "json" };
 import releaseBerlinVisuals from "../../../configs/hudson-hustle/releases/berlin/visuals.json" with { type: "json" };
+import releaseChinaMap from "../../../configs/hudson-hustle/releases/china/map.json" with { type: "json" };
+import releaseChinaMeta from "../../../configs/hudson-hustle/releases/china/meta.json" with { type: "json" };
+import releaseChinaRules from "../../../configs/hudson-hustle/releases/china/rules.json" with { type: "json" };
+import releaseChinaTickets from "../../../configs/hudson-hustle/releases/china/tickets.json" with { type: "json" };
+import releaseChinaVisuals from "../../../configs/hudson-hustle/releases/china/visuals.json" with { type: "json" };
 import releaseHenanMap from "../../../configs/hudson-hustle/releases/henan/map.json" with { type: "json" };
 import releaseHenanMeta from "../../../configs/hudson-hustle/releases/henan/meta.json" with { type: "json" };
 import releaseHenanRules from "../../../configs/hudson-hustle/releases/henan/rules.json" with { type: "json" };
@@ -54,6 +59,16 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     tickets: releaseBerlinTickets as SnapshotTickets,
     rules: releaseBerlinRules as SnapshotRules,
     visuals: releaseBerlinVisuals as SnapshotVisuals
+  },
+  "china": {
+    configId: "china",
+    configPath: "configs/hudson-hustle/releases/china",
+    mode: "release",
+    meta: releaseChinaMeta as SnapshotMeta,
+    map: releaseChinaMap as SnapshotMap,
+    tickets: releaseChinaTickets as SnapshotTickets,
+    rules: releaseChinaRules as SnapshotRules,
+    visuals: releaseChinaVisuals as SnapshotVisuals
   },
   "henan": {
     configId: "henan",
