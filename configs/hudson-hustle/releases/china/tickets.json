@@ -75,9 +75,9 @@
       "notes": []
     },
     {
-      "id": "t-beijing-kunming",
+      "id": "t-beijing-nanning",
       "from": "beijing",
-      "to": "kunming",
+      "to": "nanning",
       "points": 10,
       "notes": []
     },
@@ -173,10 +173,10 @@
       "notes": []
     },
     {
-      "id": "t-jinan-kunming",
-      "from": "jinan",
-      "to": "kunming",
-      "points": 8,
+      "id": "t-shanghai-nanning",
+      "from": "shanghai",
+      "to": "nanning",
+      "points": 7,
       "notes": []
     },
     {
@@ -397,10 +397,10 @@
       "notes": []
     },
     {
-      "id": "t-lhasa-guangzhou",
+      "id": "t-lhasa-hongkong",
       "from": "lhasa",
-      "to": "guangzhou",
-      "points": 10,
+      "to": "hongkong",
+      "points": 11,
       "notes": []
     },
     {
