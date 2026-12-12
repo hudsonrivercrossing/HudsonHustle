@@ -302,14 +302,16 @@ export function GameplayScreen({
   // same order whichever screen is showing.
   if (guideOpen) {
     return (
-      <GuidebookScreen
-        onBack={() => setGuideOpen(false)}
-        onReplayTour={() => {
-          resetTips();
-          setTipsResetToken((current) => current + 1);
-          setGuideOpen(false);
-        }}
-      />
+      <MapWordsProvider value={words}>
+        <GuidebookScreen
+          onBack={() => setGuideOpen(false)}
+          onReplayTour={() => {
+            resetTips();
+            setTipsResetToken((current) => current + 1);
+            setGuideOpen(false);
+          }}
+        />
+      </MapWordsProvider>
     );
   }
 

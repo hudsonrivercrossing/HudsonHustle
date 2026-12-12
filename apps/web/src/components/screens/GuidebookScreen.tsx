@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button } from "../ui/primitives/Button";
+import { useMapWords } from "../ui/game";
 
 interface GuideStep {
   eyebrow: string;
@@ -118,6 +119,8 @@ interface GuidebookScreenProps {
 }
 
 export function GuidebookScreen({ onBack, onReplayTour }: GuidebookScreenProps): JSX.Element {
+  // Opened from a game, the guide speaks in that map's words; opened from the setup screen, in the usual ones.
+  const words = useMapWords();
   const [stepIndex, setStepIndex] = useState(0);
   const step = guideSteps[stepIndex];
   const isFirst = stepIndex === 0;
@@ -140,21 +143,21 @@ export function GuidebookScreen({ onBack, onReplayTour }: GuidebookScreenProps):
       <section className="guidebook-card" aria-labelledby="guidebook-step-title">
         <div className="guidebook-rule-card">
           <div className="guidebook-progress-row">
-            <span>Hudson Hustle guide · {step.eyebrow}</span>
+            <span>Hudson Hustle guide · {words.reword(step.eyebrow)}</span>
             <strong>
               {stepIndex + 1} / {guideSteps.length}
             </strong>
           </div>
 
           <article className="guidebook-copy" aria-live="polite">
-            <h1 id="guidebook-step-title">{step.title}</h1>
-            <p className="guidebook-rule">{step.rule}</p>
+            <h1 id="guidebook-step-title">{words.reword(step.title)}</h1>
+            <p className="guidebook-rule">{words.reword(step.rule)}</p>
             <ul>
               {step.points.map((point) => (
-                <li key={point}>{point}</li>
+                <li key={point}>{words.reword(point)}</li>
               ))}
             </ul>
-            <p className="guidebook-note">{step.note}</p>
+            <p className="guidebook-note">{words.reword(step.note)}</p>
           </article>
         </div>
 

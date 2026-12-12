@@ -28,10 +28,17 @@ describe("the words of a map", () => {
     expect(words.ticket(2)).toBe("tickets");
   });
 
-  it("says a usual sentence in the map's words, and leaves station alone", () => {
+  it("says a usual sentence in the map's words", () => {
     const words = mapWords({ train: "骆驼", ticket: "过所", station: "邸店", locomotive: "萨保", cards: { crimson: "胡锦" } });
     expect(words.reword("You hold 2 crimson and 1 locomotive.")).toBe("You hold 2 胡锦 and 1 萨保.");
     expect(words.reword("This route needs 4 trains and you have 3 left.")).toBe("This route needs 4 骆驼 and you have 3 left.");
+  });
+
+  it("renames the station a player builds, not the two stations a ticket joins", () => {
+    const words = mapWords({ ticket: "过所", station: "邸店" });
     expect(words.reword("Connect a ticket's two stations to score it.")).toBe("Connect a 过所's two stations to score it.");
+    expect(words.reword("A station borrows a rival's route")).toBe("A 邸店 borrows a rival's route");
+    expect(words.reword("Stations cost one, two, then three cards.")).toBe("邸店 cost one, two, then three cards.");
+    expect(words.reword("Unused stations: +4 each.")).toBe("Unused 邸店: +4 each.");
   });
 });
