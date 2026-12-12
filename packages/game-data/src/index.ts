@@ -39,7 +39,8 @@ function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfi
     labelDx: station.labelDx,
     labelDy: station.labelDy,
     labelAnchor: station.labelAnchor,
-    ...(station.story ? { story: station.story } : {})
+    ...(station.story ? { story: station.story } : {}),
+    ...(station.record ? { record: station.record } : {})
   }));
   const { cities } = projectGeoDiagramCities(geoCities, boardFrame);
 
@@ -47,6 +48,7 @@ function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfi
     id: bundle.map.mapId,
     name: bundle.map.name,
     ...(bundle.map.typeLabelOverrides ? { typeLabelOverrides: bundle.map.typeLabelOverrides } : {}),
+    ...(bundle.map.vocabulary ? { vocabulary: bundle.map.vocabulary } : {}),
     ...(bundle.map.lang ? { lang: bundle.map.lang } : {}),
     settings: {
       trainsPerPlayer: bundle.rules.trainsPerPlayer,

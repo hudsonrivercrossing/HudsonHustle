@@ -1,5 +1,5 @@
 import { paymentSpend as spendByRule, trainCardColors, type TrainCard, type TrainCardColor, type TrainCardFace as Face } from "@hudson-hustle/game-core";
-import { formatCardLabel } from "./formatCardLabel";
+import { useMapWords } from "./mapWords";
 import { LOCOMOTIVE_COLOR, TrainCardFace } from "./TrainCardFace";
 
 interface TableHandProps {
@@ -38,6 +38,7 @@ export function paymentSpend(
 
 /** The player's hand, laid out as stacks of cards by colour. */
 export function TableHand({ hand, cardPalette, paymentPreview = null, highlightedFace = null }: TableHandProps): JSX.Element {
+  const words = useMapWords();
   const counts = countByFace(hand);
   const faces: Face[] = [...trainCardColors, "locomotive"];
   const spend = paymentPreview ? paymentSpend(counts, paymentPreview) : {};
@@ -58,7 +59,7 @@ export function TableHand({ hand, cardPalette, paymentPreview = null, highlighte
               className={["table-hand__stack", face === highlightedFace ? "table-hand__stack--drawn" : "", leaving > 0 ? "table-hand__stack--paying" : ""].filter(Boolean).join(" ")}
               data-face={face}
               style={{ ["--stack-size" as string]: shown }}
-              aria-label={`${count} ${formatCardLabel(face)}${leaving > 0 ? `, ${leaving} would be spent` : ""}`}
+              aria-label={`${count} ${words.card(face)}${leaving > 0 ? `, ${leaving} would be spent` : ""}`}
             >
               {Array.from({ length: shown }, (_, index) => (
                 <TrainCardFace

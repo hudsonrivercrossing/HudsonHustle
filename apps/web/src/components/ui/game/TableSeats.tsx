@@ -1,3 +1,4 @@
+import { useMapWords } from "./mapWords";
 export interface TableSeat {
   id: string;
   name: string;
@@ -20,6 +21,7 @@ interface TableSeatsProps {
 
 /** Everyone at the table: who they are on the map, what they have left, and their score. */
 export function TableSeats({ seats, activePlayerId, viewerPlayerId, playerPalette, finalRound = false }: TableSeatsProps): JSX.Element {
+  const words = useMapWords();
   return (
     <ul className="table-seats" aria-label="Players">
       {seats.map((seat) => {
@@ -40,7 +42,7 @@ export function TableSeats({ seats, activePlayerId, viewerPlayerId, playerPalett
                 {seat.id === viewerPlayerId ? <span className="table-seat__you"> (you)</span> : null}
               </strong>
               <span className="table-seat__counts">
-                {seat.trainsLeft} trains · {seat.stationsLeft} {seat.stationsLeft === 1 ? "station" : "stations"} · {seat.ticketCount} {seat.ticketCount === 1 ? "ticket" : "tickets"}
+                {seat.trainsLeft} {words.train(2)} · {seat.stationsLeft} {words.station(seat.stationsLeft)} · {seat.ticketCount} {words.ticket(seat.ticketCount)}
               </span>
             </span>
             <span className="table-seat__score" aria-label={`${seat.score} points`}>

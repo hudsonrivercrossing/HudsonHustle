@@ -48,7 +48,7 @@
 
 ## 字体
 
-- 站名、站名下的小字、图名和“流沙”“雪岭”用霞鹜文楷（LXGW WenKai，SIL OFL 1.1）。应用里只带了这 101 个汉字的子集，两个字重各约 25 KB。
+- 站名、站名下的小字、图名和“流沙”“雪岭”用霞鹜文楷（LXGW WenKai，SIL OFL 1.1）。应用里只带了这 125 个汉字的子集（含本图的词表），两个字重各约 25 KB。
 - 加站或改站名后，用 `scripts/config/western-regions-font-subset.mjs` 重裁一次，把它打印的 `unicode-range` 贴进 `apps/web/src/styles/fonts.css` 的两条西域图规则。
 - 说明文字是成段的中文，不用这套字体：子集里只有站名用到的字，整段文字用它会一个字一个字地换字体。`theme.css` 里加了 `--font-prose`，站点、线路面板和车票栏的说明文字都用它。
 

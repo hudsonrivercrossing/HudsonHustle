@@ -225,6 +225,29 @@ export const routes = dealColours(
   })
 );
 
+// What the table calls its pieces on this map. Display only; the rules do not know these words.
+//   骆驼  one camel of the caravan set down on each space of a route
+//   萨保  the caravan leader (Sogdian s'rtp'w), the wild card
+//   过所  the Tang travel pass, which names where its holder is going
+//   邸店  the inn and warehouse a merchant puts up at: the piece built in a city
+// The eight cards are goods of the road.
+export const vocabulary = {
+  train: "骆驼",
+  locomotive: "萨保",
+  ticket: "过所",
+  station: "邸店",
+  placeRecord: "地名卡",
+  cards: { ivory: "丝绢", crimson: "胡锦", emerald: "于阗玉", cobalt: "青金石", violet: "葡萄酒", amber: "香药", obsidian: "骏马", rose: "珊瑚" }
+};
+
+/** The rows of a station's record, in the order a reader asks them. */
+const recordOf = (entry) => [
+  { label: "唐代的名字", text: entry.tang },
+  { label: "当地语言", text: entry.local },
+  { label: "今天", text: entry.today },
+  { label: "把握", text: entry.confidence }
+];
+
 const routeId = (route) => `${route.from}-${route.to}${route.suffix ? `-${route.suffix}` : ""}`;
 
 export function buildMap() {
@@ -234,6 +257,7 @@ export function buildMap() {
     name: "西域 · 开元二十年",
     board,
     typeLabelOverrides: { ferry: "流沙", tunnel: "雪岭" },
+    vocabulary,
     stations: stations.map((station) => ({
       id: station.id,
       name: station.name,
@@ -248,7 +272,7 @@ export function buildMap() {
       labelDx: station.dx,
       labelDy: station.dy,
       labelAnchor: station.anchor,
-      ...(stories.stations[station.id] ? { story: stories.stations[station.id].story } : {})
+      ...(stories.stations[station.id] ? { story: stories.stations[station.id].story, record: recordOf(stories.stations[station.id]) } : {})
     })),
     routes: routes.map((route) => ({
       id: routeId(route),

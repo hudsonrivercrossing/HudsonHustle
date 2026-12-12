@@ -36,21 +36,31 @@ export function FloatingBuildPanel({ children, onClose, anchor = null, sheet = f
       setPos(null);
       return;
     }
-    const rect = ref.current.getBoundingClientRect();
-    const w = rect.width || PANEL_WIDTH;
-    const h = rect.height || 200;
-    const viewHeight = visibleHeight();
-    let left = anchor.x + PANEL_OFFSET;
-    let top = anchor.y + PANEL_OFFSET;
-    if (left + w + VIEWPORT_PAD > window.innerWidth) {
-      left = anchor.x - w - PANEL_OFFSET;
-    }
-    if (top + h + VIEWPORT_PAD > viewHeight) {
-      top = anchor.y - h - PANEL_OFFSET;
-    }
-    left = Math.max(VIEWPORT_PAD, Math.min(left, window.innerWidth - w - VIEWPORT_PAD));
-    top = Math.max(VIEWPORT_PAD, Math.min(top, viewHeight - h - VIEWPORT_PAD));
-    setPos({ top, left });
+    const panel = ref.current;
+    const place = (): void => {
+      const rect = panel.getBoundingClientRect();
+      const w = rect.width || PANEL_WIDTH;
+      const h = rect.height || 200;
+      const viewHeight = visibleHeight();
+      let left = anchor.x + PANEL_OFFSET;
+      let top = anchor.y + PANEL_OFFSET;
+      if (left + w + VIEWPORT_PAD > window.innerWidth) {
+        left = anchor.x - w - PANEL_OFFSET;
+      }
+      if (top + h + VIEWPORT_PAD > viewHeight) {
+        top = anchor.y - h - PANEL_OFFSET;
+      }
+      left = Math.max(VIEWPORT_PAD, Math.min(left, window.innerWidth - w - VIEWPORT_PAD));
+      top = Math.max(VIEWPORT_PAD, Math.min(top, viewHeight - h - VIEWPORT_PAD));
+      setPos((current) => (current && current.top === top && current.left === left ? current : { top, left }));
+    };
+    place();
+    // The panel can grow after it opens (a folded record is opened), so it is placed again whenever
+    // its size changes and never runs off the bottom of the screen.
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(place);
+    observer.observe(panel);
+    return () => observer.disconnect();
   }, [anchor?.x, anchor?.y, sheet]);
 
   // Focus goes into the panel when it opens and back to the route or station that opened it when it closes.

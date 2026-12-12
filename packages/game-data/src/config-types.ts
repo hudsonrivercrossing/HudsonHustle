@@ -1,4 +1,4 @@
-import type { MapConfig } from "@hudson-hustle/game-core";
+import type { MapConfig, MapVocabulary, PlaceRecordRow } from "@hudson-hustle/game-core";
 import type { BoardPoint } from "./cartography.js";
 
 export interface BoardBackdropArea {
@@ -132,6 +132,7 @@ export interface SnapshotMapStation {
   label?: string;
   /** A second, smaller line under the label on the board: the same name in another script. */
   labelSub?: string;
+  record?: PlaceRecordRow[];
   active: boolean;
   tier: "anchor" | "first-ring" | "other";
   lat: number;
@@ -174,6 +175,7 @@ export interface SnapshotMap {
     padY: number;
   };
   typeLabelOverrides?: Record<string, string>;
+  vocabulary?: MapVocabulary;
   /** The language the map's names are written in, as a BCP 47 tag. */
   lang?: string;
   stations: SnapshotMapStation[];

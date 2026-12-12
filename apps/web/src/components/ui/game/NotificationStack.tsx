@@ -1,3 +1,4 @@
+import { useMapWords } from "./mapWords";
 export type GameplayNotification = {
   id: string;
   message: string;
@@ -9,6 +10,7 @@ interface NotificationStackProps {
 }
 
 export function NotificationStack({ notifications }: NotificationStackProps): JSX.Element {
+  const words = useMapWords();
   return (
     <div className="notification-pipe" aria-live="polite" aria-atomic="false">
       {notifications.map((notification) => (
@@ -19,7 +21,7 @@ export function NotificationStack({ notifications }: NotificationStackProps): JS
             notification.tone ? `notification-pipe__item--${notification.tone}` : ""
           ].filter(Boolean).join(" ")}
         >
-          {notification.message}
+          {words.reword(notification.message)}
         </div>
       ))}
     </div>

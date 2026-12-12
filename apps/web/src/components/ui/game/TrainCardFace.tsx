@@ -1,5 +1,5 @@
 import type { TrainCardFace as Face } from "@hudson-hustle/game-core";
-import { formatCardLabel } from "./formatCardLabel";
+import { useMapWords } from "./mapWords";
 import { ColorMark, colorMarkInk } from "./ColorMark";
 
 interface TrainCardFaceProps {
@@ -14,6 +14,7 @@ export const LOCOMOTIVE_COLOR = "#91a8bd";
 
 /** One transit card. The colour name is printed on it, so the card never relies on colour alone. */
 export function TrainCardFace({ face, color, back = false, className = "" }: TrainCardFaceProps): JSX.Element {
+  const words = useMapWords();
   if (back) {
     return <span className={["train-card", "train-card--back", className].filter(Boolean).join(" ")} aria-hidden="true" />;
   }
@@ -32,7 +33,7 @@ export function TrainCardFace({ face, color, back = false, className = "" }: Tra
           </svg>
         )}
       </span>
-      <span className="train-card__name">{face === "locomotive" ? "Wild" : formatCardLabel(face)}</span>
+      <span className="train-card__name">{words.cardFace(face)}</span>
     </span>
   );
 }

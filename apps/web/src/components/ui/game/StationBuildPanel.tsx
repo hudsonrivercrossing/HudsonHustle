@@ -1,12 +1,13 @@
-import type { MapConfig, TrainCardColor } from "@hudson-hustle/game-core";
+import type { MapConfig, PlaceRecordRow, TrainCardColor } from "@hudson-hustle/game-core";
 import { ChoiceChipButton } from "../primitives/ChoiceChipButton";
 import { SurfaceCard } from "../primitives/SurfaceCard";
-import { formatCardLabel } from "./formatCardLabel";
+import { useMapWords } from "./mapWords";
 
 interface CityDef {
   id: string;
   name: string;
   story?: string;
+  record?: PlaceRecordRow[];
 }
 
 interface StationBuildPanelProps {
@@ -25,6 +26,7 @@ interface StationBuildPanelProps {
 
 export function StationBuildPanel({
   city,
+  config,
   options,
   cityOccupied,
   stationCost,
@@ -35,18 +37,33 @@ export function StationBuildPanel({
   onPaymentPreviewEnter,
   onPaymentPreviewLeave
 }: StationBuildPanelProps): JSX.Element {
+  const words = useMapWords();
+  const station = words.station(1);
   return (
     <SurfaceCard variant="detail" className="detail-card" title={city.name}>
       <div className="detail-card__summary">
         <div className="detail-card__facts">
-          <span className="detail-card__fact">Station</span>
+          <span className="detail-card__fact">{station.charAt(0).toUpperCase() + station.slice(1)}</span>
         </div>
         <p className="detail-card__prompt">Choose payment color.</p>
         {city.story ? <p className="detail-card__story">{city.story}</p> : null}
+        {city.record && city.record.length > 0 ? (
+          <details className="detail-card__record">
+            <summary>{config.vocabulary?.placeRecord ?? "More about this place"}</summary>
+            <dl>
+              {city.record.map((row) => (
+                <div key={row.label}>
+                  <dt>{row.label}</dt>
+                  <dd>{row.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        ) : null}
       </div>
       <div className="detail-card__decision-shelf chip-row">
         {cityOccupied ? (
-          <span className="muted-copy">A station is already built in this city.</span>
+          <span className="muted-copy">A {station} is already built in this city.</span>
         ) : options.length > 0 ? (
           options.map((color) => (
             <ChoiceChipButton
@@ -59,14 +76,14 @@ export function StationBuildPanel({
               onBlur={onPaymentPreviewLeave}
               onClick={() => onBuild(color)}
             >
-              Build {formatCardLabel(color)}
+              Build {words.card(color)}
             </ChoiceChipButton>
           ))
         ) : (
           <span className="muted-copy">
             {turnStage === "idle"
-              ? "No affordable station payment colors right now."
-              : "Finish the current draw before building a station."}
+              ? `No affordable ${station} payment colors right now.`
+              : `Finish the current draw before building a ${station}.`}
           </span>
         )}
       </div>

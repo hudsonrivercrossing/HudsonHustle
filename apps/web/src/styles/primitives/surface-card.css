@@ -148,6 +148,37 @@
   text-wrap: pretty;
 }
 
+/* The fuller record on a place, folded away until asked for: a row to a question. */
+.detail-card__record {
+  font-family: var(--font-prose);
+  font-size: var(--type-xs);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.detail-card__record summary {
+  cursor: pointer;
+  font-weight: var(--weight-semibold);
+  padding-block: var(--space-stack-xs);
+}
+
+.detail-card__record dl {
+  display: grid;
+  gap: var(--space-stack-sm);
+  margin: var(--space-stack-xs) 0 0;
+  max-height: 30vh;
+  overflow-y: auto;
+}
+
+.detail-card__record dt {
+  font-weight: var(--weight-semibold);
+}
+
+.detail-card__record dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
 .detail-card__decision-shelf::before {
   content: "";
   position: absolute;

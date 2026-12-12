@@ -3,6 +3,7 @@ export { ChatPanel } from "./ChatPanel";
 export { FloatingBuildPanel } from "./FloatingBuildPanel";
 export { EndgameGrid } from "./EndgameGrid";
 export { formatCardLabel } from "./formatCardLabel";
+export { MapWordsProvider, mapWords, useMapWords, type MapWords } from "./mapWords";
 export { RouteBuildPanel } from "./RouteBuildPanel";
 export { shuffleAvatars } from "./seatAvatars";
 export { StationBuildPanel } from "./StationBuildPanel";
