@@ -783,6 +783,22 @@ describe("stories on a map", () => {
   });
 });
 
+describe("quotes on a map", () => {
+  it("carries each station and route quote from the snapshot to the playable map", () => {
+    const map = getHudsonHustleMapByConfigId("xiyou");
+    expect(map.cities.filter((city) => !city.quote)).toEqual([]);
+    expect(map.routes.filter((route) => !route.quote)).toEqual([]);
+    expect(map.cities.find((city) => city.id === "liushahe")?.quote).toEqual({ text: "八百流沙界，三千弱水深。鹅毛飘不起，芦花定底沉。", where: "流沙河岸石碑", source: "第 22 回" });
+    expect(map.routes.find((route) => route.id === "putuoshan-wuzhuangguan")?.quote?.speaker).toBe("观音菩萨");
+  });
+
+  it("leaves a map without quotes as it was", () => {
+    const map = getHudsonHustleMapByConfigId("eighty-days");
+    expect(map.cities.some((city) => "quote" in city)).toBe(false);
+    expect(map.routes.some((route) => "quote" in route)).toBe(false);
+  });
+});
+
 // The checks any board must pass, run on each map a player can pick.
 describe.each(hudsonHustleReleasedConfigs.map((config) => config.configId))("released map %s", (configId) => {
   const map = getHudsonHustleMapByConfigId(configId);

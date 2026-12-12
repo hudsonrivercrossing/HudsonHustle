@@ -294,6 +294,11 @@ const mapThumbnails = {
     water: "M0 0 L320 0 L320 180 L0 180 Z M22 150 C34 118 70 104 104 112 C138 120 150 96 186 104 C214 110 232 132 262 122 C284 114 288 86 268 64 C256 50 262 28 286 18 L306 26 C292 40 296 56 306 72 C322 100 306 140 268 150 C232 160 210 138 182 134 C152 130 140 152 108 146 C82 142 60 152 44 170 Z",
     routes: ["M42 132 C60 150 74 156 89 151 C124 140 150 112 177 92", "M177 92 C214 110 250 122 279 128 C292 100 290 66 286 41", "M89 151 C110 120 132 60 158 43 C200 30 250 32 286 41"]
   },
+  xiyou: {
+    shortLabel: "西游记",
+    water: "M0 162 C70 152 150 168 232 158 C272 152 294 112 298 0 L320 0 L320 180 L0 180 Z",
+    routes: ["M42 132 C84 120 130 100 177 92 C214 86 250 104 279 128", "M42 132 C70 96 116 62 158 43 C200 30 250 32 286 41", "M89 151 C120 140 150 116 177 92 C174 76 168 60 158 43"]
+  },
   westernRegions: {
     shortLabel: "西域",
     // Not water here: the basin of sand the three roads go round.
@@ -318,6 +323,7 @@ function mapThumbnailKind(configId: string, mapName: string): keyof typeof mapTh
   if (text.includes("henan") || text.includes("河南")) return "henan";
   if (text.includes("china") || text.includes("中国")) return "china";
   if (text.includes("japan") || text.includes("日本")) return "japan";
+  if (text.includes("xiyou") || text.includes("西游")) return "xiyou";
   if (text.includes("eighty")) return "eightyDays";
   if (text.includes("western-regions") || text.includes("西域")) return "westernRegions";
   if (text.includes("eurasia") || text.includes("丝路")) return "eurasiaRing";

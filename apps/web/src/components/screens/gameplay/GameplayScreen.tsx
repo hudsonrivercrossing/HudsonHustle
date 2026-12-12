@@ -14,6 +14,7 @@ import {
 import type { getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";
 import {
   BoardMap,
+  ClaimQuoteCard,
   EndgameGrid,
   FloatingBuildPanel,
   GameOverLayer,
@@ -50,6 +51,7 @@ import { useCardFlight } from "./useCardFlight";
 import { useDrawnCardHighlight } from "./useDrawnCardHighlight";
 import { useFullScreen, useScreenAwake } from "./useImmersive";
 import { buzzFor, useBoardFollow, usePanHint, usePhoneTable } from "./phoneTable";
+import { useClaimQuote } from "./claimQuote";
 import { useTunnelReveal } from "./useTunnelReveal";
 
 /** The pause between one line of the final count and the next. */
@@ -207,6 +209,7 @@ export function GameplayScreen({
   const drawnFace = useDrawnCardHighlight(viewer.id, viewer.hand);
   const { markSource } = useCardFlight(drawnFace, (face) => (face === "locomotive" ? LOCOMOTIVE_COLOR : visuals.palettes.cards[face]));
   const tunnel = useTunnelReveal(game, config);
+  const claimQuote = useClaimQuote(game, config, visuals.palettes.players);
   // A tunnel claim is drawn on the board, and scored, only once its cards have turned over.
   const heldRouteKey = tunnel.held.map((held) => held.routeId).join("|");
   const heldPointsOf = (playerId: string) => tunnel.held.filter((held) => held.playerId === playerId).reduce((sum, held) => sum + held.points, 0);
@@ -491,6 +494,8 @@ export function GameplayScreen({
       {tunnel.reveal ? (
         <TunnelRevealMoment key={tunnel.reveal.key} reveal={tunnel.reveal} cardPalette={cardPalette} onSettle={tunnel.settle} onDone={tunnel.dismiss} />
       ) : null}
+      {/* After the tunnel has turned its cards over, not on top of it. */}
+      {claimQuote.view && !tunnel.reveal ? <ClaimQuoteCard view={claimQuote.view} onDone={claimQuote.dismiss} /> : null}
 
       {game.phase === "gameOver" ? (
         <GameOverLayer

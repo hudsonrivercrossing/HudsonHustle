@@ -57,6 +57,11 @@ import releaseWesternRegionsMeta from "../../../configs/hudson-hustle/releases/w
 import releaseWesternRegionsRules from "../../../configs/hudson-hustle/releases/western-regions/rules.json" with { type: "json" };
 import releaseWesternRegionsTickets from "../../../configs/hudson-hustle/releases/western-regions/tickets.json" with { type: "json" };
 import releaseWesternRegionsVisuals from "../../../configs/hudson-hustle/releases/western-regions/visuals.json" with { type: "json" };
+import releaseXiyouMap from "../../../configs/hudson-hustle/releases/xiyou/map.json" with { type: "json" };
+import releaseXiyouMeta from "../../../configs/hudson-hustle/releases/xiyou/meta.json" with { type: "json" };
+import releaseXiyouRules from "../../../configs/hudson-hustle/releases/xiyou/rules.json" with { type: "json" };
+import releaseXiyouTickets from "../../../configs/hudson-hustle/releases/xiyou/tickets.json" with { type: "json" };
+import releaseXiyouVisuals from "../../../configs/hudson-hustle/releases/xiyou/visuals.json" with { type: "json" };
 import type { RegisteredConfigBundle, SnapshotMap, SnapshotMeta, SnapshotRules, SnapshotTickets, SnapshotVisuals } from "./config-types.js";
 
 export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfigBundle> = {
@@ -169,5 +174,15 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     tickets: releaseWesternRegionsTickets as SnapshotTickets,
     rules: releaseWesternRegionsRules as SnapshotRules,
     visuals: releaseWesternRegionsVisuals as SnapshotVisuals
+  },
+  "xiyou": {
+    configId: "xiyou",
+    configPath: "configs/hudson-hustle/releases/xiyou",
+    mode: "release",
+    meta: releaseXiyouMeta as SnapshotMeta,
+    map: releaseXiyouMap as SnapshotMap,
+    tickets: releaseXiyouTickets as SnapshotTickets,
+    rules: releaseXiyouRules as SnapshotRules,
+    visuals: releaseXiyouVisuals as SnapshotVisuals
   }
 };

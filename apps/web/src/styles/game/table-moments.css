@@ -190,8 +190,191 @@
   }
 }
 
+/* A line of the map's own text when a route is claimed or a station built, set like a leaf from a
+   printed book: a ruled frame inside the edge, the words large, then who says them. It lies over the
+   board below the turn banner and lets clicks through everywhere but on the card itself. */
+.claim-quote {
+  position: fixed;
+  inset: 148px 0 auto;
+  z-index: var(--z-toast);
+  display: grid;
+  justify-items: center;
+  padding: 0 var(--space-stack-lg);
+  pointer-events: none;
+}
+
+.claim-quote__card {
+  position: relative;
+  display: grid;
+  gap: var(--space-stack-md);
+  width: min(520px, 100%);
+  margin: 0;
+  padding: var(--space-stack-xl) var(--space-stack-xl) var(--space-stack-lg);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: linear-gradient(var(--hud-paper-bright), var(--hud-paper-solid));
+  box-shadow: 0 18px 44px var(--hud-shadow), 0 0 0 1px color-mix(in oklch, var(--hud-brass-dark) 55%, transparent);
+  color: var(--hud-ink);
+  pointer-events: auto;
+  animation: moment-rise 250ms var(--easing-enter) both;
+}
+
+/* The ruled frame of a printed page, a little inside the edge. */
+.claim-quote__card::before {
+  position: absolute;
+  inset: var(--space-stack-sm);
+  border: 1px solid color-mix(in oklch, var(--hud-brass-dark) 50%, transparent);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 3px var(--hud-paper-bright), inset 0 0 0 4px color-mix(in oklch, var(--hud-brass-dark) 28%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.claim-quote__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-stack-xs) var(--space-stack-sm);
+  padding-right: var(--space-stack-xl);
+  color: var(--hud-ink-soft);
+  font-size: var(--type-xs);
+}
+
+.claim-quote__seat {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--seat-color);
+  box-shadow: 0 0 0 2px var(--hud-paper-bright), 0 0 0 3px color-mix(in oklch, var(--hud-ink) 35%, transparent);
+}
+
+.claim-quote__player {
+  color: var(--hud-ink);
+  font-weight: var(--weight-bold);
+}
+
+.claim-quote__place {
+  padding: 2px var(--space-stack-sm);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--hud-brass) 26%, transparent);
+  color: var(--hud-ink);
+}
+
+/* The words, with a large opening mark hung in the margin in the claimer's colour. */
+.claim-quote__text {
+  position: relative;
+  margin: 0;
+  padding-left: var(--space-stack-xl);
+  font-family: var(--font-display);
+  font-size: var(--type-xl);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.claim-quote__text::before {
+  position: absolute;
+  inset: -0.18em auto auto 0;
+  color: var(--seat-color);
+  font-size: var(--type-score);
+  line-height: 1;
+  content: "“";
+}
+
+.claim-quote__from {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--space-stack-sm);
+  margin: 0;
+  font-size: var(--type-sm);
+}
+
+/* A dash before the first of the two, whichever it is. */
+.claim-quote__from::before {
+  flex: none;
+  align-self: center;
+  width: var(--space-stack-xl);
+  height: 1px;
+  background: color-mix(in oklch, var(--hud-ink) 45%, transparent);
+  content: "";
+}
+
+.claim-quote__speaker {
+  font-family: var(--font-display);
+  font-size: var(--type-md);
+  font-weight: var(--weight-bold);
+}
+
+.claim-quote__where,
+.claim-quote__source {
+  color: var(--hud-ink-soft);
+}
+
+/* How long the card has left, run out along its foot in the claimer's colour. */
+.claim-quote__timer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--seat-color);
+  transform-origin: left;
+  animation: claim-quote-run var(--shown) linear both;
+}
+
+@keyframes claim-quote-run {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.claim-quote__close {
+  position: absolute;
+  inset: var(--space-stack-xs) var(--space-stack-xs) auto auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--hud-ink-soft);
+  font-size: var(--type-xl);
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--easing-standard), transform var(--duration-fast) var(--easing-standard);
+}
+
+.claim-quote__close:active {
+  transform: scale(0.94);
+}
+
+.claim-quote__close:focus-visible {
+  outline: 2px solid var(--hud-ink);
+  outline-offset: -8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .claim-quote__close:hover {
+    color: var(--hud-ink);
+  }
+}
+
+/* On a phone the claim notice sits just under the seats: the card goes below it, and its type comes down a step. */
+@media (max-width: 760px) {
+  .claim-quote {
+    inset: 176px 0 auto;
+    padding: 0 var(--space-stack-md);
+  }
+
+  .claim-quote__text {
+    font-size: var(--type-lg);
+  }
+}
+
 /* With reduced motion nothing is staged: the cards and the verdict are simply there. */
 @media (prefers-reduced-motion: reduce) {
+  .claim-quote__card,
+  .claim-quote__timer,
   .turn-announcement,
   .tunnel-moment,
   .tunnel-moment__card,

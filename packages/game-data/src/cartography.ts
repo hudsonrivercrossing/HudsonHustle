@@ -130,6 +130,7 @@ export function projectGeoDiagramCities(
         labelDy: city.labelDy,
         labelAnchor: city.labelAnchor,
         ...(city.story ? { story: city.story } : {}),
+        ...(city.quote ? { quote: city.quote } : {}),
         ...(city.record ? { record: city.record } : {})
       };
     }),

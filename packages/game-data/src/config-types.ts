@@ -1,4 +1,4 @@
-import type { MapConfig, MapVocabulary, PlaceRecordRow } from "@hudson-hustle/game-core";
+import type { MapConfig, MapVocabulary, PlaceQuote, PlaceRecordRow } from "@hudson-hustle/game-core";
 import type { BoardPoint } from "./cartography.js";
 
 export interface BoardBackdropArea {
@@ -147,6 +147,8 @@ export interface SnapshotMapStation {
   notes?: string[];
   /** Shown to the player beside the station, route or ticket. `notes` are for whoever edits the map. */
   story?: string;
+  /** A line from the map's source text, shown to the whole table when the station is built on or the route claimed. */
+  quote?: PlaceQuote;
 }
 
 export interface SnapshotMapRoute {
@@ -162,6 +164,8 @@ export interface SnapshotMapRoute {
   notes?: string[];
   /** Shown to the player beside the station, route or ticket. `notes` are for whoever edits the map. */
   story?: string;
+  /** A line from the map's source text, shown to the whole table when the station is built on or the route claimed. */
+  quote?: PlaceQuote;
 }
 
 export interface SnapshotMap {

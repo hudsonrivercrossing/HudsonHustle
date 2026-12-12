@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "xiyou",
+  "gameId": "hudson-hustle",
+  "version": "v1",
+  "status": "released",
+  "basedOn": null,
+  "createdAt": "2026-12-12",
+  "updatedAt": "2026-12-12T00:00:00.000Z",
+  "summary": "The world of the Ming novel Journey to the West: the pilgrims' road from Chang'an to Lingshan as a band of kingdoms and demon mountains, with Heaven above it, the Southern Sea below it and Huaguoshan in the Eastern Ocean.",
+  "designGoals": [
+    "Draw the novel's own world, not a real country: the West at the left edge, the Eastern Ocean at the right, Heaven along the top, the Southern Sea and the Underworld along the bottom.",
+    "Keep the pilgrims' road in the novel's order, but lay it out three stations deep so that no single station stands on every way west.",
+    "Give Heaven, Putuoshan, Lingshan and Huaguoshan routes down to the road only where the novel sends someone that way for help.",
+    "Make it the hardest map of the set by the length of its tickets and the number of special routes, not by choke points or dead ends.",
+    "Name stations in Chinese as the novel does, and give every station, route and ticket a line of its story.",
+    "Reuse the standard rules unchanged; only the number of trains per player is set for this map."
+  ],
+  "changeSummary": [
+    "First version: 28 stations, 46 routes (12 Somersault Cloud routes that need locomotives, 3 of them two; 13 Ordeal routes; no double routes), 7 long and 37 regular tickets, 36 trains per player.",
+    "map.json and tickets.json are written by scripts/config/xiyou-map-source.mjs; a ticket is worth the fewest spaces between its two stations.",
+    "The basemap is drawn by scripts/config/xiyou-basemap.mjs."
+  ],
+  "playtestFocus": [
+    "Whether Heaven and Putuoshan are too strong as hubs with four players.",
+    "Whether the routes that need two locomotives are ever claimed.",
+    "Whether the short cuts that are not in the novel make the road too easy.",
+    "Which stations and routes can be removed; notes.md marks the candidates."
+  ]
+}

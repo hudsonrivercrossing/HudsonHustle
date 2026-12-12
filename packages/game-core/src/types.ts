@@ -18,6 +18,17 @@ export type GamePhase = "initialTickets" | "main" | "ticketChoice" | "gameOver";
 export type TurnStage = "idle" | "drawing" | "awaitingHandoff";
 export type PlayerColor = "harbor-blue" | "signal-red" | "path-green" | "ferry-gold";
 
+/** A line quoted from the text a map is drawn from. */
+export interface PlaceQuote {
+  text: string;
+  /** Who says it, when it is someone's words. */
+  speaker?: string;
+  /** What it is written on or part of, when it is an inscription or a verse. */
+  where?: string;
+  /** Where in the text it is from, such as a chapter. */
+  source?: string;
+}
+
 export interface CityDef {
   id: string;
   name: string;
@@ -33,6 +44,8 @@ export interface CityDef {
   labelAnchor?: "start" | "middle" | "end";
   /** A line of background for the player: history or the map's story. It changes no rule. */
   story?: string;
+  /** A line from the map's source text, shown to the whole table when this is claimed. It changes no rule. */
+  quote?: PlaceQuote;
   /** The fuller record on the place, a row to a question: what it was called, where it is now. It changes no rule. */
   record?: PlaceRecordRow[];
 }
@@ -55,6 +68,8 @@ export interface RouteDef {
   waypoints?: Array<{ x: number; y: number }>;
   /** A line of background for the player: history or the map's story. It changes no rule. */
   story?: string;
+  /** A line from the map's source text, shown to the whole table when this is claimed. It changes no rule. */
+  quote?: PlaceQuote;
 }
 
 export interface TicketDef {
