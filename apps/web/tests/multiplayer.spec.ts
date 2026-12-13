@@ -671,7 +671,8 @@ test("after a game the host moves the room to another map and the guest is dealt
 
   await expect(hostPage.getByRole("button", { name: "Play again" })).toBeVisible({ timeout: 30_000 });
   await expect(guestPage.getByRole("button", { name: "Replay" })).toBeVisible({ timeout: 30_000 });
-  // Only the host is offered another map.
+  // Only the host deals the next game, on this map or another.
+  await expect(guestPage.getByRole("button", { name: "Play again" })).toHaveCount(0);
   await expect(guestPage.getByTestId("change-map-open")).toHaveCount(0);
 
   await hostPage.getByTestId("change-map-open").click();

@@ -86,7 +86,7 @@ export function OnlineGameScreen({ room, snapshot, playerId, notices, onLeave }:
         leaveLabel: "Leave room",
         leaveBody: "You will return to setup and clear this room from the current browser."
       }}
-      onPlayAgain={() => void room.restartRoom()}
+      onPlayAgain={isHost ? () => void room.restartRoom() : undefined}
       onChangeMap={isHost && room.releasedConfigs.length > 1 ? () => setChoosingMap(true) : undefined}
       onLeave={onLeave}
     >

@@ -89,7 +89,8 @@ export interface GameplayScreenProps {
     leaveLabel: string;
     leaveBody: string;
   };
-  onPlayAgain: () => void;
+  /** Left out for a seat that may not deal the next game: online, anyone but the host. */
+  onPlayAgain?: () => void;
   /** Online, for the host: offer another map for the next game. */
   onChangeMap?: () => void;
   onLeave: () => void;
@@ -518,7 +519,7 @@ export function GameplayScreen({
           headlineDelayMs={(endgameTotalBeat + 1) * ENDGAME_STEP_MS}
           actions={
             <>
-              <Button variant="primary" onClick={onPlayAgain}>{words.reword("Play again")}</Button>
+              {onPlayAgain ? <Button variant="primary" onClick={onPlayAgain}>{words.reword("Play again")}</Button> : null}
               {onChangeMap ? <Button data-testid="change-map-open" onClick={onChangeMap}>{words.reword("Change map")}</Button> : null}
               <Button onClick={() => setReplayOpen(true)}>{words.reword("Replay")}</Button>
               <Button onClick={() => setShowLeaveConfirm(true)}>{words.reword(copy.leaveLabel)}</Button>
