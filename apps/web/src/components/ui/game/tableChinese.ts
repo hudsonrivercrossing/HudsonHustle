@@ -94,6 +94,15 @@ export const chineseLines: Record<string, string> = {
   "Final scores are in.": "终局分数出来了。",
   "Play again": "再来一局",
   Replay: "回放",
+  // Another map for the room's next game
+  "Change map": "换地图",
+  "Next game": "下一局",
+  Map: "地图",
+  " (just played)": "（刚玩过）",
+  "Everyone keeps their seat. The new game starts for the whole room as soon as you start it.": "所有人留在原座位。你一开始，整个房间就进入新的一局。",
+  "Start on this map": "用这张图开局",
+  "New game started with the same room settings.": "新的一局开始了，房间设置不变。",
+  "The server could not change the map, so this game is on the same one.": "服务器没能换地图，这一局还是原来那张图。",
   Winner: "胜",
   "1st": "第一",
   "2nd": "第二",
@@ -177,6 +186,10 @@ const ROUTE = "(.+ → .+?)";
 
 /** Sentences with a name, a number or a card in them. The first that fits is used. */
 const chinesePatterns: Pattern[] = [
+  // Another map for the room's next game
+  [/^(\d+) stops · (\d+) routes · about (\d+) min$/, (m) => `${m[1]} 座城 · ${m[2]} 条线路 · 约 ${m[3]} 分钟`],
+  [/^Not connected right now: (.+)$/, (m) => `现在不在线：${m[1]}`],
+  [/^New game on (.+)\.$/, (m) => `新的一局开始了，地图是${m[1]}。`],
   // Whose turn, and the clock
   [/^(.+)'s turn$/, (m) => `轮到 ${m[1]}`],
   [/^Waiting for (.+)$/, (m) => `等 ${m[1]} 行动`],

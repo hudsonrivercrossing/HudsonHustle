@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { fromPlayerView, type RoomSnapshot } from "@hudson-hustle/game-core";
 import { getHudsonHustleMapByConfigId, getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";
 import { ChatPanel, type GameplayNotification } from "../ui/game";
+import { ChangeMapDialog } from "../online";
 import type { OnlineRoom } from "../online/useOnlineRoom";
 import { GameplayScreen } from "./gameplay/GameplayScreen";
 import { useGameNotifications } from "./gameplay/useGameNotifications";
@@ -52,6 +53,12 @@ export function OnlineGameScreen({ room, snapshot, playerId, notices, onLeave }:
     }
   }, [notify, ownTimer, secondsRemaining, timer?.deadlineAt]);
 
+  // Between games the host may move the room to another map; the dialog closes when the new game arrives.
+  const [choosingMap, setChoosingMap] = useState(false);
+  useEffect(() => setChoosingMap(false), [room.gameNumber]);
+  const isHost = snapshot.room.hostSeatId === room.credentials?.seatId;
+  const offlineNames = snapshot.room.seats.filter((seat) => !seat.connected && seat.playerName).map((seat) => seat.playerName as string);
+
   const activePlayer = snapshot.game.players[snapshot.game.activePlayerIndex];
   // A dropped connection is said out loud and moves are held back, instead of being sent into nothing.
   const offline = room.realtimeStatus !== "subscribed";
@@ -80,7 +87,19 @@ export function OnlineGameScreen({ room, snapshot, playerId, notices, onLeave }:
         leaveBody: "You will return to setup and clear this room from the current browser."
       }}
       onPlayAgain={() => void room.restartRoom()}
+      onChangeMap={isHost && room.releasedConfigs.length > 1 ? () => setChoosingMap(true) : undefined}
       onLeave={onLeave}
-    />
+    >
+      {choosingMap && snapshot.game.phase === "gameOver" ? (
+        <ChangeMapDialog
+          maps={room.releasedConfigs}
+          currentConfigId={configId}
+          offlineNames={offlineNames}
+          starting={offline || room.pendingRequest === "restart"}
+          onStart={(nextConfigId) => void room.restartRoom(nextConfigId)}
+          onCancel={() => setChoosingMap(false)}
+        />
+      ) : null}
+    </GameplayScreen>
   );
 }

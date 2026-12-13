@@ -46,6 +46,14 @@ import { SystemTurnClock, type TurnClock } from "./turn-clock.js";
 
 type RoomTimerCallback = (roomCode: string, deadlineAt: number | null) => void;
 
+/** One seat's whole view of a game that has just been dealt. */
+export interface SeatSnapshot {
+  seatId: string;
+  snapshot: RoomSnapshot;
+}
+
+type GameStartedCallback = (roomCode: string, seats: SeatSnapshot[]) => void;
+
 export class RoomServiceError extends Error {
   constructor(
     message: string,
@@ -260,7 +268,13 @@ export class RoomService {
     private readonly onRoomChanged?: (roomCode: string) => void,
     private readonly onTimerChanged?: RoomTimerCallback,
     private readonly onError?: (context: string, error: unknown) => void,
-    private readonly clock: TurnClock = new SystemTurnClock()
+    private readonly clock: TurnClock = new SystemTurnClock(),
+    /**
+     * Called when a finished room deals its next game, with each seated player's whole snapshot.
+     * A change of map has to reach a client in one piece: the room, the game and the hand sent
+     * one after another would leave it holding a new board with the last game's tickets.
+     */
+    private readonly onGameStarted?: GameStartedCallback
   ) {}
 
   /** The tail of each room's work queue. A room's requests run strictly one after another. */
@@ -584,6 +598,10 @@ export class RoomService {
       "All seats must be filled before restarting."
     );
 
+    if (request.configId !== undefined && request.configId !== room.configId) {
+      this.moveRoomToMap(room, request.configId);
+    }
+
     const nextGame = startGame(getHudsonHustleMapByConfigId(room.configId), {
       playerNames: room.seats.map((seat) => seat.playerName ?? seat.seatId)
     });
@@ -601,9 +619,42 @@ export class RoomService {
     this.scheduleTimer(room);
     await this.saveRoom(room);
     await this.runServerControlledTurns(room);
+    // Sent before this request's queued broadcasts, so every client swaps to the new game whole.
+    this.onGameStarted?.(
+      room.roomCode,
+      room.seats
+        .filter((seat) => seat.controllerState.ownership === "client")
+        .map((seat) => ({ seatId: seat.seatId, snapshot: this.buildSnapshot(room, seat.seatId) }))
+    );
     return {
       snapshot: this.buildSnapshot(room, hostSeat.seatId)
     };
+  }
+
+  /**
+   * Points a finished room at another released map. Seats, secrets and the host stay as they are;
+   * the bots take the new map's names, at the strength they already had.
+   */
+  private moveRoomToMap(room: ServerRoom, configId: unknown): void {
+    invariant(typeof configId === "string", "Unknown released config.");
+    invariant(
+      this.releasedConfigs.some((config) => config.configId === configId),
+      "Unknown released config."
+    );
+    const bundle = getHudsonHustleReleasedConfigBundle(configId);
+    invariant(bundle, "Unknown released config.");
+
+    room.configId = bundle.configId;
+    room.configVersion = bundle.meta.version;
+    room.configSummary = bundle.meta.summary;
+    room.mapName = bundle.map.name;
+
+    let botsSeated = 0;
+    for (const seat of room.seats) {
+      if (seat.controllerState.ownership === "server") {
+        seat.playerName = botName(bundle.configId, seat.controllerState.difficulty ?? "standard", botsSeated++);
+      }
+    }
   }
 
   setReady(roomCode: string, auth: RoomAuth, ready: boolean): Promise<RoomSnapshot> {

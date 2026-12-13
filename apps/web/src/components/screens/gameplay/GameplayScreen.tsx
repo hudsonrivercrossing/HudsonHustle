@@ -90,6 +90,8 @@ export interface GameplayScreenProps {
     leaveBody: string;
   };
   onPlayAgain: () => void;
+  /** Online, for the host: offer another map for the next game. */
+  onChangeMap?: () => void;
   onLeave: () => void;
   /** Sweep a banner across the table when the turn reaches this screen. Off where a handoff screen already says so. */
   announceTurn?: boolean;
@@ -114,6 +116,7 @@ export function GameplayScreen({
   onAction,
   copy,
   onPlayAgain,
+  onChangeMap,
   onLeave,
   announceTurn = true,
   children
@@ -516,6 +519,7 @@ export function GameplayScreen({
           actions={
             <>
               <Button variant="primary" onClick={onPlayAgain}>{words.reword("Play again")}</Button>
+              {onChangeMap ? <Button data-testid="change-map-open" onClick={onChangeMap}>{words.reword("Change map")}</Button> : null}
               <Button onClick={() => setReplayOpen(true)}>{words.reword("Replay")}</Button>
               <Button onClick={() => setShowLeaveConfirm(true)}>{words.reword(copy.leaveLabel)}</Button>
             </>

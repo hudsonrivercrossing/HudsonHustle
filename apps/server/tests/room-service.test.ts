@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { hudsonHustleReleasedConfigs } from "@hudson-hustle/game-data";
+import { botName, getHudsonHustleMapByConfigId, hudsonHustleReleasedConfigs } from "@hudson-hustle/game-data";
 import { MemoryRoomRepository } from "../src/persistence/memory-room-repository";
 import { RoomService } from "../src/room-service";
 import { SystemTurnClock } from "../src/turn-clock";
@@ -1383,5 +1383,156 @@ describe("bot seat names", () => {
       botDifficulty: "hard"
     });
     expect(created.snapshot.room.seats.map((seat) => seat.playerName)).toEqual(["Ava", "老子", "岳飞"]);
+  });
+
+  describe("changing the map between games", () => {
+    /** A room on New York whose first game has just finished. `bots` fills the seats after the guest's. */
+    async function finishedRoom(options: { playerCount?: 2 | 3 | 4; botSeatIds?: string[]; onGameStarted?: (roomCode: string, seats: { seatId: string }[]) => void } = {}) {
+      const repository = new MemoryRoomRepository();
+      const service = new RoomService(repository, hudsonHustleReleasedConfigs, undefined, undefined, undefined, undefined, options.onGameStarted);
+      const created = await service.createRoom({
+        hostName: "Ava",
+        playerCount: options.playerCount ?? 2,
+        configId: "v0.5-river-crossings",
+        turnTimeLimitSeconds: 0,
+        botSeatIds: options.botSeatIds,
+        botDifficulty: "hard"
+      });
+      const joined = await service.joinRoom(created.roomCode, { playerName: "Beau" });
+      const host = { seatId: created.seatId, playerSecret: created.playerSecret };
+      const guest = { seatId: joined.seatId, playerSecret: joined.playerSecret };
+      await service.setReady(created.roomCode, host, true);
+      await service.setReady(created.roomCode, guest, true);
+      await service.startRoom(created.roomCode, { playerSecret: created.playerSecret });
+      const finish = () => {
+        const room = (service as any).rooms.get(created.roomCode);
+        room.game.phase = "gameOver";
+        room.status = "finished";
+      };
+      return { repository, service, roomCode: created.roomCode, host, guest, finish };
+    }
+
+    it("deals the next game on the new map and keeps every seat where it was", async () => {
+      const { service, roomCode, host, guest, finish } = await finishedRoom();
+      const before = await service.getSnapshot(roomCode, host);
+      finish();
+
+      const { snapshot } = await service.restartRoom(roomCode, { playerSecret: host.playerSecret, configId: "berlin" });
+
+      expect(snapshot.room.configId).toBe("berlin");
+      expect(snapshot.room.mapName).toBe(hudsonHustleReleasedConfigs.find((config) => config.configId === "berlin")?.mapName);
+      expect(snapshot.room.status).toBe("active");
+      expect(snapshot.game?.phase).toBe("initialTickets");
+      expect(snapshot.game?.mapId).not.toBe(before.game?.mapId);
+      expect(snapshot.room.hostSeatId).toBe(before.room.hostSeatId);
+      expect(snapshot.room.seats.map((seat) => [seat.seatId, seat.playerName, seat.playerId, seat.isHost])).toEqual(
+        before.room.seats.map((seat) => [seat.seatId, seat.playerName, seat.playerId, seat.isHost])
+      );
+
+      // The secret a guest was given for the first game still opens the same seat, and its tickets are the new map's.
+      const berlin = getHudsonHustleMapByConfigId("berlin");
+      const guestView = await service.getSnapshot(roomCode, guest);
+      expect(guestView.privateState?.seatId).toBe(guest.seatId);
+      expect(guestView.privateState?.pendingTickets.length).toBeGreaterThan(0);
+      for (const ticket of guestView.privateState?.pendingTickets ?? []) {
+        expect(berlin.tickets.map((entry) => entry.id)).toContain(ticket.id);
+      }
+    });
+
+    it("renames the bots for the new map at the strength they had", async () => {
+      const { service, roomCode, host, finish } = await finishedRoom({ playerCount: 4, botSeatIds: ["seat-3", "seat-4"] });
+      const names = async () => (await service.getSnapshot(roomCode, host)).room.seats.map((seat) => seat.playerName);
+      expect(await names()).toEqual(["Ava", "Beau", botName("v0.5-river-crossings", "hard", 0), botName("v0.5-river-crossings", "hard", 1)]);
+      finish();
+
+      const { snapshot } = await service.restartRoom(roomCode, { playerSecret: host.playerSecret, configId: "henan" });
+
+      expect(await names()).toEqual(["Ava", "Beau", botName("henan", "hard", 0), botName("henan", "hard", 1)]);
+      expect(snapshot.game?.players.map((player) => player.name)).toEqual(await names());
+      expect(snapshot.room.seats.filter((seat) => seat.controllerType === "bot").map((seat) => seat.seatId)).toEqual(["seat-3", "seat-4"]);
+    });
+
+    it("keeps the map and the bots' names when no map is given", async () => {
+      const { service, roomCode, host, finish } = await finishedRoom({ playerCount: 3, botSeatIds: ["seat-3"] });
+      finish();
+      const { snapshot } = await service.restartRoom(roomCode, { playerSecret: host.playerSecret });
+      expect(snapshot.room.configId).toBe("v0.5-river-crossings");
+      expect(snapshot.room.seats[2].playerName).toBe(botName("v0.5-river-crossings", "hard", 0));
+    });
+
+    it("refuses anyone but the host", async () => {
+      const { service, roomCode, host, guest, finish } = await finishedRoom();
+      finish();
+      await expect(service.restartRoom(roomCode, { playerSecret: guest.playerSecret, configId: "berlin" })).rejects.toMatchObject({ statusCode: 403 });
+      expect((await service.getSnapshot(roomCode, host)).room.configId).toBe("v0.5-river-crossings");
+    });
+
+    it("refuses while a game is being played", async () => {
+      const { service, roomCode, host } = await finishedRoom();
+      await expect(service.restartRoom(roomCode, { playerSecret: host.playerSecret, configId: "berlin" })).rejects.toThrow(/not finished/);
+      const snapshot = await service.getSnapshot(roomCode, host);
+      expect(snapshot.room.configId).toBe("v0.5-river-crossings");
+      expect(snapshot.room.status).toBe("active");
+    });
+
+    it("refuses a map that is unknown or not released, and leaves the finished game alone", async () => {
+      const { service, roomCode, host, finish } = await finishedRoom();
+      finish();
+      for (const configId of ["atlantis", "", 7, null, "__proto__"]) {
+        await expect(service.restartRoom(roomCode, { playerSecret: host.playerSecret, configId } as never)).rejects.toMatchObject({ statusCode: 400 });
+      }
+      const snapshot = await service.getSnapshot(roomCode, host);
+      expect(snapshot.room.configId).toBe("v0.5-river-crossings");
+      expect(snapshot.room.status).toBe("finished");
+    });
+
+    it("refuses a map this server does not offer", async () => {
+      const repository = new MemoryRoomRepository();
+      const offered = hudsonHustleReleasedConfigs.filter((config) => config.configId !== "berlin");
+      const service = new RoomService(repository, offered);
+      const created = await service.createRoom({ hostName: "Ava", playerCount: 2, configId: "v0.5-river-crossings", turnTimeLimitSeconds: 0, botSeatIds: ["seat-2"] });
+      await service.setReady(created.roomCode, { seatId: created.seatId, playerSecret: created.playerSecret }, true);
+      await service.startRoom(created.roomCode, { playerSecret: created.playerSecret });
+      const room = (service as any).rooms.get(created.roomCode);
+      room.game.phase = "gameOver";
+      room.status = "finished";
+      await expect(service.restartRoom(created.roomCode, { playerSecret: created.playerSecret, configId: "berlin" })).rejects.toMatchObject({ statusCode: 400 });
+    });
+
+    it("gives a guest who reconnects the new game, also after the server has restarted", async () => {
+      const { repository, service, roomCode, host, guest, finish } = await finishedRoom();
+      finish();
+      await service.disconnectSeat(roomCode, guest.seatId);
+      await service.restartRoom(roomCode, { playerSecret: host.playerSecret, configId: "japan" });
+
+      const rejoined = await service.rejoinRoom(roomCode, guest);
+      expect(rejoined.seatId).toBe(guest.seatId);
+      expect(rejoined.snapshot.room.configId).toBe("japan");
+      expect(rejoined.snapshot.game?.mapId).toBe(getHudsonHustleMapByConfigId("japan").id);
+      expect(rejoined.snapshot.privateState?.pendingTickets.length).toBeGreaterThan(0);
+
+      const afterReboot = new RoomService(repository, hudsonHustleReleasedConfigs);
+      const reloaded = await afterReboot.rejoinRoom(roomCode, guest);
+      expect(reloaded.snapshot.room.configId).toBe("japan");
+      expect(reloaded.snapshot.room.mapName).toBe(rejoined.snapshot.room.mapName);
+      expect(reloaded.snapshot.game?.mapId).toBe(rejoined.snapshot.game?.mapId);
+    });
+
+    it("hands every seated player the whole new game at once, and no bot", async () => {
+      const onGameStarted = vi.fn();
+      const { service, roomCode, host, finish } = await finishedRoom({ playerCount: 3, botSeatIds: ["seat-3"], onGameStarted });
+      finish();
+      await service.restartRoom(roomCode, { playerSecret: host.playerSecret, configId: "berlin" });
+
+      expect(onGameStarted).toHaveBeenCalledTimes(1);
+      const [code, seats] = onGameStarted.mock.calls[0];
+      expect(code).toBe(roomCode);
+      expect(seats.map((entry: { seatId: string }) => entry.seatId)).toEqual(["seat-1", "seat-2"]);
+      for (const { seatId, snapshot } of seats) {
+        expect(snapshot.room.configId).toBe("berlin");
+        expect(snapshot.game.mapId).toBe(getHudsonHustleMapByConfigId("berlin").id);
+        expect(snapshot.privateState.seatId).toBe(seatId);
+      }
+    });
   });
 });

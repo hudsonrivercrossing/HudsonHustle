@@ -1,4 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { io } from "socket.io-client";
+import { chooseBotAction, type RoomSnapshot } from "@hudson-hustle/game-core";
+import { getHudsonHustleMapByConfigId } from "@hudson-hustle/game-data";
 import { decodeReconnectToken } from "../src/reconnect-token";
 
 const SESSION_KEY = "hudson-hustle-multiplayer-session-v2";
@@ -560,4 +563,151 @@ test("the lobby invite button copies a link that opens this room", async ({ brow
   await expect(page.getByRole("button", { name: "Copy invite link" })).toBeVisible({ timeout: 4000 });
 
   await context.close();
+});
+
+type SeatSession = { roomCode: string; seatId: string; playerSecret: string };
+
+async function seatSnapshot(session: SeatSession): Promise<RoomSnapshot> {
+  const response = await fetch(`${API_BASE_URL}/rooms/${session.roomCode}/snapshot`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ seatId: session.seatId, playerSecret: session.playerSecret })
+  });
+  return (await response.json()) as RoomSnapshot;
+}
+
+/**
+ * Plays the room's game to its end by moving for every seat the way a standard bot would, over the
+ * same socket messages a browser sends. The browsers at the table only watch.
+ */
+async function playToTheEnd(sessions: SeatSession[]): Promise<void> {
+  // The server allows a socket 40 messages in 10 seconds, so each seat's socket is replaced well before that.
+  const MOVES_PER_SOCKET = 30;
+  const open = async (session: SeatSession) => {
+    const socket = io(API_BASE_URL, { forceNew: true });
+    const refusals: string[] = [];
+    socket.on("game:error", (payload: { message: string }) => refusals.push(payload.message));
+    await new Promise<void>((resolve) => {
+      socket.on("game:reconnected", () => resolve());
+      socket.on("connect", () => socket.emit("room:subscribe", session));
+    });
+    return { socket, refusals, sent: 0 };
+  };
+  const links = new Map<string, Awaited<ReturnType<typeof open>>>();
+
+  try {
+    for (let move = 0; move < 3000; move += 1) {
+      const views = await Promise.all(sessions.map(seatSnapshot));
+      const game = views[0].game;
+      if (!game || game.phase === "gameOver") {
+        return;
+      }
+      const actorIndex = views.findIndex((view) => view.privateState?.playerId === game.players[game.activePlayerIndex].id);
+      const session = sessions[actorIndex];
+      const view = views[actorIndex];
+      let link = links.get(session.seatId);
+      if (!link || link.sent >= MOVES_PER_SOCKET) {
+        link?.socket.disconnect();
+        link = await open(session);
+        links.set(session.seatId, link);
+      }
+      const action = chooseBotAction({
+        config: getHudsonHustleMapByConfigId(view.room.configId),
+        game,
+        privateState: view.privateState!,
+        difficulty: "standard"
+      });
+      const before = JSON.stringify(game);
+      link.sent += 1;
+      link.socket.emit("game:action", { action });
+      const refusals = link.refusals;
+      await expect
+        .poll(
+          async () => {
+            expect(refusals).toEqual([]);
+            return JSON.stringify((await seatSnapshot(session)).game) !== before;
+          },
+          { intervals: [5, 10, 25, 50] }
+        )
+        .toBe(true);
+    }
+    throw new Error("The game did not end.");
+  } finally {
+    for (const link of links.values()) {
+      link.socket.disconnect();
+    }
+  }
+}
+
+test("after a game the host moves the room to another map and the guest is dealt in without reloading", async ({ browser }) => {
+  test.setTimeout(180_000);
+  const hostContext = await browser.newContext();
+  const guestContext = await browser.newContext();
+  const hostPage = await hostContext.newPage();
+  const guestPage = await guestContext.newPage();
+
+  await openMultiplayerSetup(hostPage);
+  const hostSession = await createRoom(hostPage, { timerAdjustments: 0, expectedTimerText: "Untimed" });
+  await openMultiplayerSetup(guestPage);
+  const guestSession = await joinRoom(guestPage, hostSession.roomCode);
+  await hostPage.getByRole("button", { name: "Mark ready" }).click();
+  await guestPage.getByRole("button", { name: "Mark ready" }).click();
+  await hostPage.getByRole("button", { name: "Start game" }).click();
+  await expect(guestPage.locator(".table-seats")).toBeVisible();
+
+  const first = await seatSnapshot(guestSession);
+  const firstMap = getHudsonHustleMapByConfigId(first.room.configId);
+  const berlin = getHudsonHustleMapByConfigId("berlin");
+  const berlinOnly = berlin.routes.find((route) => !firstMap.routes.some((other) => other.id === route.id))!;
+  const firstOnly = firstMap.routes.find((route) => !berlin.routes.some((other) => other.id === route.id))!;
+  await expect(guestPage.locator(`[data-route-id="${firstOnly.id}"]`)).toHaveCount(1);
+
+  // From here a reload of the guest's page would wipe this mark.
+  await guestPage.evaluate(() => {
+    (window as unknown as { stayedOpen: boolean }).stayedOpen = true;
+  });
+
+  await playToTheEnd([hostSession, guestSession]);
+
+  await expect(hostPage.getByRole("button", { name: "Play again" })).toBeVisible({ timeout: 30_000 });
+  await expect(guestPage.getByRole("button", { name: "Replay" })).toBeVisible({ timeout: 30_000 });
+  // Only the host is offered another map.
+  await expect(guestPage.getByTestId("change-map-open")).toHaveCount(0);
+
+  await hostPage.getByTestId("change-map-open").click();
+  await hostPage.getByTestId("change-map-select").selectOption("berlin");
+  await hostPage.getByTestId("change-map-start").click();
+
+  // Both tables are on Berlin's board, choosing from Berlin's tickets.
+  for (const page of [hostPage, guestPage]) {
+    await expect(page.locator(`[data-route-id="${berlinOnly.id}"]`)).toHaveCount(1, { timeout: 15_000 });
+    await expect(page.locator(`[data-route-id="${firstOnly.id}"]`)).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Play again" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Keep 2 tickets/ })).toBeVisible();
+  }
+  await expect(hostPage.getByTestId("change-map-start")).toHaveCount(0);
+  expect(await guestPage.evaluate(() => (window as unknown as { stayedOpen?: boolean }).stayedOpen)).toBe(true);
+
+  // Same seats, same people, same secrets; a new game on the new map.
+  const second = await seatSnapshot(guestSession);
+  expect(second.room.configId).toBe("berlin");
+  expect(second.room.status).toBe("active");
+  expect(second.game?.mapId).toBe(berlin.id);
+  expect(second.room.seats.map((seat) => [seat.seatId, seat.playerName, seat.isHost])).toEqual(
+    first.room.seats.map((seat) => [seat.seatId, seat.playerName, seat.isHost])
+  );
+  expect(second.privateState?.seatId).toBe(guestSession.seatId);
+  for (const ticket of second.privateState?.pendingTickets ?? []) {
+    expect(berlin.tickets.map((entry) => entry.id)).toContain(ticket.id);
+  }
+  const guestSaved = await guestPage.evaluate((key) => window.localStorage.getItem(key), SESSION_KEY);
+  expect(decodeReconnectToken(guestSaved ?? "")).toEqual(guestSession);
+
+  // The new game is played like any other: the guest keeps tickets and the room moves on.
+  await clearInitialTicketChoice(hostPage);
+  await clearInitialTicketChoice(guestPage);
+  await expect(hostPage.getByTestId("turn-status-banner")).toContainText("Your turn");
+
+  await hostContext.close();
+  await guestContext.close();
 });

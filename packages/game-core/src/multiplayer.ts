@@ -132,6 +132,8 @@ export interface StartRoomResponse {
 
 export interface RestartRoomRequest {
   playerSecret: string;
+  /** Deal the next game on this released map instead of the room's current one. */
+  configId?: string;
 }
 
 export interface RestartRoomResponse {
@@ -194,5 +196,7 @@ export interface ServerToClientEvents {
   "game:error": (payload: { message: string }) => void;
   "game:timer": (payload: TimerUpdate) => void;
   "game:reconnected": (snapshot: RoomSnapshot) => void;
+  /** A finished room has dealt its next game, perhaps on another map: this seat's whole snapshot at once. */
+  "game:started": (snapshot: RoomSnapshot) => void;
   "chat:update": (messages: ChatMessage[]) => void;
 }
