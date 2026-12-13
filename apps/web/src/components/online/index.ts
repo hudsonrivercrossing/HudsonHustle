@@ -1,3 +1,4 @@
+export { ChangeMapDialog } from "./ChangeMapDialog";
 export { CreateRoomFlow } from "./CreateRoomFlow";
 export { CreateRoomPreflight } from "./CreateRoomPreflight";
 export { JoinRoomFlow } from "./JoinRoomFlow";

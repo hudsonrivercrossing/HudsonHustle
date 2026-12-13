@@ -1,0 +1,56 @@
+/* The host's choice of board for the room's next game, opened from the final standings. */
+.change-map__choice {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-stack-lg);
+  align-items: center;
+}
+
+.change-map__fields {
+  display: grid;
+  gap: var(--space-stack-sm);
+}
+
+.change-map__meta {
+  margin: 0;
+  color: color-mix(in oklch, var(--hud-paper-solid) 72%, transparent);
+  font-size: var(--type-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.change-map__offline {
+  margin: 0;
+  color: var(--hud-brass-light-solid);
+  font-size: var(--type-sm);
+}
+
+@media (max-width: 480px) {
+  .change-map__choice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The field sits on the dark modal card, so it drops the pale plate the form field brings. */
+.change-map .form-field {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.change-map .field__label {
+  color: color-mix(in oklch, var(--hud-brass-light-solid) 82%, transparent);
+}
+
+.change-map select {
+  min-height: var(--hit-target-min);
+  border-color: color-mix(in oklch, var(--hud-brass-light-solid) 40%, transparent);
+  background: color-mix(in oklch, var(--hud-brass-light-solid) 12%, transparent);
+  color: var(--hud-paper-bright);
+  box-shadow: none;
+}
+
+.change-map select option {
+  background: var(--hud-wood);
+  color: var(--hud-paper-bright);
+}

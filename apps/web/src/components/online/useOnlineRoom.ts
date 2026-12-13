@@ -116,6 +116,26 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
   const awaitingSocketHandshakeRef = useRef(false);
   const onNoticeRef = useRef(onNotice);
   onNoticeRef.current = onNotice;
+  const snapshotRef = useRef(snapshot);
+  snapshotRef.current = snapshot;
+
+  /**
+   * Takes a whole snapshot from the server. When it holds a game other than the one on screen (the
+   * room dealt again, perhaps on another map) the table is told to start over, once, however many
+   * times the same new game is delivered: by the host's own request, by the room's announcement, or
+   * by reconnecting after missing both.
+   */
+  const adoptSnapshot = useCallback((next: RoomSnapshot) => {
+    const previous = snapshotRef.current;
+    const mapChanged = Boolean(previous?.game && next.game && previous.room.configId !== next.room.configId);
+    const dealtAgain = previous?.game?.phase === "gameOver" && next.game !== null && next.game.phase !== "gameOver";
+    snapshotRef.current = next;
+    setSnapshot(next);
+    if (mapChanged || dealtAgain) {
+      setGameNumber((current) => current + 1);
+      onNoticeRef.current?.(mapChanged ? `New game on ${next.room.mapName}.` : "New game started with the same room settings.", "success");
+    }
+  }, []);
 
   useEffect(() => {
     void requestJson<HudsonHustleReleasedConfigSummary[]>("/released-configs")
@@ -216,9 +236,11 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
       resolveHandshake();
       awaitingSocketHandshakeRef.current = false;
       setRealtimeStatus("subscribed");
-      setSnapshot(nextSnapshot);
+      adoptSnapshot(nextSnapshot);
       setReconnectState("reconnected");
     });
+
+    socket.on("game:started", adoptSnapshot);
 
     socket.on("game:timer", setTimer);
     socket.on("chat:update", setChatMessages);
@@ -264,7 +286,7 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
       socket.disconnect();
       socketRef.current = null;
     };
-  }, [credentials]);
+  }, [adoptSnapshot, credentials]);
 
   function enterRoom(response: CreateRoomResponse | JoinRoomResponse) {
     const nextCredentials = {
@@ -320,7 +342,8 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
   const previewRoom = (roomCode: string) => whilePending("preview", () => fetchRoomPreview(roomCode));
   const joinRoom = (form: JoinRoomRequest & { roomCode: string }) => whilePending("join", () => postJoinRoom(form));
   const startRoom = () => whilePending("start", postStartRoom);
-  const restartRoom = () => whilePending("restart", postRestartRoom);
+  /** Deals the room's next game: on the same map, or on `configId` when the host chose another. */
+  const restartRoom = (configId?: string) => whilePending("restart", () => postRestartRoom(configId));
 
   async function fetchRoomPreview(roomCode: string) {
     try {
@@ -365,19 +388,21 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
     }
   }
 
-  async function postRestartRoom() {
+  async function postRestartRoom(configId?: string) {
     if (!credentials || !snapshot) {
       return;
     }
     try {
       const response = await requestJson<RestartRoomResponse>(`/rooms/${snapshot.room.roomCode}/restart`, {
         method: "POST",
-        body: JSON.stringify({ playerSecret: credentials.playerSecret } satisfies RestartRoomRequest)
+        body: JSON.stringify({ playerSecret: credentials.playerSecret, configId } satisfies RestartRoomRequest)
       });
-      setSnapshot(response.snapshot);
-      setGameNumber((current) => current + 1);
+      adoptSnapshot(response.snapshot);
       setError(null);
-      onNoticeRef.current?.("New game started with the same room settings.", "success");
+      // A server from before maps could be changed deals the old map again and says nothing.
+      if (configId && response.snapshot.room.configId !== configId) {
+        onNoticeRef.current?.("The server could not change the map, so this game is on the same one.", "warning");
+      }
     } catch (caught) {
       const message = errorMessage(caught, "Could not restart the room.");
       setError(message);

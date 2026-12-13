@@ -27,6 +27,7 @@
 @import './styles/game/table-seats.css';
 @import './styles/game/table-moments.css';
 @import './styles/game/game-over.css';
+@import './styles/game/change-map.css';
 @import './styles/game/build-panel.css';
 @import './styles/game/board-stage.css';
 @import './styles/game/chat-panel.css';

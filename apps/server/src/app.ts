@@ -185,7 +185,13 @@ export async function createServerApp() {
         })
         .catch((error: unknown) => app.log.error({ err: error, roomCode }, "Could not broadcast timer update"));
     },
-    (context, error) => app.log.error({ err: error }, context)
+    (context, error) => app.log.error({ err: error }, context),
+    undefined,
+    (roomCode, seats) => {
+      for (const { seatId, snapshot } of seats) {
+        io?.to(`${roomCode}:${seatId}`).emit("game:started", snapshot);
+      }
+    }
   );
 
   const roomCreationLimiter = createRateLimiter(env.roomCreateLimitPerMinute, 60_000);
