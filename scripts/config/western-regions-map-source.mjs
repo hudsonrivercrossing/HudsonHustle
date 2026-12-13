@@ -258,6 +258,8 @@ export function buildMap() {
     schemaVersion: 1,
     mapId: "western-regions-v1",
     name: "西域 · 开元二十年",
+    // The table is in Chinese on this map: every sentence, not only the names.
+    lang: "zh-Hans",
     board,
     typeLabelOverrides: { ferry: "流沙", tunnel: "雪岭" },
     vocabulary,

@@ -218,8 +218,9 @@
 
 /* A table in Chinese sets its sentences in the system's Chinese face. The map's own subset of LXGW WenKai
    holds only the characters of its names, and a sentence drawn half in one face and half in another reads
-   badly; names on the board and headings keep the display face, where the subset comes first. */
-:lang(zh-Hans) {
+   badly; names on the board and headings keep the display face, where the subset comes first. The rule is
+   on the element that carries the language, not on everything inside it, so the board can set its own. */
+[lang="zh-Hans"] {
   --font-body: "IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   font-family: var(--font-body);
 }
