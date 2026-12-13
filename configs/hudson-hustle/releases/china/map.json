@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "mapId": "china-v1",
   "name": "中国 · 万里山河",
+  "lang": "zh-Hans",
   "board": {
     "width": 1200,
     "height": 900,

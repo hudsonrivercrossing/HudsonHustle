@@ -256,6 +256,8 @@ export function buildMap() {
     schemaVersion: 1,
     mapId: "eurasia-ring-v1",
     name: "丝路 · 陆与海",
+    // The table is in Chinese on this map: every sentence, not only the names.
+    lang: "zh-Hans",
     board,
     typeLabelOverrides: { ferry: "海道", tunnel: "雪岭" },
     vocabulary,

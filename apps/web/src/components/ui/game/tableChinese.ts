@@ -60,6 +60,10 @@ export const chineseLines: Record<string, string> = {
   // Claiming and building
   "Choose payment color.": "选用哪种牌付。",
   "gray route": "任意一种牌",
+  // A route's kind, on a map that has no name of its own for it
+  normal: "普通线路",
+  tunnel: "隧道",
+  ferry: "渡轮",
   Station: "{station}",
   "More about this place": "这个地方",
   "A station is already built in this city.": "这个站上已经有{station}了。",

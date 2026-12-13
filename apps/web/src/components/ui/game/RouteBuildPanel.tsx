@@ -44,7 +44,7 @@ export function RouteBuildPanel({
       <div className="detail-card__summary">
         <div className="detail-card__facts">
           <span className="detail-card__fact">{route.length} {words.train(route.length)}</span>
-          <span className="detail-card__fact">{config.typeLabelOverrides?.[route.type] ?? route.type}</span>
+          <span className="detail-card__fact">{config.typeLabelOverrides?.[route.type] ?? words.reword(route.type)}</span>
           <span className="detail-card__fact">{route.color === "gray" ? words.reword("gray route") : words.card(route.color).toLowerCase()}</span>
           {route.locomotiveCost ? (
             <span className="detail-card__fact">{route.locomotiveCost} {words.locomotive(route.locomotiveCost)}</span>

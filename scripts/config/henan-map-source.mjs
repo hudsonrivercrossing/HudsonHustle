@@ -118,6 +118,8 @@ export function buildMap() {
     schemaVersion: 1,
     mapId: "henan-v1",
     name: "河南 · 大河中原",
+    // The table is in Chinese on this map: every sentence, not only the names.
+    lang: "zh-Hans",
     board,
     typeLabelOverrides: { ferry: "黄河大桥", tunnel: "山岭隧道" },
     stations: stations.map((station) => ({

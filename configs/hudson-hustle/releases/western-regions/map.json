@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "mapId": "western-regions-v1",
   "name": "西域 · 开元二十年",
+  "lang": "zh-Hans",
   "board": {
     "width": 1200,
     "height": 900,

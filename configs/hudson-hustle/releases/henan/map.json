@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "mapId": "henan-v1",
   "name": "河南 · 大河中原",
+  "lang": "zh-Hans",
   "board": {
     "width": 1200,
     "height": 900,

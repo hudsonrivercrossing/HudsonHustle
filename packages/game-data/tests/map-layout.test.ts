@@ -800,6 +800,16 @@ describe("quotes on a map", () => {
   });
 });
 
+describe("the language of a map", () => {
+  it("is Chinese on the maps whose names are Chinese, so their tables are in Chinese", () => {
+    for (const id of ["henan", "china", "western-regions", "eurasia-ring", "xiyou"]) {
+      expect(getHudsonHustleMapByConfigId(id).lang, id).toBe("zh-Hans");
+    }
+    expect(getHudsonHustleMapByConfigId("japan").lang).toBe("ja");
+    expect(getHudsonHustleMapByConfigId("berlin").lang).toBeUndefined();
+  });
+});
+
 // The checks any board must pass, run on each map a player can pick.
 describe.each(hudsonHustleReleasedConfigs.map((config) => config.configId))("released map %s", (configId) => {
   const map = getHudsonHustleMapByConfigId(configId);

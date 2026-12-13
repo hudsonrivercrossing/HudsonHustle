@@ -172,6 +172,8 @@ export function buildMap() {
     schemaVersion: 1,
     mapId: "china-v1",
     name: "中国 · 万里山河",
+    // The table is in Chinese on this map: every sentence, not only the names.
+    lang: "zh-Hans",
     board,
     typeLabelOverrides: { ferry: "跨海通道", tunnel: "山岭隧道" },
     stations: stations.map((station) => ({

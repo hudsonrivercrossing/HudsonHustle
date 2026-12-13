@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "mapId": "eurasia-ring-v1",
   "name": "丝路 · 陆与海",
+  "lang": "zh-Hans",
   "board": {
     "width": 1200,
     "height": 900,
