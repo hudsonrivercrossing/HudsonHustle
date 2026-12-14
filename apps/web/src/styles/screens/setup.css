@@ -112,7 +112,7 @@ Action rows */
   min-height: 100svh;
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   padding: clamp(22px, 3vw, 36px);
   color: var(--ink);
 }
@@ -359,7 +359,8 @@ Action rows */
 .station-plate,
 .setup-step-panel {
   position: relative;
-  overflow: hidden;
+  /* `clip`, not `hidden`: the panel must not become a scroll container, or its action bar could not stick to the screen on a phone. */
+  overflow: clip;
   display: grid;
   gap: 18px;
   padding: 18px;
@@ -1305,6 +1306,35 @@ Action rows */
 @media (max-width: 820px) {
   .setup-actions {
     width: 100%;
+  }
+
+  /* On a phone the form is two screens long, so the buttons that finish it stay in reach at the bottom.
+     The primary one takes a row of its own; with only two buttons they share one row. */
+  .setup-step-panel:not(.lobby-seat-panel) > .setup-step-panel__actions {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--z-raised);
+    padding-bottom: calc(var(--space-stack-md) + env(safe-area-inset-bottom));
+  }
+
+  /* The bar's own ground, wider than the bar so it reaches the panel's edges; the panel clips the rest. */
+  .setup-step-panel:not(.lobby-seat-panel) > .setup-step-panel__actions::before {
+    content: "";
+    position: absolute;
+    inset: 0 -50%;
+    z-index: var(--z-behind);
+    /* The enamel is slightly see-through; the solid colour under it keeps the form from showing through. */
+    background: linear-gradient(var(--setup-station-enamel), var(--setup-station-enamel)), var(--color-setup-departure-cell);
+  }
+
+  .setup-step-panel:not(.lobby-seat-panel) .setup-actions--station .system-button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .setup-step-panel:not(.lobby-seat-panel) .setup-actions--station:has(.system-button:nth-child(3)) .primary-button {
+    flex-basis: 100%;
+    order: -1;
   }
 
   .setup-field-grid--launch {
