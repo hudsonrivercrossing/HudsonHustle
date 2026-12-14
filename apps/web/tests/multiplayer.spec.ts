@@ -372,6 +372,8 @@ test("host can leave the lobby without stranding the room", async ({ browser }) 
   await joinRoom(guestPage, roomCode);
 
   await hostPage.getByRole("button", { name: "Leave room" }).click();
+  // Leaving the lobby gives up the seat, so it is asked once more.
+  await hostPage.getByRole("dialog").getByRole("button", { name: "Leave room" }).click();
 
   await expect(hostPage.getByRole("heading", { name: "Hudson Hustle" })).toBeVisible();
   await expect(hostPage.getByTestId("gateway-online")).toBeVisible();

@@ -31,6 +31,8 @@ export function SetupShell({
   const { t } = useLanguage();
   return (
     <main
+      tabIndex={-1}
+      data-focus-fallback
       className={["setup-board-shell", className].filter(Boolean).join(" ")}
       style={{
         ["--setup-gateway-image" as string]: `url("${backgroundImageUrl}")`

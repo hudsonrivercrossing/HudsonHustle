@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getEventsSince, type GameState, type MapConfig } from "@hudson-hustle/game-core";
 import type { GameplayNotification } from "../../ui/game";
+import { afterSeen, noticeLifetimeMs } from "../../shared/noticeTimer";
 import { notificationsFromEvents, type PendingDraws } from "./gameNotifications";
-
-const NOTIFICATION_LIFETIME_MS = 4000;
 
 /**
  * Shows a notification for each new game event and exposes `notify` for one-off messages.
@@ -14,23 +13,23 @@ export function useGameNotifications(game: GameState | null, config: MapConfig |
   const nextIdRef = useRef(0);
   const lastSeenSeqRef = useRef<number | null>(null);
   const pendingDrawsRef = useRef<PendingDraws | null>(null);
-  const timeoutsRef = useRef(new Set<number>());
+  const timeoutsRef = useRef(new Set<() => void>());
 
   const notify = useCallback((message: string, tone: GameplayNotification["tone"] = "neutral") => {
     nextIdRef.current += 1;
     const id = `notification-${nextIdRef.current}`;
     setNotifications((current) => [...current, { id, message, tone }]);
-    const timeout = window.setTimeout(() => {
-      timeoutsRef.current.delete(timeout);
+    const cancel = afterSeen(noticeLifetimeMs(message), () => {
+      timeoutsRef.current.delete(cancel);
       setNotifications((current) => current.filter((notification) => notification.id !== id));
-    }, NOTIFICATION_LIFETIME_MS);
-    timeoutsRef.current.add(timeout);
+    });
+    timeoutsRef.current.add(cancel);
   }, []);
 
   useEffect(() => {
     const timeouts = timeoutsRef.current;
     return () => {
-      timeouts.forEach((timeout) => window.clearTimeout(timeout));
+      timeouts.forEach((cancel) => cancel());
       timeouts.clear();
     };
   }, []);

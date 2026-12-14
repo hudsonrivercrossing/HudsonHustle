@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getHudsonHustleMapByConfigId } from "@hudson-hustle/game-data";
 import { useLanguage } from "./app/language";
 import { useRoute } from "./app/routes";
+import { afterSeen, noticeLifetimeMs } from "./components/shared/noticeTimer";
+import { useFocusRecovery } from "./components/shared/useFocusRecovery";
 import { savedRoomCode, useOnlineRoom } from "./components/online/useOnlineRoom";
 import { GuidebookScreen } from "./components/screens/GuidebookScreen";
 import { LobbyScreen } from "./components/screens/LobbyScreen";
@@ -11,8 +13,6 @@ import { OnlineSetupScreen } from "./components/screens/OnlineSetupScreen";
 import { SetupGateway } from "./components/screens/SetupGateway";
 import type { GameplayNotification } from "./components/ui/game";
 import { Button } from "./components/ui/primitives/Button";
-
-const NOTICE_LIFETIME_MS = 4000;
 
 const realtimeMessages = {
   // The first handshake takes a moment on every entry; the buttons wait for it, and nothing is said unless it fails.
@@ -36,6 +36,7 @@ function knowsMap(configId: string): boolean {
 export default function App(): JSX.Element {
   const [route, navigate] = useRoute();
   const { t } = useLanguage();
+  useFocusRecovery();
   const [notices, setNotices] = useState<GameplayNotification[]>([]);
   const noticeIdRef = useRef(0);
   // Set by the gateway's first-game button; the local screen starts a game instead of showing setup.
@@ -45,7 +46,7 @@ export default function App(): JSX.Element {
     noticeIdRef.current += 1;
     const id = `notice-${noticeIdRef.current}`;
     setNotices((current) => [...current, { id, message, tone }]);
-    window.setTimeout(() => setNotices((current) => current.filter((notice) => notice.id !== id)), NOTICE_LIFETIME_MS);
+    afterSeen(noticeLifetimeMs(message), () => setNotices((current) => current.filter((notice) => notice.id !== id)));
   }, []);
 
   // A saved seat is picked up again unless the address asks for something else: local play, the

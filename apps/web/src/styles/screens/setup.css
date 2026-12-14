@@ -1101,6 +1101,14 @@ Action rows */
     transform: translateY(-2px);
     border-color: oklch(83.23% 0.0894 82.33 / 0.34);
   }
+
+  /* As on the table's cards: a strip under the lifted tile keeps a cursor on its bottom edge from flickering. */
+  .setup-entry-artifact:hover::before {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--space-stack-xs);
+  }
 }
 
 .setup-entry-artifact:disabled {

@@ -16,6 +16,8 @@ import {
 import { Badge } from "../ui/primitives/Badge";
 import { Button } from "../ui/primitives/Button";
 import { InviteLinkButton } from "../online/InviteLinkButton";
+import { ModalShell } from "../ui/primitives/ModalShell";
+import { SectionHeader } from "../ui/primitives/SectionHeader";
 import { StateSurface } from "../ui/primitives/StateSurface";
 import { shuffleAvatars } from "../ui/game";
 
@@ -93,6 +95,8 @@ export function LobbyScreen({
   const mapName = names.mapName(room.configId, room.mapName);
   // Waiting for the table to fill is the one quiet minute a new player has to read the rules.
   const [guideOpen, setGuideOpen] = useState(false);
+  // Leaving gives up the seat and freeing one sends a guest away, so each is asked once more before it happens.
+  const [confirming, setConfirming] = useState<{ kind: "leave" } | { kind: "remove"; seatId: string; name: string } | null>(null);
   const mapSummary = hudsonHustleReleasedConfigs.find((config) => config.configId === room.configId);
   const localSeat = room.seats.find((seat) => seat.seatId === localSeatId);
   const seatAvatars = shuffleAvatars(room.roomCode, room.seats.length);
@@ -105,6 +109,7 @@ export function LobbyScreen({
     : error
       ? { headline: "That did not work.", copy: error }
       : describeLobby(room, localSeat, Boolean(canStart), names.player);
+  const leaving = confirming?.kind === "leave";
   const lobbyPreflight = (
     <div className="setup-preflight-card">
       <span className="setup-preflight-card__eyebrow">{t("Room board")}</span>
@@ -132,7 +137,7 @@ export function LobbyScreen({
       title="Boarding"
       lead="Seats, readiness, and departure stay here until the host starts the table."
       backgroundImageUrl={setupHeroImageUrl}
-      backAction={<SetupBackButton onClick={onLeaveRoom}>Leave room</SetupBackButton>}
+      backAction={<SetupBackButton onClick={() => setConfirming({ kind: "leave" })}>Leave room</SetupBackButton>}
       preflight={lobbyPreflight}
       className="setup-board-shell--lobby"
     >
@@ -204,7 +209,7 @@ export function LobbyScreen({
                       variant="ghost"
                       className="seat-row__remove"
                       aria-label={`${t("Remove")} ${names.player(seat.playerName as string)}`}
-                      onClick={() => onRemoveSeat(seat.seatId)}
+                      onClick={() => setConfirming({ kind: "remove", seatId: seat.seatId, name: names.player(seat.playerName as string) })}
                     >
                       Remove
                     </Button>
@@ -216,6 +221,32 @@ export function LobbyScreen({
         </div>
         {timer?.deadlineAt ? <p className="muted-copy">{t("Timer will activate when the next live turn begins.")}</p> : null}
       </SetupStepPanel>
+      {confirming ? (
+        <ModalShell width="md" align="center" aria-label={t(leaving ? "Leave this room?" : "Free this seat?")} onDismiss={() => setConfirming(null)}>
+          <SectionHeader
+            eyebrow={t(`Room ${room.roomCode}`)}
+            title={confirming.kind === "leave" ? t("Leave this room?") : `${t("Free this seat?")} ${confirming.name}`}
+            variant="ceremony"
+          />
+          <p>{t(leaving ? "Your seat opens for someone else. You can come back with the invite link while a seat is free." : "They can come back with the invite link while a seat is free.")}</p>
+          <div className="setup-actions">
+            <Button data-autofocus onClick={() => setConfirming(null)}>
+              Stay
+            </Button>
+            <Button
+              variant="primary"
+              onClick={() => {
+                const asked = confirming;
+                setConfirming(null);
+                if (asked.kind === "leave") onLeaveRoom();
+                else onRemoveSeat?.(asked.seatId);
+              }}
+            >
+              {confirming.kind === "leave" ? "Leave room" : "Remove"}
+            </Button>
+          </div>
+        </ModalShell>
+      ) : null}
     </SetupShell>
   );
 }

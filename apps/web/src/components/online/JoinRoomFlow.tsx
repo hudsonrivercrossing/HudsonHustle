@@ -29,6 +29,8 @@ interface JoinRoomFlowProps {
   onJoinRoom: (form: { roomCode: string; playerName: string; preferredSeatId?: string }) => void;
   /** The request in flight, if any; its button shows it and cannot be pressed twice. */
   pending?: "preview" | "join" | null;
+  /** Why the code was refused, said under the field it belongs to. */
+  codeError?: string | null;
 }
 
 export function JoinRoomFlow({
@@ -44,7 +46,8 @@ export function JoinRoomFlow({
   onChangePreferredSeatId,
   onPreviewRoom,
   onJoinRoom,
-  pending = null
+  pending = null,
+  codeError = null
 }: JoinRoomFlowProps): JSX.Element {
   const codeComplete = joinRoomCode.length >= ROOM_CODE_LENGTH;
   const { t } = useLanguage();
@@ -77,9 +80,11 @@ export function JoinRoomFlow({
               }
             }}
           >
-            <FormField label="Room code" helper={`${ROOM_CODE_LENGTH}-character code`}>
+            <FormField label="Room code" helper={`${ROOM_CODE_LENGTH}-character code`} error={codeError ? <span id="room-code-error" role="alert">{t(codeError)}</span> : undefined}>
               <input
                 value={joinRoomCode}
+                aria-invalid={codeError ? true : undefined}
+                aria-describedby={codeError ? "room-code-error" : undefined}
                 onChange={(e) => onChangeJoinRoomCode(e.target.value)}
                 maxLength={ROOM_CODE_LENGTH}
                 placeholder="------"

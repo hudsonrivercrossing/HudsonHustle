@@ -172,7 +172,7 @@
 
 .ghost-button:disabled {
   background: transparent;
-  opacity: 0.38;
+  opacity: 0.55;
   transform: none;
 }
 
@@ -204,7 +204,7 @@
 }
 
 .link-button:disabled {
-  opacity: 0.38;
+  opacity: 0.55;
   transform: none;
 }
 

@@ -162,8 +162,10 @@ export function OnlineSetupScreen({
     onClearRoomPreview?.();
   }
 
+  // A refused room code is said under the code field itself, not in a banner above the form.
+  const codeError = error && stage === "join" && joinStep === 0 && !showInvitation && reconnectState !== "reconnect-failed" ? error : null;
   const showBanner =
-    Boolean(error) || (stage === "join" && (reconnectState === "attempting-reconnect" || reconnectState === "reconnect-failed"));
+    (Boolean(error) && !codeError) || (stage === "join" && (reconnectState === "attempting-reconnect" || reconnectState === "reconnect-failed"));
   const bannerTone = error || reconnectState === "reconnect-failed" ? "danger" : reconnectState === "attempting-reconnect" ? "waiting" : "neutral";
   const bannerEyebrow = error || reconnectState === "reconnect-failed" ? "Problem" : reconnectState === "attempting-reconnect" ? "Rejoining" : "Online play";
   const bannerHeadline =
@@ -304,6 +306,7 @@ export function OnlineSetupScreen({
           onPreviewRoom={onPreviewRoom}
           onJoinRoom={joinAs}
           pending={pendingRequest === "preview" || pendingRequest === "join" ? pendingRequest : null}
+          codeError={codeError}
         />
       ) : null}
     </SetupShell>
