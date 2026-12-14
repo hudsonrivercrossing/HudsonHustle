@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { GameState, MapConfig } from "@hudson-hustle/game-core";
 import type { getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";
-import { BoardMap } from "../../ui/game";
+import { BoardMap, useMapWords } from "../../ui/game";
 import { Panel } from "../../ui/primitives/Panel";
 import { Button } from "../../ui/primitives/Button";
 import { buildReplaySteps } from "./replaySteps";
@@ -17,6 +17,7 @@ interface ReplayScreenProps {
 
 /** Steps through a finished game one public move at a time. */
 export function ReplayScreen({ game, config, visuals, onClose }: ReplayScreenProps): JSX.Element {
+  const words = useMapWords();
   const [boardOnly, setBoardOnly] = useState(false);
   const steps = useMemo(() => buildReplaySteps(game, config, { boardOnly }), [boardOnly, config, game]);
   const lastIndex = steps.length - 1;
@@ -58,8 +59,8 @@ export function ReplayScreen({ game, config, visuals, onClose }: ReplayScreenPro
   return (
     <div className="app-shell app-shell--gameplay-hud replay-screen" data-names={config.namesTranslated ? "translated" : undefined} data-config-theme={visuals.theme}>
       <header className="replay-screen__header">
-        <h1 className="replay-screen__title">Replay</h1>
-        <Button onClick={onClose}>Back to results</Button>
+        <h1 className="replay-screen__title">{words.reword("Replay")}</h1>
+        <Button onClick={onClose}>{words.reword("Back to results")}</Button>
       </header>
 
       <Panel variant="neutral" className="board-stage board-panel replay-screen__board">
@@ -93,16 +94,16 @@ export function ReplayScreen({ game, config, visuals, onClose }: ReplayScreenPro
           <span className="replay-screen__step">
             {Math.min(index, lastIndex)} / {lastIndex}
           </span>
-          {step.caption}
+          {words.reword(step.caption)}
         </p>
         <div className="replay-screen__transport">
-          <Button onClick={() => setIndex((current) => Math.max(0, current - 1))} disabled={index === 0} aria-label="Previous move">
+          <Button onClick={() => setIndex((current) => Math.max(0, current - 1))} disabled={index === 0} aria-label={words.reword("Previous move")}>
             ‹
           </Button>
           <Button variant="primary" onClick={() => (playing ? setPlaying(false) : play())} disabled={lastIndex === 0}>
-            {playing ? "Pause" : "Play"}
+            {words.reword(playing ? "Pause" : "Play")}
           </Button>
-          <Button onClick={() => setIndex((current) => Math.min(lastIndex, current + 1))} disabled={index >= lastIndex} aria-label="Next move">
+          <Button onClick={() => setIndex((current) => Math.min(lastIndex, current + 1))} disabled={index >= lastIndex} aria-label={words.reword("Next move")}>
             ›
           </Button>
           <input
@@ -111,7 +112,7 @@ export function ReplayScreen({ game, config, visuals, onClose }: ReplayScreenPro
             min={0}
             max={lastIndex}
             value={index}
-            aria-label="Move"
+            aria-label={words.reword("Move")}
             onChange={(event) => {
               setPlaying(false);
               setIndex(Number(event.target.value));
@@ -125,18 +126,17 @@ export function ReplayScreen({ game, config, visuals, onClose }: ReplayScreenPro
               <span>{player.name}</span>
               <span className="replay-screen__points">{step.routePoints[player.id] ?? 0}</span>
               <span className="replay-screen__tally">
-                {step.cardsDrawn[player.id] ?? 0} cards · {step.ticketsKept[player.id] ?? 0} tickets
+                {words.reword(`${step.cardsDrawn[player.id] ?? 0} cards · ${step.ticketsKept[player.id] ?? 0} tickets`)}
               </span>
             </li>
           ))}
         </ul>
         <label className="replay-screen__filter">
           <input type="checkbox" checked={boardOnly} onChange={toggleBoardOnly} />
-          Routes and stations only
+          {words.reword("Routes and stations only")}
         </label>
         <p className="replay-screen__note">
-          Points shown are from routes. Tickets, stations and the longest network are scored when the game ends, and cards drawn from the deck stay
-          face down.
+          {words.reword("Points shown are from routes. Tickets, stations and the longest network are scored when the game ends, and cards drawn from the deck stay face down.")}
         </p>
       </footer>
     </div>

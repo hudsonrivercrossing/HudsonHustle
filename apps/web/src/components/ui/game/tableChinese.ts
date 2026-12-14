@@ -198,6 +198,33 @@ export const chineseLines: Record<string, string> = {
   "Keep at least two tickets.": "至少留两张{ticket}。",
   "Finish the current turn first.": "先把这一回合走完。",
   "Something went wrong.": "出了点问题。",
+  // Moves the rules or the room refuse
+  "It is not your turn.": "还没轮到你。",
+  "Claiming a route uses your full turn.": "占线路要用掉整个回合。",
+  "Building a station uses your full turn.": "建{station}要用掉整个回合。",
+  "The current turn is not ready to advance.": "这个回合还没走完。",
+  "Unknown ticket selection.": "选的{ticket}不对，请重选。",
+  "You do not have starting tickets to confirm right now.": "你现在没有要选的开局{ticket}。",
+  "That move is not allowed.": "这一步不能走。",
+  "You are sending too fast. Wait a moment and try again.": "操作太快了，稍等一下再试。",
+  "Could not apply that action.": "这一步没有成功，请再试一次。",
+  "Could not send chat message.": "消息没发出去。",
+  "The game is not finished yet.": "这一局还没结束。",
+  "All seats must be filled before restarting.": "每个座位都有人才能再开一局。",
+  "Only the host can restart the room.": "只有房主能再开一局。",
+  "The game has not started yet.": "这一局还没开始。",
+  "Too many requests from this address. Try again in a minute.": "请求太频繁了，过一分钟再试。",
+  // The replay
+  "Back to results": "回到结果",
+  "Previous move": "上一步",
+  "Next move": "下一步",
+  Pause: "暂停",
+  Play: "播放",
+  Move: "步数",
+  "Routes and stations only": "只看线路和{station}",
+  "Points shown are from routes. Tickets, stations and the longest network are scored when the game ends, and cards drawn from the deck stay face down.":
+    "这里的分数只算线路。{ticket}、{station}和最长线路到终局才计分，从牌堆抽的牌不公开。",
+  "The board before the first move.": "第一步之前的地图。",
   // What a screen reader is told about the board
   "Board map. Arrow keys move between stations and routes; Enter opens one.": "地图。方向键在城和线路之间移动，回车打开。",
   "Board map": "地图",
@@ -274,6 +301,14 @@ const chinesePatterns: Pattern[] = [
   [/^(.+) \(bot\) played\.$/, (m) => `${m[1]}（机器人）走完了。`],
   [/^(.+) is playing\. The board updates as they move\.$/, (m) => `${m[1]} 正在行动，棋盘会跟着更新。`],
   [/^End turn — pass to (.+)$/, (m) => `结束回合，交给 ${m[1]}`],
+  // The replay's captions. Before the bar's own lines, whose looser forms would swallow these.
+  [/^(\d+) cards? · (\d+) tickets?$/, (m) => `${m[1]} 张牌 · ${m[2]} 张{ticket}`],
+  [new RegExp(`^(.+) claimed ${ROUTE} for (\\d+)(?:, paying (\\d+) extra for the tunnel)?\\.$`), (m) => `${m[1]} 占了 ${m[2]}，得 ${m[3]} 分${m[4] ? `，过{tunnel}多付了 ${m[4]} 张` : ""}。`],
+  [new RegExp(`^(.+) claimed ${ROUTE}, paying (\\d+) extra for the tunnel\\.$`), (m) => `${m[1]} 占了 ${m[2]}，过{tunnel}多付了 ${m[3]} 张。`],
+  [/^(.+) took a face-up locomotive\.$/, (m) => `${m[1]} 拿了一张明牌：{locomotive}。`],
+  [/^(.+) kept (\d+) tickets? to start\.$/, (m) => `${m[1]} 开局留了 ${m[2]} 张{ticket}。`],
+  [/^(.+) drew tickets and kept (\d+)\.$/, (m) => `${m[1]} 抽了{ticket}，留下 ${m[2]} 张。`],
+  [new RegExp(`^(.+) tried the tunnel ${ROUTE} and could not pay the extra cost\\.$`), (m) => `${m[1]} 想过{tunnel} ${m[2]}，但付不出加价。`],
   // What just happened, in the bar
   [
     new RegExp(`^(.+) claimed ${ROUTE} for (\\d+) points?(?:, paying (\\d+) extra cards? for the tunnel|(, with no extra cost for the tunnel))?\\.$`),

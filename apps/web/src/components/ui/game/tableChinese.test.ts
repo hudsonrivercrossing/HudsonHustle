@@ -149,3 +149,55 @@ describe("what a screen reader hears on a Chinese table", () => {
     }
   });
 });
+
+describe("the replay on a Chinese table", () => {
+  it("captions every kind of move in Chinese", () => {
+    for (const caption of [
+      "The board before the first move.",
+      "阿达 claimed 长安 → 五行山 for 4.",
+      "阿达 claimed 长安 → 五行山 for 4, paying 2 extra for the tunnel.",
+      "阿达 claimed 长安 → 五行山, paying 1 extra for the tunnel.",
+      "阿达 claimed 长安 → 五行山.",
+      "阿达 built a station in 长安.",
+      "阿达 took a face-up rose card.",
+      "阿达 took a face-up locomotive.",
+      "阿达 drew a card from the deck.",
+      "阿达 kept 2 tickets to start.",
+      "阿达 kept 1 ticket to start.",
+      "阿达 drew tickets and kept 1.",
+      "阿达 tried the tunnel 长安 → 五行山 and could not pay the extra cost.",
+      "3 cards · 2 tickets"
+    ]) {
+      expect(xiyou.reword(caption), caption).not.toMatch(/[A-Za-z]{2}/);
+    }
+  });
+});
+
+describe("what the rules refuse", () => {
+  // Messages only a broken build could produce. A player never reads them, so they stay in English.
+  const internal = new Set([
+    "Active player is missing from the game.",
+    "Expected a train card.",
+    "Expected pending initial tickets.",
+    "Hudson Hustle supports 2-4 players.",
+    "Initial ticket selection is already complete.",
+    "Invalid market index.",
+    "Market draw requires an index.",
+    "There are no pending ticket choices.",
+    "Unknown city.",
+    "Unknown player."
+  ]);
+
+  it("is said in Chinese, unless it is a fault no player can cause", () => {
+    const core = path.join(process.cwd(), "../../packages/game-core/src");
+    const messages = new Set<string>();
+    for (const file of ["game.ts", "projection.ts"]) {
+      const text = readFileSync(path.join(core, file), "utf8");
+      for (const match of text.matchAll(/invariant\([^;]*?"([^"]+)"\s*\)\s*;/gs)) messages.add(match[1]);
+      for (const match of text.matchAll(/throw new Error\("([^"]+)"\)/g)) messages.add(match[1]);
+    }
+    expect(messages.size).toBeGreaterThan(20);
+    const unsaid = [...messages].filter((message) => !internal.has(message) && plain.reword(message) === message);
+    expect(unsaid).toEqual([]);
+  });
+});

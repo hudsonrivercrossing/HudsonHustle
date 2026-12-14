@@ -367,7 +367,11 @@ export function GameplayScreen({
   }
 
   if (replayOpen) {
-    return <ReplayScreen game={game} config={config} visuals={visuals} onClose={() => setReplayOpen(false)} />;
+    return (
+      <MapWordsProvider value={words}>
+        <ReplayScreen game={game} config={config} visuals={visuals} onClose={() => setReplayOpen(false)} />
+      </MapWordsProvider>
+    );
   }
 
   return (
