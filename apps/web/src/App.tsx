@@ -87,11 +87,11 @@ export default function App(): JSX.Element {
   }
 
   if (snapshot && credentials) {
-    // A map released after this page was loaded. Drawing it would crash; a reload brings it in.
-    if (!knowsMap(snapshot.room.configId)) {
+    // The server, or the room's map, is newer than this page. Playing on would misbehave or crash; a reload brings the page up to date.
+    if (room.pageOutdated || !knowsMap(snapshot.room.configId)) {
       return (
         <main className="crash-screen" role="alert">
-          <h1 className="crash-screen__title">{t("This room is on a new map")}</h1>
+          <h1 className="crash-screen__title">{t(room.pageOutdated ? "The game has been updated" : "This room is on a new map")}</h1>
           <p className="crash-screen__copy">{t("Reload the page to get it. Your seat is kept.")}</p>
           <div className="crash-screen__actions">
             <Button variant="primary" onClick={() => window.location.reload()}>Reload</Button>

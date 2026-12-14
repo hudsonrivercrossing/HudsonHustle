@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { io, type Socket } from "socket.io-client";
+import { PROTOCOL_VERSION } from "@hudson-hustle/game-core";
 import type {
   ChatMessage,
   ClientToServerEvents,
@@ -131,6 +132,7 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [gameNumber, setGameNumber] = useState(0);
   const [seatsLost, setSeatsLost] = useState(0);
+  const [pageOutdated, setPageOutdated] = useState(false);
   const socketRef = useRef<Socket<ServerToClientEvents, ClientToServerEvents> | null>(null);
   const awaitingSocketHandshakeRef = useRef(false);
   /** True while `error` is about the connection itself, so it can be withdrawn when the connection is back. */
@@ -256,6 +258,9 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
       handshakeResolved = true;
       window.clearTimeout(handshakeTimeout);
     };
+
+    // A server newer than this page speaks a protocol the page does not know: ask for a reload.
+    socket.on("server:hello", (hello) => setPageOutdated(hello.protocol > PROTOCOL_VERSION));
 
     socket.on("connect", () => {
       socket.emit("room:subscribe", credentials);
@@ -529,6 +534,8 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
     gameNumber,
     /** Goes up each time the server says this browser's seat is gone; `error` then says why. */
     seatsLost,
+    /** The server was updated after this page was loaded and the page can no longer play on it. */
+    pageOutdated,
     clearError: () => setError(null),
     clearRoomPreview: () => {
       setRoomPreview(null);

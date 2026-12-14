@@ -1,6 +1,7 @@
 import Fastify from "fastify";
 import cors from "@fastify/cors";
 import { Server as SocketIOServer } from "socket.io";
+import { PROTOCOL_VERSION } from "@hudson-hustle/game-core";
 import type {
   ChatMessage,
   ClientToServerEvents,
@@ -306,6 +307,7 @@ export async function createServerApp() {
   });
 
   io.on("connection", (socket) => {
+    socket.emit("server:hello", { protocol: PROTOCOL_VERSION });
     let authKey: string | null = null;
     /** Set once `room:subscribe` has verified this connection's credentials. */
     let seat: { roomCode: string; session: SeatSession } | null = null;

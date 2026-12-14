@@ -159,6 +159,7 @@ const lines: Record<string, string> = {
   Remove: "请出",
   Reload: "刷新",
   "This room is on a new map": "这个房间用的是一张新地图",
+  "The game has been updated": "游戏更新了",
   "Reload the page to get it. Your seat is kept.": "刷新页面就能载入，你的座位还在。",
   "That room is no longer open. Start a new one.": "这个房间已经不在了，请新开一个。",
   "Your seat in that room is no longer yours. Join again with the invite link.": "你在这个房间的座位已经失效，请用邀请链接重新加入。",
