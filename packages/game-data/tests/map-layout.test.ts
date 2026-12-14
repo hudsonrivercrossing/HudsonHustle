@@ -838,6 +838,33 @@ describe("a map in the reader's language", () => {
     expect(mapInLanguage(map, "zh").cities.find((city) => city.id === "tokyo")).toMatchObject({ name: "东京", label: "东京", labelSub: "Tokyo" });
   });
 
+  it("retells a map's stories, quotes and records in the reader's language, and keeps its own for its own readers", () => {
+    const xiyou = getHudsonHustleMapByConfigId("xiyou");
+    const english = mapInLanguage(xiyou, "en");
+    const own = xiyou.routes.find((route) => route.id === "changan-wuxingshan")!;
+    const told = english.routes.find((route) => route.id === "changan-wuxingshan")!;
+    expect(told.story).toMatch(/^[\x20-\x7e’“”…–]+$/);
+    expect(told.quote?.source).toBe("Chapter 13");
+    expect({ from: told.from, to: told.to, length: told.length, color: told.color, type: told.type }).toEqual({ from: own.from, to: own.to, length: own.length, color: own.color, type: own.type });
+    expect(english.tickets.find((ticket) => ticket.id === "t-changan-lingshan")?.story).toMatch(/[A-Za-z]/);
+    expect(mapInLanguage(xiyou, "zh")).toBe(xiyou);
+
+    const record = mapInLanguage(getHudsonHustleMapByConfigId("western-regions"), "en").cities.find((city) => city.id === "lanzhou")?.record;
+    expect(record?.map((row) => row.label)).toEqual(["Tang name", "Local language", "Today", "Uncertain"]);
+
+    const eighty = mapInLanguage(getHudsonHustleMapByConfigId("eighty-days"), "zh");
+    expect(eighty.cities.find((city) => city.id === "paris")?.story).toMatch(/[\u4e00-\u9fff]/);
+  });
+
+  it("reports a story for something the map does not have, and an empty one", () => {
+    const bundle = hudsonHustleConfigRegistry.xiyou;
+    const stories = { schemaVersion: 1, routes: { nowhere: { en: { story: "x" } } }, stations: { changan: { en: { story: " " } } } };
+    expect(findSnapshotProblems(bundle.map, bundle.tickets, bundle.rules, bundle.names, stories)).toEqual([
+      'stories.json gives station "changan" an unusable text in "en"',
+      'stories.json has a story for "nowhere", which is not a route'
+    ]);
+  });
+
   it("reports a name for a station the map does not have", () => {
     const bundle = hudsonHustleConfigRegistry.berlin;
     const names = { schemaVersion: 1, stations: { nowhere: { zh: { name: "乌有" } }, wannsee: { zh: { name: " " } } } };
@@ -874,6 +901,26 @@ describe.each(hudsonHustleReleasedConfigs.map((config) => config.configId))("rel
   describe.each(["en", "zh"] as const)("with its names in %s", (language) => {
     const shown = mapInLanguage(map, language);
 
+    it("has every story, quote and record in that language", () => {
+      if (mapSpeaks(map.lang, language)) {
+        return;
+      }
+      // What a reader of this language would still be shown in the map's own.
+      const untold: string[] = [];
+      const check = (kind: string, own: Array<{ id: string; story?: string; quote?: unknown; record?: unknown[] }>, told: typeof own) => {
+        for (const item of own) {
+          const shownItem = told.find((candidate) => candidate.id === item.id)!;
+          if (item.story && shownItem.story === item.story) untold.push(`${kind} ${item.id} story`);
+          if (item.quote && shownItem.quote === item.quote) untold.push(`${kind} ${item.id} quote`);
+          if (item.record && shownItem.record === item.record) untold.push(`${kind} ${item.id} record`);
+        }
+      };
+      check("station", map.cities, shown.cities);
+      check("route", map.routes, shown.routes);
+      check("ticket", map.tickets, shown.tickets);
+      expect(untold).toEqual([]);
+    });
+
     it("has a name in that language for the map and every station", () => {
       if (mapSpeaks(map.lang, language)) {
         expect(shown).toBe(map);
@@ -884,11 +931,14 @@ describe.each(hudsonHustleReleasedConfigs.map((config) => config.configId))("rel
       expect(map.cities.filter((city) => !city.translations?.[language]?.name).map((city) => city.id)).toEqual([]);
     });
 
-    it("changes nothing but names and where they sit", () => {
+    it("changes nothing but names, where they sit, and the stories told", () => {
       const placement = (config: MapConfig) => config.cities.map((city) => ({ id: city.id, x: city.x, y: city.y }));
       expect(placement(shown)).toEqual(placement(map));
-      expect(shown.routes).toBe(map.routes);
-      expect(shown.tickets).toBe(map.tickets);
+      // Everything a rule or the drawing reads: what is left once the stories are set aside.
+      const played = <T extends { story?: unknown; quote?: unknown; record?: unknown }>(items: T[]) =>
+        items.map(({ story: _story, quote: _quote, record: _record, ...rest }) => rest);
+      expect(played(shown.routes)).toEqual(played(map.routes));
+      expect(played(shown.tickets)).toEqual(played(map.tickets));
       expect(shown.id).toBe(map.id);
     });
 

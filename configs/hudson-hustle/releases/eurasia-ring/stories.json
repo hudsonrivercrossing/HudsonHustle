@@ -1,0 +1,1018 @@
+{
+  "schemaVersion": 1,
+  "stations": {
+    "changan": {
+      "en": {
+        "story": "In 732 the official name of Chang'an was Jingzhao fu, and it was commonly called Jingshi, “the capital”; see Jiu Tangshu (Old Book of Tang), Treatise on Geography, part 1. Today it is Xi'an in Shaanxi Province, China, and the remains of the Tang city lie under the modern urban area. In 730 the Tibetan envoy Mingxilie came to the capital to ask for peace, and Xuanzong received him in the Xuanzheng Hall.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "The official name in 732 was Jingzhao fu, commonly Jingshi, “the capital”. Jiu Tangshu (Old Book of Tang), Treatise on Geography, part 1, records: “In the first year of Kaiyuan, Yongzhou was renamed Jingzhao fu.” The name Xijing, “Western Capital”, dates only from 742 and was not yet in use in 732."
+          },
+          {
+            "label": "Local language",
+            "text": "In Sogdian it was Khumdān (transliterated ʾxwmtʾn), found in the Ancient Letters of about 313. In Syriac it is written ܟܘܡܕܐܢ, found on the Nestorian Stele of 781. In Arabic it is written خمدان."
+          },
+          {
+            "label": "Today",
+            "text": "Today Xi'an in Shaanxi Province, China; the remains of the Tang city lie under the modern urban area. The Daming Palace site is at 108.96° E, 34.29° N."
+          },
+          {
+            "label": "Uncertain",
+            "text": "The etymology of the name Khumdān is disputed. Also, in the fourth and fifth months of 732 Xuanzong was in the Eastern Capital, and he returned to the capital only in the twelfth month."
+          }
+        ]
+      }
+    },
+    "liangzhou": {
+      "en": {
+        "story": "The Tang called it Liangzhou, with Guzang County as its seat; see Jiu Tangshu (Old Book of Tang), Treatise on Geography, part 3. Today it is Liangzhou District of Wuwei in Gansu Province, China. In 732 it was the seat of the Hexi military commissioner, and the Yuanhe junxian tuzhi (Yuanhe Maps and Gazetteer of the Commanderies and Counties) records that the Hexi command had 73,000 troops.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "The Tang called it Liangzhou, with Guzang County as its seat. Jiu Tangshu (Old Book of Tang), Treatise on Geography, part 3, says: “The Xiongnu originally named it the city of Gaizang, which was corrupted in speech to the city of Guzang.” Wuwei Commandery is a name from 742 onward and was not yet in use in 732."
+          },
+          {
+            "label": "Local language",
+            "text": "No reliable record of a name in a local language was found."
+          },
+          {
+            "label": "Today",
+            "text": "Today Liangzhou District of Wuwei in Gansu Province, China. 102.64° E, 37.93° N are the coordinates of the modern urban area; the exact position of the Tang city site was not found."
+          },
+          {
+            "label": "Uncertain",
+            "text": "In 732 the man in charge of military and civil affairs in Hexi was Niu Xianke, but the exact year in which he moved from acting commissioner to military commissioner was not found."
+          }
+        ]
+      }
+    },
+    "shazhou": {
+      "en": {
+        "story": "The Tang called it Shazhou, with Dunhuang County as its seat; see Jiu Tangshu (Old Book of Tang), Treatise on Geography, part 3. Today it is the city of Dunhuang in Gansu Province, China. In 732 it was called Shazhou, and only later, in 742, was it renamed Dunhuang Commandery; the Doulu Army, 4,500 men, was stationed inside the city.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "The Tang called it Shazhou, with Dunhuang County as its seat; Tang writers mostly wrote Dunhuang with a variant form of the first character. Jiu Tangshu (Old Book of Tang), Treatise on Geography, part 3, records: “In the first year of Tianbao it was renamed Dunhuang Commandery.” In 732 it was called Shazhou, not yet Dunhuang Commandery."
+          },
+          {
+            "label": "Local language",
+            "text": "In Sogdian it was θurwān or θruwān, said to be found in the Sogdian Ancient Letters. The original Sogdian written form could not be confirmed."
+          },
+          {
+            "label": "Today",
+            "text": "Today the city of Dunhuang in Gansu Province, China. 94.66° E, 40.14° N are the coordinates of the modern city; the exact position of the old Tang city of Shazhou was not found."
+          },
+          {
+            "label": "Uncertain",
+            "text": "Guazhou was a separate prefecture and is often merged into Shazhou. The Tang Yumen Pass was in Jinchang County of Guazhou, not in Shazhou; what Shouchang County of Shazhou had was the Yang Pass and the old Yumen Pass."
+          }
+        ]
+      }
+    },
+    "xizhou": {
+      "en": {
+        "story": "The Tang called it Xizhou, with its seat at Gaochang County; see Xin Tangshu (New Book of Tang), juan 40. Today it is Turpan in Xinjiang, China, and the city site is the ancient city of Gaochang. In 640 the Tang subdued the kingdom of Gaochang and set up Xizhou; the Anxi Protectorate was first placed here and moved to Qiuci in 658.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "The Tang called it Xizhou, with its seat at Gaochang County. Xin Tangshu (New Book of Tang), juan 40, records: “In the fourteenth year of Zhenguan Gaochang was subdued, and the prefecture was set up on its land.” Qianting County is a county name adopted only in 762; in 732 it was still Gaochang County."
+          },
+          {
+            "label": "Local language",
+            "text": "In Uyghur it was Qocho, and Jiaohe was Yarkhoto. Both are known only in transliteration; the original Old Uyghur and Sogdian written forms could not be confirmed."
+          },
+          {
+            "label": "Today",
+            "text": "Today Turpan in Xinjiang, China. The site of the ancient city of Gaochang is at 89.53° E, 42.85° N; the site of the ancient city of Jiaohe is at 89.06° E, 42.95° N."
+          },
+          {
+            "label": "Uncertain",
+            "text": "For the year in which the Tang subdued Gaochang, Jiu Tangshu (Old Book of Tang) gives the thirteenth year of Zhenguan and Xin Tangshu (New Book of Tang) the fourteenth; the two books differ by one year."
+          }
+        ]
+      }
+    },
+    "qiuci": {
+      "en": {
+        "story": "The Tang called it Qiuci, the seat of the Anxi Protectorate; Xuanzang writes it Quzhi, see Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 1. Today it is the city of Kucha in Xinjiang, China. In the eleventh month of 727 Hyecho arrived here and recorded that it was the Grand Protectorate of Anxi, where Chinese troops were gathered in great numbers.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "The Tang called it Qiuci; it was the base of the Anxi Protectorate and one of the Four Garrisons of Anxi. Xuanzang writes it Quzhi: Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 1, records “the country of Quzhi (formerly called Qiuci)”."
+          },
+          {
+            "label": "Local language",
+            "text": "The Kuchean adjective is kᵤśiññe, the Sogdian form is ’kwc’, and the Old Turkic form is küsän. All three are known only in transliteration; the original written forms could not be confirmed."
+          },
+          {
+            "label": "Today",
+            "text": "Today the city of Kucha in Aksu Prefecture, Xinjiang, China. 82.93° E, 41.72° N are the coordinates of the present city. By one account the royal city is the ancient city of Pilang at Kucha."
+          },
+          {
+            "label": "Uncertain",
+            "text": "Whether the royal city is the ancient city of Pilang is only one scholar’s view. Some give a Brahmi-script form Kūcīna, but the document it rests on was not seen."
+          }
+        ]
+      }
+    },
+    "shule": {
+      "en": {
+        "story": "The Tang called it Shule; Xuanzang writes it Qusha, see Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 12. Today it is the city of Kashgar in Xinjiang, China. In 727 Hyecho passed through and recorded that the local people called their country Qieshiqili and that Chinese troops were stationed there.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "The Tang called it Shule; it was one of the Four Garrisons of Anxi. Xuanzang writes it Qusha: Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 12, records “the country of Qusha is more than five thousand li in circuit”. Xin Tangshu (New Book of Tang) says its king lived in the city of Jiashi."
+          },
+          {
+            "label": "Local language",
+            "text": "The original written form of the local name could not be confirmed. Transcriptions in Chinese characters include Hyecho’s Qieshiqili and Xuanzang’s Shiliqiliduodi; scholars reconstruct Kâš."
+          },
+          {
+            "label": "Today",
+            "text": "Today the city of Kashgar in Xinjiang, China. 75.99° E, 39.47° N are the coordinates of the present city; the site of the Tang garrison town of Shule was not found."
+          },
+          {
+            "label": "Uncertain",
+            "text": "The Tang city site has not been established. Two events, the investiture of the king of Shule in 728 and the sending of troops in 722 to help the Tang relieve Lesser Bolü, rest on a single source."
+          }
+        ]
+      }
+    },
+    "yutian": {
+      "en": {
+        "story": "The Tang called it Yutian and set up the Pisha Area Command there; Xuanzang writes it Qusadanna, see Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 12. Today it is Khotan in Xinjiang, China; by one account the capital site is the Yotkan site. In 644 Xuanzang passed through on his way back east and recorded that the country’s name means “breast of the earth”.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "The Tang called it Yutian and set up the Pisha Area Command there; it was one of the Four Garrisons of Anxi. Xuanzang writes it Qusadanna: Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 12, records “the country of Qusadanna is more than four thousand li in circuit” and says the name means “breast of the earth”."
+          },
+          {
+            "label": "Local language",
+            "text": "In Khotanese it was Hvatäna, and in Kharosthi script Khotana. Both are known only in transliteration; the original Brahmi and Kharosthi written forms could not be confirmed."
+          },
+          {
+            "label": "Today",
+            "text": "Today Hotan Prefecture in Xinjiang, China. By one account the ancient capital is the Yotkan site, 11 km west of the Hotan urban area, at about 79.82° E, 37.12° N, which are approximate coordinates for the site."
+          },
+          {
+            "label": "Uncertain",
+            "text": "That Yotkan was the capital has been the mainstream view since Stein, but the wording of the source is “may be”. Two events, the beheading of Yuchi Tiao in 725 and the investiture of the king in 728, rest on a single source."
+          }
+        ]
+      }
+    },
+    "suiye": {
+      "en": {
+        "story": "The Tang called it the city of Suiye; Xuanzang writes it the city on the Suye River, see Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 1. Today it is the Ak-Beshim site, 8 km southwest of Tokmok in Kyrgyzstan. In 719 Suiye left the Four Garrisons of Anxi, and in 732 it was in the hands of Sulu of the Türgesh.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "The Tang called it the city of Suiye; Xuanzang writes it the city on the Suye River. Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 1, records: “Going northwest from the Clear Lake for more than five hundred li, one reaches the city on the Suye River.” In 732 it was not within the Tang administrative system."
+          },
+          {
+            "label": "Local language",
+            "text": "In Persian it was Sōy-āb, also named Ordukent. These two names are known only in transliteration; the original Sogdian written form could not be confirmed."
+          },
+          {
+            "label": "Today",
+            "text": "Today the Ak-Beshim site, 8 km southwest of Tokmok in Chüy Region, Kyrgyzstan. The site is at 75.20° E, 42.81° N."
+          },
+          {
+            "label": "Uncertain",
+            "text": "In 732 Suiye belonged to Sulu of the Türgesh and was not a Tang garrison. It left the Four Garrisons in 719; the original text says only that the Qaghan of the Ten Surnames asked to reside at Suiye, and that it was ceded to Sulu is a later interpretation."
+          }
+        ]
+      }
+    },
+    "luoxie": {
+      "en": {
+        "story": "The Tang called it Luoxie, also written Luosuo, the capital of Tibet; see Jiu Tangshu (Old Book of Tang), Account of Tibet, part 1. Today it is the city of Lhasa in Tibet, China. In Old Tibetan it is written Ra-sa, and Princess Jincheng arrived here in 710; in 732 the tsenpo did not live here, and his court tents moved from year to year.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "The Tang called it Luoxie, also written Luosuo, the capital of Tibet. Jiu Tangshu (Old Book of Tang), Account of Tibet, part 1, records: “The capital city of that country is called the city of Luoxie.”"
+          },
+          {
+            "label": "Local language",
+            "text": "In Old Tibetan it is written ར་ས (Ra-sa), found in the Old Tibetan Annals under the year 710. The Kül Tegin inscription of 732 calls Tibet 𐱅𐰇𐰯𐰇𐱅 (Tüpüt)."
+          },
+          {
+            "label": "Today",
+            "text": "Today Chengguan District of Lhasa in Tibet, China. The Jokhang is at 91.05° E, 29.65° N, the coordinates of the temple standing today."
+          },
+          {
+            "label": "Uncertain",
+            "text": "The 8th-century spelling is Ra-sa, not Lha-sa. In 732 the tsenpo Tride Tsuktsen did not live here; the Old Tibetan Annals record that he spent summer and winter each in other places."
+          }
+        ]
+      }
+    },
+    "kangguo": {
+      "en": {
+        "story": "The Tang called it Kangguo; Xuanzang writes it Samojian, see Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 1. Today it is Samarkand in Uzbekistan, and the ancient city is the Afrasiab site. After 712 Kangguo was under Arab control; its king Wulejia (Ghurak) once asked the Tang for troops, and the Tang court did not agree.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "The Tang called it Kangguo; Xuanzang writes it Samojian. Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 1, records: “Going more than five hundred li, one reaches the country of Samojian.” Xin Tangshu (New Book of Tang) also writes Samojian, with different characters."
+          },
+          {
+            "label": "Local language",
+            "text": "In Arabic it is written سمرقند, found in al-Tabari’s History (completed about 915). The Kül Tegin inscription of 732 calls the Sogdian land 𐰽𐰆𐰍𐰑 (Soγd). The original Sogdian written form could not be confirmed."
+          },
+          {
+            "label": "Today",
+            "text": "Today Samarkand in Uzbekistan; the ancient city is the Afrasiab site. The site is at 66.99° E, 39.67° N."
+          },
+          {
+            "label": "Uncertain",
+            "text": "Whether in 732 the Arab garrison or the Sogdian king Wulejia (Ghurak) was in charge of the city, accounts differ. There is also disagreement over whether the state of Mi is Panjikent."
+          }
+        ]
+      }
+    },
+    "fuhe": {
+      "en": {
+        "story": "The Tang called it Fuhe; see Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 1. Today it is the town of Balkh in Balkh Province, Afghanistan. Xuanzang arrived here about 630 and recorded more than a hundred Buddhist monasteries and over three thousand monks; when Hyecho came about 726, the royal city was already garrisoned by Arab troops.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "The Tang called it Fuhe; it belonged to Tokharistan. Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 1, records “everyone calls it Little Rajagriha” and says there were more than a hundred Buddhist monasteries. Hyecho, about 726, records the name of the royal city as Fudina."
+          },
+          {
+            "label": "Local language",
+            "text": "In Syriac it is written ܒܠܚ, found on the Nestorian Stele of 781. In Arabic it is written بلخ, found in al-Tabari’s History (completed about 915). For Bactrian βαχλο no documentary source was found."
+          },
+          {
+            "label": "Today",
+            "text": "Today the town of Balkh in Balkh Province, Afghanistan. 66.90° E, 36.76° N are the coordinates of the present town."
+          },
+          {
+            "label": "Uncertain",
+            "text": "The name of the royal city recorded by Hyecho has two readings, Fudina and Fudiye. Xuanzang records over three thousand monks; some materials wrongly give thirty thousand. For the year in which the governor rebuilt this city there are two accounts, 725 and 726."
+          }
+        ]
+      }
+    },
+    "mulu": {
+      "en": {
+        "story": "The Tang called it Mulu, see Xin Tangshu (New Book of Tang), juan 221B; Du Huan writes it Molu. Today it is the site of ancient Merv in Turkmenistan. In 732 it was the capital of the Arab province of Khurasan and the main base of the Arab armies campaigning east into Transoxiana.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "The Tang called it Mulu; Du Huan writes it Molu. Du Huan’s Jingxing ji (Record of Travels) says “the city is fifteen li square, and its gates are made of iron”, as quoted in Tongdian (Comprehensive Institutions), juan 193. Xin Tangshu (New Book of Tang) also mentions the people of Mulu."
+          },
+          {
+            "label": "Local language",
+            "text": "In Arabic it is written مرو (Marw), found in al-Tabari’s History (completed about 915). In Old Persian it was Margu, known only in transliteration."
+          },
+          {
+            "label": "Today",
+            "text": "Today the State Historical and Cultural Park “Ancient Merv” in Turkmenistan. The site is at 62.19° E, 37.66° N; the city of the Umayyad period is Gyaur Kala."
+          },
+          {
+            "label": "Uncertain",
+            "text": "In Tang texts the name Mulu comes from a passage on the Abbasid Revolution, and Du Huan’s account dates from after 751; both are later than 732. Xuanzang did not come here."
+          }
+        ]
+      }
+    },
+    "huoxun": {
+      "en": {
+        "story": "Xuanzang writes it Huoliximijia, see Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 1; Xin Tangshu (New Book of Tang) also calls it Huoxun. It is the Khwarazm oasis on the lower Amu Darya, today divided between Uzbekistan and Turkmenistan. In 712 Qutayba, the Arab governor of Khurasan, conquered it.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "Xuanzang writes it Huoliximijia: Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 1, records “the country of Huoliximijia lies along both banks of the Fuchu River”. Xin Tangshu (New Book of Tang) writes Huoxun, and the event recorded under that spelling dates to 751."
+          },
+          {
+            "label": "Local language",
+            "text": "In Arabic it is written خوارزم (Khwārazm), found in al-Tabari’s History (completed about 915), where it appears in the title “Khwarazmshah”."
+          },
+          {
+            "label": "Today",
+            "text": "The oasis on the lower Amu Darya. The capital Kath is today’s Beruniy in Uzbekistan; the present town is at 60.75° E, 41.68° N."
+          },
+          {
+            "label": "Uncertain",
+            "text": "Who the reigning Khwarazmshah was in 732 cannot be determined. Whether the city of Jiduojuzhe mentioned in Xin Tangshu (New Book of Tang) is Kath has also not been verified."
+          }
+        ]
+      }
+    },
+    "jiantuoluo": {
+      "en": {
+        "story": "Xuanzang writes it Jiantuoluo; see Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 2. Today it lies in Khyber Pakhtunkhwa Province, Pakistan, and the old capital Bulushabuluo is Peshawar. Hyecho arrived here about 726 and recorded that the king and the troops were all Türks, and that the king lived here in winter and in Jibin in summer.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "Xuanzang writes it Jiantuoluo, and Hyecho writes Jiantuoluo with different characters. Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 2, records: “The great capital of the country is called Bulushabuluo, more than forty li in circuit.” Xin Tangshu (New Book of Tang) has no separate entry for it."
+          },
+          {
+            "label": "Local language",
+            "text": "In Sanskrit it is written गन्धार (Gandhāra), found in the Kāśikāvṛtti, a Sanskrit grammar of about 650. The Kharosthi written form could not be confirmed."
+          },
+          {
+            "label": "Today",
+            "text": "Today Khyber Pakhtunkhwa Province, Pakistan. Peshawar is at 71.57° E, 34.01° N; Hund is at 72.43° E, 34.02° N. Both are present-day places."
+          },
+          {
+            "label": "Uncertain",
+            "text": "The Chinese spelling of Gandhara commonly seen today, with a different first character, does not appear in the Tang texts that were checked. The political centre in the 8th century was at Hund, not Peshawar, and the view that Hund was the winter capital is also uncertain."
+          }
+        ]
+      }
+    },
+    "qunvcheng": {
+      "en": {
+        "story": "Xuanzang calls this the country of Jieruojushe, with its capital named Qunücheng; see Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 5. Today it is Kannauj in Uttar Pradesh, India, beside the Ganges. In the tenth month of 731 Yishafumo, king of Central India, sent a monk of great virtue to the Tang with tribute.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "The country was named Jieruojushe and the capital Qunücheng. Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 5, records: “From then on it was named the City of the Hunchbacked Women.” Hyecho writes Genaji, and the two Tang histories call this region Central India."
+          },
+          {
+            "label": "Local language",
+            "text": "In Sanskrit it is written कान्यकुब्ज (Kānyakubja), found in the Adi Parva of the Mahabharata."
+          },
+          {
+            "label": "Today",
+            "text": "Today Kannauj in Uttar Pradesh, India, on the bank of the Ganges. The present town is at 79.92° E, 27.06° N."
+          },
+          {
+            "label": "Uncertain",
+            "text": "That Yishafumo is Yashovarman, king of Qunücheng, is an identification made by scholars; Jiu Tangshu (Old Book of Tang) itself does not mention Qunücheng. There are also several accounts of the years of his reign."
+          }
+        ]
+      }
+    },
+    "laiyi": {
+      "en": {
+        "story": "Jiu Tangshu (Old Book of Tang), juan 198, has an account of Bosi (Persia) and says that to the north it bordered the Khazar tribe of the Türks. This stop on the board stands for Persia and is placed at Rey in Tehran Province, Iran. Hyecho, about 727, recorded that Persians sailed all the way to Guangzhou.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "The account of Bosi (Persia) in Jiu Tangshu (Old Book of Tang), juan 198, records “to the north it borders the Khazar tribe of the Türks”, and Hyecho, about 727, also wrote of the Persians. Rey is a modern name; no Tang-period Chinese name for this city was found."
+          },
+          {
+            "label": "Local language",
+            "text": "The Arabic for Rey is written الري (al-Rayy), found in al-Tabari’s History (completed about 915). The Persian and Middle Persian written forms could not be confirmed."
+          },
+          {
+            "label": "Today",
+            "text": "Today Rey (Shahr-e Ray) in Tehran Province, Iran. The present town is at 51.43° E, 35.60° N."
+          },
+          {
+            "label": "Uncertain",
+            "text": "In the Tang texts that were checked there is no place name that can be firmly identified as Rey; this stop only borrows its position to stand for Persia. No direct record was found of who governed Rey in 732 either."
+          }
+        ]
+      }
+    },
+    "yajuluo": {
+      "en": {
+        "story": "The name Yajuluo comes from Du Huan’s Jingxing ji (Record of Travels). Du Huan went west with the army in 751 and returned home in 762, so the name is later than 732. It is Kufa in today’s Najaf Governorate, Iraq, beside the Euphrates, founded in 637 to 638.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "Du Huan’s Jingxing ji (Record of Travels) records “the king of the Arabs is styled Mumen and has his capital here”, as quoted in Tongdian (Comprehensive Institutions), juan 193. This name is later than 732; no earlier Chinese name was found."
+          },
+          {
+            "label": "Local language",
+            "text": "In Arabic it is written الكوفة (al-Kūfa), found in al-Tabari’s History (completed about 915)."
+          },
+          {
+            "label": "Today",
+            "text": "Today Kufa in Najaf Governorate, Iraq, beside the Euphrates. The present town is at 44.40° E, 32.03° N."
+          },
+          {
+            "label": "Uncertain",
+            "text": "In 732 Kufa was not the caliph’s residence. Du Huan’s statement that the king of the Arabs had his capital here describes the first years of the Abbasid Caliphate, before Baghdad was founded."
+          }
+        ]
+      }
+    },
+    "moluo": {
+      "en": {
+        "story": "The name Moluo appears only in Jia Dan’s record of the sea route, which calls it a major garrison town of the Arabs. Jia Dan’s book was presented to the throne in 798, later than 732. The current view is that it is Basra in Iraq, founded as a military camp in 636. No earlier Chinese name was found.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "Found only in Jia Dan’s Guangzhou tong haiyi dao (Sea Route from Guangzhou to the Foreign Lands); Xin Tangshu (New Book of Tang), juan 43B, records “after two days one reaches the country of Moluo, a major garrison town of the Arabs”. Jia Dan’s book was presented to the throne in 798, later than 732."
+          },
+          {
+            "label": "Local language",
+            "text": "The Arabic for Basra is written البصرة (al-Baṣra), found in al-Tabari’s History (completed about 915)."
+          },
+          {
+            "label": "Today",
+            "text": "The current view is that it is Basra in Iraq. Early Basra lay about 15 km southwest of the present city; 47.73° E, 30.40° N is the position of the old city’s mosque."
+          },
+          {
+            "label": "Uncertain",
+            "text": "There are two views on where Moluo was. The current view is Basra; an older view of 1911 held that it was Old Hormuz and placed Wula, the preceding stop in Jia Dan’s record, in Oman."
+          }
+        ]
+      }
+    },
+    "shanguo": {
+      "en": {
+        "story": "Hyecho, about 727, recorded that the king of the Arabs lived in the country of Xiao Fulin, the name used before 732 for Syria, where the caliph resided. The board places it at Damascus in today’s Syria, then the Arab capital. Later Du Huan wrote of this region as the country of Shan.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "Hyecho’s Wang wu Tianzhuguo zhuan (Memoir of the Pilgrimage to the Five Regions of India) records that the king of the Arabs “now lives in the country of Xiao Fulin”. Du Huan’s Jingxing ji (Record of Travels) writes the country of Shan, a spelling from after 751."
+          },
+          {
+            "label": "Local language",
+            "text": "The Arabic for Damascus is written دمشق (Dimashq), found in al-Tabari’s History (completed about 915)."
+          },
+          {
+            "label": "Today",
+            "text": "Today Damascus in Syria. The present city is at 36.31° E, 33.51° N."
+          },
+          {
+            "label": "Uncertain",
+            "text": "That Xiao Fulin is the city of Damascus is an inference. The caliph of 732, Hisham, usually lived at Resafa."
+          }
+        ]
+      }
+    },
+    "fulin": {
+      "en": {
+        "story": "The Tang called it Fulin, also named Da Qin, see Jiu Tangshu (Old Book of Tang), juan 198; Hyecho writes it Da Fulin. Its capital was Constantinople, today Istanbul in Turkey. In the first month of 719 the king of Fulin had a great chief of Tokharistan present lions and antelopes to the Tang.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "Jiu Tangshu (Old Book of Tang), juan 198, records: “The country of Fulin, also named Da Qin, lies on the Western Sea.” Xuanzang writes Fulin with a different second character, and Hyecho, about 727, writes the country of Da Fulin."
+          },
+          {
+            "label": "Local language",
+            "text": "In Greek it was Κωνσταντινούπολις, found in the canons of the Second Ecumenical Council of 381 (in the original in the genitive, Κωνσταντινουπόλεως)."
+          },
+          {
+            "label": "Today",
+            "text": "Today the area of Fatih District in Istanbul, Turkey. 28.98° E, 41.01° N, taken from the present-day place."
+          },
+          {
+            "label": "Uncertain",
+            "text": "Whether the embassy of 719 was really sent by the emperor Leo III is only a conjecture by researchers. Jiu Tangshu (Old Book of Tang) says only that its ruler sent a great chief of Tokharistan to present gifts."
+          }
+        ]
+      }
+    },
+    "kesa": {
+      "en": {
+        "story": "The earliest datable use of the name Kesa comes from Du Huan’s Jingxing ji (Record of Travels), after 751. The Khazar Khaganate lay in the steppe of the North Caucasus and the lower Volga. In December 730 a Khazar army killed an Arab commander at Marj Ardabil.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "Du Huan’s Jingxing ji (Record of Travels) records “to the north it adjoins the Khazar Türks; north of the Khazars there are more Türks”, and Jiu Tangshu (Old Book of Tang) writes “the Khazar tribe of the Türks”. All datable uses are later than 732."
+          },
+          {
+            "label": "Local language",
+            "text": "In Arabic it is written الخزر (al-Khazar), found in al-Tabari’s History (completed about 915). Greek Χάζαροι is found in the History of Leo the Deacon, of the late 10th century."
+          },
+          {
+            "label": "Today",
+            "text": "In the steppe of the North Caucasus and the lower Volga. The position of the capital has still not been established, and no coordinates were found."
+          },
+          {
+            "label": "Uncertain",
+            "text": "Where the Khazar capital was in 732 is unclear; the position of Samandar, which the materials list, is undetermined, and the chronologies contradict one another. The name of the khagan in that year is likewise unreliable."
+          }
+        ]
+      }
+    },
+    "guangzhou": {
+      "en": {
+        "story": "In 732 the official name here was Guangzhou, popularly Guangfu; see Jiu Tangshu (Old Book of Tang), juan 41, and Yijing’s writings. Today it is the city of Guangzhou in Guangdong Province, China. In 671 Yijing boarded a Persian shipowner’s vessel here and sailed south, and in 719 Vajrabodhi arrived by the sea route.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "In 732 it was called Guangzhou, popularly Guangfu. Jiu Tangshu (Old Book of Tang), juan 41, records: “Guangzhou, a middle-grade area command; under the Sui, Nanhai Commandery.” In the Tang it was renamed Nanhai Commandery only between 742 and 758."
+          },
+          {
+            "label": "Local language",
+            "text": "In Arabic it was Khānfū, written خانفو, found in Ibn Khordadbeh’s Book of Roads and Kingdoms of the 9th century, later than 732."
+          },
+          {
+            "label": "Today",
+            "text": "Today the city of Guangzhou in Guangdong Province, China. 113.26° E, 23.13° N is the position of the present municipal government."
+          },
+          {
+            "label": "Uncertain",
+            "text": "No use of the term fanfang (foreign quarter) from before 732 was found; the earliest related record found is from the 9th century. The name of the chief official of Guangzhou in 732 was not found either."
+          }
+        ]
+      }
+    },
+    "zhanpo": {
+      "en": {
+        "story": "In 732 the Tang called it Linyi; the Cefu yuangui (Prime Tortoise of the Record Bureau) records that in the tenth month of 731 the country of Linyi presented four elephants. It is Champa, with its capital at Tra Kieu in today’s Da Nang, Vietnam. Only after the Zhide era was it renamed Huanwang, and Jia Dan’s record of the sea route uses the later name of the state.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "The Cefu yuangui (Prime Tortoise of the Record Bureau), juan 971, records that in the nineteenth year of Kaiyuan “the country of Linyi presented four elephants”. Yijing writes Zhanbo, in two spellings. Xin Tangshu (New Book of Tang) says the name was changed to Huanwang after Zhide, that is, after 756."
+          },
+          {
+            "label": "Local language",
+            "text": "In Sanskrit it was Campā. For the claim that the Cham were calling themselves Champa by 629 at the latest, the original inscription was not checked."
+          },
+          {
+            "label": "Today",
+            "text": "The capital was at Tra Kieu in Duy Xuyen, in today’s Da Nang, Vietnam, at 108.23° E, 15.82° N. The Mount Zhanbulao recorded by Jia Dan is the Cham Islands in the sea east of Da Nang."
+          },
+          {
+            "label": "Uncertain",
+            "text": "Huanwang is the name of the state from after Zhide and cannot be used for 732. The name of King Jianduodamo appears in a record of 713; the year of his death rests on a single source."
+          }
+        ]
+      }
+    },
+    "foshi": {
+      "en": {
+        "story": "Yijing writes it Shilifoshi, also Foshi; see Da Tang Xiyu qiufa gaoseng zhuan (Biographies of Eminent Monks of the Great Tang Who Sought the Dharma in the Western Regions). Today it is Palembang in South Sumatra, Indonesia. In 671 Yijing set out from Guangzhou, reached here in under twenty days, and stayed six months studying Sanskrit grammar.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "Yijing’s Da Tang Xiyu qiufa gaoseng zhuan (Biographies of Eminent Monks of the Great Tang Who Sought the Dharma in the Western Regions), second juan, records “in under twenty days we did reach Foshi”, and also says that the country of Moluoyu has now been renamed Shilifoshi. Tang huiyao (Institutional History of the Tang) writes Shilifoshi with different characters."
+          },
+          {
+            "label": "Local language",
+            "text": "In Old Malay it was śrīvijaya, found in line 10 of the Kedukan Bukit inscription excavated at Palembang. The inscription is in Pallava script and dated 683."
+          },
+          {
+            "label": "Today",
+            "text": "Today Palembang in South Sumatra, Indonesia. The present city is at 104.76° E, 2.99° S. The Kedukan Bukit inscription was found on the bank of the Tatang River at Palembang."
+          },
+          {
+            "label": "Uncertain",
+            "text": "The name of the king around 732 rests on a single secondary source. The Cefu yuangui (Prime Tortoise of the Record Bureau) records that in 728 the king of Foshi sent envoys to present five-coloured parrots, without giving the king’s name."
+          }
+        ]
+      }
+    },
+    "jietu": {
+      "en": {
+        "story": "Yijing writes it Jietu; see Da Tang Xiyu qiufa gaoseng zhuan (Biographies of Eminent Monks of the Great Tang Who Sought the Dharma in the Western Regions). It is generally thought to have been in the area of the Bujang Valley in today’s Kedah, Malaysia. At the end of 672 Yijing changed here to the king’s ship and went on north. Later Jia Dan wrote of the north shore of the strait as the country of Geluo.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "Yijing’s Da Tang Xiyu qiufa gaoseng zhuan (Biographies of Eminent Monks of the Great Tang Who Sought the Dharma in the Western Regions), second juan, records “after another fifteen days we reached the country of Jietu”. Jia Dan’s book, presented to the throne in 798, writes Geluo; see Xin Tangshu (New Book of Tang), juan 43B."
+          },
+          {
+            "label": "Local language",
+            "text": "Indian texts call it Kataha, and the Arabs called it Kalah. These two names are known only in transliteration; the original written forms could not be confirmed."
+          },
+          {
+            "label": "Today",
+            "text": "Today the area of the Bujang Valley in Kedah, Malaysia. 100.41° E, 5.74° N are the coordinates of the Bujang Valley."
+          },
+          {
+            "label": "Uncertain",
+            "text": "There is disagreement over whether Jietu and Geluo are the same place. Some scholars place Yijing’s Jietu on the northwest coast of Sumatra and Geluo on the west coast of the Malay Peninsula."
+          }
+        ]
+      }
+    },
+    "shiziguo": {
+      "en": {
+        "story": "The Tang called it Shiziguo, as both Faxian and Hyecho write it; Yijing writes Shizizhou and Xuanzang the country of Sengjialuo. It is today’s Sri Lanka, with its ancient capital at Anuradhapura. Vajrabodhi once came to Shiziguo and climbed Mount Lanka, then travelled east and reached Guangzhou in 719.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "Yijing’s Da Tang Xiyu qiufa gaoseng zhuan (Biographies of Eminent Monks of the Great Tang Who Sought the Dharma in the Western Regions), second juan, records “reached Shizizhou and paid reverence to the Buddha’s tooth”. Faxian and Hyecho write Shiziguo; Xuanzang’s Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions), juan 11, writes the country of Sengjialuo."
+          },
+          {
+            "label": "Local language",
+            "text": "The Pali name of the capital is Anurādhapura, written අනුරාධපුර in Sinhala script; see chapter 10 of the Mahavamsa, of about the 5th to 6th century."
+          },
+          {
+            "label": "Today",
+            "text": "Today the ancient city of Anuradhapura in North Central Province, Sri Lanka. The ancient city is at 80.41° E, 8.34° N."
+          },
+          {
+            "label": "Uncertain",
+            "text": "Shiziguo is the name of a country; the board places it at the ancient capital. The port of Shiziguo mentioned by researchers is Mantai. The king reigning in 732 rests on a single source and is unreliable."
+          }
+        ]
+      }
+    },
+    "danmolidi": {
+      "en": {
+        "story": "Yijing writes it Danmolidi and says it was the seaport where one boarded ship to return to Tang; see Da Tang Xiyu qiufa gaoseng zhuan (Biographies of Eminent Monks of the Great Tang Who Sought the Dharma in the Western Regions). Today it is Tamluk in West Bengal, India. In 673 Yijing came here from Jietu and stayed a year studying Sanskrit.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "Yijing’s Da Tang Xiyu qiufa gaoseng zhuan (Biographies of Eminent Monks of the Great Tang Who Sought the Dharma in the Western Regions), first juan, records “this is the seaport where one boards ship to return to Tang”. Faxian writes Duomolidi, and Xuanzang writes Danmolidi with a different third character."
+          },
+          {
+            "label": "Local language",
+            "text": "In Sanskrit it is written ताम्रलिप्त (Tāmralipta), found in the Sabha Parva of the Mahabharata."
+          },
+          {
+            "label": "Today",
+            "text": "Today Tamluk in West Bengal, India, on the right bank of the Rupnarayan River. The present town is at 87.92° E, 22.30° N."
+          },
+          {
+            "label": "Uncertain",
+            "text": "No reliable record was found of which power held this region in 732."
+          }
+        ]
+      }
+    },
+    "tiyu": {
+      "en": {
+        "story": "The name Tiyu appears only in Jia Dan’s record of the sea route, which says it has the Milantai River, also called the Xintou River. Jia Dan’s book was presented to the throne in 798, later than 732. It is generally thought to be Daybul at the mouth of the Indus, the Banbhore site in today’s Sindh Province, Pakistan.",
+        "record": [
+          {
+            "label": "Tang name",
+            "text": "Found only in Jia Dan; Xin Tangshu (New Book of Tang), juan 43B, records “that country has the Milantai River, also called the Xintou River”. Jia Dan’s book was presented to the throne in 798, later than 732."
+          },
+          {
+            "label": "Local language",
+            "text": "The Arabic for Daybul is written الديبل (al-Daybul), found in al-Ya‘qubi’s History (about 891) and al-Tabari’s History."
+          },
+          {
+            "label": "Today",
+            "text": "Generally identified with the Banbhore site in Sindh Province, Pakistan, east of Karachi. The site is at 67.52° E, 24.75° N."
+          },
+          {
+            "label": "Uncertain",
+            "text": "The view that Tiyu is Daybul is the more credible; older views also include Taiz and Diu. The exact position of Daybul is hard to fix, and Banbhore is only one of the proposals."
+          }
+        ]
+      }
+    }
+  },
+  "routes": {
+    "changan-liangzhou-a": {
+      "en": {
+        "story": "The Yuanhe junxian tuzhi (Yuanhe Maps and Gazetteer of the Commanderies and Counties) records that from Liangzhou to the Upper Capital it is “2,000 li by the Qinzhou road”. Tongdian (Comprehensive Institutions) records that Wuwei Commandery is 2,010 li from the Western Capital."
+      }
+    },
+    "changan-liangzhou-b": {
+      "en": {
+        "story": "The Yuanhe junxian tuzhi (Yuanhe Maps and Gazetteer of the Commanderies and Counties) records that from Liangzhou to the Upper Capital it is “2,000 li by the Qinzhou road”. Tongdian (Comprehensive Institutions) records that Wuwei Commandery is 2,010 li from the Western Capital."
+      }
+    },
+    "liangzhou-shazhou-a": {
+      "en": {
+        "story": "The Yuanhe junxian tuzhi (Yuanhe Maps and Gazetteer of the Commanderies and Counties) records it in four stages: Liangzhou to Ganzhou 500 li, Ganzhou to Suzhou 400 li, Suzhou to Guazhou 480 li, Guazhou to Shazhou 300 li."
+      }
+    },
+    "liangzhou-shazhou-b": {
+      "en": {
+        "story": "The Yuanhe junxian tuzhi (Yuanhe Maps and Gazetteer of the Commanderies and Counties) records it in four stages: Liangzhou to Ganzhou 500 li, Ganzhou to Suzhou 400 li, Suzhou to Guazhou 480 li, Guazhou to Shazhou 300 li."
+      }
+    },
+    "shazhou-xizhou": {
+      "en": {
+        "story": "According to a fragment of the Xizhou tujing (Illustrated Gazetteer of Xizhou), cited at second hand, this road was called the Great Sea Road; it left the territory of Liuzhong County and ran southeast to Shazhou, 1,360 li."
+      }
+    },
+    "shazhou-yutian": {
+      "en": {
+        "story": "Jia Dan records that this southern road left by the Yang Pass, followed the south shore of Lake Puchang to the Shicheng garrison, and went on through the Boxian garrison to Yutian. The four stages west of the Shicheng garrison add up to 1,500 li."
+      }
+    },
+    "xizhou-qiuci": {
+      "en": {
+        "story": "This stretch of road passes through Yanqi. Jia Dan records that 50 li west of Yanqi one passes the Iron Gate Pass, and after another 20 li reaches the garrison post of Yushu. From 719 Yanqi was one of the Four Garrisons of Anxi."
+      }
+    },
+    "xizhou-suiye": {
+      "en": {
+        "story": "Xin Tangshu (New Book of Tang) records that from Xizhou one crossed the Jinsha Ridge north to Beiting, then went west past the city of Gongyue and across the Yili River to the borders of Suiye, and travelled another thousand li west to the city of Suiye."
+      }
+    },
+    "qiuci-shule": {
+      "en": {
+        "story": "The road recorded by Jia Dan forks at the city of Bohuan, and one branch runs southwest to the Shule garrison. In 727 Hyecho travelled east from Shule for a month and arrived at Qiuci."
+      }
+    },
+    "qiuci-suiye": {
+      "en": {
+        "story": "Jia Dan records that from Bohuan one crossed the Bada Pass to the northwest and came to the Hot Sea. Xuanzang crossed the Ling Mountains, travelled more than four hundred li through the mountains to the Great Clear Lake, and then went northwest more than five hundred li to the city on the Suye River."
+      }
+    },
+    "yutian-shule": {
+      "en": {
+        "story": "Jia Dan records that 50 li west of Yutian is the Wei Pass, and that one then goes through the city of Zhizhiman, Shuangqu and Yandu Prefecture to the Shule garrison; the last four stages add up to 1,180 li."
+      }
+    },
+    "changan-luoxie": {
+      "en": {
+        "story": "Xin Tangshu (New Book of Tang) records the post road into Tibet. From Shancheng it ran by the fort of Shibao, the Red Ridge, Dafeichuan and many post stations to the Nongge station; Luoxie was 200 li southeast of Nongge."
+      }
+    },
+    "luoxie-qunvcheng": {
+      "en": {
+        "story": "This road passes through Nepal. Xin Tangshu (New Book of Tang) records that at the end of the Zhenguan era Wang Xuance was robbed in Central India, and Tibet sent a thousand soldiers and Nepal seven thousand horsemen to his aid."
+      }
+    },
+    "suiye-kangguo": {
+      "en": {
+        "story": "This stretch of road passes through the city of Talas. Xuanzang writes it the city of Daluosi and says it lay 140 to 150 li west of the Thousand Springs. Later, in 751, Gao Xianzhi was defeated here."
+      }
+    },
+    "shule-kangguo": {
+      "en": {
+        "story": "Pei Ju of the Sui period records that the middle road of the Western Regions crossed the Congling mountains from Shule and went through Bohan and the country of Suduishana to Kangguo. Bohan must be Bahanna, which Xin Tangshu (New Book of Tang) writes Pohan."
+      }
+    },
+    "shule-fuhe": {
+      "en": {
+        "story": "Hyecho travelled this road in the opposite direction about 727. From Tokharistan he went east seven days to Humi, then fifteen days across the Bomi valley to the Congling garrison, and then a month on foot to Shule."
+      }
+    },
+    "yutian-jiantuoluo": {
+      "en": {
+        "story": "Song Yun of the Northern Wei reached Zhujubo at the end of the seventh month of 519, crossed the Congling mountains by way of Hanpantuo, and passed through Bohe, the Hephthalite country, Wuchang and other countries; only in the middle of the fourth month of 520 did he enter the country of Gandhara."
+      }
+    },
+    "kangguo-fuhe": {
+      "en": {
+        "story": "Xuanzang went southwest from Samojian more than three hundred li to the country of Shi, and then more than three hundred li further to enter the Iron Gate. The rock walls on either side of the Iron Gate are the colour of iron, and beyond the gate lies Tokharistan."
+      }
+    },
+    "kangguo-mulu-a": {
+      "en": {
+        "story": "This stretch of road passes through the country of An; Xin Tangshu (New Book of Tang) records that An lies on the Wuhu River to its west. In 732 Mulu was the capital of the Arab province of Khurasan and the main base for the campaigns east into Transoxiana."
+      }
+    },
+    "kangguo-mulu-b": {
+      "en": {
+        "story": "This stretch of road passes through the country of An; Xin Tangshu (New Book of Tang) records that An lies on the Wuhu River to its west. In 732 Mulu was the capital of the Arab province of Khurasan and the main base for the campaigns east into Transoxiana."
+      }
+    },
+    "kangguo-huoxun": {
+      "en": {
+        "story": "The distances in Da Tang Xiyu ji (Xuanzang’s Record of the Western Regions) are counted from the country of Buhe, that is An, not from Kangguo: more than four hundred li west to the country of Fadi, then more than five hundred li southwest to the country of Huoliximijia; Xin Tangshu (New Book of Tang) gives six hundred li."
+      }
+    },
+    "fuhe-mulu": {
+      "en": {
+        "story": "According to English Wikipedia, on one authority’s account, in 709 Qutayba moved about twelve thousand men of the Mulu garrison to Fuhe. Hyecho, about 726, records that the royal city of Fuhe was garrisoned by Arab troops."
+      }
+    },
+    "fuhe-jiantuoluo": {
+      "en": {
+        "story": "This stretch of road crosses the Snowy Mountains. Xuanzang records that the country of Fanyanna lies within the Snowy Mountains, and that from there one goes east into the Snowy Mountains and over the Black Ridge to Jiabishi. Hyecho, about 727, says the king of Fanyanna was subject to no other country."
+      }
+    },
+    "jiantuoluo-qunvcheng": {
+      "en": {
+        "story": "In the early 5th century Faxian visited the country of Jiantuowei, later moved through many places, and came by way of the country of Motouluo to the city of Jiraoyi on the Heng River. That Jiraoyi is Qunücheng is taken from Wikipedia."
+      }
+    },
+    "jiantuoluo-tiyu": {
+      "en": {
+        "story": "This road follows the Indus. Xuanzang records that the city of Wuduojiahantu faces the Xindu River to its south. Jia Dan’s book, presented to the throne in 798, records that the country of Tiyu has the Milantai River, also called the Xintou River."
+      }
+    },
+    "qunvcheng-danmolidi": {
+      "en": {
+        "story": "Yijing arrived at Danmolidi in 673, stayed a year, and took the road due west to Central India with several hundred merchants. The sixty-odd stages he records are to Nalanda, not to Qunücheng."
+      }
+    },
+    "mulu-laiyi-a": {
+      "en": {
+        "story": "According to English Wikipedia, the Sasanian king Yazdegerd III withdrew first to Rey after 637 and then went to Mulu. Jiu Tangshu (Old Book of Tang) records that the Persian king fled toward Tokharistan and was killed by Arab soldiers before he arrived; it gives no place name."
+      }
+    },
+    "mulu-laiyi-b": {
+      "en": {
+        "story": "According to English Wikipedia, the Sasanian king Yazdegerd III withdrew first to Rey after 637 and then went to Mulu. Jiu Tangshu (Old Book of Tang) records that the Persian king fled toward Tokharistan and was killed by Arab soldiers before he arrived; it gives no place name."
+      }
+    },
+    "huoxun-kesa": {
+      "en": {
+        "story": "Xin Tangshu (New Book of Tang) says that Huoxun reaches the Türk Hesa to its northwest, that is, the Khazars. It also says that among the Hu countries only Huoxun has ox carts, and merchants ride in them to travel between the countries."
+      }
+    },
+    "laiyi-yajuluo": {
+      "en": {
+        "story": "Hyecho, about 726, records that from the country of Persia one travels north ten days into the mountains and reaches the country of the Arabs; which two cities he means is not clear. English Wikipedia records that the Arab commander Ahnaf once marched from Kufa by way of Rey."
+      }
+    },
+    "yajuluo-moluo": {
+      "en": {
+        "story": "Kufa was founded in 637 to 638, and Basra was founded as a military camp in 636; both were Arab garrison towns in Iraq. In 732 both were under the governor of Iraq."
+      }
+    },
+    "yajuluo-shanguo-a": {
+      "en": {
+        "story": "Du Huan records that the country of Shan has a great river that flows east into Yajuluo. Du Huan came to this region only after 751, so this is a record later than 732."
+      }
+    },
+    "yajuluo-shanguo-b": {
+      "en": {
+        "story": "Du Huan records that the country of Shan has a great river that flows east into Yajuluo. Du Huan came to this region only after 751, so this is a record later than 732."
+      }
+    },
+    "shanguo-fulin": {
+      "en": {
+        "story": "Du Huan records that Fulin lies west of the country of Shan, several thousand li away across the mountains. Hyecho, about 727, records that the Arabs attacked Da Fulin many times and never succeeded."
+      }
+    },
+    "kesa-fulin": {
+      "en": {
+        "story": "In 732 the Byzantine emperor Leo III married his son Constantine to Tzitzak, daughter of the Khazar khagan; after her baptism she took the name Irene."
+      }
+    },
+    "changan-guangzhou": {
+      "en": {
+        "story": "The Yuanhe junxian tuzhi (Yuanhe Maps and Gazetteer of the Commanderies and Counties) records that from Guangzhou to the Upper Capital it is “4,210 li by the Chenzhou road”; there was also another road over the Dayu Ridge."
+      }
+    },
+    "guangzhou-zhanpo-a": {
+      "en": {
+        "story": "Jia Dan records that from Guangzhou one goes 200 li to Mount Tunmen, two days to the Jiuzhou Rocks, two more days to Elephant Rock, and three more days to Mount Zhanbulao. He was writing about seventy years after 732."
+      }
+    },
+    "guangzhou-zhanpo-b": {
+      "en": {
+        "story": "Jia Dan records that from Guangzhou one goes 200 li to Mount Tunmen, two days to the Jiuzhou Rocks, two more days to Elephant Rock, and three more days to Mount Zhanbulao. He was writing about seventy years after 732."
+      }
+    },
+    "zhanpo-foshi-a": {
+      "en": {
+        "story": "Jia Dan, about seventy years later, records that one sails south from Mount Zhanbulao, past the country of Guda, Bentuolang and Mount Juntunong, to the strait, on whose south shore is the country of Foshi. In 671 Yijing took under twenty days from Guangzhou to Foshi."
+      }
+    },
+    "zhanpo-foshi-b": {
+      "en": {
+        "story": "Jia Dan, about seventy years later, records that one sails south from Mount Zhanbulao, past the country of Guda, Bentuolang and Mount Juntunong, to the strait, on whose south shore is the country of Foshi. In 671 Yijing took under twenty days from Guangzhou to Foshi."
+      }
+    },
+    "foshi-jietu-a": {
+      "en": {
+        "story": "Yijing records going from Shilifoshi to Moluoyu and then fifteen days further to Jietu. Jia Dan’s book, presented to the throne in 798, records that three days west out of the strait one reaches the country of Gegesengqi, and that on the north shore is the country of Geluo."
+      }
+    },
+    "foshi-jietu-b": {
+      "en": {
+        "story": "Yijing records going from Shilifoshi to Moluoyu and then fifteen days further to Jietu. Jia Dan’s book, presented to the throne in 798, records that three days west out of the strait one reaches the country of Gegesengqi, and that on the north shore is the country of Geluo."
+      }
+    },
+    "jietu-shiziguo": {
+      "en": {
+        "story": "Jia Dan records that from the country of Gegesengqi one goes by Shengdeng island, the country of Polu and Qielan island of the country of Po, then four days north to Shiziguo. He was writing about seventy years after 732."
+      }
+    },
+    "jietu-danmolidi": {
+      "en": {
+        "story": "At the end of 672 Yijing changed to the king’s ship at Jietu, sailed north for more than ten days to the Land of the Naked People, and then half a month further to Danmolidi."
+      }
+    },
+    "danmolidi-shiziguo": {
+      "en": {
+        "story": "In the early 5th century Faxian lived in Duomolidi for two years, then boarded a large merchant ship and reached Shiziguo after fourteen days and nights."
+      }
+    },
+    "shiziguo-tiyu": {
+      "en": {
+        "story": "Jia Dan records that from Shiziguo one sails west four days past the country of Molai, follows the west coast of India northwest to the country of Bayu, and after ten more days reaches the country of Tiyu. He was writing about seventy years after 732."
+      }
+    },
+    "tiyu-moluo": {
+      "en": {
+        "story": "Jia Dan, about seventy years later, records that twenty days west of the country of Tiyu one reaches the country of Tiluoluhe, where a pillar stands in the sea and torches are lit on it at night. One more day brings one to the country of Wula, and from there a small boat goes two days upstream to the country of Moluo."
+      }
+    },
+    "shiziguo-moluo": {
+      "en": {
+        "story": "Jia Dan records only the sea route that follows the coast around. Researchers point out that he did not know the regular route sailing directly from the southern tip of India to the Persian Gulf. Jia Dan was writing about seventy years after 732."
+      }
+    }
+  },
+  "tickets": {
+    "t-changan-fulin": {
+      "en": {
+        "story": "One end of this travel pass is Fulin: in the first month of 719 its ruler had a great chief of Tokharistan present two lions and two antelopes to the Tang, and in the same year also sent a monk of great virtue with tribute."
+      }
+    },
+    "t-guangzhou-moluo": {
+      "en": {
+        "story": "Later Jia Dan recorded the sea route from Guangzhou to the foreign lands, which sets out from Guangzhou, passes the country of Foshi, Shiziguo and the country of Tiyu, and reaches the country of Moluo, a major garrison town of the Arabs."
+      }
+    },
+    "t-guangzhou-laiyi": {
+      "en": {
+        "story": "Hyecho, about 727, records that Persians sailed to the land of Han, all the way to Guangzhou, to take damask, plain silk, silk thread and floss. In 671 the ship Yijing boarded at Guangzhou was a Persian shipowner’s."
+      }
+    },
+    "t-changan-xizhou": {
+      "en": {
+        "story": "In 640 the Tang subdued the kingdom of Gaochang (Jiu Tangshu (Old Book of Tang) puts it a year earlier) and set up Xizhou on its land. The Anxi Protectorate was first placed here and moved to Qiuci only in 658."
+      }
+    },
+    "t-changan-yutian": {
+      "en": {
+        "story": "In 732 Yutian was one of the Tang’s Four Garrisons of Anxi, with the Pisha Area Command set up there. In 644 Xuanzang passed through here on his way back east."
+      }
+    },
+    "t-changan-kangguo": {
+      "en": {
+        "story": "One end of this travel pass is Kangguo: Xin Tangshu (New Book of Tang) records that its king Wulejia (Ghurak) fought the Arabs again and again without success and came to ask the Tang for troops, and the Son of Heaven did not agree."
+      }
+    },
+    "t-changan-foshi": {
+      "en": {
+        "story": "One end of this travel pass is Foshi: in the eleventh month of 728 its king sent envoys to present five-coloured parrots, and in 695 the Tang court issued an edict granting five months’ provisions to the envoys of Shilifoshi and other countries."
+      }
+    },
+    "t-liangzhou-luoxie": {
+      "en": {
+        "story": "The Yuanhe junxian tuzhi (Yuanhe Maps and Gazetteer of the Commanderies and Counties) says the Chishui Army inside the city of Liangzhou held off Tibet to the front and faced the Türks to the north. Luoxie was the capital of Tibet."
+      }
+    },
+    "t-shazhou-kangguo": {
+      "en": {
+        "story": "In 1907 Stein discovered the Sogdian Ancient Letters in a beacon tower near Dunhuang; they were written about 313, and Letter 2 among them mentions Samarkand."
+      }
+    },
+    "t-yutian-qunvcheng": {
+      "en": {
+        "story": "Xuanzang records that King Harsha held a Dharma assembly at Qunücheng, and in 644 he passed through Yutian on his way back east. The return journey between the two places was not traced stage by stage."
+      }
+    },
+    "t-mulu-yajuluo": {
+      "en": {
+        "story": "Later Du Huan went west on campaign with Gao Xianzhi, recorded the country of Molu and Yajuluo, where the king of the Arabs had his capital, and then took a merchant ship home by way of Guangzhou."
+      }
+    },
+    "t-yajuluo-fulin": {
+      "en": {
+        "story": "Later Du Huan recorded that the country of Shan has a great river that flows east into Yajuluo, and that Fulin lies west of the country of Shan, several thousand li away across the mountains."
+      }
+    },
+    "t-yajuluo-kesa": {
+      "en": {
+        "story": "In December 730 a Khazar army killed an Arab commander at Marj Ardabil. In 732 Yajuluo was under the Arab governor of Iraq."
+      }
+    },
+    "t-guangzhou-jietu": {
+      "en": {
+        "story": "In 671 Yijing took ship from Guangzhou to Foshi, stayed six months, and later turned toward Jietu; at the end of 672 he changed at Jietu to the king’s ship and went on north."
+      }
+    },
+    "t-guangzhou-danmolidi": {
+      "en": {
+        "story": "Yijing set out from Guangzhou in 671, went by Foshi, Jietu and the Land of the Naked People, reached Danmolidi in 673, and stayed a year studying Sanskrit."
+      }
+    },
+    "t-zhanpo-shiziguo": {
+      "en": {
+        "story": "The sea route later recorded by Jia Dan runs south from Mount Zhanbulao, through the strait, by Qielan island of the country of Po, and then four days north to Shiziguo."
+      }
+    },
+    "t-foshi-shiziguo": {
+      "en": {
+        "story": "Vajrabodhi travelled to Shiziguo and climbed Mount Lanka, then went east through Foshi, the Land of the Naked People and more than twenty countries in all, and reached Guangzhou in 719."
+      }
+    },
+    "t-foshi-danmolidi": {
+      "en": {
+        "story": "Yijing went from Shilifoshi to Moluoyu, turned toward Jietu, changed to the king’s ship at the end of 672, passed the Land of the Naked People, and reached Danmolidi in 673."
+      }
+    },
+    "t-jietu-tiyu": {
+      "en": {
+        "story": "The sea route later recorded by Jia Dan runs from the area of the country of Geluo by Shiziguo and the country of Molai to the country of Tiyu. There is disagreement over whether Jietu and Geluo are the same place."
+      }
+    },
+    "t-guangzhou-tiyu": {
+      "en": {
+        "story": "Later Jia Dan recorded the sea route from Guangzhou to the foreign lands, which sets out from Guangzhou, passes the country of Foshi, Shiziguo and the country of Molai, and follows the western border of India to the country of Tiyu."
+      }
+    },
+    "t-zhanpo-moluo": {
+      "en": {
+        "story": "The sea route later recorded by Jia Dan passes Mount Zhanbulao and goes by Shiziguo, the country of Tiyu and the country of Wula, where a small boat goes two days upstream to the country of Moluo."
+      }
+    },
+    "t-foshi-tiyu": {
+      "en": {
+        "story": "Later Jia Dan recorded that the south shore of the strait is the country of Foshi; from there one sails west out of the strait and by Shiziguo and the country of Molai to the country of Tiyu."
+      }
+    },
+    "t-jietu-moluo": {
+      "en": {
+        "story": "The sea route later recorded by Jia Dan runs from the area of the country of Geluo by Shiziguo and the country of Tiyu to the country of Moluo. There is disagreement over whether Jietu and Geluo are the same place."
+      }
+    },
+    "t-changan-shiziguo": {
+      "en": {
+        "story": "One end of this travel pass is Shiziguo: Xin Tangshu (New Book of Tang) records that later, in the first years of Tianbao, its king Shiluomijia again sent envoys to the Tang."
+      }
+    },
+    "t-suiye-shanguo": {
+      "en": {
+        "story": "Hyecho, about 727, records that the king of the Arabs lived in the country of Xiao Fulin. In 732 Suiye was in the hands of Sulu of the Türgesh, and in 731 the Türgesh and the Arab army fought a great battle in the Defile."
+      }
+    }
+  }
+}
