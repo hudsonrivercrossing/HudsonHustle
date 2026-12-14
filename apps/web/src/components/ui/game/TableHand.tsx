@@ -46,6 +46,9 @@ export function TableHand({ hand, cardPalette, paymentPreview = null, highlighte
 
   return (
     <section className="table-hand" aria-label={`Your hand: ${hand.length} cards`}>
+      <h2 className="table-hand__label" aria-hidden="true">
+        {words.reword("Your hand")}
+      </h2>
       {held.length === 0 ? <p className="table-hand__empty">No cards yet. Draw from the deck or the face-up cards.</p> : null}
       <ul className="table-hand__stacks">
         {held.map((face) => {

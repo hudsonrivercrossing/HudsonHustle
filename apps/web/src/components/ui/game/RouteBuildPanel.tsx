@@ -1,5 +1,5 @@
 import type { MapConfig, RouteDef, TrainCardColor } from "@hudson-hustle/game-core";
-import { getCityName } from "@hudson-hustle/game-core";
+import { getCityName, routePoints } from "@hudson-hustle/game-core";
 import { ChoiceChipButton } from "../primitives/ChoiceChipButton";
 import { SurfaceCard } from "../primitives/SurfaceCard";
 import { CardSwatch } from "./CardSwatch";
@@ -37,6 +37,12 @@ export function RouteBuildPanel({
   riskNotes = []
 }: RouteBuildPanelProps): JSX.Element {
   const words = useMapWords();
+  // A map may give its tunnels and ferries a name of its own. The usual word goes beside it, because
+  // the rules a new player has read or been told are written in the usual words.
+  const usualKind = words.reword(route.type);
+  const mapKind = config.typeLabelOverrides?.[route.type];
+  const kind = mapKind && route.type !== "normal" && mapKind !== usualKind ? `${mapKind} · ${usualKind}` : (mapKind ?? usualKind);
+  const points = routePoints(route.length);
   return (
     <SurfaceCard
       variant="detail"
@@ -47,11 +53,12 @@ export function RouteBuildPanel({
       <div className="detail-card__summary">
         <div className="detail-card__facts">
           <span className="detail-card__fact">{route.length} {words.train(route.length)}</span>
-          <span className="detail-card__fact">{config.typeLabelOverrides?.[route.type] ?? words.reword(route.type)}</span>
+          <span className="detail-card__fact">{kind}</span>
           <span className="detail-card__fact">{route.color === "gray" ? words.reword("gray route") : words.card(route.color).toLowerCase()}</span>
           {route.locomotiveCost ? (
             <span className="detail-card__fact">{route.locomotiveCost} {words.locomotive(route.locomotiveCost)}</span>
           ) : null}
+          <span className="detail-card__fact detail-card__fact--worth">{words.reword(`${points} ${points === 1 ? "point" : "points"}`)}</span>
         </div>
         {claimedByName ? null : <p className="detail-card__prompt">{costSummary}</p>}
         {claimedByName

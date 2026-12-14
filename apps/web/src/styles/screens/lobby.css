@@ -2,6 +2,13 @@
   gap: var(--space-stack-md);
 }
 
+.lobby-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-stack-sm);
+  margin-top: var(--space-stack-md);
+}
+
 .seat-stack {
   display: grid;
   gap: 12px;

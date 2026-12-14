@@ -7,6 +7,17 @@
   justify-content: center;
 }
 
+/* Says which cards these are: the ones on offer, not the player's own. */
+.table-supply__label {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--hud-paper-soft);
+  font-size: var(--type-2xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+}
+
 .table-supply__market {
   display: contents;
   margin: 0;

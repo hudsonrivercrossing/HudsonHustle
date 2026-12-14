@@ -156,8 +156,14 @@ export const chineseLines: Record<string, string> = {
   "A face-up locomotive counts as both of your cards, so it cannot be your second one.": "明牌里的{locomotive}算两张，所以不能当第二张拿。",
   Claiming: "占线路",
   "Pay with matching cards": "用同一种牌付",
-  "One card per space, all one color; locomotives are wild and gray takes any color. Tunnels may cost up to three more; ferries need their locomotives.":
-    "一格一张，全用同一种牌；{locomotive}可以当任何牌，灰色线路用哪种都行。{tunnel}可能多收最多三张；{ferry}必须带上规定张数的{locomotive}。",
+  "One card per space, all one color. Locomotives stand in for any color, and a gray route takes any one color you choose.":
+    "一格一张，全用同一种牌。{locomotive}可以当任何牌，灰色线路用哪一种都行。",
+  Trains: "{train}",
+  "Trains are the clock": "{train}就是倒计时",
+  "Every space you claim uses one of your trains. When any player is nearly out, the final round begins, and tickets you have not connected cost their points.":
+    "每占一格用掉一个{train}。有人的{train}快用完时就进入最后一轮，到那时没连通的{ticket}要扣分。",
+  "Your hand": "你的手牌",
+  "Hover or tap a ticket and its two stations light up on the map.": "指着或点一张{ticket}，它的两个站会在地图上亮起来。",
   Stations: "{station}",
   "A station borrows a rival's route": "{station}能借对手的一条线",
   "It counts one rival route in that city toward your tickets. Stations cost one, two, then three cards; each one left unbuilt scores 4.":
@@ -207,7 +213,7 @@ const chinesePatterns: Pattern[] = [
   [/^Timer (\d+)s$/, (m) => `每回合 ${m[1]} 秒`],
   [/^(\d+) seconds left\.$/, (m) => `还剩 ${m[1]} 秒。`],
   // Seats
-  [/^(\d+) points$/, (m) => `${m[1]} 分`],
+  [/^(\d+) points?$/, (m) => `${m[1]} 分`],
   // Tickets
   [/^(.+), choose starting tickets$/, (m) => `${m[1]}，选开局的{ticket}`],
   [/^(.+), keep new tickets$/, (m) => `${m[1]}，留下新抽的{ticket}`],

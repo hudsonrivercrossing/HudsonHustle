@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { hudsonHustleCurrentConfigId, type HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
 import type { BotDifficulty, ReconnectState, RoomSummary } from "@hudson-hustle/game-core";
 import { StateSurface } from "../ui/primitives/StateSurface";
@@ -10,6 +10,7 @@ import {
 import {
   CreateRoomFlow,
   CreateRoomPreflight,
+  InviteLanding,
   JoinRoomFlow,
   JoinRoomPreflight,
   OnlineGateway,
@@ -75,6 +76,25 @@ export function OnlineSetupScreen({
     initialJoinRoomCode || reconnectState === "attempting-reconnect" || reconnectState === "reconnect-failed" ? "join" : "gateway"
   );
   const [joinStep, setJoinStep] = useState<SetupFlowStep>(0);
+  // Someone who arrives by an invite link is shown the invitation, not the form for typing a code.
+  const [invited, setInvited] = useState(Boolean(initialJoinRoomCode));
+  const showInvitation = invited && stage === "join" && Boolean(initialJoinRoomCode) && reconnectState !== "attempting-reconnect";
+  useEffect(() => {
+    if (initialJoinRoomCode && reconnectState !== "attempting-reconnect") {
+      onPreviewRoom(initialJoinRoomCode);
+    }
+    // Asked once, when the link is opened.
+  }, []);
+  // Until the server has answered there is nothing to say about the room, good or bad.
+  const [inviteAnswered, setInviteAnswered] = useState(false);
+  const wasPreviewing = useRef(false);
+  useEffect(() => {
+    if (pendingRequest === "preview") {
+      wasPreviewing.current = true;
+    } else if (wasPreviewing.current) {
+      setInviteAnswered(true);
+    }
+  }, [pendingRequest]);
 
   const openSeats = useMemo(
     () => roomPreview?.seats.filter((seat) => seat.playerName === null) ?? [],
@@ -103,6 +123,7 @@ export function OnlineSetupScreen({
   }, [openSeats, preferredSeatId, roomPreview]);
 
   function returnToGateway() {
+    setInvited(false);
     setStage("gateway");
     setJoinStep(0);
     setPreferredSeatId(undefined);
@@ -110,6 +131,7 @@ export function OnlineSetupScreen({
   }
 
   function chooseStage(nextStage: OnlineSetupStage) {
+    setInvited(false);
     if (nextStage === "create") { onClearRoomPreview?.(); setStage("create"); return; }
     if (nextStage === "join") { setStage("join"); setJoinStep(roomPreview ? 1 : 0); }
   }
@@ -133,20 +155,21 @@ export function OnlineSetupScreen({
     reconnectState === "reconnect-failed" ? "The room may have ended. Enter its code to try again, or start a new one." :
     reconnectState === "attempting-reconnect" ? "This browser was seated at a table. Checking that it is still there." : "Host a table or join one by room code.";
 
-  const title = stage === "gateway" ? "Online" : stage === "create" ? "Start game" : "Join room";
+  const title = showInvitation ? "You have a seat" : stage === "gateway" ? "Online" : stage === "create" ? "Start game" : "Join room";
   const subtitle =
+    showInvitation ? "A friend is holding a place for you at their table." :
     stage === "gateway" ? "Host a room or board by code." :
     stage === "create" ? "Seat the crew, pick the board, and send the room code." :
     "Punch in the code, claim a seat, and board before departure.";
 
   return (
     <SetupShell
-      eyebrow="Station counter"
+      eyebrow={showInvitation ? "Hudson Hustle" : "Station counter"}
       title={title}
       lead={subtitle}
       backgroundImageUrl={setupHeroImageUrl}
       modeSwitch={
-        stage === "gateway" ? null : (
+        stage === "gateway" || showInvitation ? null : (
           <ModeSwitch
             value={stage}
             options={[
@@ -172,7 +195,7 @@ export function OnlineSetupScreen({
             selectedConfig={selectedConfig}
             configId={configId}
           />
-        ) : stage === "join" ? (
+        ) : stage === "join" && !showInvitation ? (
           <JoinRoomPreflight
             step={joinStep}
             joinRoomCode={joinRoomCode}
@@ -222,7 +245,21 @@ export function OnlineSetupScreen({
         />
       ) : null}
 
-      {stage === "join" && reconnectState !== "attempting-reconnect" ? (
+      {showInvitation && initialJoinRoomCode ? (
+        <InviteLanding
+          roomCode={initialJoinRoomCode}
+          room={roomPreview}
+          looking={!inviteAnswered}
+          releasedConfigs={releasedConfigs}
+          playerName={joinPlayerName}
+          onChangePlayerName={setJoinPlayerName}
+          onJoin={(seatId) => onJoinRoom({ roomCode: initialJoinRoomCode, playerName: joinPlayerName.trim() || "Player", preferredSeatId: seatId })}
+          joining={pendingRequest === "join"}
+          onUseAnotherCode={() => setInvited(false)}
+        />
+      ) : null}
+
+      {stage === "join" && !showInvitation && reconnectState !== "attempting-reconnect" ? (
         <JoinRoomFlow
           step={joinStep}
           roomPreview={roomPreview}

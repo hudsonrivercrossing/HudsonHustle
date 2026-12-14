@@ -5,11 +5,14 @@ describe("the words of a map", () => {
   it("are the usual ones when the map gives none", () => {
     const words = mapWords(undefined);
     expect(words.card("crimson")).toBe("Crimson");
-    expect(words.card("locomotive")).toBe("Locomotive");
+    expect(words.card("locomotive")).toBe("Wild");
     expect(words.cardFace("locomotive")).toBe("Wild");
     expect(`${3} ${words.train(3)}`).toBe("3 trains");
     expect(`${1} ${words.ticket(1)}`).toBe("1 ticket");
-    expect(words.reword("Locomotives count as any color.")).toBe("Locomotives count as any color.");
+    // The card's face says "Wild", so the sentences call it that too.
+    expect(words.reword("Locomotives count as any color.")).toBe("Wild cards count as any color.");
+    expect(words.reword("You hold 2 crimson and 1 locomotive.")).toBe("You hold 2 crimson and 1 wild card.");
+    expect(`${2} ${words.locomotive(2)}`).toBe("2 wild cards");
   });
 
   it("uses a map's word for one and for many", () => {

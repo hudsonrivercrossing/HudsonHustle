@@ -17,6 +17,9 @@ export function TableSupply({ market, deckCount, cardPalette, disabled, isMarket
   const words = useMapWords();
   return (
     <section className="table-supply" aria-label={words.reword("Cards to draw")}>
+      <h2 className="table-supply__label" aria-hidden="true">
+        {words.reword("Cards to draw")}
+      </h2>
       <button
         type="button"
         className="table-supply__deck"

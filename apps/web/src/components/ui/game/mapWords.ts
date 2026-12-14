@@ -24,14 +24,23 @@ export interface MapWords {
 
 const plural = (one: string, count: number): string => (count === 1 ? one : `${one}s`);
 
+/**
+ * The card that stands in for any colour is written "locomotive" in the sentences of the table, the
+ * word a railway map would use. A map that does not name it shows "Wild" on the card's face, so the
+ * sentences say "wild card" there too: one name for one card.
+ */
+function sayWildCard(text: string): string {
+  return text.replace(/\b(l|L)ocomotive(s?)\b/g, (_, first: string, many: string) => `${first === "L" ? "Wild" : "wild"} card${many}`);
+}
+
 const usualWords: MapWords = {
-  card: formatCardLabel,
+  card: (face) => (face === "locomotive" ? "Wild" : formatCardLabel(face)),
   cardFace: (face) => (face === "locomotive" ? "Wild" : formatCardLabel(face)),
   train: (count) => plural("train", count),
-  locomotive: (count) => plural("locomotive", count),
+  locomotive: (count) => plural("wild card", count),
   ticket: (count) => plural("ticket", count),
   station: (count) => plural("station", count),
-  reword: (text) => text
+  reword: sayWildCard
 };
 
 /** What the pieces and the cards are called in Chinese on a map that has no words of its own for them. */
@@ -93,7 +102,8 @@ export function mapWords(vocabulary: MapVocabulary | undefined, setting: MapWord
     locomotive: (count) => vocabulary.locomotive ?? usualWords.locomotive(count),
     ticket: (count) => vocabulary.ticket ?? usualWords.ticket(count),
     station: (count) => vocabulary.station ?? usualWords.station(count),
-    reword: (text) => replacements.reduce((said, [pattern, word]) => said.replace(pattern, word), text)
+    // A map that names the wild card has had it replaced above; one that does not gets the usual name.
+    reword: (text) => sayWildCard(replacements.reduce((said, [pattern, word]) => said.replace(pattern, word), text))
   };
 }
 

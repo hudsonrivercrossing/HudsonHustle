@@ -368,3 +368,27 @@ export function SetupBackButton({ onClick, children = "Back" }: { onClick: () =>
     </Button>
   );
 }
+
+/** Roughly how long a game on a map takes: about 0.6 minutes a route on top of 20, from playtesting. */
+export function estimatedMinutes(routeCount: number): number {
+  return Math.round(routeCount * 0.6 + 20);
+}
+
+interface MapChoice {
+  configId: string;
+  mapName: string;
+  cityCount: number;
+  routeCount: number;
+}
+
+/**
+ * The maps as a picker should list them: smallest first, each with its size and length, and the
+ * smallest marked as the one to learn on. A name alone tells a new player nothing about which to pick.
+ */
+export function mapChoices<T extends MapChoice>(maps: ReadonlyArray<T>): Array<{ configId: string; label: string }> {
+  const bySize = [...maps].sort((left, right) => left.routeCount - right.routeCount || left.mapName.localeCompare(right.mapName));
+  return bySize.map((map, index) => ({
+    configId: map.configId,
+    label: `${map.mapName} · ${map.cityCount} stops · about ${estimatedMinutes(map.routeCount)} min${index === 0 && bySize.length > 1 ? " · good first map" : ""}`
+  }));
+}
