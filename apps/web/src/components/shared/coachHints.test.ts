@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { coachHints, markMomentSeen, pickCoachMoment, readSeenMoments, resetTips, turnOffTips, type CoachContext } from "./coachHints";
+import { coachHints, completedMoments, markMomentSeen, pickCoachMoment, readSeenMoments, resetTips, turnOffTips, type CoachContext } from "./coachHints";
 
 const idle: CoachContext = {
   phase: "main",
@@ -24,6 +24,11 @@ describe("pickCoachMoment", () => {
     expect(pickCoachMoment({ ...idle, citySelected: true })).toBe("city-selected");
     expect(pickCoachMoment({ ...idle, turnStage: "drawing" })).toBe("second-card");
     expect(pickCoachMoment({ ...idle, finalRound: true })).toBe("final-round");
+  });
+
+  it("turns to the trains once the player has claimed a route", () => {
+    expect(pickCoachMoment({ ...idle, hasClaimedRoute: true })).toBe("trains");
+    expect(pickCoachMoment({ ...idle, hasClaimedRoute: true, routeSelected: true })).toBe("route-selected");
   });
 
   it("stays quiet when the player cannot act or cannot see their hand", () => {
@@ -66,5 +71,24 @@ describe("seen tips", () => {
   it("ignores a corrupted record", () => {
     window.localStorage.setItem("hh-coach-seen-v1", "{not json");
     expect(readSeenMoments().size).toBe(0);
+  });
+});
+
+describe("completedMoments", () => {
+  it("retires nothing for looking: only the player's own moves count", () => {
+    expect(completedMoments([], "p1")).toEqual([]);
+    expect(completedMoments([{ type: "route_claimed", playerId: "p2" }, { type: "turn_started", playerId: "p1" }], "p1")).toEqual([]);
+  });
+
+  it("retires a tip when the player does what it describes", () => {
+    expect(completedMoments([{ type: "tickets_kept", playerId: "p1", initial: true }], "p1")).toEqual(["choose-tickets"]);
+    expect(completedMoments([{ type: "card_drawn", playerId: "p1" }], "p1")).toEqual(["your-turn"]);
+    expect(completedMoments([{ type: "card_drawn", playerId: "p1" }, { type: "card_drawn", playerId: "p1" }], "p1").sort()).toEqual(["second-card", "your-turn"]);
+    expect(completedMoments([{ type: "route_claimed", playerId: "p1" }], "p1").sort()).toEqual(["route-selected", "your-turn"]);
+    expect(completedMoments([{ type: "station_built", playerId: "p1" }], "p1").sort()).toEqual(["city-selected", "your-turn"]);
+  });
+
+  it("does not count a failed tunnel as having claimed a route", () => {
+    expect(completedMoments([{ type: "tunnel_failed", playerId: "p1" }], "p1")).toEqual(["your-turn"]);
   });
 });

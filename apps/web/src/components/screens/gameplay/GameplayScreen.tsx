@@ -40,7 +40,7 @@ import {
   type GameplayNotification
 } from "../../ui/game";
 import { CoachHint } from "../../shared/CoachHint";
-import { pickCoachMoment, resetTips } from "../../shared/coachHints";
+import { completedMoments, pickCoachMoment, resetTips } from "../../shared/coachHints";
 import { Button } from "../../ui/primitives/Button";
 import { ModalShell } from "../../ui/primitives/ModalShell";
 import { SectionHeader } from "../../ui/primitives/SectionHeader";
@@ -616,6 +616,7 @@ export function GameplayScreen({
 
       <CoachHint
         resetToken={tipsResetToken}
+        completed={completedMoments(game.events, viewer.id)}
         moment={
           showLeaveConfirm || replayOpen
             ? null
@@ -627,7 +628,8 @@ export function GameplayScreen({
                 turnStage: game.turn.stage,
                 routeSelected: Boolean(currentRoute),
                 citySelected: Boolean(currentCity),
-                finalRound: game.finalRoundRemaining !== null
+                finalRound: game.finalRoundRemaining !== null,
+                hasClaimedRoute: game.routeClaims.some((claim) => claim.playerId === viewer.id)
               })
         }
       />

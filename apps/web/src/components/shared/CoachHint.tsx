@@ -19,18 +19,19 @@ interface CoachHintProps {
   moment: CoachMoment | null;
   /** Bumped by the caller to forget what has been seen, as when the guide asks to show tips again. */
   resetToken?: number;
+  /** Tips the player has made unnecessary by doing what they describe. */
+  completed?: CoachMoment[];
 }
 
 /**
  * Shows the tip for the current moment as a card at the edge of the table, never over the board,
  * and rings the part of the screen it is about. A tip is retired once it is dismissed or once the
- * player moves on from the moment it describes.
+ * player has done what it describes; until then it comes back whenever its moment does.
  */
-export function CoachHint({ moment, resetToken = 0 }: CoachHintProps): JSX.Element | null {
+export function CoachHint({ moment, resetToken = 0, completed = [] }: CoachHintProps): JSX.Element | null {
   const words = useMapWords();
   const [seen, setSeen] = useState(() => readSeenMoments());
   const [ring, setRing] = useState<Ring | null>(null);
-  const shownRef = useRef<CoachMoment | null>(null);
   const tipRef = useRef<HTMLElement>(null);
   const [phoneTop, setPhoneTop] = useState<number | null>(null);
   const active = moment && !seen.has(moment) ? moment : null;
@@ -40,14 +41,17 @@ export function CoachHint({ moment, resetToken = 0 }: CoachHintProps): JSX.Eleme
     setSeen(readSeenMoments());
   }, [resetToken]);
 
-  // Acting on a tip is as good as dismissing it: once the moment has passed, do not show it again.
+  // Doing what a tip describes is as good as dismissing it.
+  const completedKey = completed.join("|");
   useEffect(() => {
-    const previous = shownRef.current;
-    shownRef.current = active;
-    if (previous && previous !== active) {
-      setSeen(markMomentSeen(previous));
+    const fresh = completed.filter((done) => !seen.has(done));
+    if (fresh.length > 0) {
+      let next = seen;
+      for (const done of fresh) next = markMomentSeen(done);
+      setSeen(next);
     }
-  }, [active]);
+    // `seen` is read, not watched: this runs when the list of finished moves grows.
+  }, [completedKey, resetToken]);
 
   useEffect(() => {
     if (!active) return;
