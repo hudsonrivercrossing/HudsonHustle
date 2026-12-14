@@ -25,6 +25,8 @@ interface LobbyScreenProps {
   onReadyChange: (ready: boolean) => void;
   onStart: () => void;
   onLeaveRoom: () => void;
+  /** The host frees a guest's seat, so someone who never readies cannot hold the table. */
+  onRemoveSeat?: (seatId: string) => void;
   timer: TimerUpdate | null;
   realtimeReady: boolean;
   realtimeMessage: string | null;
@@ -78,6 +80,7 @@ export function LobbyScreen({
   onReadyChange,
   onStart,
   onLeaveRoom,
+  onRemoveSeat,
   timer,
   realtimeReady,
   realtimeMessage,
@@ -196,6 +199,16 @@ export function LobbyScreen({
                 </div>
                 <div className="row-object__stats seat-status-stack">
                   <Badge tone={status.tone} className="seat-ready">{status.label}</Badge>
+                  {onRemoveSeat && localSeat?.isHost && !isSelf && !isEmpty && seat.controllerType !== "bot" ? (
+                    <Button
+                      variant="ghost"
+                      className="seat-row__remove"
+                      aria-label={`${t("Remove")} ${names.player(seat.playerName as string)}`}
+                      onClick={() => onRemoveSeat(seat.seatId)}
+                    >
+                      Remove
+                    </Button>
+                  ) : null}
                 </div>
               </article>
             );

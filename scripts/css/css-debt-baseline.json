@@ -3,7 +3,7 @@
   "unusedTokens": 0,
   "important": 33,
   "legacyColors": 0,
-  "literalColors": 377,
+  "literalColors": 376,
   "literalFontWeights": 0,
   "literalFontSizes": 0,
   "literalRadii": 0,
@@ -11,6 +11,6 @@
   "literalSpacing": 161,
   "srgbMixes": 0,
   "fallbackOnlyTokens": 0,
-  "duplicateSelectors": 1,
+  "duplicateSelectors": 0,
   "transitionAll": 0
 }

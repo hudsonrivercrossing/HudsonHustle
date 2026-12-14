@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { TrainCardColor, TrainCardFace as Face, TunnelMomentPhrases } from "@hudson-hustle/game-core";
+import { tunnelSurcharge, type TrainCardColor, type TrainCardFace as Face, type TunnelMomentPhrases } from "@hudson-hustle/game-core";
 import { useMapWords } from "./mapWords";
 import { LOCOMOTIVE_COLOR, TrainCardFace } from "./TrainCardFace";
 
@@ -37,7 +37,7 @@ const VERDICT_HOLD_MS = 2400;
 
 /** Whether a turned-over card adds one to the price of a claim paid in `paidColor`. */
 export function addsToTunnelCost(face: Face, paidColor: TrainCardColor | null): boolean {
-  return paidColor !== null && (face === "locomotive" || face === paidColor);
+  return paidColor !== null && tunnelSurcharge([face], paidColor) > 0;
 }
 
 /** A map's line with its blanks filled in. */
@@ -92,9 +92,16 @@ export function TunnelRevealMoment({ reveal, typeLabel, phrases, cardPalette, on
   const advance = () => (settledRef.current ? onDone() : settle(true));
 
   useEffect(() => {
+    // Only the keys that mean "go on". Tab, Shift or a screen reader's own keys must not skip the verdict.
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Enter" || event.key === " " || event.key === "Escape") {
+        event.preventDefault();
+        advance();
+      }
+    };
     // Capture phase: an open panel underneath must not swallow the key first.
-    window.addEventListener("keydown", advance, true);
-    return () => window.removeEventListener("keydown", advance, true);
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
   }, []);
 
   // A map's own lines are already in its language; the usual ones are said in the reader's.

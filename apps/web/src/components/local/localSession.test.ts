@@ -15,6 +15,7 @@ import {
   showHand,
   soloPlayerId,
   startSession,
+  timeOutTurn,
   type LocalSession
 } from "./localSession";
 
@@ -165,5 +166,29 @@ describe("saving a local session", () => {
     window.localStorage.setItem(LOCAL_SAVE_KEY, stored);
     expect(readSavedSession()).toBeNull();
     expect(window.localStorage.getItem(LOCAL_SAVE_KEY)).toBeNull();
+  });
+});
+
+describe("the turn clock running out", () => {
+  const twoPeople = setup({ turnTimeLimitSeconds: 30 });
+
+  it("keeps the fewest starting tickets and hands the screen on", () => {
+    const started = startSession(twoPeople);
+    const after = timeOutTurn(started);
+    expect(after.game.players[0].tickets).toHaveLength(2);
+    expect(after.game.players[0].pendingTickets).toEqual([]);
+    expect(after.game.activePlayerIndex).toBe(1);
+    expect(after.visibility).toBe("handoff");
+  });
+
+  it("draws blind for a player who did nothing, and ends their turn", () => {
+    let session = timeOutTurn(startSession(twoPeople));
+    session = timeOutTurn(showHand(session));
+    expect(session.game.phase).toBe("main");
+    const before = session.game.players[0].hand.length;
+    session = timeOutTurn(showHand(session));
+    expect(session.game.players[0].hand).toHaveLength(before + 2);
+    expect(session.game.activePlayerIndex).toBe(1);
+    expect(session.game.turn.stage).toBe("idle");
   });
 });

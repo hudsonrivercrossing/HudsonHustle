@@ -198,6 +198,8 @@ export const chineseLines: Record<string, string> = {
   "Keep at least two tickets.": "至少留两张{ticket}。",
   "Finish the current turn first.": "先把这一回合走完。",
   "Something went wrong.": "出了点问题。",
+  "Time is up. The turn was finished for you.": "时间到了，这一回合已替你走完。",
+  "A bot could not finish its turn. Leave this game from the menu and start a new one.": "机器人没能走完这一回合。请从菜单离开，再开一局。",
   "Local bot could not complete its turn.": "本地机器人没能走完这一步。"
 };
 
@@ -257,9 +259,9 @@ const chinesePatterns: Pattern[] = [
   [/^You hold (\d+) locomotives? and no colored cards\.$/, (m) => `你有 ${m[1]} 张{locomotive}，没有别的牌。`],
   [/^You hold (\d+) (\w+) and (\d+) locomotives?\.$/, (m, h) => `你有 ${m[1]} 张${h.card(m[2])}和 ${m[3]} 张{locomotive}。`],
   [
-    /^Costs (\d+) cards? (of any one color|\w+)(?:, at least (\d+) locomotives? among them\.|\. Locomotives count as any color\.)$/,
+    /^Costs (\d+) (?:cards? of any one color|(\w+) cards?)(?:, at least (\d+) locomotives? among them\.|\. Locomotives count as any color\.)$/,
     (m, h) =>
-      `要 ${m[1]} 张${m[2] === "of any one color" ? "同一种牌，哪种都行" : h.card(m[2])}${m[3] ? `，其中至少 ${m[3]} 张{locomotive}。` : "。{locomotive}可以当任何牌。"}`
+      `要 ${m[1]} 张${m[2] ? h.card(m[2]) : "同一种牌，哪种都行"}${m[3] ? `，其中至少 ${m[3]} 张{locomotive}。` : "。{locomotive}可以当任何牌。"}`
   ],
   // The handoff
   [/^(.+), take over\.?$/, (m) => `${m[1]}，请接手。`],

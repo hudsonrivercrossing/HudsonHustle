@@ -100,8 +100,8 @@ describe("a table in Chinese", () => {
   });
 
   it("says what a route costs and why it cannot be claimed", () => {
-    expect(xiyou.reword("Costs 4 cards ivory, at least 1 locomotive among them.")).toBe("要 4 张人参果，其中至少 1 张七十二变。");
-    expect(xiyou.reword("Costs 2 cards rose. Locomotives count as any color.")).toBe("要 2 张蟠桃。七十二变可以当任何牌。");
+    expect(xiyou.reword("Costs 4 ivory cards, at least 1 locomotive among them.")).toBe("要 4 张人参果，其中至少 1 张七十二变。");
+    expect(xiyou.reword("Costs 2 rose cards. Locomotives count as any color.")).toBe("要 2 张蟠桃。七十二变可以当任何牌。");
     expect(xiyou.reword("Costs 2 cards of any one color. Locomotives count as any color.")).toBe("要 2 张同一种牌，哪种都行。七十二变可以当任何牌。");
     expect(xiyou.reword("Not enough cards yet. You hold 1 rose and 0 locomotives.")).toBe("牌还不够。你有 1 张蟠桃和 0 张七十二变。");
     expect(xiyou.reword("Already claimed by Beau.")).toBe("已经被 Beau 占了。");

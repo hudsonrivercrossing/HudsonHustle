@@ -209,27 +209,23 @@
 }
 
 .app-shell--gameplay-hud .system-button {
-  border-radius: var(--radius-control);
+  border-width: 1px;
+  border-radius: var(--radius-xs);
   border-color: oklch(70.15% 0.0832 84.6 / 0.38);
-  background: var(--hud-grain), linear-gradient(180deg, oklch(30.66% 0.009 173.7), oklch(19.76% 0.01 173.03));
+  background: linear-gradient(90deg, oklch(70.15% 0.0832 84.6 / 0.18), transparent 22%, transparent 78%, oklch(70.15% 0.0832 84.6 / 0.12)), var(--hud-grain), linear-gradient(180deg, oklch(30.13% 0.0111 167.93), oklch(19.37% 0.0097 159.03));
   color: var(--hud-paper);
   box-shadow: inset 0 0 0 1px oklch(96.88% 0.0372 88.46 / 0.07), 0 4px 0 oklch(0% 0 0 / 0.24);
   text-shadow: 0 1px 0 oklch(0% 0 0 / 0.48);
+  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
+/* A primary button on the table keeps a brass face, so its dark lettering can always be read.
+   It comes after the plate above: the two were once in the other order, and the plate's dark
+   background then sat under the primary button's dark text. */
 .app-shell--gameplay-hud .primary-button {
   background: linear-gradient(180deg, oklch(82.1% 0.0692 89.66), oklch(56.29% 0.0797 83.17));
   color: var(--hud-ink);
   text-shadow: 0 1px 0 oklch(98.03% 0.0223 87.15 / 0.34);
-}
-
-/* The table's buttons, continued. These come after the primary-button rule on purpose: the dark
-   plate below is what every button on the table wears, primary ones included. */
-.app-shell--gameplay-hud .system-button {
-  border-width: 1px;
-  border-radius: var(--radius-xs);
-  background: linear-gradient(90deg, oklch(70.15% 0.0832 84.6 / 0.18), transparent 22%, transparent 78%, oklch(70.15% 0.0832 84.6 / 0.12)), var(--hud-grain), linear-gradient(180deg, oklch(30.13% 0.0111 167.93), oklch(19.37% 0.0097 159.03));
-  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
-  letter-spacing: 0;
-  text-transform: none;
 }

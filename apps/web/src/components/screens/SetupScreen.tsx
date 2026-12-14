@@ -90,7 +90,7 @@ export function SetupScreen({
         <SetupSummaryRow label="Map" value={selectedConfig?.mapName ?? "Map"} />
         <SetupSummaryRow label="Seats" value={`${plannedHumanCount} human`} detail={`${plannedBotCount} bot`} />
         <SetupSummaryRow label="Timer" value={turnTimeLimitSeconds === 0 ? "Untimed" : `${turnTimeLimitSeconds}s`} />
-        {canResume ? <SetupSummaryRow label="Save" value="Ready" /> : null}
+        {canResume ? <SetupSummaryRow label="Saved game" value="Ready to resume" /> : null}
       </div>
     </div>
   );
@@ -236,7 +236,7 @@ export function SetupScreen({
             </FormField>
           </SetupSection>
 
-          <SetupSection title="Pace" meta="Seconds per turn. Leave at 0 for an untimed game.">
+          <SetupSection title="Pace" meta="Time each player has for a turn. Untimed means no clock.">
             <FormField as="div" label="Timer" className="form-field--timer">
               <TimerPicker value={turnTimeLimitSeconds} onChange={setTurnTimeLimitSeconds} />
             </FormField>

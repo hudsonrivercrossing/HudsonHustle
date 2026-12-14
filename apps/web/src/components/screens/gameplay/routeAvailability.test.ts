@@ -90,12 +90,12 @@ describe("describeRouteCost", () => {
   const base = { id: "r", from: "a", to: "b" } as const;
 
   it("covers colored, gray, ferry and tunnel routes", () => {
-    expect(describeRouteCost({ ...base, length: 3, color: "cobalt", type: "normal" })).toBe("Costs 3 cards cobalt. Locomotives count as any color.");
+    expect(describeRouteCost({ ...base, length: 3, color: "cobalt", type: "normal" })).toBe("Costs 3 cobalt cards. Locomotives count as any color.");
     expect(describeRouteCost({ ...base, length: 1, color: "gray", type: "normal" })).toBe("Costs 1 card of any one color. Locomotives count as any color.");
     expect(describeRouteCost({ ...base, length: 4, color: "gray", type: "ferry", locomotiveCost: 1 })).toBe(
       "Costs 4 cards of any one color, at least 1 locomotive among them."
     );
-    expect(describeRouteCost({ ...base, length: 2, color: "rose", type: "tunnel" })).toBe("Costs 2 cards rose. Locomotives count as any color.");
+    expect(describeRouteCost({ ...base, length: 2, color: "rose", type: "tunnel" })).toBe("Costs 2 rose cards. Locomotives count as any color.");
   });
 });
 

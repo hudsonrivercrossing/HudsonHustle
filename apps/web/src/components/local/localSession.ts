@@ -1,4 +1,5 @@
 import {
+  timeoutAction,
   gameFitsMap,
   getCurrentPlayer,
   reduceGame,
@@ -98,6 +99,24 @@ export function actInSession(session: LocalSession, action: GameAction): LocalSe
 export function passLaptop(session: LocalSession): LocalSession {
   const game = reduceGame(session.game, { type: "advance_turn" }, mapFor(session));
   return { ...session, game, visibility: visibilityAfter(session, game), previousTurnSummary: session.game.turn.summary };
+}
+
+/**
+ * The clock ran out on a person's turn. It is played the way an absent player's is online: the
+ * fewest, cheapest tickets are kept or cards are drawn blind, and the turn passes on.
+ */
+export function timeOutTurn(session: LocalSession): LocalSession {
+  let next = session;
+  const playerId = getCurrentPlayer(session.game).id;
+  for (let step = 0; step < 4; step += 1) {
+    const stillTheirs = next.game.phase !== "gameOver" && getCurrentPlayer(next.game).id === playerId;
+    const action = stillTheirs ? timeoutAction(next.game) : null;
+    if (!action) {
+      return next;
+    }
+    next = action.type === "advance_turn" ? passLaptop(next) : actInSession(next, action);
+  }
+  return next;
 }
 
 /** Plays every bot turn that is due, stopping at the next human or the end of the game. */

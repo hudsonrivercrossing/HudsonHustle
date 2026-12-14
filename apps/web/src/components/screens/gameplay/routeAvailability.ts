@@ -1,4 +1,4 @@
-import { canPay, drawsRemaining, type GameState, type MapConfig, type RouteDef, type TrainCard, type TrainCardColor } from "@hudson-hustle/game-core";
+import { TUNNEL_REVEAL_COUNT, canPay, closingTwinClaim, drawsRemaining, type GameState, type MapConfig, type RouteDef, type TrainCard, type TrainCardColor } from "@hudson-hustle/game-core";
 
 /** Whether the viewer may take a card from the market or deck right now. */
 export function canDrawCards(game: GameState, canAct: boolean): boolean {
@@ -28,12 +28,9 @@ export function getRouteUnavailableReason({
     return `Already claimed by ${nameOf(claim.playerId)}.`;
   }
 
-  if (route.twinGroup && game.players.length <= 3) {
-    const twinIds = config.routes.filter((candidate) => candidate.twinGroup === route.twinGroup && candidate.id !== route.id).map((candidate) => candidate.id);
-    const twinClaim = game.routeClaims.find((entry) => twinIds.includes(entry.routeId));
-    if (twinClaim) {
-      return `This parallel route is closed in a ${game.players.length}-player game because ${nameOf(twinClaim.playerId)} claimed its twin.`;
-    }
+  const twinClaim = closingTwinClaim(route, game.routeClaims, game.players.length, config);
+  if (twinClaim) {
+    return `This parallel route is closed in a ${game.players.length}-player game because ${nameOf(twinClaim.playerId)} claimed its twin.`;
   }
 
   if (!canAct) {
@@ -59,15 +56,12 @@ function plural(count: number, noun: string): string {
 /** The price of a route in cards, in the words a player would use. */
 export function describeRouteCost(route: RouteDef): string {
   const locomotives = route.locomotiveCost ?? 0;
-  const colorName = route.color === "gray" ? "of any one color" : route.color;
+  const cards = route.color === "gray" ? `${plural(route.length, "card")} of any one color` : `${route.length} ${route.color} ${route.length === 1 ? "card" : "cards"}`;
   // What a tunnel may add is said beside it, by describeTunnelRisk.
   return locomotives > 0
-    ? `Costs ${plural(route.length, "card")} ${colorName}, at least ${plural(locomotives, "locomotive")} among them.`
-    : `Costs ${plural(route.length, "card")} ${colorName}. Locomotives count as any color.`;
+    ? `Costs ${cards}, at least ${plural(locomotives, "locomotive")} among them.`
+    : `Costs ${cards}. Locomotives count as any color.`;
 }
-
-/** The most a tunnel can add to its price: one for each card turned over. */
-const TUNNEL_CARDS_TURNED = 3;
 
 /**
  * How many cards beyond the route's price the hand could still pay, in the best of the colours it
@@ -77,7 +71,8 @@ export function tunnelSpareCards(hand: ReadonlyArray<TrainCard>, route: RouteDef
   let best = 0;
   for (const color of colors) {
     let spare = 0;
-    while (spare < TUNNEL_CARDS_TURNED && canPay(hand, color, route.length + spare + 1, route.locomotiveCost ?? 0)) {
+    // The most a tunnel can add to its price is one for each card turned over.
+    while (spare < TUNNEL_REVEAL_COUNT && canPay(hand, color, route.length + spare + 1, route.locomotiveCost ?? 0)) {
       spare += 1;
     }
     best = Math.max(best, spare);
@@ -104,7 +99,7 @@ export function describeTunnelRisk(route: RouteDef, hand: ReadonlyArray<TrainCar
     lines.push(
       spare === 0
         ? "You have no spare cards: any extra cost fails this claim."
-        : spare >= TUNNEL_CARDS_TURNED
+        : spare >= TUNNEL_REVEAL_COUNT
           ? "You can cover the most it can cost."
           : `You can cover ${plural(spare, "extra card")}.`
     );

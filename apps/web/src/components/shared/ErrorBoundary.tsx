@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import { onlineSessionKey } from "../../reconnect-token";
 import { storageRemove } from "./safeStorage";
 
 /** The local game and its settings, as written by local play. A broken save is the likeliest cause of a crash on resume. */
@@ -32,12 +33,20 @@ export class ErrorBoundary extends Component<Props, State> {
     return (
       <main className="crash-screen" role="alert">
         <h1 className="crash-screen__title">The game hit a problem</h1>
-        <p className="crash-screen__copy">Reloading usually fixes it. An online seat is kept, so you can rejoin your room after a reload.</p>
+        <p className="crash-screen__copy">Reloading usually fixes it and keeps your seat in an online room. Back to start leaves the room on this browser.</p>
         <div className="crash-screen__actions">
           <button type="button" className="system-button primary-button" onClick={() => window.location.reload()}>
             <span className="system-button__content">Reload</span>
           </button>
-          <button type="button" className="system-button secondary-button" onClick={() => window.location.assign("/")}>
+          <button
+            type="button"
+            className="system-button secondary-button"
+            onClick={() => {
+              // Otherwise the start page would walk straight back into the room that just crashed.
+              storageRemove(onlineSessionKey);
+              window.location.assign("/");
+            }}
+          >
             <span className="system-button__content">Back to start</span>
           </button>
         </div>

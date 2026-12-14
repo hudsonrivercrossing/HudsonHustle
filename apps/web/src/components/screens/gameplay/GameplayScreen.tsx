@@ -4,6 +4,7 @@ import {
   getAffordableStationColors,
   canTakeMarketCard,
   getTicketProgress,
+  minimumTicketsToKeep,
   stationCost as ruleStationCost,
   type GameAction,
   type GameState,
@@ -174,7 +175,7 @@ export function GameplayScreen({
   const activePlayer = game.players[game.activePlayerIndex];
   const pendingTickets = viewer.pendingTickets;
   const pendingTicketKey = pendingTickets.map((ticket) => ticket.id).join("|");
-  const minimumKeep = game.phase === "initialTickets" ? 2 : 1;
+  const minimumKeep = minimumTicketsToKeep(game.phase);
 
   function clearSelection() {
     setSelectedRouteId(null);
@@ -190,10 +191,22 @@ export function GameplayScreen({
     setPinnedTicket(null);
   }, [viewerPlayerId]);
 
-  // Once a route is claimed or a station built, its panel has done its job.
+  // Once the route on show is claimed, or the city on show gets its station, the panel has done its
+  // job. Anything else that happens on the board leaves it open: a rival's move elsewhere must not
+  // close what this player is reading. A route that was already claimed when opened stays open too.
+  const openBuildRef = useRef<string | null>(null);
   useEffect(() => {
-    clearSelection();
-  }, [game.routeClaims.length, game.stations.length]);
+    const selection = selectedRouteId ? `route:${selectedRouteId}` : selectedCityId ? `city:${selectedCityId}` : null;
+    const taken = selectedRouteId
+      ? game.routeClaims.some((claim) => claim.routeId === selectedRouteId)
+      : game.stations.some((station) => station.cityId === selectedCityId);
+    if (selection !== null && taken && openBuildRef.current === selection) {
+      openBuildRef.current = null;
+      clearSelection();
+      return;
+    }
+    openBuildRef.current = selection !== null && !taken ? selection : null;
+  }, [game.routeClaims, game.stations, selectedRouteId, selectedCityId]);
 
   // A payment preview belongs to the turn it was opened in.
   useEffect(() => {

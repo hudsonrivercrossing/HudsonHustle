@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { getCurrentPlayer } from "@hudson-hustle/game-core";
+import { getCurrentPlayer, minimumTicketsToKeep } from "@hudson-hustle/game-core";
 import { useNames, useTableInLanguage } from "../../app/namesInLanguage";
 import { botName, hudsonHustleCurrentConfigId, hudsonHustleReleasedConfigs, getHudsonHustleMapByConfigId, getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";
 import { TurnPanel, type TurnPanelState } from "../ui/game";
@@ -84,7 +84,7 @@ export function LocalPlayScreen({ onReturnToGateway, quickStart = false }: Local
   const turnPanelState: TurnPanelState = isCurrentPlayerLocalBot
     ? { kind: "waiting", activePlayerName: activePlayer.name }
     : activePlayer.pendingTickets.length > 0
-      ? { kind: "tickets", minimumKeep: game.phase === "initialTickets" ? 2 : 1 }
+      ? { kind: "tickets", minimumKeep: minimumTicketsToKeep(game.phase) }
       : turnFinished
         ? { kind: "finished", summary: game.turn.summary, nextPlayerName: nextPlayer.name, handsOver: soloId === null, onPass: local.pass }
         : game.turn.stage === "drawing"

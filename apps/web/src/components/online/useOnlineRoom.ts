@@ -21,12 +21,24 @@ import type {
 import { hudsonHustleReleasedConfigs, mapNameIn, type HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
 import { readLanguage } from "../../app/language";
 import { storageGet, storageRemove, storageSet } from "../shared/safeStorage";
-import { encodeReconnectToken, readReconnectCredentials, type ReconnectCredentials } from "../../reconnect-token";
+import { encodeReconnectToken, onlineSessionKey as sessionKey, readReconnectCredentials, type ReconnectCredentials } from "../../reconnect-token";
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8787";
 const wsUrl = import.meta.env.VITE_WS_URL ?? apiBaseUrl;
-const sessionKey = "hudson-hustle-multiplayer-session-v2";
 const HANDSHAKE_TIMEOUT_MS = 8000;
+
+/** Refusals that mean this browser's seat is gone for good, and what to tell the player. */
+const SEAT_LOST_MESSAGES: Record<string, string> = {
+  room_not_found: "That room is no longer open. Start a new one.",
+  invalid_credentials: "Your seat in that room is no longer yours. Join again with the invite link.",
+  seat_removed: "The host freed your seat. You can join again with the invite link.",
+  room_outdated: "That game was saved on an older version of its map and cannot continue. Start a new room."
+};
+
+/** The room this browser holds a seat in, if any. */
+export function savedRoomCode(): string | null {
+  return readSession()?.roomCode ?? null;
+}
 
 export type RealtimeStatus = "idle" | "connecting" | "subscribed" | "failed";
 
@@ -115,6 +127,18 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
   const [gameNumber, setGameNumber] = useState(0);
   const socketRef = useRef<Socket<ServerToClientEvents, ClientToServerEvents> | null>(null);
   const awaitingSocketHandshakeRef = useRef(false);
+  /** True while `error` is about the connection itself, so it can be withdrawn when the connection is back. */
+  const connectionErrorRef = useRef(false);
+  const showConnectionError = useCallback((message: string) => {
+    connectionErrorRef.current = true;
+    setError(message);
+  }, []);
+  const connectionIsBack = useCallback(() => {
+    if (connectionErrorRef.current) {
+      connectionErrorRef.current = false;
+      setError(null);
+    }
+  }, []);
   const onNoticeRef = useRef(onNotice);
   onNoticeRef.current = onNotice;
   const snapshotRef = useRef(snapshot);
@@ -136,6 +160,17 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
       setGameNumber((current) => current + 1);
       onNoticeRef.current?.(mapChanged ? `New game on ${mapNameIn(next.room.configId, readLanguage(), next.room.mapName)}.` : "New game started with the same room settings.", "success");
     }
+  }, []);
+
+  const clearSession = useCallback(() => {
+    saveSession(null);
+    setCredentials(null);
+    setSnapshot(null);
+    setRoomPreview(null);
+    setTimer(null);
+    setChatMessages([]);
+    setError(null);
+    setReconnectState("fresh");
   }, []);
 
   useEffect(() => {
@@ -206,7 +241,7 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
       awaitingSocketHandshakeRef.current = false;
       setRealtimeStatus("failed");
       // The socket is left alone: it keeps retrying, and a slow server start still gets through.
-      setError("The room is taking a while to answer. Still trying to connect.");
+      showConnectionError("The room is taking a while to answer. Still trying to connect.");
       setReconnectState("reconnect-failed");
     }, HANDSHAKE_TIMEOUT_MS);
 
@@ -221,6 +256,7 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
 
     socket.on("room:update", (room) => {
       resolveHandshake();
+      connectionIsBack();
       setRealtimeStatus("subscribed");
       setSnapshot((current) => (current ? { ...current, room } : { room, game: null, privateState: null }));
     });
@@ -236,6 +272,7 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
     socket.on("game:reconnected", (nextSnapshot) => {
       resolveHandshake();
       awaitingSocketHandshakeRef.current = false;
+      connectionIsBack();
       setRealtimeStatus("subscribed");
       adoptSnapshot(nextSnapshot);
       setReconnectState("reconnected");
@@ -248,6 +285,16 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
 
     socket.on("game:error", (payload) => {
       resolveHandshake();
+      const seatLost = payload.code ? SEAT_LOST_MESSAGES[payload.code] : undefined;
+      if (seatLost && (awaitingSocketHandshakeRef.current || payload.code === "seat_removed")) {
+        // The room is gone, or the seat is. Waiting to reconnect would never end, so leave the table and say why.
+        awaitingSocketHandshakeRef.current = false;
+        clearSession();
+        setError(seatLost);
+        onNoticeRef.current?.(seatLost, "warning");
+        return;
+      }
+      connectionErrorRef.current = false;
       // A refused move ("It is not your turn.") says nothing about the connection.
       // Only an error while the room link is still being confirmed means the link failed.
       if (awaitingSocketHandshakeRef.current) {
@@ -263,7 +310,7 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
       resolveHandshake();
       awaitingSocketHandshakeRef.current = false;
       setRealtimeStatus("failed");
-      setError(connectError.message || "Could not connect to the room.");
+      showConnectionError(UNREACHABLE_MESSAGE);
       setReconnectState("reconnect-failed");
     });
 
@@ -274,7 +321,9 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
         return;
       }
       setRealtimeStatus("failed");
-      setError("Connection lost. Trying to reconnect.");
+      // The server must confirm the seat again once the link is back.
+      awaitingSocketHandshakeRef.current = true;
+      showConnectionError("Connection lost. Trying to reconnect.");
       setReconnectState("reconnect-failed");
       // After a drop the socket reconnects by itself, except when the server closed it.
       if (reason === "io server disconnect") {
@@ -287,7 +336,7 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
       socket.disconnect();
       socketRef.current = null;
     };
-  }, [adoptSnapshot, credentials]);
+  }, [adoptSnapshot, clearSession, connectionIsBack, credentials, showConnectionError]);
 
   function enterRoom(response: CreateRoomResponse | JoinRoomResponse) {
     const nextCredentials = {
@@ -301,17 +350,6 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
     setSnapshot(response.snapshot);
     setError(null);
   }
-
-  const clearSession = useCallback(() => {
-    saveSession(null);
-    setCredentials(null);
-    setSnapshot(null);
-    setRoomPreview(null);
-    setTimer(null);
-    setChatMessages([]);
-    setError(null);
-    setReconnectState("fresh");
-  }, []);
 
   async function createRoom(form: CreateRoomRequest) {
     setIsCreatingRoom(true);
@@ -411,6 +449,23 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
     }
   }
 
+  /** The host frees a guest's seat in the lobby. */
+  async function removeSeat(seatId: string) {
+    if (!credentials || !snapshot) {
+      return;
+    }
+    try {
+      const next = await requestJson<RoomSnapshot>(`/rooms/${snapshot.room.roomCode}/seats/${seatId}/remove`, {
+        method: "POST",
+        body: JSON.stringify({ playerSecret: credentials.playerSecret })
+      });
+      setSnapshot(next);
+      setError(null);
+    } catch (caught) {
+      setError(errorMessage(caught, "Could not free that seat."));
+    }
+  }
+
   function sendReady(ready: boolean) {
     if (credentials) {
       socketRef.current?.emit("player:ready", { ready });
@@ -475,6 +530,7 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
     joinRoom,
     startRoom,
     restartRoom,
+    removeSeat,
     sendReady,
     sendGameAction,
     sendChatMessage,

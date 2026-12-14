@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { getHudsonHustleMapByConfigId } from "@hudson-hustle/game-data";
+import { useLanguage } from "./app/language";
 import { useRoute } from "./app/routes";
-import { useOnlineRoom } from "./components/online/useOnlineRoom";
+import { savedRoomCode, useOnlineRoom } from "./components/online/useOnlineRoom";
 import { GuidebookScreen } from "./components/screens/GuidebookScreen";
 import { LobbyScreen } from "./components/screens/LobbyScreen";
 import { LocalPlayScreen } from "./components/screens/LocalPlayScreen";
@@ -8,6 +10,7 @@ import { OnlineGameScreen } from "./components/screens/OnlineGameScreen";
 import { OnlineSetupScreen } from "./components/screens/OnlineSetupScreen";
 import { SetupGateway } from "./components/screens/SetupGateway";
 import type { GameplayNotification } from "./components/ui/game";
+import { Button } from "./components/ui/primitives/Button";
 
 const NOTICE_LIFETIME_MS = 4000;
 
@@ -18,9 +21,20 @@ const realtimeMessages = {
   subscribed: null
 } as const;
 
+/** Whether this build of the page has the map a room is played on. */
+function knowsMap(configId: string): boolean {
+  try {
+    getHudsonHustleMapByConfigId(configId);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Chooses the screen for the current address and room state. Screens own everything else. */
 export default function App(): JSX.Element {
   const [route, navigate] = useRoute();
+  const { t } = useLanguage();
   const [notices, setNotices] = useState<GameplayNotification[]>([]);
   const noticeIdRef = useRef(0);
   // Set by the gateway's first-game button; the local screen starts a game instead of showing setup.
@@ -33,9 +47,10 @@ export default function App(): JSX.Element {
     window.setTimeout(() => setNotices((current) => current.filter((notice) => notice.id !== id)), NOTICE_LIFETIME_MS);
   }, []);
 
-  // A saved seat is picked up again unless the address asks for something that is not online play.
+  // A saved seat is picked up again unless the address asks for something else: local play, the
+  // rulebook, or an invitation to a different room, which must not lead back into the old one.
   const room = useOnlineRoom({
-    reconnectOnMount: route.name !== "local" && route.name !== "guide",
+    reconnectOnMount: route.name !== "local" && route.name !== "guide" && !(route.name === "room" && savedRoomCode() !== route.roomCode),
     onNotice: showNotice
   });
   const { snapshot, credentials } = room;
@@ -63,6 +78,18 @@ export default function App(): JSX.Element {
   }
 
   if (snapshot && credentials) {
+    // A map released after this page was loaded. Drawing it would crash; a reload brings it in.
+    if (!knowsMap(snapshot.room.configId)) {
+      return (
+        <main className="crash-screen" role="alert">
+          <h1 className="crash-screen__title">{t("This room is on a new map")}</h1>
+          <p className="crash-screen__copy">{t("Reload the page to get it. Your seat is kept.")}</p>
+          <div className="crash-screen__actions">
+            <Button variant="primary" onClick={() => window.location.reload()}>Reload</Button>
+          </div>
+        </main>
+      );
+    }
     const playerId = snapshot.privateState?.playerId;
     if (snapshot.room.status === "lobby" || !snapshot.game || !playerId) {
       return (
@@ -72,6 +99,7 @@ export default function App(): JSX.Element {
           onReadyChange={room.sendReady}
           onStart={() => void room.startRoom()}
           onLeaveRoom={() => void leaveRoom()}
+          onRemoveSeat={(seatId) => void room.removeSeat(seatId)}
           timer={room.timer}
           isStarting={room.pendingRequest === "start"}
           error={room.error}

@@ -165,7 +165,7 @@ export function CreateRoomFlow({
           </FormField>
         </SetupSection>
 
-        <SetupSection title="Pace" meta="Seconds per turn. Leave at 0 for an untimed game.">
+        <SetupSection title="Pace" meta="Time each player has for a turn. Untimed means no clock.">
           <FormField as="div" label="Timer" className="form-field--timer">
             <TimerPicker value={turnTimeLimitSeconds} onChange={onChangeTurnTimeLimit} />
           </FormField>
