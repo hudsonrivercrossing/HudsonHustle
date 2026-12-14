@@ -8,6 +8,7 @@
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { shortestPaths as shortestPathsBetween } from "./lib/shortest-paths.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const outDir = path.join(rootDir, "configs/hudson-hustle/releases/japan");
@@ -211,17 +212,7 @@ export const regularTickets = [
 
 /** The fewest spaces, and the fewest routes, between every two stations. */
 export function shortestPaths() {
-  const ids = stations.map((station) => station.id);
-  const spaces = Object.fromEntries(ids.map((a) => [a, Object.fromEntries(ids.map((b) => [b, a === b ? 0 : Infinity]))]));
-  const hops = structuredClone(spaces);
-  for (const route of routes) {
-    spaces[route.from][route.to] = spaces[route.to][route.from] = Math.min(spaces[route.from][route.to], route.length);
-    hops[route.from][route.to] = hops[route.to][route.from] = 1;
-  }
-  for (const table of [spaces, hops]) {
-    for (const k of ids) for (const a of ids) for (const b of ids) table[a][b] = Math.min(table[a][b], table[a][k] + table[k][b]);
-  }
-  return { spaces, hops };
+  return shortestPathsBetween(stations, routes);
 }
 
 export function buildTickets() {

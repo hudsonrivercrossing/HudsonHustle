@@ -75,7 +75,7 @@
 
 /* A Chinese table sets its sentences in the system's face (theme.css), but the board keeps the map's own:
    the smaller name under a station is set in the body face, and the map's subset holds its characters. */
-.board-map[lang="zh-Hans"] {
+.board-map[lang|="zh"] {
   --font-body: "IBM Plex Sans", "LXGW WenKai", "Klee One", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 

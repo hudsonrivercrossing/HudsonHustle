@@ -17,6 +17,7 @@ import {
   hudsonHustleStationReferences,
   getHudsonHustleMapByConfigId,
   findSnapshotProblems,
+  MAP_LANGUAGES,
   labelBox,
   labelTextWidth,
   mapInLanguage,
@@ -297,24 +298,6 @@ function labelsOffBoard(map: MapConfig, frame: { width: number; height: number }
     })
     .map((city) => city.id);
 }
-
-/** How many stations can be reached from the first one. */
-function reachableCityCount(map: MapConfig): number {
-  const seen = new Set([map.cities[0].id]);
-  const queue = [map.cities[0].id];
-  while (queue.length > 0) {
-    const current = queue.shift()!;
-    for (const route of map.routes) {
-      const next = route.from === current ? route.to : route.to === current ? route.from : null;
-      if (next && !seen.has(next)) {
-        seen.add(next);
-        queue.push(next);
-      }
-    }
-  }
-  return seen.size;
-}
-
 
 describe("New York Harbor layout", () => {
   it("is the active map these tests were written for", () => {
@@ -804,12 +787,22 @@ describe("quotes on a map", () => {
 });
 
 describe("the language of a map", () => {
-  it("is Chinese on the maps whose names are Chinese, so their tables are in Chinese", () => {
-    for (const id of ["henan", "china", "western-regions", "eurasia-ring", "xiyou"]) {
-      expect(getHudsonHustleMapByConfigId(id).lang, id).toBe("zh-Hans");
+  // Read off the station names themselves, so a new map in Chinese or Japanese that forgets `lang`
+  // (and with it its fonts and its table's words) fails here instead of being drawn as an English one.
+  // The names cannot say which of the two it is: Japan's are all kanji.
+  it.each(hudsonHustleReleasedConfigs.map((config) => config.configId))("is set on %s if its station names are in Chinese characters, and only then", (configId) => {
+    const names = hudsonHustleConfigRegistry[configId].map.stations.map((station) => station.label ?? station.name).join("");
+    const lang = getHudsonHustleMapByConfigId(configId).lang;
+    if (/[\u2e80-\u9fff]/.test(names)) {
+      expect(MAP_LANGUAGES).toContain(lang);
+    } else {
+      expect(lang).toBeUndefined();
     }
-    expect(getHudsonHustleMapByConfigId("japan").lang).toBe("ja");
-    expect(getHudsonHustleMapByConfigId("berlin").lang).toBeUndefined();
+  });
+
+  it("is one of each kind somewhere, so the check above is not passing on nothing", () => {
+    const langs = hudsonHustleReleasedConfigs.map((config) => getHudsonHustleMapByConfigId(config.configId).lang);
+    expect(new Set(langs)).toEqual(new Set([...MAP_LANGUAGES, undefined]));
   });
 });
 
@@ -879,10 +872,6 @@ describe("a map in the reader's language", () => {
 describe.each(hudsonHustleReleasedConfigs.map((config) => config.configId))("released map %s", (configId) => {
   const map = getHudsonHustleMapByConfigId(configId);
   const frame = hudsonHustleConfigRegistry[configId].map.board;
-
-  it("is one connected network", () => {
-    expect(reachableCityCount(map)).toBe(map.cities.length);
-  });
 
   it("keeps every station name on the board", () => {
     expect(labelsOffBoard(map, frame)).toEqual([]);

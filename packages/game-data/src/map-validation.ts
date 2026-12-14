@@ -1,10 +1,16 @@
-import { trainCardColors } from "@hudson-hustle/game-core";
+import { ROUTE_POINTS, trainCardColors } from "@hudson-hustle/game-core";
 import type { SnapshotMap, SnapshotNames, SnapshotRules, SnapshotStories, SnapshotTickets } from "./config-types.js";
 
 const ROUTE_TYPES = ["normal", "tunnel", "ferry"];
 const ROUTE_COLORS: readonly string[] = [...trainCardColors, "gray"];
 const MAX_ROUTE_LENGTH = 6;
 const NAME_LANGUAGES = ["en", "zh"];
+/**
+ * The languages a map can be drawn in besides English, which is a map with no `lang`. Each one needs
+ * more than a tag: a font subset in fonts.css, and words for the pieces in the web app. Add a value
+ * here when those exist.
+ */
+export const MAP_LANGUAGES: readonly string[] = ["zh-Hans", "ja"];
 
 /**
  * Everything wrong with a map snapshot, as plain sentences; an empty list means it can be played.
@@ -15,6 +21,10 @@ export function findSnapshotProblems(map: SnapshotMap, tickets: SnapshotTickets,
   const problems: string[] = [];
   const stationIds = map.stations.map((station) => station.id);
   const activeIds = new Set(map.stations.filter((station) => station.active).map((station) => station.id));
+
+  if (map.lang !== undefined && !MAP_LANGUAGES.includes(map.lang)) {
+    problems.push(`map.lang is "${map.lang}"; expected one of ${MAP_LANGUAGES.join(", ")}, or none for English`);
+  }
 
   for (const id of duplicates(stationIds)) {
     problems.push(`station id "${id}" is used more than once`);
@@ -54,16 +64,54 @@ export function findSnapshotProblems(map: SnapshotMap, tickets: SnapshotTickets,
     }
   }
 
+  // The game scores a route from ROUTE_POINTS and never reads this table, so a table that says
+  // anything else would be a promise the game does not keep.
+  for (const [length, points] of Object.entries(rules.routeScoreTable)) {
+    if (ROUTE_POINTS[Number(length)] !== points) {
+      problems.push(`rules.routeScoreTable gives ${points} points for length ${length}, but the game scores it ${ROUTE_POINTS[Number(length)] ?? "not at all"}; the table must match ROUTE_POINTS in game-core`);
+    }
+  }
+
   const twinGroups = new Map<string, typeof map.routes>();
+  const routesByEnds = new Map<string, typeof map.routes>();
+  const endsOf = (route: (typeof map.routes)[number]) => [route.from, route.to].sort().join("|");
   for (const route of map.routes) {
     if (route.twinGroup) {
       twinGroups.set(route.twinGroup, [...(twinGroups.get(route.twinGroup) ?? []), route]);
     }
+    routesByEnds.set(endsOf(route), [...(routesByEnds.get(endsOf(route)) ?? []), route]);
   }
   for (const [group, routes] of twinGroups) {
-    const ends = new Set(routes.map((route) => [route.from, route.to].sort().join("|")));
+    const ends = new Set(routes.map(endsOf));
     if (routes.length !== 2 || ends.size !== 1) {
       problems.push(`twin group "${group}" must be exactly two routes between the same two stations`);
+    } else if (routes[0].length !== routes[1].length) {
+      problems.push(`twin group "${group}" has routes of length ${routes[0].length} and ${routes[1].length}; twins must be the same length`);
+    }
+  }
+  // The rule that closes one of two parallel routes at a small table finds them by their twin group.
+  for (const routes of routesByEnds.values()) {
+    if (routes.length > 1 && (!routes[0].twinGroup || routes.some((route) => route.twinGroup !== routes[0].twinGroup))) {
+      problems.push(`routes ${routes.map((route) => `"${route.id}"`).join(" and ")} join the same two stations and must share a twinGroup`);
+    }
+  }
+
+  // Every active station must be reachable from the first: a station with no route, or a group of
+  // stations cut off from the rest, makes tickets no one can complete.
+  const reached = new Set<string>();
+  const queue = [...activeIds].slice(0, 1);
+  while (queue.length > 0) {
+    const current = queue.pop()!;
+    if (reached.has(current)) continue;
+    reached.add(current);
+    for (const route of map.routes) {
+      if (route.from === current) queue.push(route.to);
+      if (route.to === current) queue.push(route.from);
+    }
+  }
+  for (const id of activeIds) {
+    if (!reached.has(id)) {
+      problems.push(`station "${id}" cannot be reached from "${[...activeIds][0]}"`);
     }
   }
 

@@ -44,6 +44,8 @@ async function main() {
   };
 
   await writeJson(currentConfigPath, nextPointer);
+  // A draft is registered only while it is the active config, so the registry follows the pointer.
+  await refreshRegistry();
 
   console.log(
     JSON.stringify(

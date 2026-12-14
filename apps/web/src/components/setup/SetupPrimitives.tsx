@@ -330,21 +330,27 @@ const mapThumbnails = {
   }
 } as const;
 
-function mapThumbnailKind(configId: string, mapName: string): keyof typeof mapThumbnails {
-  const text = `${configId} ${mapName}`.toLowerCase();
-  if (text.includes("berlin")) return "berlin";
-  if (text.includes("henan") || text.includes("河南")) return "henan";
-  if (text.includes("china") || text.includes("中国")) return "china";
-  if (text.includes("japan") || text.includes("日本")) return "japan";
-  if (text.includes("xiyou") || text.includes("西游")) return "xiyou";
-  if (text.includes("eighty")) return "eightyDays";
-  if (text.includes("western-regions") || text.includes("西域")) return "westernRegions";
-  if (text.includes("eurasia") || text.includes("丝路")) return "eurasiaRing";
-  return "hudson";
-}
+/**
+ * Which picture each map has, by config id. Every map a player can pick must be listed here: a test
+ * fails for a released map that is not, because the only thing to show for an unknown id is New York.
+ */
+export const mapThumbnailKindByConfigId: Record<string, keyof typeof mapThumbnails> = {
+  "v0.3-atlantic-hoboken": "hudson",
+  "v0.4-flushing-newark-airport": "hudson",
+  "v0.5-river-crossings": "hudson",
+  berlin: "berlin",
+  henan: "henan",
+  china: "china",
+  japan: "japan",
+  xiyou: "xiyou",
+  "eighty-days": "eightyDays",
+  "western-regions": "westernRegions",
+  "eurasia-ring": "eurasiaRing"
+};
 
 export function MapThumbnail({ configId, mapName, version }: MapThumbnailProps): JSX.Element {
-  const kind = mapThumbnailKind(configId, mapName);
+  // A room can be on a map this build of the page does not have; New York stands in for it.
+  const kind = mapThumbnailKindByConfigId[configId] ?? "hudson";
   const { shortLabel, water, routes } = mapThumbnails[kind];
   return (
     <div className={`map-thumbnail map-thumbnail--${kind === "eightyDays" ? "eighty-days" : kind === "westernRegions" ? "western-regions" : kind === "eurasiaRing" ? "eurasia-ring" : kind}`} aria-label={`${mapName} map preview`}>

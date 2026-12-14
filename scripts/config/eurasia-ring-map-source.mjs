@@ -14,6 +14,8 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { shortestPaths as shortestPathsBetween } from "./lib/shortest-paths.mjs";
+import { spaceLength } from "./lib/space-length.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const outDir = path.join(rootDir, "configs/hudson-hustle/releases/eurasia-ring");
@@ -185,14 +187,6 @@ function drawnLength(route) {
   return total;
 }
 
-/** As board-geometry.ts shares a path out between spaces, with a little taken off for a bent path. */
-function spaceLength(total, count, bent) {
-  const endClearance = Math.min(38, Math.max(24, total * 0.14) + (bent ? 3 : 0));
-  const usable = Math.max(36, total - endClearance * 2);
-  const gap = Math.max(16, Math.min(22, usable / Math.max(4, count * 2.4)));
-  return (usable - gap * (count - 1)) / count;
-}
-
 function spacesFor(route) {
   if (route.len) return route.len;
   const total = drawnLength(route);
@@ -323,17 +317,7 @@ export const regularTickets = [
 
 /** The fewest spaces, and the fewest routes, between every two stations. */
 export function shortestPaths() {
-  const ids = stations.map((station) => station.id);
-  const spaces = Object.fromEntries(ids.map((a) => [a, Object.fromEntries(ids.map((b) => [b, a === b ? 0 : Infinity]))]));
-  const hops = structuredClone(spaces);
-  for (const route of routes) {
-    spaces[route.from][route.to] = spaces[route.to][route.from] = Math.min(spaces[route.from][route.to], route.length);
-    hops[route.from][route.to] = hops[route.to][route.from] = 1;
-  }
-  for (const table of [spaces, hops]) {
-    for (const k of ids) for (const a of ids) for (const b of ids) table[a][b] = Math.min(table[a][b], table[a][k] + table[k][b]);
-  }
-  return { spaces, hops };
+  return shortestPathsBetween(stations, routes);
 }
 
 export function buildTickets() {

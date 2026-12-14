@@ -204,7 +204,7 @@ export { botName, botNameConfigIds, botNameIn, botNameTranslations } from "./bot
 export { mapInLanguage, mapNameIn, mapSpeaks } from "./map-language.js";
 export { projectGeoDiagramCities } from "./cartography.js";
 export { buildBasemapProtectedZones } from "./basemap-protection.js";
-export { findSnapshotProblems } from "./map-validation.js";
+export { findSnapshotProblems, MAP_LANGUAGES } from "./map-validation.js";
 export { LABEL_SUB_LINE_HEIGHT, labelAnchorPoint, labelBox, labelTextWidth, pathLength, pathNormal, pointAlong, routePath, routeSpaces } from "./board-geometry.js";
 export type { BoardBox, BoardPoint2, RouteSpace } from "./board-geometry.js";
 export { activeHudsonHustleConfig, hudsonHustleConfigRegistry, hudsonHustleCurrentPointer } from "./config-registry.js";

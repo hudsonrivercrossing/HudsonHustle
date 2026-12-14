@@ -15,15 +15,22 @@
   font-display: swap;
 }
 
-/* Chinese station and place names on the Henan map, in LXGW WenKai. The files hold only the characters
-   that map uses (see public/fonts/README.md); the unicode-range keeps Latin text in the families above. */
+/* Chinese station and place names, in LXGW WenKai: one pair of files per map, each holding only the
+   characters that map shows (see public/fonts/README.md). Every unicode-range lists exactly the
+   characters in its file, so a file is fetched only for text it can draw and Latin text stays in the
+   families above. The pairs share one family name, and a character that two maps use is drawn from
+   the pair declared last, so a map that shares characters with a later one fetches that map's files
+   as well as its own. A test in packages/game-data/tests checks that each map's own pair covers
+   every character of its station names.
+
+   The Henan map. */
 @font-face {
   font-family: "LXGW WenKai";
   src: url("/fonts/lxgw-wenkai-henan-regular.woff2") format("woff2");
   font-weight: 100 500;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+00B7, U+2E80-9FFF;
+  unicode-range: U+B7, U+4E09, U+4E0A, U+4E18, U+4E1C, U+4E2D, U+4E39, U+4E61, U+4E91, U+4F0F, U+4F5C, U+4FE1, U+516C, U+5170, U+522B, U+5317, U+5357, U+539F, U+53E3, U+53F0, U+541B, U+5468, U+5546, U+56ED, U+5730, U+589F, U+58C1, U+5927, U+592A, U+5B89, U+5BFA, U+5C01, U+5C0F, U+5C11, U+5C71, U+5CAD, U+5CE1, U+5DDE, U+5E73, U+5E93, U+5E95, U+5E97, U+5F00, U+5FBD, U+65B0, U+65D7, U+660C, U+660E, U+6797, U+67CF, U+6850, U+6865, U+6BB7, U+6C34, U+6C5F, U+6CB3, U+6D1B, U+6D4E, U+6D6A, U+6DEE, U+6E05, U+6E20, U+6E56, U+6E90, U+6F2F, U+6FEE, U+7126, U+725B, U+76C6, U+77F3, U+7A9F, U+7EA2, U+8001, U+8003, U+884C, U+897F, U+8BB8, U+8C37, U+9053, U+90D1, U+95E8, U+9633, U+9655, U+96A7, U+9876, U+9A6C, U+9A7B, U+9E21, U+9E64, U+9EC4, U+9F99;
 }
 
 @font-face {
@@ -32,12 +39,10 @@
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+00B7, U+2E80-9FFF;
+  unicode-range: U+B7, U+4E09, U+4E0A, U+4E18, U+4E1C, U+4E2D, U+4E39, U+4E61, U+4E91, U+4F0F, U+4F5C, U+4FE1, U+516C, U+5170, U+522B, U+5317, U+5357, U+539F, U+53E3, U+53F0, U+541B, U+5468, U+5546, U+56ED, U+5730, U+589F, U+58C1, U+5927, U+592A, U+5B89, U+5BFA, U+5C01, U+5C0F, U+5C11, U+5C71, U+5CAD, U+5CE1, U+5DDE, U+5E73, U+5E93, U+5E95, U+5E97, U+5F00, U+5FBD, U+65B0, U+65D7, U+660C, U+660E, U+6797, U+67CF, U+6850, U+6865, U+6BB7, U+6C34, U+6C5F, U+6CB3, U+6D1B, U+6D4E, U+6D6A, U+6DEE, U+6E05, U+6E20, U+6E56, U+6E90, U+6F2F, U+6FEE, U+7126, U+725B, U+76C6, U+77F3, U+7A9F, U+7EA2, U+8001, U+8003, U+884C, U+897F, U+8BB8, U+8C37, U+9053, U+90D1, U+95E8, U+9633, U+9655, U+96A7, U+9876, U+9A6C, U+9A7B, U+9E21, U+9E64, U+9EC4, U+9F99;
 }
 
-/* The same family for the China map. These two files hold exactly the characters listed, and because
-   they come after the Henan rules they are the ones used for those characters; any other Chinese
-   character still goes to the Henan files above. The list is printed by scripts/config/china-font-subset.mjs. */
+/* The China map. The list is printed by scripts/config/china-font-subset.mjs. */
 @font-face {
   font-family: "LXGW WenKai";
   src: url("/fonts/lxgw-wenkai-china-regular.woff2") format("woff2");
