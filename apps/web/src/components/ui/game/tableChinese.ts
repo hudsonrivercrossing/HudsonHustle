@@ -198,6 +198,12 @@ export const chineseLines: Record<string, string> = {
   "Keep at least two tickets.": "至少留两张{ticket}。",
   "Finish the current turn first.": "先把这一回合走完。",
   "Something went wrong.": "出了点问题。",
+  // What a screen reader is told about the board
+  "Board map. Arrow keys move between stations and routes; Enter opens one.": "地图。方向键在城和线路之间移动，回车打开。",
+  "Board map": "地图",
+  to: "到",
+  "any color": "任意一种牌",
+  open: "还没人占",
   "Time is up. The turn was finished for you.": "时间到了，这一回合已替你走完。",
   "A bot could not finish its turn. Leave this game from the menu and start a new one.": "机器人没能走完这一回合。请从菜单离开，再开一局。",
   "Local bot could not complete its turn.": "本地机器人没能走完这一步。"
@@ -298,7 +304,15 @@ const chinesePatterns: Pattern[] = [
   [/^(\d+) points, (\d+) ahead of (.+)\.$/, (m) => `${m[1]} 分，领先 ${m[3]} ${m[2]} 分。`],
   [/^(\d+)th$/, (m) => `第 ${m[1]}`],
   [/^(\d+) unused stations?$/, (m) => `没用掉的{station} ${m[1]} 个`],
-  [/^(\d+) trains? = (\d+) points?$/, (m) => `${m[1]} {train} = ${m[2]} 分`]
+  [/^(\d+) trains? = (\d+) points?$/, (m) => `${m[1]} {train} = ${m[2]} 分`],
+  // What a screen reader is told about the board. These come last: they are loose, and a sentence
+  // with wording of its own above must win.
+  [/^claimed by (.+)$/, (m) => `已被 ${m[1]} 占下`],
+  [/^Your hand: (\d+) cards?$/, (m) => `你的手牌：${m[1]} 张`],
+  [/^(.+): (\d+) points?$/, (m) => `${m[1]}：${m[2]} 分`],
+  [/^(.+) game table$/, (m) => `${m[1]} 的牌桌`],
+  [/^(.+) station, station built$/, (m) => `${m[1]}，已建{station}`],
+  [/^(.+) station$/, (m) => `${m[1]}，一座城`]
 ];
 
 function fill(line: string, helpers: ChineseHelpers): string {

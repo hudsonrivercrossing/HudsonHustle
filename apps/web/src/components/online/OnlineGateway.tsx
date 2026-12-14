@@ -14,7 +14,7 @@ export function OnlineGateway({ onStartGame, onJoinRoom }: OnlineGatewayProps): 
         ariaLabel="Start an online room"
         kicker="Host flow"
         code="START_"
-        copy="Seat the table, pick the board, then share the code."
+        copy="Seat the table, pick the map, then send the invite link."
         status="Room board"
       />
       <DepartureBoardTile

@@ -129,3 +129,23 @@ describe("a table that is not in Chinese", () => {
     expect(mapWords(undefined, { lang: "ja" }).reword("Menu")).toBe("Menu");
   });
 });
+
+describe("what a screen reader hears on a Chinese table", () => {
+  it("is Chinese too", () => {
+    for (const said of [
+      "to",
+      "any color",
+      "open",
+      "claimed by Ada",
+      "Board map",
+      "Board map. Arrow keys move between stations and routes; Enter opens one.",
+      "Your hand: 4 cards",
+      "Ada: 12 points",
+      "长安 station",
+      "长安 station, station built",
+      "西游记 · 十万八千里 game table"
+    ]) {
+      expect(xiyou.reword(said).replace(/Ada/g, ""), said).not.toMatch(/[A-Za-z]{2}/);
+    }
+  });
+});

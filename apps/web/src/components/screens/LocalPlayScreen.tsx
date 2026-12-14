@@ -1,3 +1,4 @@
+import { readLanguage } from "../../app/language";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getCurrentPlayer, minimumTicketsToKeep } from "@hudson-hustle/game-core";
 import { useNames, useTableInLanguage } from "../../app/namesInLanguage";
@@ -33,7 +34,7 @@ export function LocalPlayScreen({ onReturnToGateway, quickStart = false }: Local
     quickStarted.current = true;
     if (!local.hasSavedGame) {
       local.start({
-        playerNames: ["Player 1", botName(hudsonHustleCurrentConfigId, "easy", 0)],
+        playerNames: [readLanguage() === "zh" ? "玩家 1" : "Player 1", botName(hudsonHustleCurrentConfigId, "easy", 0)],
         botSeatIds: ["seat-2"],
         botDifficulty: "easy",
         configId: hudsonHustleCurrentConfigId,

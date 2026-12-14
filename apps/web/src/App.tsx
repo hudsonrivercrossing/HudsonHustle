@@ -63,6 +63,13 @@ export default function App(): JSX.Element {
     }
   }, [navigate, roomCode]);
 
+  // A seat that is gone leaves its room's address too, so the reason is read on a page that is not an invitation.
+  useEffect(() => {
+    if (room.seatsLost > 0) {
+      navigate({ name: "online" }, { replace: true });
+    }
+  }, [navigate, room.seatsLost]);
+
   // A reconnect attempt belongs to online setup, where its progress and any failure are shown.
   useEffect(() => {
     if (room.reconnectState === "attempting-reconnect" && route.name === "gateway") {
@@ -155,7 +162,8 @@ export default function App(): JSX.Element {
       error={room.error}
       isCreatingRoom={room.isCreatingRoom}
       pendingRequest={room.pendingRequest}
-      initialJoinRoomCode={route.name === "room" ? route.roomCode : undefined}
+      // A room this browser was just turned away from is not an invitation to look it up again.
+      initialJoinRoomCode={route.name === "room" && room.seatsLost === 0 ? route.roomCode : undefined}
       onOpenLocal={() => {
         room.clearError();
         navigate({ name: "local" });

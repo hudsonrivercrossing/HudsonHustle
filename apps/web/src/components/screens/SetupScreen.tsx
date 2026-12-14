@@ -58,7 +58,7 @@ export function SetupScreen({
   // Start from the last game's choices; a group that plays again should not retype them.
   const [lastSetup] = useState(() => readLastLocalSetup(releasedConfigs.map((config) => config.configId)));
   const [playerCount, setPlayerCount] = useState<number>(lastSetup?.playerCount ?? 2);
-  const [names, setNames] = useState<string[]>(lastSetup?.names ?? ["Player 1", "Player 2", "Player 3", "Player 4"]);
+  const [names, setNames] = useState<string[]>(lastSetup?.names ?? [1, 2, 3, 4].map((seat) => t(`Player ${seat}`)));
   // Someone setting up their first table is most often alone, so it starts as one person against an easy bot.
   const [botSeatIds, setBotSeatIds] = useState<string[]>(lastSetup?.botSeatIds ?? ["seat-2"]);
   const [botDifficulty, setBotDifficulty] = useState<BotDifficulty>(lastSetup?.botDifficulty ?? "easy");
@@ -107,7 +107,7 @@ export function SetupScreen({
       turnTimeLimitSeconds
     });
     onStart({
-      playerNames: activeNames.map((name, index) => name.trim() || `Player ${index + 1}`),
+      playerNames: activeNames.map((name, index) => name.trim() || t(`Player ${index + 1}`)),
       botSeatIds: botSeatIds.filter((seatId) => setupSeatIds.includes(seatId)),
       botDifficulty,
       configId,

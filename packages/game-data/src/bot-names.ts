@@ -100,6 +100,7 @@ export const botNameTranslations: Record<string, Partial<Record<NameLanguage, st
 
   "Rip Van Winkle": { zh: "瑞普·凡·温克尔" },
   "Ichabod Crane": { zh: "伊卡博德·克兰" },
+  "Father Knickerbocker": { zh: "尼克博克老爹" },
   "Henry Hudson": { zh: "亨利·哈德逊" },
   "Nellie Bly": { zh: "娜丽·布莱" },
   "Mayor La Guardia": { zh: "拉瓜迪亚市长" },
@@ -109,6 +110,7 @@ export const botNameTranslations: Record<string, Partial<Record<NameLanguage, st
 
   "Hans im Glück": { zh: "幸运的汉斯" },
   "Struwwelpeter": { zh: "蓬头彼得" },
+  Zappelphilipp: { zh: "坐不住的菲利普" },
   "Till Eulenspiegel": { zh: "梯尔·欧伦施皮格尔" },
   "Baron Münchhausen": { zh: "闵希豪森男爵" },
   "Hauptmann von Köpenick": { zh: "科佩尼克上尉" },
@@ -120,6 +122,11 @@ export const botNameTranslations: Record<string, Partial<Record<NameLanguage, st
   "Detective Fix": { zh: "费克斯侦探" },
   "Mrs Aouda": { zh: "艾娥达夫人" },
   "Phileas Fogg": { zh: "斐利亚·福克" },
+  "Colonel Proctor": { zh: "普洛克托上校" },
+  "Judge Obadiah": { zh: "奥巴代亚法官" },
+  "Sir Francis Cromarty": { zh: "柯罗马蒂爵士" },
+  "Captain Speedy": { zh: "斯皮蒂船长" },
+  "John Bunsby": { zh: "约翰·班斯比" },
 
   王维: { en: "Wang Wei" },
   岑参: { en: "Cen Shen" },
@@ -132,6 +139,8 @@ export const botNameTranslations: Record<string, Partial<Record<NameLanguage, st
   高仙芝: { en: "Gao Xianzhi" },
 
   愚公: { en: "Yu Gong" },
+  杞人: { en: "The Man of Qi" },
+  守株人: { en: "The Stump Watcher" },
   花木兰: { en: "Hua Mulan" },
   杜甫: { en: "Du Fu" },
   张择端: { en: "Zhang Zeduan" },
@@ -158,6 +167,9 @@ export const botNameTranslations: Record<string, Partial<Record<NameLanguage, st
   宮本武蔵: { en: "Miyamoto Musashi", zh: "宫本武藏" },
   十河信二: { en: "Sogō Shinji" },
 
+  小钻风: { en: "Little Wind Cutter" },
+  奔波儿灞: { en: "Benbo'erba" },
+  伶俐虫: { en: "Clever Bug" },
   红孩儿: { en: "Red Boy" },
   金角大王: { en: "King Golden Horn" },
   黄风怪: { en: "Yellow Wind Demon" },

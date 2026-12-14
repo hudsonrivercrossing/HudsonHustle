@@ -45,7 +45,9 @@ export type RealtimeStatus = "idle" | "connecting" | "subscribed" | "failed";
 class ApiError extends Error {
   constructor(
     message: string,
-    public readonly status: number
+    public readonly status: number,
+    /** The server's name for the refusal, when it has one. */
+    public readonly code?: string
   ) {
     super(message);
     this.name = "ApiError";
@@ -81,8 +83,8 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
   });
 
   if (!response.ok) {
-    const payload = (await response.json().catch(() => null)) as { message?: string } | null;
-    throw new ApiError(payload?.message ?? `Request failed: ${response.status}`, response.status);
+    const payload = (await response.json().catch(() => null)) as { message?: string; code?: string } | null;
+    throw new ApiError(payload?.message ?? `Request failed: ${response.status}`, response.status, payload?.code);
   }
 
   return (await response.json()) as T;
@@ -94,6 +96,9 @@ function errorMessage(caught: unknown, fallback: string): string {
   // fetch reports a dropped connection as a TypeError whose text ("Failed to fetch") means nothing to a player.
   if (caught instanceof TypeError) {
     return UNREACHABLE_MESSAGE;
+  }
+  if (caught instanceof ApiError && caught.code === "room_not_found") {
+    return "No room has that code. Check it and try again.";
   }
   return caught instanceof Error ? caught.message : fallback;
 }
@@ -125,6 +130,7 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
   const [realtimeStatus, setRealtimeStatus] = useState<RealtimeStatus>("idle");
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [gameNumber, setGameNumber] = useState(0);
+  const [seatsLost, setSeatsLost] = useState(0);
   const socketRef = useRef<Socket<ServerToClientEvents, ClientToServerEvents> | null>(null);
   const awaitingSocketHandshakeRef = useRef(false);
   /** True while `error` is about the connection itself, so it can be withdrawn when the connection is back. */
@@ -212,12 +218,13 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
         setSnapshot(response.snapshot);
       })
       .catch((caught) => {
-        if (caught instanceof ApiError && (caught.status === 403 || caught.status === 404)) {
+        const seatLost = caught instanceof ApiError && (caught.status === 403 || caught.status === 404 || caught.status === 410);
+        if (seatLost) {
           saveSession(null);
         }
         awaitingSocketHandshakeRef.current = false;
         setReconnectState("reconnect-failed");
-        setError(errorMessage(caught, "Reconnect failed."));
+        setError(seatLost ? (SEAT_LOST_MESSAGES[(caught as ApiError).code ?? ""] ?? SEAT_LOST_MESSAGES.room_not_found) : errorMessage(caught, "Reconnect failed."));
       });
     // Runs once: the saved session is only consulted when the app opens.
   }, []);
@@ -286,12 +293,12 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
     socket.on("game:error", (payload) => {
       resolveHandshake();
       const seatLost = payload.code ? SEAT_LOST_MESSAGES[payload.code] : undefined;
-      if (seatLost && (awaitingSocketHandshakeRef.current || payload.code === "seat_removed")) {
+      if (seatLost) {
         // The room is gone, or the seat is. Waiting to reconnect would never end, so leave the table and say why.
         awaitingSocketHandshakeRef.current = false;
         clearSession();
         setError(seatLost);
-        onNoticeRef.current?.(seatLost, "warning");
+        setSeatsLost((count) => count + 1);
         return;
       }
       connectionErrorRef.current = false;
@@ -520,6 +527,8 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
     chatMessages,
     /** Changes whenever the room starts a fresh game, so per-game UI state can reset. */
     gameNumber,
+    /** Goes up each time the server says this browser's seat is gone; `error` then says why. */
+    seatsLost,
     clearError: () => setError(null),
     clearRoomPreview: () => {
       setRoomPreview(null);

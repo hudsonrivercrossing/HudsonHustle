@@ -163,7 +163,7 @@ export function OnlineSetupScreen({
   const subtitle =
     showInvitation ? "A friend is holding a place for you at their table." :
     stage === "gateway" ? "Host a room or board by code." :
-    stage === "create" ? "Seat the crew, pick the board, and send the room code." :
+    stage === "create" ? "Seat the table, pick the map, and send the invite link." :
     "Punch in the code, claim a seat, and board before departure.";
 
   return (

@@ -45,7 +45,7 @@ export function TableHand({ hand, cardPalette, paymentPreview = null, highlighte
   const held = faces.filter((face) => counts[face] > 0);
 
   return (
-    <section className="table-hand" aria-label={`Your hand: ${hand.length} cards`}>
+    <section className="table-hand" aria-label={words.reword(`Your hand: ${hand.length} cards`)}>
       <h2 className="table-hand__label" aria-hidden="true">
         {words.reword("Your hand")}
       </h2>
