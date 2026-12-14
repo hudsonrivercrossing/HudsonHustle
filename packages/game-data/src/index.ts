@@ -15,7 +15,7 @@ export interface HudsonHustleReleasedConfigSummary {
 }
 
 function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfig {
-  const problems = findSnapshotProblems(bundle.map, bundle.tickets, bundle.rules);
+  const problems = findSnapshotProblems(bundle.map, bundle.tickets, bundle.rules, bundle.names);
   if (problems.length > 0) {
     throw new Error(`Map config "${bundle.configId}" cannot be used:\n- ${problems.join("\n- ")}`);
   }
@@ -43,7 +43,10 @@ function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfi
     ...(station.quote ? { quote: station.quote } : {}),
     ...(station.record ? { record: station.record } : {})
   }));
-  const { cities } = projectGeoDiagramCities(geoCities, boardFrame);
+  const stationNames = bundle.names?.stations ?? {};
+  const cities = projectGeoDiagramCities(geoCities, boardFrame).cities.map((city) =>
+    stationNames[city.id] ? { ...city, translations: stationNames[city.id] } : city
+  );
 
   return {
     id: bundle.map.mapId,
@@ -51,6 +54,7 @@ function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfi
     ...(bundle.map.typeLabelOverrides ? { typeLabelOverrides: bundle.map.typeLabelOverrides } : {}),
     ...(bundle.map.vocabulary ? { vocabulary: bundle.map.vocabulary } : {}),
     ...(bundle.map.lang ? { lang: bundle.map.lang } : {}),
+    ...(bundle.names?.map ? { nameTranslations: bundle.names.map } : {}),
     settings: {
       trainsPerPlayer: bundle.rules.trainsPerPlayer,
       stationsPerPlayer: bundle.rules.stationsPerPlayer,
@@ -190,7 +194,8 @@ export const cardColorPalette: Record<string, string> = activeHudsonHustleConfig
 
 export const playerColorPalette: Record<string, string> = activeHudsonHustleConfig.visuals.palettes.players;
 
-export { botName, botNameConfigIds } from "./bot-names.js";
+export { botName, botNameConfigIds, botNameIn, botNameTranslations } from "./bot-names.js";
+export { mapInLanguage, mapNameIn, mapSpeaks } from "./map-language.js";
 export { projectGeoDiagramCities } from "./cartography.js";
 export { buildBasemapProtectedZones } from "./basemap-protection.js";
 export { findSnapshotProblems } from "./map-validation.js";
@@ -218,6 +223,7 @@ export type {
   SnapshotMapRoute,
   SnapshotMapStation,
   SnapshotMeta,
+  SnapshotNames,
   SnapshotRules,
   SnapshotTicket,
   SnapshotTickets,

@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "map": {
+    "en": "The Western Regions · 732"
+  },
+  "stations": {
+    "changan": {
+      "en": {
+        "name": "Chang'an",
+        "labelSub": "Xi'an"
+      }
+    },
+    "lanzhou": {
+      "en": {
+        "name": "Lanzhou",
+        "labelSub": "Jincheng",
+        "labelAnchor": "end",
+        "labelDx": 12,
+        "labelDy": 32
+      }
+    },
+    "lingzhou": {
+      "en": {
+        "name": "Lingzhou",
+        "labelSub": "Wuzhong",
+        "labelAnchor": "start",
+        "labelDx": 16,
+        "labelDy": -4
+      }
+    },
+    "liangzhou": {
+      "en": {
+        "name": "Liangzhou",
+        "labelSub": "Wuwei",
+        "labelAnchor": "start",
+        "labelDx": -4,
+        "labelDy": 32
+      }
+    },
+    "ganzhou": {
+      "en": {
+        "name": "Ganzhou",
+        "labelSub": "Zhangye"
+      }
+    },
+    "shazhou": {
+      "en": {
+        "name": "Shazhou",
+        "labelSub": "Dunhuang"
+      }
+    },
+    "shanzhou": {
+      "en": {
+        "name": "Shanzhou",
+        "labelSub": "Ledu"
+      }
+    },
+    "juyan": {
+      "en": {
+        "name": "Tongcheng",
+        "labelSub": "Juyan"
+      }
+    },
+    "yizhou": {
+      "en": {
+        "name": "Yizhou",
+        "labelSub": "Hami"
+      }
+    },
+    "xizhou": {
+      "en": {
+        "name": "Xizhou",
+        "labelSub": "Gaochang"
+      }
+    },
+    "tingzhou": {
+      "en": {
+        "name": "Tingzhou",
+        "labelSub": "Beiting"
+      }
+    },
+    "qiuci": {
+      "en": {
+        "name": "Qiuci",
+        "labelSub": "Kucha"
+      }
+    },
+    "bohuan": {
+      "en": {
+        "name": "Bohuan",
+        "labelSub": "Aksu",
+        "labelAnchor": "start",
+        "labelDx": 4,
+        "labelDy": 32
+      }
+    },
+    "shule": {
+      "en": {
+        "name": "Shule",
+        "labelSub": "Kashgar"
+      }
+    },
+    "shicheng": {
+      "en": {
+        "name": "Shicheng",
+        "labelSub": "Ruoqiang",
+        "labelAnchor": "middle",
+        "labelDx": 20,
+        "labelDy": 36
+      }
+    },
+    "yutian": {
+      "en": {
+        "name": "Yutian",
+        "labelSub": "Khotan"
+      }
+    },
+    "congling": {
+      "en": {
+        "name": "Congling",
+        "labelSub": "Tashkurgan"
+      }
+    },
+    "suiye": {
+      "en": {
+        "name": "Suiye",
+        "labelSub": "Tokmok"
+      }
+    },
+    "shiguo": {
+      "en": {
+        "name": "Shiguo",
+        "labelSub": "Tashkent"
+      }
+    },
+    "bahanna": {
+      "en": {
+        "name": "Bahanna",
+        "labelSub": "Fergana",
+        "labelAnchor": "start",
+        "labelDx": 16,
+        "labelDy": -8
+      }
+    },
+    "kangguo": {
+      "en": {
+        "name": "Kangguo",
+        "labelSub": "Samarkand"
+      }
+    },
+    "anguo": {
+      "en": {
+        "name": "Anguo",
+        "labelSub": "Bukhara"
+      }
+    },
+    "mulu": {
+      "en": {
+        "name": "Mulu",
+        "labelSub": "Merv"
+      }
+    },
+    "fuhe": {
+      "en": {
+        "name": "Fuhe",
+        "labelSub": "Balkh"
+      }
+    },
+    "jiantuoluo": {
+      "en": {
+        "name": "Jiantuoluo",
+        "labelSub": "Gandhara"
+      }
+    },
+    "geshimi": {
+      "en": {
+        "name": "Geshimi",
+        "labelSub": "Kashmir"
+      }
+    },
+    "luoxie": {
+      "en": {
+        "name": "Luoxie",
+        "labelSub": "Lhasa"
+      }
+    }
+  }
+}

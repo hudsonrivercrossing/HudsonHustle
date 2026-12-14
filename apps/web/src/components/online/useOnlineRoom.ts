@@ -18,7 +18,8 @@ import type {
   StartRoomRequest,
   TimerUpdate
 } from "@hudson-hustle/game-core";
-import { hudsonHustleReleasedConfigs, type HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
+import { hudsonHustleReleasedConfigs, mapNameIn, type HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
+import { readLanguage } from "../../app/language";
 import { storageGet, storageRemove, storageSet } from "../shared/safeStorage";
 import { encodeReconnectToken, readReconnectCredentials, type ReconnectCredentials } from "../../reconnect-token";
 
@@ -133,7 +134,7 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
     setSnapshot(next);
     if (mapChanged || dealtAgain) {
       setGameNumber((current) => current + 1);
-      onNoticeRef.current?.(mapChanged ? `New game on ${next.room.mapName}.` : "New game started with the same room settings.", "success");
+      onNoticeRef.current?.(mapChanged ? `New game on ${mapNameIn(next.room.configId, readLanguage(), next.room.mapName)}.` : "New game started with the same room settings.", "success");
     }
   }, []);
 

@@ -29,12 +29,29 @@ export interface PlaceQuote {
   source?: string;
 }
 
+/** A station's name in another language than the map was drawn in, and where that name sits when it needs other room. */
+export interface CityNameTranslation {
+  name: string;
+  /** A shorter form for the board, when the name is too long to print there. */
+  label?: string;
+  /** The smaller line under the name; the map's own is kept when this is not given. */
+  labelSub?: string;
+  labelDx?: number;
+  labelDy?: number;
+  labelAnchor?: "start" | "middle" | "end";
+}
+
+/** The languages a name can be given in besides the map's own. */
+export type NameLanguage = "en" | "zh";
+
 export interface CityDef {
   id: string;
   name: string;
   label?: string;
   /** A second, smaller line under the name on the board: the same name in another script. */
   labelSub?: string;
+  /** The name for a reader of another language. The map's own name is shown where there is none. */
+  translations?: Partial<Record<NameLanguage, CityNameTranslation>>;
   lat?: number;
   lon?: number;
   x: number;
@@ -137,6 +154,10 @@ export interface MapConfig {
   vocabulary?: MapVocabulary;
   /** The language the map's names are written in (a BCP 47 tag such as "ja"), so they are set in the right type. */
   lang?: string;
+  /** The map's name for a reader of another language. */
+  nameTranslations?: Partial<Record<NameLanguage, string>>;
+  /** Set on a copy of the map whose names have been put in the reader's language, so the board does not set them in the map's own face. */
+  namesTranslated?: boolean;
 }
 
 export interface TrainCard {

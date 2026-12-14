@@ -1,4 +1,5 @@
 import { useLanguage } from "../../app/language";
+import { useNames } from "../../app/namesInLanguage";
 import { useState } from "react";
 import type { RoomSummary, RoomSeatSummary, TimerUpdate } from "@hudson-hustle/game-core";
 import { hudsonHustleReleasedConfigs } from "@hudson-hustle/game-data";
@@ -50,7 +51,7 @@ function describeSeat(seat: RoomSeatSummary, isSelf: boolean): string {
 }
 
 /** One sentence on what the lobby is waiting for, and one on what to do about it. */
-function describeLobby(room: RoomSummary, localSeat: RoomSeatSummary | undefined, canStart: boolean): { headline: string; copy: string } {
+function describeLobby(room: RoomSummary, localSeat: RoomSeatSummary | undefined, canStart: boolean, shownName: (name: string) => string): { headline: string; copy: string } {
   if (canStart) {
     return { headline: "Everyone is ready.", copy: "Start the game when you like." };
   }
@@ -64,7 +65,7 @@ function describeLobby(room: RoomSummary, localSeat: RoomSeatSummary | undefined
   if (localSeat && !localSeat.ready) {
     return { headline: "Mark yourself ready.", copy: "The game can start once every seat is ready." };
   }
-  const waitingOn = room.seats.filter((seat) => !seat.ready && seat.playerName).map((seat) => seat.playerName as string);
+  const waitingOn = room.seats.filter((seat) => !seat.ready && seat.playerName).map((seat) => shownName(seat.playerName as string));
   if (waitingOn.length > 0) {
     return { headline: `Waiting for ${waitingOn.join(" and ")}.`, copy: "The game can start once every seat is ready." };
   }
@@ -85,6 +86,8 @@ export function LobbyScreen({
 }: LobbyScreenProps): JSX.Element {
   const setupHeroImageUrl = "/setup/landing-bg.webp";
   const { t } = useLanguage();
+  const names = useNames();
+  const mapName = names.mapName(room.configId, room.mapName);
   // Waiting for the table to fill is the one quiet minute a new player has to read the rules.
   const [guideOpen, setGuideOpen] = useState(false);
   const mapSummary = hudsonHustleReleasedConfigs.find((config) => config.configId === room.configId);
@@ -98,16 +101,16 @@ export function LobbyScreen({
     ? { headline: "Connection lost.", copy: realtimeMessage }
     : error
       ? { headline: "That did not work.", copy: error }
-      : describeLobby(room, localSeat, Boolean(canStart));
+      : describeLobby(room, localSeat, Boolean(canStart), names.player);
   const lobbyPreflight = (
     <div className="setup-preflight-card">
       <span className="setup-preflight-card__eyebrow">{t("Room board")}</span>
-      <MapThumbnail configId={room.configId} mapName={room.mapName} version={room.configVersion} />
+      <MapThumbnail configId={room.configId} mapName={mapName} version={room.configVersion} />
       <div className="setup-summary-stack">
         <SetupSummaryRow label="Room" value={room.roomCode} />
         <SetupSummaryRow
           label="Map"
-          value={room.mapName}
+          value={mapName}
           detail={mapSummary ? `${mapSummary.cityCount} stops · about ${estimatedMinutes(mapSummary.routeCount)} min` : undefined}
         />
         <SetupSummaryRow label="Seats" value={`${occupiedCount}/${room.playerCount}`} detail={`${readyCount} ready`} />
@@ -185,7 +188,7 @@ export function LobbyScreen({
                 />
                 <div className="row-object__main">
                   <strong className="row-object__title">
-                    {seat.playerName ?? t("Open seat")}
+                    {seat.playerName ? names.player(seat.playerName) : t("Open seat")}
                   </strong>
                   <p className="row-object__meta">
                     {t(describeSeat(seat, isSelf))}

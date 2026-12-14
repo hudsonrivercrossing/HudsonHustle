@@ -176,7 +176,8 @@ export const BoardMap = memo(function BoardMap({
         className={`board-map board-map--${backdropMode}${interactive ? "" : " board-map--static"}`}
         viewBox={`${-frame} ${-frame} ${boardWidth + frame * 2} ${boardHeight + frame * 2}`}
         role="group"
-        lang={config.lang}
+        lang={config.namesTranslated ? undefined : config.lang}
+        data-names={config.namesTranslated ? "translated" : undefined}
         aria-label={interactive ? "Board map. Arrow keys move between stations and routes; Enter opens one." : "Board map"}
         onKeyDown={interactive ? moveFocus : undefined}
       >

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "map": {
+    "en": "The Silk Road · Land and Sea"
+  },
+  "stations": {
+    "changan": {
+      "en": {
+        "name": "Chang'an",
+        "labelSub": "Xi'an"
+      }
+    },
+    "liangzhou": {
+      "en": {
+        "name": "Liangzhou",
+        "labelSub": "Wuwei"
+      }
+    },
+    "shazhou": {
+      "en": {
+        "name": "Shazhou",
+        "labelSub": "Dunhuang"
+      }
+    },
+    "xizhou": {
+      "en": {
+        "name": "Xizhou",
+        "labelSub": "Gaochang"
+      }
+    },
+    "qiuci": {
+      "en": {
+        "name": "Qiuci",
+        "labelSub": "Kucha"
+      }
+    },
+    "shule": {
+      "en": {
+        "name": "Shule",
+        "labelSub": "Kashgar"
+      }
+    },
+    "yutian": {
+      "en": {
+        "name": "Yutian",
+        "labelSub": "Khotan"
+      }
+    },
+    "suiye": {
+      "en": {
+        "name": "Suiye",
+        "labelSub": "Tokmok"
+      }
+    },
+    "luoxie": {
+      "en": {
+        "name": "Luoxie",
+        "labelSub": "Lhasa"
+      }
+    },
+    "kangguo": {
+      "en": {
+        "name": "Kangguo",
+        "labelSub": "Samarkand"
+      }
+    },
+    "fuhe": {
+      "en": {
+        "name": "Fuhe",
+        "labelSub": "Balkh"
+      }
+    },
+    "mulu": {
+      "en": {
+        "name": "Mulu",
+        "labelSub": "Merv",
+        "labelAnchor": "start",
+        "labelDx": -16,
+        "labelDy": 32
+      }
+    },
+    "huoxun": {
+      "en": {
+        "name": "Huoliximi",
+        "labelSub": "Khwarazm"
+      }
+    },
+    "jiantuoluo": {
+      "en": {
+        "name": "Jiantuoluo",
+        "labelSub": "Gandhara"
+      }
+    },
+    "qunvcheng": {
+      "en": {
+        "name": "Qunücheng",
+        "labelSub": "Kannauj"
+      }
+    },
+    "laiyi": {
+      "en": {
+        "name": "Bosi",
+        "labelSub": "Rey"
+      }
+    },
+    "yajuluo": {
+      "en": {
+        "name": "Yajuluo",
+        "labelSub": "Kufa"
+      }
+    },
+    "moluo": {
+      "en": {
+        "name": "Moluo",
+        "labelSub": "Basra"
+      }
+    },
+    "shanguo": {
+      "en": {
+        "name": "Xiao Fulin",
+        "labelSub": "Damascus"
+      }
+    },
+    "fulin": {
+      "en": {
+        "name": "Fulin",
+        "labelSub": "Constantinople",
+        "labelAnchor": "end",
+        "labelDx": 24,
+        "labelDy": -32
+      }
+    },
+    "kesa": {
+      "en": {
+        "name": "Kesa",
+        "labelSub": "Volga Delta"
+      }
+    },
+    "guangzhou": {
+      "en": {
+        "name": "Guangzhou",
+        "labelSub": "Guangdong",
+        "labelAnchor": "end",
+        "labelDx": -16,
+        "labelDy": -16
+      }
+    },
+    "zhanpo": {
+      "en": {
+        "name": "Linyi",
+        "labelSub": "Champa"
+      }
+    },
+    "foshi": {
+      "en": {
+        "name": "Shilifoshi",
+        "labelSub": "Palembang"
+      }
+    },
+    "jietu": {
+      "en": {
+        "name": "Jietu",
+        "labelSub": "Kedah"
+      }
+    },
+    "shiziguo": {
+      "en": {
+        "name": "Shiziguo",
+        "labelSub": "Sri Lanka"
+      }
+    },
+    "danmolidi": {
+      "en": {
+        "name": "Danmolidi",
+        "labelSub": "Tamluk"
+      }
+    },
+    "tiyu": {
+      "en": {
+        "name": "Tiyu",
+        "labelSub": "Sindh"
+      }
+    }
+  }
+}

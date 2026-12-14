@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "map": {
+    "zh": "纽约港"
+  },
+  "stations": {
+    "secaucus": {
+      "zh": {
+        "name": "锡考克斯"
+      }
+    },
+    "hoboken": {
+      "zh": {
+        "name": "霍博肯"
+      }
+    },
+    "exchange-place": {
+      "zh": {
+        "name": "交易广场"
+      }
+    },
+    "grove-st": {
+      "zh": {
+        "name": "格罗夫街"
+      }
+    },
+    "newark-penn": {
+      "zh": {
+        "name": "纽瓦克宾州车站"
+      }
+    },
+    "newark-airport": {
+      "zh": {
+        "name": "纽瓦克机场"
+      }
+    },
+    "world-trade": {
+      "zh": {
+        "name": "世贸中心"
+      }
+    },
+    "battery-park": {
+      "zh": {
+        "name": "炮台公园"
+      }
+    },
+    "chelsea": {
+      "zh": {
+        "name": "切尔西"
+      }
+    },
+    "midtown-west": {
+      "zh": {
+        "name": "宾州车站"
+      }
+    },
+    "hudson-yards": {
+      "zh": {
+        "name": "哈德逊广场"
+      }
+    },
+    "grand-central": {
+      "zh": {
+        "name": "中央车站"
+      }
+    },
+    "flushing": {
+      "zh": {
+        "name": "法拉盛"
+      }
+    },
+    "union-square": {
+      "zh": {
+        "name": "联合广场"
+      }
+    },
+    "long-island-city": {
+      "zh": {
+        "name": "长岛市"
+      }
+    },
+    "jamaica": {
+      "zh": {
+        "name": "牙买加"
+      }
+    },
+    "williamsburg": {
+      "zh": {
+        "name": "威廉斯堡"
+      }
+    },
+    "downtown-brooklyn": {
+      "zh": {
+        "name": "布鲁克林市中心"
+      }
+    },
+    "atlantic-terminal": {
+      "zh": {
+        "name": "大西洋总站"
+      }
+    },
+    "red-hook": {
+      "zh": {
+        "name": "红钩"
+      }
+    }
+  }
+}

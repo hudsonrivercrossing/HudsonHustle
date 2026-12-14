@@ -1,4 +1,5 @@
 import { useLanguage } from "../../app/language";
+import { useNames } from "../../app/namesInLanguage";
 import type { RoomSummary } from "@hudson-hustle/game-core";
 import { MapThumbnail, SetupSummaryRow, SetupTicketSlip } from "../setup";
 import type { SetupFlowStep } from "./multiplayerSetup.types";
@@ -18,8 +19,9 @@ export function JoinRoomPreflight({
   openSeatCount,
   preferredSeatId
 }: JoinRoomPreflightProps): JSX.Element {
+  const names = useNames();
   const previewConfig = roomPreview
-    ? { configId: roomPreview.configId, mapName: roomPreview.mapName, version: roomPreview.configVersion }
+    ? { configId: roomPreview.configId, mapName: names.mapName(roomPreview.configId, roomPreview.mapName), version: roomPreview.configVersion }
     : null;
 
   const { t } = useLanguage();

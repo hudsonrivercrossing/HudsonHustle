@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -57,6 +58,11 @@ async function main() {
     importLines.push(`import ${varBase}Rules from "${importBase}/rules.json" with { type: "json" };`);
     importLines.push(`import ${varBase}Tickets from "${importBase}/tickets.json" with { type: "json" };`);
     importLines.push(`import ${varBase}Visuals from "${importBase}/visuals.json" with { type: "json" };`);
+    // names.json is optional: a map has one once its names have been given in a second language.
+    const hasNames = existsSync(path.join(rootDir, entry.configPath, "names.json"));
+    if (hasNames) {
+      importLines.push(`import ${varBase}Names from "${importBase}/names.json" with { type: "json" };`);
+    }
 
     objectEntries.push(`  "${entry.id}": {
     configId: "${entry.id}",
@@ -66,7 +72,7 @@ async function main() {
     map: ${varBase}Map as SnapshotMap,
     tickets: ${varBase}Tickets as SnapshotTickets,
     rules: ${varBase}Rules as SnapshotRules,
-    visuals: ${varBase}Visuals as SnapshotVisuals
+    visuals: ${varBase}Visuals as SnapshotVisuals${hasNames ? `,\n    names: ${varBase}Names as SnapshotNames` : ""}
   }`);
   }
 
@@ -75,7 +81,7 @@ async function main() {
 // Edit the config snapshots, then regenerate this file instead of hand-editing it.
 
 ${importLines.join("\n")}
-import type { RegisteredConfigBundle, SnapshotMap, SnapshotMeta, SnapshotRules, SnapshotTickets, SnapshotVisuals } from "./config-types.js";
+import type { RegisteredConfigBundle, SnapshotMap, SnapshotMeta, SnapshotNames, SnapshotRules, SnapshotTickets, SnapshotVisuals } from "./config-types.js";
 
 export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfigBundle> = {
 ${objectEntries.join(",\n")}

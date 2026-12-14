@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "map": {
+    "zh": "柏林 1961"
+  },
+  "stations": {
+    "flughafen-ber": {
+      "zh": {
+        "name": "柏林勃兰登堡机场",
+        "label": "勃兰登堡机场"
+      }
+    },
+    "ostkreuz": {
+      "zh": {
+        "name": "东十字"
+      }
+    },
+    "suedkreuz": {
+      "zh": {
+        "name": "南十字"
+      }
+    },
+    "westkreuz": {
+      "zh": {
+        "name": "西十字"
+      }
+    },
+    "gesundbrunnen": {
+      "zh": {
+        "name": "健康泉"
+      }
+    },
+    "hauptbahnhof": {
+      "zh": {
+        "name": "中央车站"
+      }
+    },
+    "alexanderplatz": {
+      "zh": {
+        "name": "亚历山大广场"
+      }
+    },
+    "brandenburger-tor": {
+      "zh": {
+        "name": "勃兰登堡门"
+      }
+    },
+    "zoologischer-garten": {
+      "zh": {
+        "name": "动物园"
+      }
+    },
+    "wannsee": {
+      "zh": {
+        "name": "万湖"
+      }
+    },
+    "spandau": {
+      "zh": {
+        "name": "施潘道"
+      }
+    },
+    "olympiastadion": {
+      "zh": {
+        "name": "奥林匹克体育场"
+      }
+    },
+    "westhafen": {
+      "zh": {
+        "name": "西港"
+      }
+    },
+    "wedding": {
+      "zh": {
+        "name": "威丁"
+      }
+    },
+    "pankow": {
+      "zh": {
+        "name": "潘科"
+      }
+    },
+    "schoenhauser-allee": {
+      "zh": {
+        "name": "舍恩豪斯大街"
+      }
+    },
+    "friedrichstrasse": {
+      "zh": {
+        "name": "弗里德里希大街"
+      }
+    },
+    "frankfurter-allee": {
+      "zh": {
+        "name": "法兰克福大道"
+      }
+    },
+    "tempelhof": {
+      "zh": {
+        "name": "滕珀尔霍夫"
+      }
+    },
+    "hermannplatz": {
+      "zh": {
+        "name": "赫尔曼广场"
+      }
+    },
+    "potsdamer-platz": {
+      "zh": {
+        "name": "波茨坦广场"
+      }
+    },
+    "warschauer-strasse": {
+      "zh": {
+        "name": "华沙大街"
+      }
+    },
+    "neukoelln": {
+      "zh": {
+        "name": "新克尔恩"
+      }
+    },
+    "jungfernheide": {
+      "zh": {
+        "name": "容芬海德"
+      }
+    },
+    "schoenberg": {
+      "zh": {
+        "name": "舍讷贝格"
+      }
+    }
+  }
+}

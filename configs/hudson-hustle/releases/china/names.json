@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "map": {
+    "en": "China · Rivers and Mountains"
+  },
+  "stations": {
+    "harbin": {
+      "en": {
+        "name": "Harbin"
+      }
+    },
+    "shenyang": {
+      "en": {
+        "name": "Shenyang"
+      }
+    },
+    "beijing": {
+      "en": {
+        "name": "Beijing",
+        "labelAnchor": "end",
+        "labelDx": 12,
+        "labelDy": -20
+      }
+    },
+    "hohhot": {
+      "en": {
+        "name": "Hohhot"
+      }
+    },
+    "taiyuan": {
+      "en": {
+        "name": "Taiyuan"
+      }
+    },
+    "jinan": {
+      "en": {
+        "name": "Jinan"
+      }
+    },
+    "zhengzhou": {
+      "en": {
+        "name": "Zhengzhou",
+        "labelAnchor": "end",
+        "labelDx": 0,
+        "labelDy": 40
+      }
+    },
+    "xian": {
+      "en": {
+        "name": "Xi'an"
+      }
+    },
+    "wuhan": {
+      "en": {
+        "name": "Wuhan"
+      }
+    },
+    "changsha": {
+      "en": {
+        "name": "Changsha",
+        "labelAnchor": "start",
+        "labelDx": 20,
+        "labelDy": -8
+      }
+    },
+    "nanjing": {
+      "en": {
+        "name": "Nanjing"
+      }
+    },
+    "shanghai": {
+      "en": {
+        "name": "Shanghai"
+      }
+    },
+    "fuzhou": {
+      "en": {
+        "name": "Fuzhou"
+      }
+    },
+    "lanzhou": {
+      "en": {
+        "name": "Lanzhou"
+      }
+    },
+    "urumqi": {
+      "en": {
+        "name": "Ürümqi"
+      }
+    },
+    "kashgar": {
+      "en": {
+        "name": "Kashgar"
+      }
+    },
+    "dunhuang": {
+      "en": {
+        "name": "Dunhuang"
+      }
+    },
+    "golmud": {
+      "en": {
+        "name": "Golmud"
+      }
+    },
+    "lhasa": {
+      "en": {
+        "name": "Lhasa"
+      }
+    },
+    "chengdu": {
+      "en": {
+        "name": "Chengdu"
+      }
+    },
+    "chongqing": {
+      "en": {
+        "name": "Chongqing"
+      }
+    },
+    "guiyang": {
+      "en": {
+        "name": "Guiyang"
+      }
+    },
+    "kunming": {
+      "en": {
+        "name": "Kunming"
+      }
+    },
+    "nanning": {
+      "en": {
+        "name": "Nanning"
+      }
+    },
+    "guangzhou": {
+      "en": {
+        "name": "Guangzhou",
+        "labelAnchor": "end",
+        "labelDx": -8,
+        "labelDy": -32
+      }
+    },
+    "hongkong": {
+      "en": {
+        "name": "Hong Kong"
+      }
+    },
+    "haikou": {
+      "en": {
+        "name": "Haikou"
+      }
+    },
+    "taipei": {
+      "en": {
+        "name": "Taipei"
+      }
+    }
+  }
+}

@@ -19,6 +19,9 @@ import {
   findSnapshotProblems,
   labelBox,
   labelTextWidth,
+  mapInLanguage,
+  mapNameIn,
+  mapSpeaks,
   routePath,
   routeSpaces
 } from "../src";
@@ -810,6 +813,41 @@ describe("the language of a map", () => {
   });
 });
 
+describe("a map in the reader's language", () => {
+  it("shows New York Harbor's stations in Chinese and keeps the map's own language for its words", () => {
+    const map = getHudsonHustleMapByConfigId("v0.5-river-crossings");
+    const shown = mapInLanguage(map, "zh");
+    expect(shown.name).toBe("纽约港");
+    expect(shown.cities.find((city) => city.id === "hoboken")).toMatchObject({ name: "霍博肯", label: "霍博肯" });
+    expect(shown.namesTranslated).toBe(true);
+    expect(shown.lang).toBe(map.lang);
+    expect(mapInLanguage(map, "zh")).toBe(shown);
+    expect(mapInLanguage(map, "en")).toBe(map);
+  });
+
+  it("shows Journey to the West in English, with a shorter name on the board where the map gives one", () => {
+    const shown = mapInLanguage(getHudsonHustleMapByConfigId("xiyou"), "en");
+    expect(shown.cities.find((city) => city.id === "huoyanshan")?.name).toBe("Flaming Mountain");
+    expect(shown.cities.find((city) => city.id === "difu")).toMatchObject({ name: "The Underworld", label: "Underworld" });
+    expect(shown.lang).toBe("zh-Hans");
+  });
+
+  it("changes the two lines of a Japanese name round in English, and keeps the romaji under a Chinese one", () => {
+    const map = getHudsonHustleMapByConfigId("japan");
+    expect(mapInLanguage(map, "en").cities.find((city) => city.id === "tokyo")).toMatchObject({ name: "Tokyo", label: "Tokyo", labelSub: "東京" });
+    expect(mapInLanguage(map, "zh").cities.find((city) => city.id === "tokyo")).toMatchObject({ name: "东京", label: "东京", labelSub: "Tokyo" });
+  });
+
+  it("reports a name for a station the map does not have", () => {
+    const bundle = hudsonHustleConfigRegistry.berlin;
+    const names = { schemaVersion: 1, stations: { nowhere: { zh: { name: "乌有" } }, wannsee: { zh: { name: " " } } } };
+    expect(findSnapshotProblems(bundle.map, bundle.tickets, bundle.rules, names)).toEqual([
+      'names.json names "nowhere", which is not a station',
+      'names.json gives station "wannsee" no usable name in "zh"'
+    ]);
+  });
+});
+
 // The checks any board must pass, run on each map a player can pick.
 describe.each(hudsonHustleReleasedConfigs.map((config) => config.configId))("released map %s", (configId) => {
   const map = getHudsonHustleMapByConfigId(configId);
@@ -829,6 +867,38 @@ describe.each(hudsonHustleReleasedConfigs.map((config) => config.configId))("rel
 
   it("has no routes crossing away from a shared station", () => {
     expect(routeCrossings(map)).toEqual([]);
+  });
+
+  // The same two checks on the names a reader of each language is shown: a translated name is a
+  // different width, so it has to be shown to fit where the map's own name does.
+  describe.each(["en", "zh"] as const)("with its names in %s", (language) => {
+    const shown = mapInLanguage(map, language);
+
+    it("has a name in that language for the map and every station", () => {
+      if (mapSpeaks(map.lang, language)) {
+        expect(shown).toBe(map);
+        return;
+      }
+      expect(shown.name).not.toBe(map.name);
+      expect(mapNameIn(configId, language)).toBe(shown.name);
+      expect(map.cities.filter((city) => !city.translations?.[language]?.name).map((city) => city.id)).toEqual([]);
+    });
+
+    it("changes nothing but names and where they sit", () => {
+      const placement = (config: MapConfig) => config.cities.map((city) => ({ id: city.id, x: city.x, y: city.y }));
+      expect(placement(shown)).toEqual(placement(map));
+      expect(shown.routes).toBe(map.routes);
+      expect(shown.tickets).toBe(map.tickets);
+      expect(shown.id).toBe(map.id);
+    });
+
+    it("keeps every station name on the board", () => {
+      expect(labelsOffBoard(shown, frame)).toEqual([]);
+    });
+
+    it("keeps station names clear of routes", () => {
+      expect(labelRouteCollisions(shown)).toEqual([]);
+    });
   });
 
   it("draws every space long enough to hold a train car", () => {

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { fromPlayerView, type RoomSnapshot } from "@hudson-hustle/game-core";
-import { getHudsonHustleMapByConfigId, getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";
+import { getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";
+import { useNames, useTableInLanguage } from "../../app/namesInLanguage";
 import { ChatPanel, type GameplayNotification } from "../ui/game";
 import { ChangeMapDialog } from "../online";
 import type { OnlineRoom } from "../online/useOnlineRoom";
@@ -21,9 +22,11 @@ interface OnlineGameScreenProps {
 /** An online seat: shows this player's view of the room's game and sends their moves to the server. */
 export function OnlineGameScreen({ room, snapshot, playerId, notices, onLeave }: OnlineGameScreenProps): JSX.Element {
   const { configId, roomCode, turnTimeLimitSeconds } = snapshot.room;
-  const config = useMemo(() => getHudsonHustleMapByConfigId(configId), [configId]);
   const visuals = useMemo(() => getHudsonHustleVisualsByConfigId(configId), [configId]);
-  const game = useMemo(() => fromPlayerView(snapshot.game, snapshot.privateState), [snapshot.game, snapshot.privateState]);
+  const seatGame = useMemo(() => fromPlayerView(snapshot.game, snapshot.privateState), [snapshot.game, snapshot.privateState]);
+  // Station and bot names are shown in the chosen language; the room keeps the map's own.
+  const names = useNames();
+  const { config, game } = useTableInLanguage(configId, seatGame);
   const { notifications, notify } = useGameNotifications(game, config);
 
   const { timer } = room;
@@ -57,13 +60,13 @@ export function OnlineGameScreen({ room, snapshot, playerId, notices, onLeave }:
   const [choosingMap, setChoosingMap] = useState(false);
   useEffect(() => setChoosingMap(false), [room.gameNumber]);
   const isHost = snapshot.room.hostSeatId === room.credentials?.seatId;
-  const offlineNames = snapshot.room.seats.filter((seat) => !seat.connected && seat.playerName).map((seat) => seat.playerName as string);
+  const offlineNames = snapshot.room.seats.filter((seat) => !seat.connected && seat.playerName).map((seat) => names.player(seat.playerName as string));
 
   const activePlayer = snapshot.game.players[snapshot.game.activePlayerIndex];
   // A dropped connection is said out loud and moves are held back, instead of being sent into nothing.
   const offline = room.realtimeStatus !== "subscribed";
   const canAct = !offline && activePlayer?.id === playerId;
-  const activePlayerName = activePlayer?.name ?? "the next player";
+  const activePlayerName = activePlayer ? names.player(activePlayer.name) : "the next player";
 
   return (
     <GameplayScreen
@@ -92,7 +95,7 @@ export function OnlineGameScreen({ room, snapshot, playerId, notices, onLeave }:
     >
       {choosingMap && snapshot.game.phase === "gameOver" ? (
         <ChangeMapDialog
-          maps={room.releasedConfigs}
+          maps={names.maps(room.releasedConfigs)}
           currentConfigId={configId}
           offlineNames={offlineNames}
           starting={offline || room.pendingRequest === "restart"}

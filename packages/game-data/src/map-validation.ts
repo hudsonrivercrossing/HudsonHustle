@@ -1,16 +1,17 @@
 import { trainCardColors } from "@hudson-hustle/game-core";
-import type { SnapshotMap, SnapshotRules, SnapshotTickets } from "./config-types.js";
+import type { SnapshotMap, SnapshotNames, SnapshotRules, SnapshotTickets } from "./config-types.js";
 
 const ROUTE_TYPES = ["normal", "tunnel", "ferry"];
 const ROUTE_COLORS: readonly string[] = [...trainCardColors, "gray"];
 const MAX_ROUTE_LENGTH = 6;
+const NAME_LANGUAGES = ["en", "zh"];
 
 /**
  * Everything wrong with a map snapshot, as plain sentences; an empty list means it can be played.
  * Snapshots are hand-edited JSON, so nothing about them is taken on trust: a misspelt route type or a
  * ticket to a station that was switched off is reported here instead of surfacing mid-game.
  */
-export function findSnapshotProblems(map: SnapshotMap, tickets: SnapshotTickets, rules: SnapshotRules): string[] {
+export function findSnapshotProblems(map: SnapshotMap, tickets: SnapshotTickets, rules: SnapshotRules, names?: SnapshotNames): string[] {
   const problems: string[] = [];
   const stationIds = map.stations.map((station) => station.id);
   const activeIds = new Set(map.stations.filter((station) => station.active).map((station) => station.id));
@@ -84,6 +85,22 @@ export function findSnapshotProblems(map: SnapshotMap, tickets: SnapshotTickets,
   for (const [key, value] of Object.entries({ trainsPerPlayer: rules.trainsPerPlayer, stationsPerPlayer: rules.stationsPerPlayer })) {
     if (!Number.isInteger(value) || value < 0) {
       problems.push(`rules.${key} is ${value}`);
+    }
+  }
+
+  for (const [id, byLanguage] of Object.entries(names?.stations ?? {})) {
+    if (!stationIds.includes(id)) {
+      problems.push(`names.json names "${id}", which is not a station`);
+    }
+    for (const [language, translation] of Object.entries(byLanguage)) {
+      if (!NAME_LANGUAGES.includes(language) || !translation?.name?.trim()) {
+        problems.push(`names.json gives station "${id}" no usable name in "${language}"`);
+      }
+    }
+  }
+  for (const [language, name] of Object.entries(names?.map ?? {})) {
+    if (!NAME_LANGUAGES.includes(language) || !name?.trim()) {
+      problems.push(`names.json gives the map no usable name in "${language}"`);
     }
   }
 

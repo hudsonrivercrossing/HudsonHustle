@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "map": {
+    "en": "Henan · The Central Plains"
+  },
+  "stations": {
+    "zhengzhou": {
+      "en": {
+        "name": "Zhengzhou"
+      }
+    },
+    "kaifeng": {
+      "en": {
+        "name": "Kaifeng"
+      }
+    },
+    "luoyang": {
+      "en": {
+        "name": "Luoyang",
+        "labelAnchor": "start",
+        "labelDx": 8,
+        "labelDy": -20
+      }
+    },
+    "sanmenxia": {
+      "en": {
+        "name": "Sanmenxia"
+      }
+    },
+    "shangqiu": {
+      "en": {
+        "name": "Shangqiu"
+      }
+    },
+    "lankao": {
+      "en": {
+        "name": "Lankao"
+      }
+    },
+    "anyang": {
+      "en": {
+        "name": "Anyang"
+      }
+    },
+    "hebi": {
+      "en": {
+        "name": "Hebi"
+      }
+    },
+    "xinxiang": {
+      "en": {
+        "name": "Xinxiang"
+      }
+    },
+    "jiaozuo": {
+      "en": {
+        "name": "Jiaozuo"
+      }
+    },
+    "jiyuan": {
+      "en": {
+        "name": "Jiyuan"
+      }
+    },
+    "puyang": {
+      "en": {
+        "name": "Puyang"
+      }
+    },
+    "yuntai-mountain": {
+      "en": {
+        "name": "Yuntai Mountain"
+      }
+    },
+    "red-flag-canal": {
+      "en": {
+        "name": "Red Flag Canal"
+      }
+    },
+    "shaolin-temple": {
+      "en": {
+        "name": "Shaolin Temple",
+        "labelAnchor": "middle",
+        "labelDx": -28,
+        "labelDy": -36
+      }
+    },
+    "xuchang": {
+      "en": {
+        "name": "Xuchang"
+      }
+    },
+    "pingdingshan": {
+      "en": {
+        "name": "Pingdingshan"
+      }
+    },
+    "luohe": {
+      "en": {
+        "name": "Luohe"
+      }
+    },
+    "zhoukou": {
+      "en": {
+        "name": "Zhoukou"
+      }
+    },
+    "zhumadian": {
+      "en": {
+        "name": "Zhumadian"
+      }
+    },
+    "nanyang": {
+      "en": {
+        "name": "Nanyang"
+      }
+    },
+    "xixia": {
+      "en": {
+        "name": "Xixia"
+      }
+    },
+    "laojun-mountain": {
+      "en": {
+        "name": "Laojun Mountain"
+      }
+    },
+    "xinyang": {
+      "en": {
+        "name": "Xinyang"
+      }
+    },
+    "jigong-mountain": {
+      "en": {
+        "name": "Jigong Mountain"
+      }
+    }
+  }
+}

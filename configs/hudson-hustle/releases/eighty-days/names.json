@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "map": {
+    "zh": "八十天 · 1872"
+  },
+  "stations": {
+    "london": {
+      "zh": {
+        "name": "伦敦"
+      }
+    },
+    "paris": {
+      "zh": {
+        "name": "巴黎"
+      }
+    },
+    "marseille": {
+      "zh": {
+        "name": "马赛"
+      }
+    },
+    "brindisi": {
+      "zh": {
+        "name": "布林迪西"
+      }
+    },
+    "gibraltar": {
+      "zh": {
+        "name": "直布罗陀"
+      }
+    },
+    "suez": {
+      "zh": {
+        "name": "苏伊士"
+      }
+    },
+    "aden": {
+      "zh": {
+        "name": "亚丁"
+      }
+    },
+    "st-helena": {
+      "zh": {
+        "name": "圣赫勒拿"
+      }
+    },
+    "cape-town": {
+      "zh": {
+        "name": "开普敦"
+      }
+    },
+    "mauritius": {
+      "zh": {
+        "name": "毛里求斯"
+      }
+    },
+    "bombay": {
+      "zh": {
+        "name": "孟买"
+      }
+    },
+    "allahabad": {
+      "zh": {
+        "name": "阿拉哈巴德"
+      }
+    },
+    "calcutta": {
+      "zh": {
+        "name": "加尔各答"
+      }
+    },
+    "madras": {
+      "zh": {
+        "name": "马德拉斯"
+      }
+    },
+    "galle": {
+      "zh": {
+        "name": "加勒"
+      }
+    },
+    "singapore": {
+      "zh": {
+        "name": "新加坡"
+      }
+    },
+    "batavia": {
+      "zh": {
+        "name": "巴达维亚"
+      }
+    },
+    "hong-kong": {
+      "zh": {
+        "name": "香港"
+      }
+    },
+    "shanghai": {
+      "zh": {
+        "name": "上海"
+      }
+    },
+    "yokohama": {
+      "zh": {
+        "name": "横滨"
+      }
+    },
+    "honolulu": {
+      "zh": {
+        "name": "檀香山"
+      }
+    },
+    "san-francisco": {
+      "zh": {
+        "name": "旧金山"
+      }
+    },
+    "salt-lake-city": {
+      "zh": {
+        "name": "盐湖城"
+      }
+    },
+    "omaha": {
+      "zh": {
+        "name": "奥马哈"
+      }
+    },
+    "chicago": {
+      "zh": {
+        "name": "芝加哥"
+      }
+    },
+    "st-louis": {
+      "zh": {
+        "name": "圣路易斯"
+      }
+    },
+    "new-orleans": {
+      "zh": {
+        "name": "新奥尔良"
+      }
+    },
+    "new-york": {
+      "zh": {
+        "name": "纽约"
+      }
+    },
+    "aspinwall": {
+      "zh": {
+        "name": "阿斯平沃尔"
+      }
+    }
+  }
+}
