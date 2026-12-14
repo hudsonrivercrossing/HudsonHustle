@@ -1,3 +1,4 @@
+import { useLanguage } from "../../app/language";
 import type { HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
 import { MapThumbnail, SetupSummaryRow } from "../setup";
 
@@ -19,9 +20,10 @@ export function CreateRoomPreflight({
   selectedConfig,
   configId
 }: CreateRoomPreflightProps): JSX.Element {
+  const { t } = useLanguage();
   return (
     <div className="setup-preflight-card">
-      <span className="setup-preflight-card__eyebrow">Table preflight</span>
+      <span className="setup-preflight-card__eyebrow">{t("Table preflight")}</span>
       <MapThumbnail configId={selectedConfig?.configId ?? configId} mapName={selectedConfig?.mapName ?? "Hudson Hustle"} version={selectedConfig?.version} />
       <div className="setup-summary-stack">
         <SetupSummaryRow label="Host" value={hostName.trim() || "Host"} />

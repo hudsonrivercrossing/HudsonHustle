@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mapWords } from "./mapWords";
+import { mapWords, tableWords } from "./mapWords";
 
 describe("the words of a map", () => {
   it("are the usual ones when the map gives none", () => {
@@ -43,5 +43,15 @@ describe("the words of a map", () => {
     expect(words.reword("A station borrows a rival's route")).toBe("A 邸店 borrows a rival's route");
     expect(words.reword("Stations cost one, two, then three cards.")).toBe("邸店 cost one, two, then three cards.");
     expect(words.reword("Unused stations: +4 each.")).toBe("Unused 邸店: +4 each.");
+  });
+
+  it("reads a table in the reader's language, with a map's own words only when they are in that language", () => {
+    const xiyou = { lang: "zh-Hans", vocabulary: { train: "脚力", ticket: "通关文牒" }, typeLabelOverrides: { tunnel: "劫难" } };
+    expect(tableWords(xiyou, "zh").reword("Draw tickets")).toBe("抽通关文牒");
+    expect(tableWords(xiyou, "en").reword("Draw tickets")).toBe("Draw tickets");
+    expect(tableWords(xiyou, "en").train(2)).toBe("trains");
+    const harbor = { vocabulary: undefined };
+    expect(tableWords(harbor, "zh").reword("Draw tickets")).toBe("抽车票");
+    expect(tableWords(harbor, "en").reword("Draw tickets")).toBe("Draw tickets");
   });
 });

@@ -44,7 +44,7 @@ const usualWords: MapWords = {
 };
 
 /** What the pieces and the cards are called in Chinese on a map that has no words of its own for them. */
-const chineseNouns = { train: "车厢", locomotive: "机车牌", ticket: "车票", station: "车站", tunnel: "隧道", ferry: "渡轮" };
+const chineseNouns = { train: "车厢", locomotive: "百搭牌", ticket: "车票", station: "车站", tunnel: "隧道", ferry: "渡轮" };
 const chineseCards: Record<string, string> = { crimson: "绯红", amber: "琥珀", emerald: "翠绿", cobalt: "钴蓝", violet: "紫罗兰", obsidian: "墨黑", ivory: "象牙", rose: "玫瑰" };
 
 /** Where a map is played in Chinese: its language, and what it calls its tunnels and ferries. */
@@ -115,4 +115,20 @@ export const MapWordsProvider = MapWordsContext.Provider;
 /** The words of the map being played; the usual words where no map has been given. */
 export function useMapWords(): MapWords {
   return useContext(MapWordsContext);
+}
+
+/**
+ * The words of a table for a reader of `language`. A map's own words for its pieces are written in
+ * the map's language, so they are used only when that is also the reader's: a Chinese reader at an
+ * English map gets the usual Chinese words, and an English reader at a Chinese map the usual English ones.
+ */
+export function tableWords(
+  map: { vocabulary?: MapVocabulary; lang?: string; typeLabelOverrides?: Record<string, string> },
+  language: "en" | "zh"
+): MapWords {
+  const mapIsChinese = Boolean(map.lang?.toLowerCase().startsWith("zh"));
+  if (language === "zh") {
+    return mapWords(mapIsChinese ? map.vocabulary : undefined, { lang: "zh", typeLabels: mapIsChinese ? map.typeLabelOverrides : undefined });
+  }
+  return mapWords(mapIsChinese ? undefined : map.vocabulary);
 }

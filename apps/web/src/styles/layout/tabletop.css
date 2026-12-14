@@ -110,6 +110,11 @@
 
 .tabletop .tabletop__menu-button.system-button::before,
 .tabletop .tabletop__menu-button.system-button::after,
+.tabletop__language {
+  align-items: center;
+  color: var(--hud-paper-soft);
+}
+
 .tabletop .tabletop__menu-item .score-guide__trigger.system-button::before,
 .tabletop .tabletop__menu-item .score-guide__trigger.system-button::after {
   content: none;

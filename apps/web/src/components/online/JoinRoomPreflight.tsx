@@ -1,3 +1,4 @@
+import { useLanguage } from "../../app/language";
 import type { RoomSummary } from "@hudson-hustle/game-core";
 import { MapThumbnail, SetupSummaryRow, SetupTicketSlip } from "../setup";
 import type { SetupFlowStep } from "./multiplayerSetup.types";
@@ -21,9 +22,10 @@ export function JoinRoomPreflight({
     ? { configId: roomPreview.configId, mapName: roomPreview.mapName, version: roomPreview.configVersion }
     : null;
 
+  const { t } = useLanguage();
   return (
     <div className="setup-preflight-card">
-      <span className="setup-preflight-card__eyebrow">{roomPreview ? "Room board" : "Room ticket"}</span>
+      <span className="setup-preflight-card__eyebrow">{t(roomPreview ? "Room board" : "Room ticket")}</span>
       {previewConfig ? (
         <MapThumbnail configId={previewConfig.configId} mapName={previewConfig.mapName} version={previewConfig.version} />
       ) : (

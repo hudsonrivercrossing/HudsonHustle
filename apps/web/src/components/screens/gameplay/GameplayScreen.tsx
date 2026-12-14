@@ -35,7 +35,7 @@ import {
   buildEndgameLedgers,
   describeMargin,
   describeWinner,
-  mapWords,
+  tableWords,
   shuffleAvatars,
   type GameplayNotification
 } from "../../ui/game";
@@ -45,6 +45,8 @@ import { Button } from "../../ui/primitives/Button";
 import { ModalShell } from "../../ui/primitives/ModalShell";
 import { SectionHeader } from "../../ui/primitives/SectionHeader";
 import { GuidebookScreen } from "../GuidebookScreen";
+import { useLanguage } from "../../../app/language";
+import { LanguageSwitch } from "../../shared/LanguageSwitch";
 import { ReplayScreen } from "../replay/ReplayScreen";
 import { canDrawCards, describeRouteCost, describeTunnelRisk, getRouteUnavailableReason } from "./routeAvailability";
 import { useCardFlight } from "./useCardFlight";
@@ -249,9 +251,11 @@ export function GameplayScreen({
     () => (canAct && currentCity ? getAffordableStationColors(game, config) : []),
     [canAct, config, currentCity, game]
   );
+  // The table is read in the language the player chose, whatever language the map was drawn in.
+  const { language } = useLanguage();
   const words = useMemo(
-    () => mapWords(config.vocabulary, { lang: config.lang, typeLabels: config.typeLabelOverrides }),
-    [config.vocabulary, config.lang, config.typeLabelOverrides]
+    () => tableWords(config, language),
+    [config.vocabulary, config.lang, config.typeLabelOverrides, language]
   );
   const routeUnavailable = currentRoute ? getRouteUnavailableReason({ game, config, routeId: currentRoute.id, canAct }) : null;
   const routeUnavailableReason = routeUnavailable ? words.reword(routeUnavailable) : null;
@@ -330,6 +334,7 @@ export function GameplayScreen({
     return (
       <MapWordsProvider value={words}>
         <GuidebookScreen
+          map={config}
           onBack={() => setGuideOpen(false)}
           onReplayTour={() => {
             resetTips();
@@ -390,6 +395,7 @@ export function GameplayScreen({
             {words.reword("Guide")}
           </Button>
           <ScoreGuide className="score-guide--subtle tabletop__menu-item" label={words.reword("Score")} />
+          <LanguageSwitch className="tabletop__menu-item tabletop__language" />
           <Button
             className="tabletop__menu-button tabletop__menu-button--leave"
             onClick={() => {

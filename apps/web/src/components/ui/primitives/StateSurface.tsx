@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../app/language";
 import type { ReactNode } from "react";
 import type { StatusBannerTone } from "./StatusBanner";
 
@@ -22,14 +23,15 @@ export function StateSurface({
   className,
   testId
 }: StateSurfaceProps): JSX.Element {
+  const { t } = useLanguage();
   const classes = ["state-surface", `state-surface--${tone}`, className].filter(Boolean).join(" ");
 
   return (
     <section className={classes} role={tone === "danger" ? "alert" : "status"} data-testid={testId}>
       <div className="state-surface__body">
-        <span className="state-surface__eyebrow">{eyebrow}</span>
-        <strong className="state-surface__headline">{headline}</strong>
-        {copy ? <span className="state-surface__copy">{copy}</span> : null}
+        <span className="state-surface__eyebrow">{t(eyebrow)}</span>
+        <strong className="state-surface__headline">{t(headline)}</strong>
+        {copy ? <span className="state-surface__copy">{t(copy)}</span> : null}
       </div>
       {rightSlot ? <div className="state-surface__aside">{rightSlot}</div> : null}
       {action ? <div className="state-surface__actions">{action}</div> : null}

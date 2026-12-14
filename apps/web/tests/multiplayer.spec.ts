@@ -508,10 +508,11 @@ test("guidebook opens from gateway and local setup without old tutorial chrome",
   await waitForApi(page);
   await page.getByTestId("gateway-onboarding").click();
   await expect(page.getByTestId("guidebook-screen")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Win the table" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "How to play" })).toBeVisible();
   await expect(page.locator(".tutorial-nav")).toHaveCount(0);
-  await page.getByRole("button", { name: "Next guide step" }).click();
-  await expect(page.getByRole("heading", { name: "Take one action" })).toBeVisible();
+  // One page: every section is there, and its heading can be jumped to.
+  await page.getByRole("link", { name: "Tickets" }).click();
+  await expect(page.getByRole("heading", { name: "Tickets" })).toBeInViewport();
 
   const guideFontFamily = await page.locator(".guidebook-copy h1").evaluate((node) => {
     return window.getComputedStyle(node).fontFamily;

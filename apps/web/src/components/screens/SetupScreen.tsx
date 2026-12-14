@@ -1,3 +1,4 @@
+import { useLanguage } from "../../app/language";
 import { useMemo, useState } from "react";
 import {
   BotDifficultyField,
@@ -51,6 +52,7 @@ export function SetupScreen({
   releasedConfigs,
   initialConfigId
 }: SetupScreenProps): JSX.Element {
+  const { t } = useLanguage();
   // Start from the last game's choices; a group that plays again should not retype them.
   const [lastSetup] = useState(() => readLastLocalSetup(releasedConfigs.map((config) => config.configId)));
   const [playerCount, setPlayerCount] = useState<number>(lastSetup?.playerCount ?? 2);
@@ -80,7 +82,7 @@ export function SetupScreen({
   const setupHeroImageUrl = "/setup/landing-bg.webp";
   const localPreflight = (
     <div className="setup-preflight-card">
-      <span className="setup-preflight-card__eyebrow">Local table</span>
+      <span className="setup-preflight-card__eyebrow">{t("Local table")}</span>
       <MapThumbnail configId={selectedConfig?.configId ?? configId} mapName={selectedConfig?.mapName ?? "Hudson Hustle"} version={selectedConfig?.version} />
       <div className="setup-summary-stack">
         <SetupSummaryRow label="Map" value={selectedConfig?.mapName ?? "Map"} />
@@ -147,9 +149,9 @@ export function SetupScreen({
                     setBotSeatIds((current) => current.filter((seatId) => Number(seatId.replace("seat-", "")) <= nextCount));
                   }}
                 >
-                  <option value={2}>2 players</option>
-                  <option value={3}>3 players</option>
-                  <option value={4}>4 players</option>
+                  <option value={2}>{t("2 players")}</option>
+                  <option value={3}>{t("3 players")}</option>
+                  <option value={4}>{t("4 players")}</option>
                 </select>
               </FormField>
             </div>
@@ -168,7 +170,7 @@ export function SetupScreen({
                   input: !isBotSeat ? (
                     <input
                       className="setup-seat-name-input"
-                      aria-label={`Player ${index + 1} name`}
+                      aria-label={t(`Player ${index + 1} name`)}
                       value={names[index]}
                       maxLength={24}
                       onChange={(event) =>
@@ -181,14 +183,14 @@ export function SetupScreen({
                     />
                   ) : (
                     <span className="setup-seat-name-input setup-seat-name-input--bot" aria-label={`${botNames[seatId]} seat`}>
-                      {botDifficultyLabels[botDifficulty]} bot
+                      {t(`${botDifficultyLabels[botDifficulty]} bot`)}
                     </span>
                   ),
                   action: isFirstSeat ? (
                     <TokenButton label="Human" tone="human" className="seat-plan__toggle seat-plan__toggle--fixed setup-seat-token" />
                   ) : (
                     // Both choices are on show, so the one that is lit is who sits here.
-                    <div className="seat-plan__kind" role="group" aria-label={`Seat ${index + 1} is played by`}>
+                    <div className="seat-plan__kind" role="group" aria-label={t(`Seat ${index + 1} is played by`)}>
                       <TokenButton
                         label="Human"
                         tone="human"
@@ -225,7 +227,7 @@ export function SetupScreen({
               <select value={configId} onChange={(event) => setConfigId(event.target.value)}>
                 {mapChoices(releasedConfigs).map((choice) => (
                   <option key={choice.configId} value={choice.configId}>
-                    {choice.label}
+                    {t(choice.label)}
                   </option>
                 ))}
               </select>
@@ -240,9 +242,9 @@ export function SetupScreen({
         </SetupStepPanel>
       </div>
       {confirmingStart ? (
-        <ModalShell width="md" align="center" aria-label="Start a new game?" onDismiss={() => setConfirmingStart(false)}>
-          <SectionHeader eyebrow="Saved game" title="Start a new game?" variant="ceremony" />
-          <p>The game you saved will be replaced. This cannot be undone.</p>
+        <ModalShell width="md" align="center" aria-label={t("Start a new game?")} onDismiss={() => setConfirmingStart(false)}>
+          <SectionHeader eyebrow={t("Saved game")} title={t("Start a new game?")} variant="ceremony" />
+          <p>{t("The game you saved will be replaced. This cannot be undone.")}</p>
           <div className="setup-actions">
             <Button data-autofocus onClick={() => setConfirmingStart(false)}>
               Keep the saved game
