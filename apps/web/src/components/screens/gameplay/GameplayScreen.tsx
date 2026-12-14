@@ -46,10 +46,9 @@ import { completedMoments, pickCoachMoment, resetTips } from "../../shared/coach
 import { Button } from "../../ui/primitives/Button";
 import { ModalShell } from "../../ui/primitives/ModalShell";
 import { SectionHeader } from "../../ui/primitives/SectionHeader";
-import { GuidebookScreen } from "../GuidebookScreen";
+import { GuidebookScreen, ReplayScreen } from "../lazyScreens";
 import { useLanguage } from "../../../app/language";
 import { LanguageSwitch } from "../../shared/LanguageSwitch";
-import { ReplayScreen } from "../replay/ReplayScreen";
 import { canDrawCards, describeRouteCost, describeTunnelRisk, getRouteUnavailableReason } from "./routeAvailability";
 import { useCardFlight } from "./useCardFlight";
 import { useDrawnCardHighlight } from "./useDrawnCardHighlight";

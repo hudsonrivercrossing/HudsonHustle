@@ -3,7 +3,7 @@ import { useNames } from "../../app/namesInLanguage";
 import { useState } from "react";
 import type { RoomSummary, RoomSeatSummary, TimerUpdate } from "@hudson-hustle/game-core";
 import { hudsonHustleReleasedConfigs } from "@hudson-hustle/game-data";
-import { GuidebookScreen } from "./GuidebookScreen";
+import { GuidebookScreen } from "./lazyScreens";
 import {
   estimatedMinutes,
   MapThumbnail,

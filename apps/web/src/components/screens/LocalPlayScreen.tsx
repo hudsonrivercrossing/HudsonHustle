@@ -4,7 +4,7 @@ import { getCurrentPlayer, minimumTicketsToKeep } from "@hudson-hustle/game-core
 import { useNames, useTableInLanguage } from "../../app/namesInLanguage";
 import { botName, hudsonHustleCurrentConfigId, hudsonHustleReleasedConfigs, getHudsonHustleMapByConfigId, getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";
 import { TurnPanel, type TurnPanelState } from "../ui/game";
-import { GuidebookScreen } from "./GuidebookScreen";
+import { GuidebookScreen } from "./lazyScreens";
 import { HandoffModal, isBotTurn, soloPlayerId, useLocalGame } from "../local";
 import { SetupScreen } from "./SetupScreen";
 import { GameplayScreen } from "./gameplay/GameplayScreen";

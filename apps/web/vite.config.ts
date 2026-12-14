@@ -35,6 +35,20 @@ export default defineConfig({
     host: "127.0.0.1",
     port: 5173
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // The maps and the libraries change far less often than the app's own code. In files of their
+        // own they stay in a returning player's cache across releases, and download beside the app
+        // instead of inside it.
+        manualChunks(id) {
+          if (id.includes("/configs/hudson-hustle/")) return "maps";
+          if (id.includes("/node_modules/react") || id.includes("/node_modules/scheduler")) return "react";
+          return undefined;
+        }
+      }
+    }
+  },
   resolve: {
     alias: {
       "@hudson-hustle/game-core": path.resolve(currentDir, "../../packages/game-core/src"),

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { io, type Socket } from "socket.io-client";
+import type { Socket } from "socket.io-client";
 import { PROTOCOL_VERSION } from "@hudson-hustle/game-core";
 import type {
   ChatMessage,
@@ -246,8 +246,10 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
     }
 
     setRealtimeStatus("connecting");
-    const socket = io(wsUrl);
-    socketRef.current = socket;
+    // The socket library is fetched when a room is entered, not with the first page: a player at a
+    // local table never needs it.
+    let socket: Socket<ServerToClientEvents, ClientToServerEvents> | null = null;
+    let left = false;
     let handshakeResolved = false;
     const handshakeTimeout = window.setTimeout(() => {
       if (handshakeResolved) {
@@ -265,93 +267,103 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
       window.clearTimeout(handshakeTimeout);
     };
 
-    // A server newer than this page speaks a protocol the page does not know: ask for a reload.
-    socket.on("server:hello", (hello) => setPageOutdated(hello.protocol > PROTOCOL_VERSION));
-
-    socket.on("connect", () => {
-      socket.emit("room:subscribe", credentials);
-    });
-
-    socket.on("room:update", (room) => {
-      resolveHandshake();
-      connectionIsBack();
-      setRealtimeStatus("subscribed");
-      setSnapshot((current) => (current ? { ...current, room } : { room, game: null, privateState: null }));
-    });
-
-    socket.on("game:update:public", (game) => {
-      setSnapshot((current) => (current ? { ...current, game } : current));
-    });
-
-    socket.on("game:update:private", (privateState) => {
-      setSnapshot((current) => (current ? { ...current, privateState } : current));
-    });
-
-    socket.on("game:reconnected", (nextSnapshot) => {
-      resolveHandshake();
-      awaitingSocketHandshakeRef.current = false;
-      connectionIsBack();
-      setRealtimeStatus("subscribed");
-      adoptSnapshot(nextSnapshot);
-      setReconnectState("reconnected");
-    });
-
-    socket.on("game:started", adoptSnapshot);
-
-    socket.on("game:timer", setTimer);
-    socket.on("chat:update", setChatMessages);
-
-    socket.on("game:error", (payload) => {
-      resolveHandshake();
-      const seatLost = payload.code ? SEAT_LOST_MESSAGES[payload.code] : undefined;
-      if (seatLost) {
-        // The room is gone, or the seat is. Waiting to reconnect would never end, so leave the table and say why.
-        awaitingSocketHandshakeRef.current = false;
-        clearSession();
-        setError(seatLost);
-        setSeatsLost((count) => count + 1);
+    void import("socket.io-client").then(({ io }) => {
+      if (left) {
         return;
       }
-      connectionErrorRef.current = false;
-      // A refused move ("It is not your turn.") says nothing about the connection.
-      // Only an error while the room link is still being confirmed means the link failed.
-      if (awaitingSocketHandshakeRef.current) {
+      const opened: Socket<ServerToClientEvents, ClientToServerEvents> = io(wsUrl);
+      socket = opened;
+      socketRef.current = opened;
+      // A server newer than this page speaks a protocol the page does not know: ask for a reload.
+      opened.on("server:hello", (hello) => setPageOutdated(hello.protocol > PROTOCOL_VERSION));
+
+      opened.on("connect", () => {
+        opened.emit("room:subscribe", credentials);
+      });
+
+      opened.on("room:update", (room) => {
+        resolveHandshake();
+        connectionIsBack();
+        setRealtimeStatus("subscribed");
+        setSnapshot((current) => (current ? { ...current, room } : { room, game: null, privateState: null }));
+      });
+
+      opened.on("game:update:public", (game) => {
+        setSnapshot((current) => (current ? { ...current, game } : current));
+      });
+
+      opened.on("game:update:private", (privateState) => {
+        setSnapshot((current) => (current ? { ...current, privateState } : current));
+      });
+
+      opened.on("game:reconnected", (nextSnapshot) => {
+        resolveHandshake();
+        awaitingSocketHandshakeRef.current = false;
+        connectionIsBack();
+        setRealtimeStatus("subscribed");
+        adoptSnapshot(nextSnapshot);
+        setReconnectState("reconnected");
+      });
+
+      opened.on("game:started", adoptSnapshot);
+
+      opened.on("game:timer", setTimer);
+      opened.on("chat:update", setChatMessages);
+
+      opened.on("game:error", (payload) => {
+        resolveHandshake();
+        const seatLost = payload.code ? SEAT_LOST_MESSAGES[payload.code] : undefined;
+        if (seatLost) {
+          // The room is gone, or the seat is. Waiting to reconnect would never end, so leave the table and say why.
+          awaitingSocketHandshakeRef.current = false;
+          clearSession();
+          setError(seatLost);
+          setSeatsLost((count) => count + 1);
+          return;
+        }
+        connectionErrorRef.current = false;
+        // A refused move ("It is not your turn.") says nothing about the connection.
+        // Only an error while the room link is still being confirmed means the link failed.
+        if (awaitingSocketHandshakeRef.current) {
+          awaitingSocketHandshakeRef.current = false;
+          setRealtimeStatus("failed");
+          setReconnectState("reconnect-failed");
+        }
+        setError(payload.message);
+        onNoticeRef.current?.(payload.message, "warning");
+      });
+
+      opened.on("connect_error", (connectError) => {
+        resolveHandshake();
         awaitingSocketHandshakeRef.current = false;
         setRealtimeStatus("failed");
+        showConnectionError(UNREACHABLE_MESSAGE);
         setReconnectState("reconnect-failed");
-      }
-      setError(payload.message);
-      onNoticeRef.current?.(payload.message, "warning");
-    });
+      });
 
-    socket.on("connect_error", (connectError) => {
-      resolveHandshake();
-      awaitingSocketHandshakeRef.current = false;
-      setRealtimeStatus("failed");
-      showConnectionError(UNREACHABLE_MESSAGE);
-      setReconnectState("reconnect-failed");
-    });
+      opened.on("disconnect", (reason) => {
+        resolveHandshake();
+        awaitingSocketHandshakeRef.current = false;
+        if (reason === "io client disconnect") {
+          return;
+        }
+        setRealtimeStatus("failed");
+        // The server must confirm the seat again once the link is back.
+        awaitingSocketHandshakeRef.current = true;
+        showConnectionError("Connection lost. Trying to reconnect.");
+        setReconnectState("reconnect-failed");
+        // After a drop the socket reconnects by itself, except when the server closed it.
+        if (reason === "io server disconnect") {
+          opened.connect();
+        }
+      });
 
-    socket.on("disconnect", (reason) => {
-      resolveHandshake();
-      awaitingSocketHandshakeRef.current = false;
-      if (reason === "io client disconnect") {
-        return;
-      }
-      setRealtimeStatus("failed");
-      // The server must confirm the seat again once the link is back.
-      awaitingSocketHandshakeRef.current = true;
-      showConnectionError("Connection lost. Trying to reconnect.");
-      setReconnectState("reconnect-failed");
-      // After a drop the socket reconnects by itself, except when the server closed it.
-      if (reason === "io server disconnect") {
-        socket.connect();
-      }
     });
 
     return () => {
+      left = true;
       resolveHandshake();
-      socket.disconnect();
+      socket?.disconnect();
       socketRef.current = null;
     };
   }, [adoptSnapshot, clearSession, connectionIsBack, credentials, showConnectionError]);

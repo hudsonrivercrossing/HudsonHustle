@@ -5,7 +5,7 @@ import { useRoute } from "./app/routes";
 import { afterSeen, noticeLifetimeMs } from "./components/shared/noticeTimer";
 import { useFocusRecovery } from "./components/shared/useFocusRecovery";
 import { savedRoomCode, useOnlineRoom } from "./components/online/useOnlineRoom";
-import { GuidebookScreen } from "./components/screens/GuidebookScreen";
+import { GuidebookScreen } from "./components/screens/lazyScreens";
 import { LobbyScreen } from "./components/screens/LobbyScreen";
 import { LocalPlayScreen } from "./components/screens/LocalPlayScreen";
 import { OnlineGameScreen } from "./components/screens/OnlineGameScreen";
