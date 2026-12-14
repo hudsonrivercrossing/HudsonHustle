@@ -8,6 +8,7 @@
 // longitude at the coarseness of a small-scale sheet, projected the same way, and then pulled toward
 // wherever the nearby stations were moved, so every station stays on its own piece of land.
 // The drawing is an SVG rendered by the Chromium that Playwright installs; `cwebp` writes the file.
+import { renderSheet } from "./lib/render-sheet.mjs";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
@@ -296,23 +297,15 @@ async function main() {
   if (previewIndex !== -1) {
     svg = svg.replace(/<\/svg>$/, `${await boardOverlay()}</svg>`);
   }
-  const require = createRequire(path.join(rootDir, "apps/web/package.json"));
-  const { chromium } = require("@playwright/test");
-  const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: WIDTH * SCALE, height: HEIGHT * SCALE } });
-  await page.setContent(`<body style="margin:0">${svg}</body>`);
-  await page.evaluate(() => document.fonts.ready);
-  const png = await page.screenshot({ type: "png" });
-  await browser.close();
-
-  if (previewIndex !== -1) {
-    writeFileSync(process.argv[previewIndex + 1], png);
-    return;
-  }
-  const pngPath = path.join(mkdtempSync(path.join(os.tmpdir(), "japan-basemap-")), "sheet.png");
-  writeFileSync(pngPath, png);
-  execFileSync("cwebp", ["-quiet", "-q", "78", "-m", "6", pngPath, "-o", outPath]);
-  console.log(`wrote ${path.relative(rootDir, outPath)} (${Math.round(readFileSync(outPath).length / 1024)} KB)`);
+  await renderSheet({
+    rootDir,
+    svg,
+    width: WIDTH * SCALE,
+    height: HEIGHT * SCALE,
+    name: "japan",
+    outPath: outPath,
+    previewPath: previewIndex === -1 ? undefined : process.argv[previewIndex + 1]
+  });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

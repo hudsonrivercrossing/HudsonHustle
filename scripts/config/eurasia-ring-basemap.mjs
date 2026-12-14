@@ -7,6 +7,7 @@
 // coast that crosses the break latitude only changes slope there. The Aral Sea and Lop Nur are drawn full.
 // Painted like the Western Regions sheet, in the mineral colours of a Dunhuang wall, but here the sea
 // has most of the wall.
+import { renderSheet } from "./lib/render-sheet.mjs";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -245,22 +246,15 @@ async function main() {
   const previewIndex = process.argv.indexOf("--preview");
   let svg = basemapSvg();
   if (previewIndex !== -1) svg = svg.replace(/<\/svg>$/, `${boardOverlay()}</svg>`);
-  const require = createRequire(path.join(rootDir, "apps/web/package.json"));
-  const { chromium } = require("@playwright/test");
-  const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: WIDTH * SCALE, height: HEIGHT * SCALE } });
-  await page.setContent(`<body style="margin:0">${svg}</body>`);
-  await page.evaluate(() => document.fonts.ready);
-  const png = await page.screenshot({ type: "png" });
-  await browser.close();
-  if (previewIndex !== -1) {
-    writeFileSync(process.argv[previewIndex + 1], png);
-    return;
-  }
-  const pngPath = path.join(mkdtempSync(path.join(os.tmpdir(), "eurasia-ring-basemap-")), "sheet.png");
-  writeFileSync(pngPath, png);
-  execFileSync("cwebp", ["-quiet", "-q", "78", "-m", "6", pngPath, "-o", outPath]);
-  console.log(`wrote ${path.relative(rootDir, outPath)} (${Math.round(readFileSync(outPath).length / 1024)} KB)`);
+  await renderSheet({
+    rootDir,
+    svg,
+    width: WIDTH * SCALE,
+    height: HEIGHT * SCALE,
+    name: "eurasia-ring",
+    outPath: outPath,
+    previewPath: previewIndex === -1 ? undefined : process.argv[previewIndex + 1]
+  });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

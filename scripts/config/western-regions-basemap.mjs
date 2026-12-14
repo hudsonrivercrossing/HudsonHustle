@@ -7,6 +7,7 @@
 // Aral Sea are drawn as Natural Earth's historic lakes, full, as they were in 732.
 // The names are the ones Tang writers used; they are placed by hand, by longitude and latitude.
 // The drawing is an SVG rendered by the Chromium that Playwright installs; `cwebp` writes the file.
+import { renderSheet } from "./lib/render-sheet.mjs";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -267,22 +268,15 @@ async function main() {
   const previewIndex = process.argv.indexOf("--preview");
   let svg = basemapSvg();
   if (previewIndex !== -1) svg = svg.replace(/<\/svg>$/, `${boardOverlay()}</svg>`);
-  const require = createRequire(path.join(rootDir, "apps/web/package.json"));
-  const { chromium } = require("@playwright/test");
-  const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: WIDTH * SCALE, height: HEIGHT * SCALE } });
-  await page.setContent(`<body style="margin:0">${svg}</body>`);
-  await page.evaluate(() => document.fonts.ready);
-  const png = await page.screenshot({ type: "png" });
-  await browser.close();
-  if (previewIndex !== -1) {
-    writeFileSync(process.argv[previewIndex + 1], png);
-    return;
-  }
-  const pngPath = path.join(mkdtempSync(path.join(os.tmpdir(), "western-regions-basemap-")), "sheet.png");
-  writeFileSync(pngPath, png);
-  execFileSync("cwebp", ["-quiet", "-q", "78", "-m", "6", pngPath, "-o", outPath]);
-  console.log(`wrote ${path.relative(rootDir, outPath)} (${Math.round(readFileSync(outPath).length / 1024)} KB)`);
+  await renderSheet({
+    rootDir,
+    svg,
+    width: WIDTH * SCALE,
+    height: HEIGHT * SCALE,
+    name: "western-regions",
+    outPath: outPath,
+    previewPath: previewIndex === -1 ? undefined : process.argv[previewIndex + 1]
+  });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
