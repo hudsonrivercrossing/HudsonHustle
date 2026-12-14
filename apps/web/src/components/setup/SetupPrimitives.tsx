@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { useLanguage } from "../../app/language";
+import { LanguageSwitch } from "../shared/LanguageSwitch";
 import { Button } from "../ui/primitives/Button";
 
 interface SetupShellProps {
@@ -26,6 +28,7 @@ export function SetupShell({
   children,
   className
 }: SetupShellProps): JSX.Element {
+  const { t } = useLanguage();
   return (
     <main
       className={["setup-board-shell", className].filter(Boolean).join(" ")}
@@ -36,10 +39,12 @@ export function SetupShell({
       <section className="setup-board">
         <aside className="setup-guide">
           <div className="setup-guide__copy">
-            <p className="setup-guide__eyebrow">{eyebrow}</p>
-            <h1>{title}</h1>
-            <p>{lead}</p>
+            <p className="setup-guide__eyebrow">{t(eyebrow)}</p>
+            <h1>{t(title)}</h1>
+            <p>{t(lead)}</p>
           </div>
+          {/* On every screen before the table, in the same place, so it can be found again. */}
+          <LanguageSwitch className="setup-guide__language" />
           {identitySlot ? <div className="setup-guide__identity">{identitySlot}</div> : null}
         </aside>
 
@@ -61,11 +66,12 @@ export function SetupShell({
 
 /** One labelled group of fields inside a setup panel: seats, board, pace. */
 export function SetupSection({ title, meta, children }: { title: string; meta?: string; children: ReactNode }): JSX.Element {
+  const { t } = useLanguage();
   return (
     <section className="setup-section">
       <header className="setup-section__header">
-        <h3>{title}</h3>
-        {meta ? <p>{meta}</p> : null}
+        <h3>{t(title)}</h3>
+        {meta ? <p>{t(meta)}</p> : null}
       </header>
       {children}
     </section>
@@ -100,13 +106,14 @@ interface StationPlateProps {
 }
 
 export function StationPlate({ eyebrow, title, meta, children, actions, className, variant = "setup" }: StationPlateProps): JSX.Element {
+  const { t } = useLanguage();
   return (
     <section className={["station-plate", `station-plate--${variant}`, "setup-step-panel", className].filter(Boolean).join(" ")}>
       <header className="setup-step-panel__header">
-        <span>{eyebrow}</span>
+        <span>{t(eyebrow)}</span>
         <div>
-          <h2>{title}</h2>
-          {meta ? <p>{meta}</p> : null}
+          <h2>{t(title)}</h2>
+          {meta ? <p>{t(meta)}</p> : null}
         </div>
       </header>
       <div className="setup-step-panel__body">{children}</div>
@@ -138,6 +145,7 @@ export function DepartureBoardTile({
   testId,
   className
 }: DepartureBoardTileProps): JSX.Element {
+  const { t } = useLanguage();
   const cells = Array.from(code.padEnd(6, " ").slice(0, 6));
   return (
     <button
@@ -146,16 +154,16 @@ export function DepartureBoardTile({
       onClick={onClick}
       disabled={disabled}
       data-testid={testId}
-      aria-label={ariaLabel}
+      aria-label={t(ariaLabel)}
     >
-      <span className="departure-board-tile__kicker setup-entry-artifact__kicker">{kicker}</span>
+      <span className="departure-board-tile__kicker setup-entry-artifact__kicker">{t(kicker)}</span>
       <span className="departure-board-tile__code setup-entry-artifact__split" aria-hidden="true">
         {cells.map((cell, index) => (
           <span key={`${cell}-${index}`}>{cell === "_" || cell === " " ? "\u00A0" : cell}</span>
         ))}
       </span>
-      <span className="departure-board-tile__copy setup-entry-artifact__copy">{copy}</span>
-      <em>{status}</em>
+      <span className="departure-board-tile__copy setup-entry-artifact__copy">{t(copy)}</span>
+      <em>{t(status)}</em>
     </button>
   );
 }
@@ -168,8 +176,9 @@ interface ModeSwitchProps<T extends string> {
 }
 
 export function ModeSwitch<T extends string>({ options, value, onChange, label = "Setup mode" }: ModeSwitchProps<T>): JSX.Element {
+  const { t } = useLanguage();
   return (
-    <div className="setup-mode-selector" role="group" aria-label={label}>
+    <div className="setup-mode-selector" role="group" aria-label={t(label)}>
       {options.map((option) => (
         <button
           key={option.value}
@@ -178,7 +187,7 @@ export function ModeSwitch<T extends string>({ options, value, onChange, label =
           aria-pressed={option.value === value}
           onClick={() => onChange(option.value)}
         >
-          {option.label}
+          {t(option.label)}
         </button>
       ))}
     </div>
@@ -192,11 +201,13 @@ interface SetupSummaryRowProps {
 }
 
 export function SetupSummaryRow({ label, value, detail }: SetupSummaryRowProps): JSX.Element {
+  const { t } = useLanguage();
+  const say = (part: ReactNode): ReactNode => (typeof part === "string" ? t(part) : part);
   return (
     <div className="setup-summary-row">
-      <span>{label}</span>
-      <strong>{value}</strong>
-      {detail ? <em>{detail}</em> : null}
+      <span>{t(label)}</span>
+      <strong>{say(value)}</strong>
+      {detail ? <em>{say(detail)}</em> : null}
     </div>
   );
 }
@@ -211,12 +222,13 @@ interface SetupTicketSlipProps {
 }
 
 export function SetupTicketSlip({ label, value, detail, tone = "neutral", className, ariaLabel }: SetupTicketSlipProps): JSX.Element {
+  const { t } = useLanguage();
   return (
     <div
       className={["ticket-slip", `ticket-slip--${tone}`, "setup-room-code-plate", className].filter(Boolean).join(" ")}
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ? t(ariaLabel) : undefined}
     >
-      <span>{label}</span>
+      <span>{t(label)}</span>
       <strong>{value}</strong>
       {detail ? <em>{detail}</em> : null}
     </div>
@@ -249,14 +261,15 @@ export function TokenButton({
     "chip-button",
     className
   ].filter(Boolean).join(" ");
+  const { t } = useLanguage();
 
   if (!onClick) {
-    return <span className={classes}>{label}</span>;
+    return <span className={classes}>{t(label)}</span>;
   }
 
   return (
     <button type="button" className={classes} disabled={disabled} aria-pressed={selected} data-testid={testId} onClick={onClick}>
-      {label}
+      {t(label)}
     </button>
   );
 }

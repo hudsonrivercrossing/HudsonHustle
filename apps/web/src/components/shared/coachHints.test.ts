@@ -88,6 +88,12 @@ describe("completedMoments", () => {
     expect(completedMoments([{ type: "station_built", playerId: "p1" }], "p1").sort()).toEqual(["city-selected", "your-turn"]);
   });
 
+  it("gives the trains tip one turn after the first claim, then retires it", () => {
+    expect(completedMoments([{ type: "route_claimed", playerId: "p1" }], "p1")).not.toContain("trains");
+    expect(completedMoments([{ type: "route_claimed", playerId: "p1" }, { type: "card_drawn", playerId: "p2" }], "p1")).not.toContain("trains");
+    expect(completedMoments([{ type: "route_claimed", playerId: "p1" }, { type: "card_drawn", playerId: "p1" }], "p1")).toContain("trains");
+  });
+
   it("does not count a failed tunnel as having claimed a route", () => {
     expect(completedMoments([{ type: "tunnel_failed", playerId: "p1" }], "p1")).toEqual(["your-turn"]);
   });

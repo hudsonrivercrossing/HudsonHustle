@@ -1,3 +1,4 @@
+import { useLanguage } from "../../app/language";
 import { useState } from "react";
 import type { RoomSummary, RoomSeatSummary, TimerUpdate } from "@hudson-hustle/game-core";
 import { hudsonHustleReleasedConfigs } from "@hudson-hustle/game-data";
@@ -83,6 +84,7 @@ export function LobbyScreen({
   error = null
 }: LobbyScreenProps): JSX.Element {
   const setupHeroImageUrl = "/setup/landing-bg.webp";
+  const { t } = useLanguage();
   // Waiting for the table to fill is the one quiet minute a new player has to read the rules.
   const [guideOpen, setGuideOpen] = useState(false);
   const mapSummary = hudsonHustleReleasedConfigs.find((config) => config.configId === room.configId);
@@ -99,7 +101,7 @@ export function LobbyScreen({
       : describeLobby(room, localSeat, Boolean(canStart));
   const lobbyPreflight = (
     <div className="setup-preflight-card">
-      <span className="setup-preflight-card__eyebrow">Room board</span>
+      <span className="setup-preflight-card__eyebrow">{t("Room board")}</span>
       <MapThumbnail configId={room.configId} mapName={room.mapName} version={room.configVersion} />
       <div className="setup-summary-stack">
         <SetupSummaryRow label="Room" value={room.roomCode} />
@@ -131,7 +133,7 @@ export function LobbyScreen({
       <div className="setup-counter__status">
         <StateSurface
           tone={lobbyTone}
-          eyebrow={`Room ${room.roomCode}`}
+          eyebrow={t(`Room ${room.roomCode}`)}
           headline={lobbyHeadline}
           copy={lobbyCopy}
           testId="lobby-status-banner"
@@ -183,10 +185,10 @@ export function LobbyScreen({
                 />
                 <div className="row-object__main">
                   <strong className="row-object__title">
-                    {seat.playerName ?? "Open seat"}
+                    {seat.playerName ?? t("Open seat")}
                   </strong>
                   <p className="row-object__meta">
-                    {describeSeat(seat, isSelf)}
+                    {t(describeSeat(seat, isSelf))}
                   </p>
                 </div>
                 <div className="row-object__stats seat-status-stack">
@@ -196,7 +198,7 @@ export function LobbyScreen({
             );
           })}
         </div>
-        {timer?.deadlineAt ? <p className="muted-copy">Timer will activate when the next live turn begins.</p> : null}
+        {timer?.deadlineAt ? <p className="muted-copy">{t("Timer will activate when the next live turn begins.")}</p> : null}
       </SetupStepPanel>
     </SetupShell>
   );

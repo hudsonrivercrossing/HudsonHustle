@@ -8,6 +8,7 @@
 - **Map data:** `packages/game-data/` and `configs/hudson-hustle/`. Maps are checked when loaded (`map-validation.ts`), and `board-geometry.ts` is the one place that says where a route runs, how long each space is and what box a station name takes. Layout tests in `packages/game-data/tests/` run on every released map
 - **Styles:** `apps/web/src/styles/` — plain CSS with custom properties, one file per component
 - **Design tokens:** `apps/web/src/styles/theme.css` — the single source of truth
+- **Language:** the interface is read in English or Chinese, chosen with the switch and kept in `apps/web/src/app/language.tsx`. Sentences are written once, in English, where they are used: `app/siteChinese.ts` holds the Chinese for everything outside the table, `components/ui/game/tableChinese.ts` for the table, and the rulebook's two texts live side by side in `components/screens/guidebook/guideContent.ts`. A new sentence needs its Chinese in the matching file; the tests beside those files list what is missing. Place names stay in the language the map was drawn in
 
 There is no Storybook and no separate design file. The running app is the reference: change the code, then look at it.
 

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../app/language";
 import { Button } from "../ui/primitives";
 import { DepartureBoardTile, SetupShell } from "../setup";
 
@@ -11,6 +12,7 @@ interface SetupGatewayProps {
 
 export function SetupGateway({ onQuickStart, onChooseLocal, onChooseOnline, onOpenGuide }: SetupGatewayProps): JSX.Element {
   const setupHeroImageUrl = "/setup/landing-bg.webp";
+  const { t } = useLanguage();
 
   return (
     <SetupShell
@@ -22,12 +24,12 @@ export function SetupGateway({ onQuickStart, onChooseLocal, onChooseOnline, onOp
     >
       <div className="setup-first-game">
         <p className="setup-first-game__copy">
-          Collect cards, claim routes on the map, and connect the cities on your tickets. Most points wins.
+          {t("Collect cards, claim routes on the map, and connect the cities on your tickets. Most points wins.")}
         </p>
         <Button variant="primary" onClick={onQuickStart} data-testid="gateway-first-game">
           Play your first game
         </Button>
-        <p className="setup-first-game__note">You against one easy bot on New York Harbor. Tips appear as you play.</p>
+        <p className="setup-first-game__note">{t("You against one easy bot on New York Harbor. Tips appear as you play.")}</p>
       </div>
       <div className="setup-entry-grid setup-entry-grid--gateway">
         <DepartureBoardTile

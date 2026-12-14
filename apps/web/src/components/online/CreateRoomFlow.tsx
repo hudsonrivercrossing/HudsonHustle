@@ -1,3 +1,4 @@
+import { useLanguage } from "../../app/language";
 import type { BotDifficulty } from "@hudson-hustle/game-core";
 import { botName, type HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
 import { FormField } from "../ui/primitives/FormField";
@@ -60,6 +61,7 @@ export function CreateRoomFlow({
   onChangeBotDifficulty,
   onCreateRoom
 }: CreateRoomFlowProps): JSX.Element {
+  const { t } = useLanguage();
   const createRoom = () =>
     onCreateRoom({
       hostName: hostName.trim() || "Host",
@@ -103,9 +105,9 @@ export function CreateRoomFlow({
           <div className="setup-field-grid">
             <FormField label="Players">
               <select value={playerCount} onChange={(e) => onChangePlayerCount(Number(e.target.value) as 2 | 3 | 4)}>
-                <option value={2}>2 players</option>
-                <option value={3}>3 players</option>
-                <option value={4}>4 players</option>
+                <option value={2}>{t("2 players")}</option>
+                <option value={3}>{t("3 players")}</option>
+                <option value={4}>{t("4 players")}</option>
               </select>
             </FormField>
           </div>
@@ -154,7 +156,7 @@ export function CreateRoomFlow({
             <select value={configId} onChange={(e) => onChangeConfigId(e.target.value)}>
               {mapChoices(releasedConfigs).map((choice) => (
                 <option key={choice.configId} value={choice.configId}>
-                  {choice.label}
+                  {t(choice.label)}
                 </option>
               ))}
             </select>

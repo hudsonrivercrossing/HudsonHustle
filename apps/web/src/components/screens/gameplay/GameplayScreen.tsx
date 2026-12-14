@@ -35,7 +35,7 @@ import {
   buildEndgameLedgers,
   describeMargin,
   describeWinner,
-  mapWords,
+  tableWords,
   shuffleAvatars,
   type GameplayNotification
 } from "../../ui/game";
@@ -45,6 +45,8 @@ import { Button } from "../../ui/primitives/Button";
 import { ModalShell } from "../../ui/primitives/ModalShell";
 import { SectionHeader } from "../../ui/primitives/SectionHeader";
 import { GuidebookScreen } from "../GuidebookScreen";
+import { useLanguage } from "../../../app/language";
+import { LanguageSwitch } from "../../shared/LanguageSwitch";
 import { ReplayScreen } from "../replay/ReplayScreen";
 import { canDrawCards, describeRouteCost, describeTunnelRisk, getRouteUnavailableReason } from "./routeAvailability";
 import { useCardFlight } from "./useCardFlight";
@@ -249,9 +251,13 @@ export function GameplayScreen({
     () => (canAct && currentCity ? getAffordableStationColors(game, config) : []),
     [canAct, config, currentCity, game]
   );
+  // The table is read in the language the player chose, whatever language the map was drawn in.
+  const { language } = useLanguage();
+  // A map's own phrases are written in the map's language; a reader of the other one gets the usual ones.
+  const mapInReaderLanguage = Boolean(config.lang?.toLowerCase().startsWith("zh")) === (language === "zh");
   const words = useMemo(
-    () => mapWords(config.vocabulary, { lang: config.lang, typeLabels: config.typeLabelOverrides }),
-    [config.vocabulary, config.lang, config.typeLabelOverrides]
+    () => tableWords(config, language),
+    [config.vocabulary, config.lang, config.typeLabelOverrides, language]
   );
   const routeUnavailable = currentRoute ? getRouteUnavailableReason({ game, config, routeId: currentRoute.id, canAct }) : null;
   const routeUnavailableReason = routeUnavailable ? words.reword(routeUnavailable) : null;
@@ -330,6 +336,7 @@ export function GameplayScreen({
     return (
       <MapWordsProvider value={words}>
         <GuidebookScreen
+          map={config}
           onBack={() => setGuideOpen(false)}
           onReplayTour={() => {
             resetTips();
@@ -390,6 +397,7 @@ export function GameplayScreen({
             {words.reword("Guide")}
           </Button>
           <ScoreGuide className="score-guide--subtle tabletop__menu-item" label={words.reword("Score")} />
+          <LanguageSwitch className="tabletop__menu-item tabletop__language" />
           <Button
             className="tabletop__menu-button tabletop__menu-button--leave"
             onClick={() => {
@@ -508,8 +516,8 @@ export function GameplayScreen({
         <TunnelRevealMoment
           key={tunnel.reveal.key}
           reveal={tunnel.reveal}
-          typeLabel={config.typeLabelOverrides?.tunnel}
-          phrases={config.vocabulary?.tunnelMoment}
+          typeLabel={mapInReaderLanguage ? config.typeLabelOverrides?.tunnel : undefined}
+          phrases={mapInReaderLanguage ? config.vocabulary?.tunnelMoment : undefined}
           cardPalette={cardPalette}
           onSettle={tunnel.settle}
           onDone={tunnel.dismiss}

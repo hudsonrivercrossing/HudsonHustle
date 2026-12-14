@@ -1,3 +1,4 @@
+import { useLanguage } from "../../app/language";
 import type { RoomSummary } from "@hudson-hustle/game-core";
 import type { HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
 import { estimatedMinutes, SetupActions, SetupStepPanel } from "../setup";
@@ -34,12 +35,13 @@ export function InviteLanding({
   joining,
   onUseAnotherCode
 }: InviteLandingProps): JSX.Element {
+  const { t } = useLanguage();
   if (!room) {
     return (
       <SetupStepPanel
         eyebrow="Invitation"
         title={looking ? "Finding your table…" : "This table could not be found"}
-        meta={looking ? `Room ${roomCode}` : "The game may have ended, or the link may be incomplete."}
+        meta={looking ? t(`Room ${roomCode}`) : "The game may have ended, or the link may be incomplete."}
         actions={
           looking ? undefined : (
             <SetupActions>
@@ -57,9 +59,9 @@ export function InviteLanding({
   const openSeat = room.seats.find((seat) => seat.playerName === null);
   const config = releasedConfigs.find((candidate) => candidate.configId === room.configId);
   const facts = [
-    `${room.playerCount} players`,
-    config ? `about ${estimatedMinutes(config.routeCount)} min` : null,
-    room.turnTimeLimitSeconds > 0 ? `${room.turnTimeLimitSeconds}s a turn` : null
+    t(`${room.playerCount} players`),
+    config ? t(`about ${estimatedMinutes(config.routeCount)} min`) : null,
+    room.turnTimeLimitSeconds > 0 ? t(`${room.turnTimeLimitSeconds}s a turn`) : null
   ].filter(Boolean);
   const started = room.status !== "lobby";
 
@@ -91,11 +93,12 @@ export function InviteLanding({
       >
         <div className="invite-landing">
           <p className="invite-landing__pitch">
-            Hudson Hustle is a board game for two to four. Collect cards, claim routes on the map, and connect the cities on your tickets. Tips
-            appear as you play, so you can learn it at the table.
+            {t(
+              "Hudson Hustle is a board game for two to four. Collect cards, claim routes on the map, and connect the cities on your tickets. Tips appear as you play, so you can learn it at the table."
+            )}
           </p>
           {started ? (
-            <p className="invite-landing__closed">This game has already started. Ask {host ?? "the host"} for a link to the next one.</p>
+            <p className="invite-landing__closed">{t(`This game has already started. Ask ${host ?? "the host"} for a link to the next one.`)}</p>
           ) : openSeat ? (
             <FormField label="Your name">
               <input
@@ -108,7 +111,7 @@ export function InviteLanding({
               />
             </FormField>
           ) : (
-            <p className="invite-landing__closed">Every seat at this table is taken. Ask {host ?? "the host"} to open one.</p>
+            <p className="invite-landing__closed">{t(`Every seat at this table is taken. Ask ${host ?? "the host"} to open one.`)}</p>
           )}
         </div>
       </SetupStepPanel>

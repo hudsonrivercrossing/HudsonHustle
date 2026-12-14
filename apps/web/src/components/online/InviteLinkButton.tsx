@@ -1,3 +1,4 @@
+import { useLanguage } from "../../app/language";
 import { useEffect, useState } from "react";
 import { routePath } from "../../app/routes";
 import { Button } from "../ui/primitives/Button";
@@ -11,6 +12,7 @@ interface InviteLinkButtonProps {
 /** Copies a link that opens the join flow with this room's code filled in. */
 export function InviteLinkButton({ roomCode }: InviteLinkButtonProps): JSX.Element {
   const [state, setState] = useState<"idle" | "copied" | "manual">("idle");
+  const { t } = useLanguage();
   const link = `${window.location.origin}${routePath({ name: "room", roomCode })}`;
 
   useEffect(() => {
@@ -37,7 +39,7 @@ export function InviteLinkButton({ roomCode }: InviteLinkButtonProps): JSX.Eleme
         {state === "copied" ? "Link copied" : "Copy invite link"}
       </Button>
       {state === "manual" ? (
-        <input className="invite-link__manual" readOnly value={link} aria-label="Invite link" onFocus={(event) => event.currentTarget.select()} />
+        <input className="invite-link__manual" readOnly value={link} aria-label={t("Invite link")} onFocus={(event) => event.currentTarget.select()} />
       ) : null}
     </div>
   );

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../app/language";
 import { botDifficulties, type BotDifficulty } from "@hudson-hustle/game-core";
 import { FormField } from "../ui/primitives/FormField";
 
@@ -16,12 +17,13 @@ interface BotDifficultyFieldProps {
 
 /** One setting for every bot at the table. Shown only when the table has a bot. */
 export function BotDifficultyField({ value, onChange }: BotDifficultyFieldProps): JSX.Element {
+  const { t } = useLanguage();
   return (
     <FormField label="Bot difficulty" helper={descriptions[value]}>
       <select value={value} onChange={(event) => onChange(event.target.value as BotDifficulty)}>
         {botDifficulties.map((difficulty) => (
           <option key={difficulty} value={difficulty}>
-            {botDifficultyLabels[difficulty]}
+            {t(botDifficultyLabels[difficulty])}
           </option>
         ))}
       </select>

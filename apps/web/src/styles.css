@@ -13,6 +13,7 @@
 @import './styles/primitives/surface-card.css';
 @import './styles/primitives/row-object.css';
 @import './styles/primitives/modal-shell.css';
+@import './styles/primitives/language-switch.css';
 @import './styles/game/score-guide.css';
 @import './styles/game/notifications.css';
 @import './styles/screens/guidebook.css';

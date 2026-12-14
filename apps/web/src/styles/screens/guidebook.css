@@ -4,7 +4,7 @@
   min-height: 100vh;
   padding: clamp(18px, 4vw, 48px);
   display: grid;
-  place-items: center;
+  place-items: start center;
   position: relative;
   isolation: isolate;
   overflow: auto;
@@ -18,6 +18,10 @@
   top: clamp(14px, 3vw, 28px);
   right: clamp(14px, 3vw, 34px);
   z-index: var(--z-raised-2);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-stack-sm);
 }
 
 .guidebook-shell::before {
@@ -43,6 +47,7 @@
 
 .guidebook-card {
   width: min(680px, 100%);
+  margin-top: var(--space-stack-xl);
   display: grid;
   gap: 18px;
   padding: clamp(18px, 3vw, 28px);
@@ -50,28 +55,6 @@
   border-radius: var(--radius-ticket);
   background: linear-gradient(180deg, oklch(22.87% 0.0198 239.25 / 0.94), oklch(16.36% 0.0153 239.45 / 0.96)), repeating-linear-gradient(90deg, color-mix(in oklch, var(--control-ink-solid) 1.8%, transparent) 0 1px, transparent 1px 34px);
   box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.08), 0 28px 72px oklch(0% 0 0 / 0.42);
-}
-
-.guidebook-progress-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.guidebook-progress-row span,
-.guidebook-progress-row strong {
-  margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: var(--type-xs);
-  font-weight: var(--weight-bold);
-  color: var(--guidebook-muted);
-}
-
-.guidebook-rule-card {
-  display: grid;
-  gap: 20px;
 }
 
 .guidebook-copy {
@@ -125,55 +108,137 @@
   background: var(--setup-token-brass);
 }
 
-.guidebook-note {
-  margin: 0;
-  padding-top: 14px;
-  border-top: 1px dashed color-mix(in oklch, var(--control-ink-solid) 18%, transparent);
-  color: color-mix(in oklch, var(--control-surface-solid) 82%, transparent);
-  line-height: 1.5;
-}
-
-.guidebook-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 14px;
-  border-top: 1px solid color-mix(in oklch, var(--control-ink-solid) 16%, transparent);
-}
-
-.guidebook-track {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  gap: 7px;
-}
-
-.guidebook-track__dot {
-  width: 20px;
-  height: 5px;
-  border-radius: var(--radius-pill);
-  background: color-mix(in oklch, var(--control-ink-solid) 18%, transparent);
-}
-
-.guidebook-track__dot--active {
-  background: var(--setup-token-brass);
-}
-
 @media (max-width: 720px) {
   .guidebook-shell {
     padding: 14px;
     place-items: start center;
-    padding-top: 76px;
   }
 
+  /* On a phone the buttons take their own row above the page instead of floating over it. */
   .guidebook-page-action {
-    top: 14px;
-    right: 14px;
+    position: static;
+    justify-self: stretch;
+    margin-bottom: var(--space-stack-md);
   }
 
-  .guidebook-nav {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+  .guidebook-card {
+    margin-top: 0;
   }
+}
+
+/* The rulebook is one page: an opening, a list of its sections, then the sections. */
+.guidebook-head {
+  display: grid;
+  gap: var(--space-stack-md);
+}
+
+.guidebook-intro {
+  margin: 0;
+  max-width: 60ch;
+  font-size: var(--type-md);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.guidebook-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-stack-sm);
+  padding-block: var(--space-stack-md);
+  border-block: 1px solid color-mix(in oklch, var(--control-ink-solid) 16%, transparent);
+}
+
+.guidebook-contents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit-target-min);
+  padding: 0 var(--space-stack-md);
+  border: 1px solid color-mix(in oklch, var(--control-ink-solid) 22%, transparent);
+  border-radius: var(--radius-pill);
+  color: var(--guidebook-ink);
+  font-size: var(--type-sm);
+  text-decoration: none;
+}
+
+.guidebook-contents a:focus-visible {
+  outline: 2px solid var(--setup-token-brass);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .guidebook-contents a:hover {
+    border-color: var(--setup-token-brass);
+  }
+}
+
+.guidebook-section,
+.guidebook-glossary {
+  display: grid;
+  gap: var(--space-stack-md);
+  padding-top: var(--space-stack-lg);
+  /* Clear of the buttons fixed at the top when a section is jumped to. */
+  scroll-margin-top: 88px;
+}
+
+.guidebook-copy h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--type-xl);
+  line-height: 1.15;
+  color: var(--guidebook-ink);
+  text-wrap: balance;
+}
+
+.guidebook-glossary p {
+  margin: 0;
+  color: var(--guidebook-muted);
+}
+
+.guidebook-glossary dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-stack-sm);
+  margin: 0;
+}
+
+.guidebook-glossary dl > div {
+  padding: var(--space-stack-sm) var(--space-stack-md);
+  border: 1px solid color-mix(in oklch, var(--control-ink-solid) 18%, transparent);
+  border-radius: var(--radius-control);
+}
+
+.guidebook-glossary dt {
+  font-weight: var(--weight-bold);
+}
+
+.guidebook-glossary dd {
+  margin: 0;
+  color: var(--guidebook-muted);
+  font-size: var(--type-sm);
+}
+
+.guidebook-table {
+  width: min(100%, 320px);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.guidebook-table caption {
+  padding-bottom: var(--space-stack-xs);
+  color: var(--guidebook-muted);
+  font-size: var(--type-sm);
+  text-align: left;
+}
+
+.guidebook-table th,
+.guidebook-table td {
+  padding: var(--space-stack-xs) var(--space-stack-md);
+  border-bottom: 1px solid color-mix(in oklch, var(--control-ink-solid) 14%, transparent);
+  text-align: right;
+}
+
+.guidebook-table th {
+  color: var(--guidebook-muted);
+  font-size: var(--type-sm);
+  font-weight: var(--weight-semibold);
 }

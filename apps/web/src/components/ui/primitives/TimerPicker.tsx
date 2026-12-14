@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../app/language";
 import { Button } from "./Button";
 
 interface TimerPickerProps {
@@ -7,13 +8,14 @@ interface TimerPickerProps {
 }
 
 export function TimerPicker({ value, onChange, step = 15 }: TimerPickerProps): JSX.Element {
+  const { t } = useLanguage();
   return (
-    <div className="timer-picker" role="group" aria-label="Turn timer">
+    <div className="timer-picker" role="group" aria-label={t("Turn timer")}>
       <Button aria-label={`${step} seconds less`} onClick={() => onChange(Math.max(0, value - step))}>
         −{step}
       </Button>
       <output className="timer-picker__value" aria-live="polite">
-        {value === 0 ? "Untimed" : `${value}s`}
+        {t(value === 0 ? "Untimed" : `${value}s`)}
       </output>
       <Button aria-label={`${step} seconds more`} onClick={() => onChange(value + step)}>
         +{step}

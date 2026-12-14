@@ -163,6 +163,12 @@ export const chineseLines: Record<string, string> = {
   "Every space you claim uses one of your trains. When any player is nearly out, the final round begins, and tickets you have not connected cost their points.":
     "每占一格用掉一个{train}。有人的{train}快用完时就进入最后一轮，到那时没连通的{ticket}要扣分。",
   "Your hand": "你的手牌",
+  "No cards yet. Draw from the deck or the face-up cards.": "还没有牌。从牌堆或明牌里抽。",
+  // The tunnel's cards being turned over, on a map with no lines of its own for it
+  Tunnel: "{tunnel}",
+  "no cost": "不加价",
+  "No cards left to turn over.": "没有牌可翻了。",
+  "Clear. No extra cost.": "通过，没有加价。",
   "Hover or tap a ticket and its two stations light up on the map.": "指着或点一张{ticket}，它的两个站会在地图上亮起来。",
   Stations: "{station}",
   "A station borrows a rival's route": "{station}能借对手的一条线",
@@ -234,6 +240,10 @@ const chinesePatterns: Pattern[] = [
     /^Three cards are turned over when you claim\. Each one in your color, and each (.+) card, costs one more card\.$/,
     (m) => `占的时候翻三张牌。翻出的每一张和你付的同一种的牌，以及每一张${m[1]}，都要多付一张。`
   ],
+  [/^(.+) digs$/, (m) => `${m[1]} 过{tunnel}`],
+  [/^Paying in (.+)\. Each (.+) or (.+) card adds one\.$/, (m) => `用${m[1]}付。翻出${m[2]}或${m[3]}，每张多付一张。`],
+  [/^(\d+) extra cards?, paid\.$/, (m) => `多付了 ${m[1]} 张，占下了。`],
+  [/^(\d+) extra cards? needed\. The claim fails\.$/, (m) => `要多付 ${m[1]} 张，付不出。这次没占成。`],
   [/^You can cover (\d+) extra cards?\.$/, (m) => `你还付得起 ${m[1]} 张加价。`],
   [
     /^No rival route reaches this city yet, so a station here would not help you now\. It uses your turn and gives up the (\d+) points an unbuilt station scores\.$/,
