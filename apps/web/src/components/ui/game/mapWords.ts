@@ -107,6 +107,18 @@ export function mapWords(vocabulary: MapVocabulary | undefined, setting: MapWord
   };
 }
 
+/**
+ * What a table on a Chinese map sets on its root so the map's own font files are used first: the
+ * attribute the stylesheet keys on and the family name declared for that map in fonts.css. Nothing
+ * for other maps, or when the names are shown translated and the system's faces draw them.
+ */
+export function mapFaceProps(map: { id: string; lang?: string; namesTranslated?: boolean }): { "data-map-face"?: string; style?: Record<string, string> } {
+  if (!map.lang?.toLowerCase().startsWith("zh") || map.namesTranslated) {
+    return {};
+  }
+  return { "data-map-face": map.id, style: { "--map-face": `"Map Names ${map.id}"` } };
+}
+
 const MapWordsContext = createContext<MapWords>(usualWords);
 
 /** Gives everything beneath it the words of one map. */

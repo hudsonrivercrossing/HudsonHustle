@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { GameState, MapConfig } from "@hudson-hustle/game-core";
 import type { getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";
-import { BoardMap, useMapWords } from "../../ui/game";
+import { BoardMap, mapFaceProps, useMapWords } from "../../ui/game";
 import { Panel } from "../../ui/primitives/Panel";
 import { Button } from "../../ui/primitives/Button";
 import { buildReplaySteps } from "./replaySteps";
@@ -57,7 +57,7 @@ export function ReplayScreen({ game, config, visuals, onClose }: ReplayScreenPro
   }
 
   return (
-    <div className="app-shell app-shell--gameplay-hud replay-screen" data-names={config.namesTranslated ? "translated" : undefined} data-config-theme={visuals.theme}>
+    <div className="app-shell app-shell--gameplay-hud replay-screen" {...mapFaceProps(config)} data-names={config.namesTranslated ? "translated" : undefined} data-config-theme={visuals.theme}>
       <header className="replay-screen__header">
         <h1 className="replay-screen__title">{words.reword("Replay")}</h1>
         <Button onClick={onClose}>{words.reword("Back to results")}</Button>

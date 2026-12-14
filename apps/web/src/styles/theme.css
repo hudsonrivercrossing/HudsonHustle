@@ -225,6 +225,20 @@
   font-family: var(--font-body);
 }
 
+/* The interface read in Chinese sets its headings in the system's Kai face. The map-name subsets hold
+   only station names, so a heading set in them changed face from one character to the next, and a
+   page that merely listed the maps fetched every map's font files. Tables on a Chinese map ask for
+   their own subset below. */
+:root[lang|="zh"] {
+  --font-display: "Fraunces", "Fraunces Fallback", Georgia, "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "Noto Serif CJK SC", serif;
+}
+
+/* A table on a Chinese map names that map's own face (`--map-face`, set on the table) ahead of the shared
+   family, so its names come from its own two font files and no other map's. */
+[data-map-face] {
+  --font-display: "Fraunces", var(--map-face), "Fraunces Fallback", Georgia, "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "Noto Serif CJK SC", serif;
+}
+
 /* Station names shown in a language the map was not drawn in are set in the system's faces. The subset
    faces hold only the characters of each map's own names, so a translated name would be drawn half in
    one face and half in another. Set on the table and on the board, which each carry `data-names`. */

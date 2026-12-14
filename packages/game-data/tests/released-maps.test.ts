@@ -114,6 +114,24 @@ describe.each(hudsonHustleReleasedConfigs.map((config) => config.configId))("wha
   });
 });
 
+describe.each(hudsonHustleReleasedConfigs.map((config) => config.configId).filter((configId) => hudsonHustleConfigRegistry[configId].map.lang?.startsWith("zh")))(
+  "the family of its own that Chinese map %s is drawn in",
+  (configId) => {
+    it("is declared in fonts.css as \"Map Names\" and the map's id, over that map's own two files", () => {
+      // The table asks for this family by name (mapFaceProps in the web app), so that only this map's files are fetched.
+      const family = `Map Names ${hudsonHustleConfigRegistry[configId].map.mapId}`;
+      const files = [...fontsCss.matchAll(/@font-face\s*\{([^}]*)\}/g)]
+        .filter((rule) => rule[1].includes(`font-family: "${family}"`))
+        .map((rule) => /url\("([^"]+)"\)/.exec(rule[1])?.[1] ?? "");
+      expect(files, `fonts.css has no @font-face for "${family}"`).toHaveLength(2);
+      for (const file of files) {
+        expect(file).toContain(`-${configId}-`);
+        expect(existsSync(path.join(publicDir, file)), file).toBe(true);
+      }
+    });
+  }
+);
+
 describe("the font subsets", () => {
   it("are read from fonts.css", () => {
     // If the rules were ever written another way, the checks above would pass by finding nothing.

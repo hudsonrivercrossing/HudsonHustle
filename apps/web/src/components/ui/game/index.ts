@@ -4,7 +4,7 @@ export { FloatingBuildPanel } from "./FloatingBuildPanel";
 export { EndgameGrid } from "./EndgameGrid";
 export { CardSwatch } from "./CardSwatch";
 export { formatCardLabel } from "./formatCardLabel";
-export { MapWordsProvider, mapWords, tableWords, useMapWords, type MapWords } from "./mapWords";
+export { MapWordsProvider, mapFaceProps, mapWords, tableWords, useMapWords, type MapWords } from "./mapWords";
 export { RouteBuildPanel } from "./RouteBuildPanel";
 export { shuffleAvatars } from "./seatAvatars";
 export { StationBuildPanel } from "./StationBuildPanel";
