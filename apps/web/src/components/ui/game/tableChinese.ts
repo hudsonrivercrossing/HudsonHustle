@@ -163,6 +163,7 @@ export const chineseLines: Record<string, string> = {
   "Every space you claim uses one of your trains. When any player is nearly out, the final round begins, and tickets you have not connected cost their points.":
     "每占一格用掉一个{train}。有人的{train}快用完时就进入最后一轮，到那时没连通的{ticket}要扣分。",
   "Your hand": "你的手牌",
+  "Hover or tap a ticket and its two stations light up on the map.": "指着或点一张{ticket}，它的两个站会在地图上亮起来。",
   Stations: "{station}",
   "A station borrows a rival's route": "{station}能借对手的一条线",
   "It counts one rival route in that city toward your tickets. Stations cost one, two, then three cards; each one left unbuilt scores 4.":
@@ -212,7 +213,7 @@ const chinesePatterns: Pattern[] = [
   [/^Timer (\d+)s$/, (m) => `每回合 ${m[1]} 秒`],
   [/^(\d+) seconds left\.$/, (m) => `还剩 ${m[1]} 秒。`],
   // Seats
-  [/^(\d+) points$/, (m) => `${m[1]} 分`],
+  [/^(\d+) points?$/, (m) => `${m[1]} 分`],
   // Tickets
   [/^(.+), choose starting tickets$/, (m) => `${m[1]}，选开局的{ticket}`],
   [/^(.+), keep new tickets$/, (m) => `${m[1]}，留下新抽的{ticket}`],

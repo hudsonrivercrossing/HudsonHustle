@@ -347,7 +347,7 @@ export function GameplayScreen({
 
   return (
     <MapWordsProvider value={words}>
-    <div className="app-shell app-shell--gameplay-hud tabletop" lang={config.lang} data-config-theme={visuals.theme} data-tray={shownTray} data-map={wholeMap ? "whole" : "close"}>
+    <div className="app-shell app-shell--gameplay-hud tabletop" lang={config.lang} data-config-theme={visuals.theme} data-tray={shownTray} data-map={wholeMap || (phoneTable && choosingTickets) ? "whole" : "close"}>
       <header className="tabletop__top" {...behindSheet}>
         <h1 className="visually-hidden">{config.name} game table</h1>
         <div className="tabletop__seats" data-tour-target="roster">
@@ -618,7 +618,9 @@ export function GameplayScreen({
         resetToken={tipsResetToken}
         completed={completedMoments(game.events, viewer.id)}
         moment={
-          showLeaveConfirm || replayOpen
+          // On a phone the ticket tip would lie over the strip of map the tickets light up, and the
+          // chooser under it already says the same thing.
+          showLeaveConfirm || replayOpen || (phoneTable && choosingTickets)
             ? null
             : pickCoachMoment({
                 phase: game.phase,

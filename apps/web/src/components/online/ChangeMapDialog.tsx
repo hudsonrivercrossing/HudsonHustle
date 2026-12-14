@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
-import { MapThumbnail } from "../setup";
+import { estimatedMinutes, MapThumbnail } from "../setup";
 import { useMapWords } from "../ui/game";
 import { Button } from "../ui/primitives/Button";
 import { FormField } from "../ui/primitives/FormField";
@@ -46,7 +46,7 @@ export function ChangeMapDialog({ maps, currentConfigId, offlineNames, starting,
           {selected ? (
             <p className="change-map__meta">
               {/* ~0.6 min per route + 20 min base from playtesting, as on the setup screen */}
-              {words.reword(`${selected.cityCount} stops · ${selected.routeCount} routes · about ${Math.round(selected.routeCount * 0.6 + 20)} min`)}
+              {words.reword(`${selected.cityCount} stops · ${selected.routeCount} routes · about ${estimatedMinutes(selected.routeCount)} min`)}
             </p>
           ) : null}
         </div>

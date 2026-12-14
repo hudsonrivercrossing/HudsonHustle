@@ -920,6 +920,21 @@ Action rows */
   gap: var(--space-stack-xs);
 }
 
+/* An invite link opened by someone who has never seen the game: the picture of the map, what the game is, one field. */
+.invite-landing {
+  display: grid;
+  gap: var(--space-stack-md);
+}
+
+.invite-landing__pitch,
+.invite-landing__closed {
+  margin: 0;
+  max-width: 60ch;
+  font-size: var(--type-md);
+  line-height: var(--lh-normal);
+  text-wrap: pretty;
+}
+
 .setup-guide-link {
   margin-top: 16px;
   text-align: left;

@@ -101,6 +101,7 @@ export function TicketChoice({ title, tickets, config, minimumKeep, selectedIds,
         <p className="ticket-choice__rule">
           {words.reword(`Keep at least ${minimumKeep}. A ticket you keep and do not connect costs its points.`)}
         </p>
+        <p className="ticket-choice__rule">{words.reword("Hover or tap a ticket and its two stations light up on the map.")}</p>
       </header>
       <ul className="table-tickets__list">
         {tickets.map((ticket) => {
@@ -121,7 +122,11 @@ export function TicketChoice({ title, tickets, config, minimumKeep, selectedIds,
                 onMouseLeave={() => onFocusTicket?.(null)}
                 onFocus={() => onFocusTicket?.(ticket)}
                 onBlur={() => onFocusTicket?.(null)}
-                onClick={() => onToggle(ticket.id)}
+                onClick={() => {
+                  // A finger cannot hover: the ticket just touched is the one shown on the map.
+                  onFocusTicket?.(ticket);
+                  onToggle(ticket.id);
+                }}
               >
                 <span className="ticket-stub__route">
                   <span className="ticket-stub__city">{getCityName(config, ticket.from)}</span>

@@ -1,5 +1,9 @@
+import { useState } from "react";
 import type { RoomSummary, RoomSeatSummary, TimerUpdate } from "@hudson-hustle/game-core";
+import { hudsonHustleReleasedConfigs } from "@hudson-hustle/game-data";
+import { GuidebookScreen } from "./GuidebookScreen";
 import {
+  estimatedMinutes,
   MapThumbnail,
   SetupActions,
   SetupBackButton,
@@ -79,6 +83,9 @@ export function LobbyScreen({
   error = null
 }: LobbyScreenProps): JSX.Element {
   const setupHeroImageUrl = "/setup/landing-bg.webp";
+  // Waiting for the table to fill is the one quiet minute a new player has to read the rules.
+  const [guideOpen, setGuideOpen] = useState(false);
+  const mapSummary = hudsonHustleReleasedConfigs.find((config) => config.configId === room.configId);
   const localSeat = room.seats.find((seat) => seat.seatId === localSeatId);
   const seatAvatars = shuffleAvatars(room.roomCode, room.seats.length);
   const canStart = realtimeReady && localSeat?.isHost && room.seats.every((seat) => seat.playerName) && room.seats.every((seat) => seat.ready);
@@ -96,11 +103,20 @@ export function LobbyScreen({
       <MapThumbnail configId={room.configId} mapName={room.mapName} version={room.configVersion} />
       <div className="setup-summary-stack">
         <SetupSummaryRow label="Room" value={room.roomCode} />
+        <SetupSummaryRow
+          label="Map"
+          value={room.mapName}
+          detail={mapSummary ? `${mapSummary.cityCount} stops · about ${estimatedMinutes(mapSummary.routeCount)} min` : undefined}
+        />
         <SetupSummaryRow label="Seats" value={`${occupiedCount}/${room.playerCount}`} detail={`${readyCount} ready`} />
         <SetupSummaryRow label="Timer" value={room.turnTimeLimitSeconds === 0 ? "Untimed" : `${room.turnTimeLimitSeconds}s`} />
       </div>
     </div>
   );
+
+  if (guideOpen) {
+    return <GuidebookScreen onBack={() => setGuideOpen(false)} />;
+  }
 
   return (
     <SetupShell
@@ -120,6 +136,18 @@ export function LobbyScreen({
           copy={lobbyCopy}
           testId="lobby-status-banner"
         />
+        {/* The banner says what the lobby is waiting for; the buttons that answer it sit right under it,
+            where a phone shows them without scrolling past the seats. */}
+        <div className="lobby-actions">
+          <Button variant={localSeat?.ready ? "secondary" : "primary"} disabled={!realtimeReady} onClick={() => onReadyChange(!localSeat?.ready)}>
+            {localSeat?.ready ? "Mark not ready" : "Mark ready"}
+          </Button>
+          {localSeat?.isHost ? (
+            <Button variant={localSeat.ready ? "primary" : "secondary"} disabled={!canStart} loading={isStarting} onClick={onStart}>
+              Start game
+            </Button>
+          ) : null}
+        </div>
       </div>
 
       <SetupStepPanel
@@ -129,15 +157,8 @@ export function LobbyScreen({
         className="lobby-seat-panel"
         actions={
           <SetupActions>
+            <Button onClick={() => setGuideOpen(true)}>How to play</Button>
             <InviteLinkButton roomCode={room.roomCode} />
-            <Button variant={localSeat?.ready ? "secondary" : "primary"} disabled={!realtimeReady} onClick={() => onReadyChange(!localSeat?.ready)}>
-              {localSeat?.ready ? "Mark not ready" : "Mark ready"}
-            </Button>
-            {localSeat?.isHost ? (
-              <Button variant={localSeat.ready ? "primary" : "secondary"} disabled={!canStart} loading={isStarting} onClick={onStart}>
-                Start game
-              </Button>
-            ) : null}
           </SetupActions>
         }
       >

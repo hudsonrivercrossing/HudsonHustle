@@ -2,6 +2,8 @@ import { useMemo, useState } from "react";
 import {
   BotDifficultyField,
   botDifficultyLabels,
+  estimatedMinutes,
+  mapChoices,
   MapThumbnail,
   SeatPlan,
   SetupActions,
@@ -215,16 +217,15 @@ export function SetupScreen({
             title="Board"
             meta={
               selectedConfig
-                ? // ~0.6 min per route + 20 min base from playtesting
-                  `${selectedConfig.cityCount} stations · ${selectedConfig.routeCount} routes · about ${Math.round(selectedConfig.routeCount * 0.6 + 20)} min`
+                ? `${selectedConfig.cityCount} stations · ${selectedConfig.routeCount} routes · about ${estimatedMinutes(selectedConfig.routeCount)} min`
                 : undefined
             }
           >
             <FormField label="Map">
               <select value={configId} onChange={(event) => setConfigId(event.target.value)}>
-                {releasedConfigs.map((config) => (
-                  <option key={config.configId} value={config.configId}>
-                    {config.mapName}
+                {mapChoices(releasedConfigs).map((choice) => (
+                  <option key={choice.configId} value={choice.configId}>
+                    {choice.label}
                   </option>
                 ))}
               </select>
