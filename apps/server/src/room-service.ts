@@ -18,7 +18,6 @@ import {
   type GameState,
   type JoinRoomRequest,
   type JoinRoomResponse,
-  type PublicGameState,
   type RejoinRoomRequest,
   type RejoinRoomResponse,
   type RestartRoomRequest,

@@ -4,6 +4,7 @@
   "important": 33,
   "legacyColors": 0,
   "literalColors": 376,
+  "customPropertyColors": 31,
   "literalFontWeights": 0,
   "literalFontSizes": 0,
   "literalRadii": 0,
@@ -11,6 +12,8 @@
   "literalSpacing": 161,
   "srgbMixes": 0,
   "fallbackOnlyTokens": 0,
-  "duplicateSelectors": 0,
+  "duplicateSelectors": 2,
+  "literalDurations": 16,
+  "literalEasings": 19,
   "transitionAll": 0
 }

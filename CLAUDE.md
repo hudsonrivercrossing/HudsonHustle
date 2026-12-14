@@ -73,7 +73,7 @@ Beside `components/` sits `apps/web/src/app/`: the routes (`routes.ts`), the lan
 
 ### 3. Verify (all three)
 
-1. **Checks** — `pnpm typecheck`, `pnpm test`, `pnpm css:debt`
+1. **Checks** — `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm css:debt`
 2. **Dev server** — `pnpm --filter @hudson-hustle/web dev`, golden path: setup → local game → keep tickets → draw → claim a route → end turn
 3. **End to end** — `pnpm --filter @hudson-hustle/web test:e2e` when a flow, a label, or a test id changed
 
@@ -113,6 +113,8 @@ pnpm --filter @hudson-hustle/server dev   # API and sockets (in-memory unless DA
 pnpm typecheck                            # sources and tests, all packages
 pnpm test                                 # unit tests, all packages
 pnpm css:debt                             # token debt ratchet
+pnpm lint                                 # hook rules and unawaited promises
+pnpm test:e2e                             # Playwright; starts its own servers on 8791 and 4191
 pnpm sim -- --duel hard,standard          # bot balance simulator
 ```
 

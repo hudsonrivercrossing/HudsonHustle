@@ -462,7 +462,6 @@ function choosePreferredGrayColor(route: RouteDef, hand: TrainCard[], dominant: 
 function paymentWaste(route: RouteDef, color: TrainCardColor, hand: TrainCard[]): number {
   const counts = countHand(hand);
   const colored = counts.get(color) ?? 0;
-  const locomotives = counts.get("locomotive") ?? 0;
   const baseNeed = route.length;
   const locoNeed = route.locomotiveCost ?? 0;
   const extraLocosUsed = Math.max(0, baseNeed - colored);

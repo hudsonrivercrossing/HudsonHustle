@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from "vitest";
 import { botName, getHudsonHustleMapByConfigId, hudsonHustleReleasedConfigs } from "@hudson-hustle/game-data";
 import { MemoryRoomRepository } from "../src/persistence/memory-room-repository";
 import { RoomService } from "../src/room-service";
-import { SystemTurnClock } from "../src/turn-clock";
 
 describe("RoomService", () => {
 

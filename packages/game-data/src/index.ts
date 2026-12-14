@@ -1,6 +1,6 @@
 import type { MapConfig } from "@hudson-hustle/game-core";
 import { projectGeoDiagramCities } from "./cartography.js";
-import type { BoardPoint, GeoDiagramCitySeed } from "./cartography.js";
+import type { GeoDiagramCitySeed } from "./cartography.js";
 import { activeHudsonHustleConfig, hudsonHustleConfigRegistry, hudsonHustleCurrentPointer } from "./config-registry.js";
 import type { BoardBackdrop, StationAuthorityRef } from "./config-types.js";
 import { findSnapshotProblems } from "./map-validation.js";

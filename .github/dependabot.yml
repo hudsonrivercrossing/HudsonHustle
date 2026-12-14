@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # One pnpm workspace, one lockfile at the root.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # Minor and patch updates arrive as one pull request a week; a major comes on its own.
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch

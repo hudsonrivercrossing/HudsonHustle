@@ -68,8 +68,6 @@ const ROOM_IDLE_MS = 60 * 60 * 1000;
 const ROOM_SWEEP_INTERVAL_MS = 10 * 60 * 1000;
 /** A room nobody has touched for this long is deleted from storage. */
 const ROOM_KEPT_MS = 30 * 24 * 60 * 60 * 1000;
-/** Requests one address may make about rooms per minute. A table of four uses a few dozen. */
-const ROOM_REQUESTS_PER_MINUTE = 300;
 
 /**
  * Allows `limit` events per `windowMs` for each key, in memory.
@@ -214,7 +212,7 @@ export async function createServerApp() {
   }
 
   const roomCreationLimiter = createRateLimiter(env.roomCreateLimitPerMinute, 60_000);
-  const roomRequestLimiter = createRateLimiter(ROOM_REQUESTS_PER_MINUTE, 60_000);
+  const roomRequestLimiter = createRateLimiter(env.roomRequestLimitPerMinute, 60_000);
 
   app.addHook("onRequest", async (request) => {
     if (request.url.startsWith("/rooms/") && !roomRequestLimiter.allow(request.ip)) {
@@ -375,8 +373,8 @@ export async function createServerApp() {
         if (socket.disconnected) {
           return;
         }
-        socket.join(payload.roomCode);
-        socket.join(authKey);
+        void socket.join(payload.roomCode);
+        void socket.join(authKey);
         socket.emit("game:reconnected", snapshot);
         socket.emit("room:update", snapshot.room);
         if (snapshot.game) {

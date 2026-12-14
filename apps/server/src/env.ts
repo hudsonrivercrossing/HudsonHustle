@@ -4,6 +4,8 @@ export interface ServerEnv {
   databaseUrl: string | null;
   /** Rooms one address may create per minute. Raised for the end-to-end suite, which creates many from one machine. */
   roomCreateLimitPerMinute: number;
+  /** Requests one address may make about rooms per minute. A table of four uses a few dozen; the end-to-end suite uses far more. */
+  roomRequestLimitPerMinute: number;
 }
 
 function positiveInt(raw: string | undefined, fallback: number): number {
@@ -20,7 +22,8 @@ export function readServerEnv(): ServerEnv {
     // Only `DATABASE_URL`. The loose `PG*` variables are deliberately not read: a developer's shell often
     // exports them for another project, and this server migrates whatever database it is pointed at.
     databaseUrl: process.env.DATABASE_URL?.trim() || null,
-    roomCreateLimitPerMinute: positiveInt(process.env.ROOM_CREATE_LIMIT_PER_MINUTE, 10)
+    roomCreateLimitPerMinute: positiveInt(process.env.ROOM_CREATE_LIMIT_PER_MINUTE, 10),
+    roomRequestLimitPerMinute: positiveInt(process.env.ROOM_REQUEST_LIMIT_PER_MINUTE, 300)
   };
 }
 

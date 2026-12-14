@@ -14,6 +14,7 @@
     "build": "pnpm --filter @hudson-hustle/game-core build && pnpm --filter @hudson-hustle/game-data build && pnpm --filter @hudson-hustle/server build && pnpm --filter @hudson-hustle/web build",
     "test": "pnpm --filter @hudson-hustle/game-core test && pnpm --filter @hudson-hustle/game-data test && pnpm --filter @hudson-hustle/server test && pnpm --filter @hudson-hustle/web test",
     "typecheck": "pnpm --filter @hudson-hustle/game-core build && pnpm --filter @hudson-hustle/game-data build && pnpm -r typecheck",
+    "lint": "eslint .",
     "css:debt": "node scripts/css/css-debt.mjs",
     "test:e2e": "pnpm --filter @hudson-hustle/web test:e2e",
     "config:registry": "node scripts/config/generate-config-registry.mjs",
@@ -21,12 +22,17 @@
     "config:preview": "node scripts/config/config-preview.mjs",
     "config:release": "node scripts/config/config-release.mjs",
     "config:basemap-candidate": "node scripts/config/generate-basemap-candidate.mjs",
-    "config:export": "pnpm --filter @hudson-hustle/game-data build && node scripts/config/export-current-config.mjs && node scripts/config/generate-config-registry.mjs",
     "sim": "pnpm --filter @hudson-hustle/game-core build && pnpm --filter @hudson-hustle/game-data build && node scripts/sim/balance-sim.mjs"
   },
   "pnpm": {
     "overrides": {
       "ws": "^8.23.0"
     }
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.76.0"
   }
 }
