@@ -1,4 +1,5 @@
 import { useLanguage } from "../../app/language";
+import { useNames } from "../../app/namesInLanguage";
 import type { RoomSummary } from "@hudson-hustle/game-core";
 import type { HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
 import { estimatedMinutes, SetupActions, SetupStepPanel } from "../setup";
@@ -36,6 +37,7 @@ export function InviteLanding({
   onUseAnotherCode
 }: InviteLandingProps): JSX.Element {
   const { t } = useLanguage();
+  const names = useNames();
   if (!room) {
     return (
       <SetupStepPanel
@@ -79,7 +81,7 @@ export function InviteLanding({
       <SetupStepPanel
         eyebrow="Invitation"
         title={host ? `${host} invited you to play` : "You are invited to play"}
-        meta={`${room.mapName} · ${facts.join(" · ")}`}
+        meta={`${names.mapName(room.configId, room.mapName)} · ${facts.join(" · ")}`}
         actions={
           <SetupActions>
             <Button onClick={onUseAnotherCode}>Enter a different code</Button>

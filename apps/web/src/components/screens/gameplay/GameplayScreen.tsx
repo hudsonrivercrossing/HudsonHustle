@@ -354,7 +354,7 @@ export function GameplayScreen({
 
   return (
     <MapWordsProvider value={words}>
-    <div className="app-shell app-shell--gameplay-hud tabletop" lang={config.lang} data-config-theme={visuals.theme} data-tray={shownTray} data-map={wholeMap || (phoneTable && choosingTickets) ? "whole" : "close"}>
+    <div className="app-shell app-shell--gameplay-hud tabletop" lang={config.namesTranslated ? undefined : config.lang} data-names={config.namesTranslated ? "translated" : undefined} data-config-theme={visuals.theme} data-tray={shownTray} data-map={wholeMap || (phoneTable && choosingTickets) ? "whole" : "close"}>
       <header className="tabletop__top" {...behindSheet}>
         <h1 className="visually-hidden">{config.name} game table</h1>
         <div className="tabletop__seats" data-tour-target="roster">

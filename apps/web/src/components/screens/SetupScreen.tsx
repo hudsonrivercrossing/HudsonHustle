@@ -1,4 +1,5 @@
 import { useLanguage } from "../../app/language";
+import { useNames } from "../../app/namesInLanguage";
 import { useMemo, useState } from "react";
 import {
   BotDifficultyField,
@@ -53,6 +54,7 @@ export function SetupScreen({
   initialConfigId
 }: SetupScreenProps): JSX.Element {
   const { t } = useLanguage();
+  const shownNames = useNames();
   // Start from the last game's choices; a group that plays again should not retype them.
   const [lastSetup] = useState(() => readLastLocalSetup(releasedConfigs.map((config) => config.configId)));
   const [playerCount, setPlayerCount] = useState<number>(lastSetup?.playerCount ?? 2);
@@ -162,7 +164,7 @@ export function SetupScreen({
                 const isBotSeat = botSeatIds.includes(seatId);
                 return {
                   id: seatId,
-                  title: isBotSeat ? botNames[seatId] : `Player ${index + 1}`,
+                  title: isBotSeat ? shownNames.player(botNames[seatId]) : `Player ${index + 1}`,
                   meta: isBotSeat ? "Bot seat" : "Human seat",
                   isBot: isBotSeat,
                   testId: `local-seat-plan-${seatId}`,
@@ -182,7 +184,7 @@ export function SetupScreen({
                       }
                     />
                   ) : (
-                    <span className="setup-seat-name-input setup-seat-name-input--bot" aria-label={`${botNames[seatId]} seat`}>
+                    <span className="setup-seat-name-input setup-seat-name-input--bot" aria-label={`${shownNames.player(botNames[seatId])} seat`}>
                       {t(`${botDifficultyLabels[botDifficulty]} bot`)}
                     </span>
                   ),

@@ -1,4 +1,5 @@
 import { useLanguage } from "../../app/language";
+import { useNames } from "../../app/namesInLanguage";
 import { useEffect, useRef } from "react";
 import type { RoomSummary } from "@hudson-hustle/game-core";
 import { FormField } from "../ui/primitives/FormField";
@@ -47,6 +48,7 @@ export function JoinRoomFlow({
 }: JoinRoomFlowProps): JSX.Element {
   const codeComplete = joinRoomCode.length >= ROOM_CODE_LENGTH;
   const { t } = useLanguage();
+  const names = useNames();
 
   // Each step replaces the last one on screen. Focus goes with it, to the step's first control,
   // instead of falling back to the top of the page.
@@ -92,7 +94,7 @@ export function JoinRoomFlow({
           </form>
           {roomPreview ? (
             <div className="room-preview room-preview--ticket">
-              <MapThumbnail configId={roomPreview.configId} mapName={roomPreview.mapName} version={roomPreview.configVersion} />
+              <MapThumbnail configId={roomPreview.configId} mapName={names.mapName(roomPreview.configId, roomPreview.mapName)} version={roomPreview.configVersion} />
               <p className="muted-copy">
                 {t(roomPreview.turnTimeLimitSeconds === 0 ? "Untimed" : `${roomPreview.turnTimeLimitSeconds}s`)} · {t(`${openSeats.length} open`)}
               </p>

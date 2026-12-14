@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getCurrentPlayer } from "@hudson-hustle/game-core";
+import { useNames, useTableInLanguage } from "../../app/namesInLanguage";
 import { botName, hudsonHustleCurrentConfigId, hudsonHustleReleasedConfigs, getHudsonHustleMapByConfigId, getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";
 import { TurnPanel, type TurnPanelState } from "../ui/game";
 import { GuidebookScreen } from "./GuidebookScreen";
@@ -41,9 +42,11 @@ export function LocalPlayScreen({ onReturnToGateway, quickStart = false }: Local
     }
   }, [local, quickStart]);
   const configId = session?.configId ?? hudsonHustleCurrentConfigId;
-  const localMap = useMemo(() => getHudsonHustleMapByConfigId(configId), [configId]);
+  // Station and bot names are shown in the chosen language; the session keeps the map's own.
+  const names = useNames();
+  const { config: localMap, game: shownGame } = useTableInLanguage(configId, session?.game ?? null);
   const localVisuals = useMemo(() => getHudsonHustleVisualsByConfigId(configId), [configId]);
-  const { notifications, notify } = useGameNotifications(session?.game ?? null, localMap);
+  const { notifications, notify } = useGameNotifications(shownGame, localMap);
   useEffect(() => {
     if (problem) {
       notify(problem.message, "warning");
@@ -62,13 +65,14 @@ export function LocalPlayScreen({ onReturnToGateway, quickStart = false }: Local
         onResume={local.resume}
         onOpenGuide={() => setGuideOpen(true)}
         onBack={onReturnToGateway}
-        releasedConfigs={hudsonHustleReleasedConfigs}
+        releasedConfigs={names.maps(hudsonHustleReleasedConfigs)}
         initialConfigId={configId}
       />
     );
   }
 
-  const { game, visibility } = session;
+  const { visibility } = session;
+  const game = shownGame ?? session.game;
   const isCurrentPlayerLocalBot = isBotTurn(session);
   const activePlayer = getCurrentPlayer(game);
   // With one person at the table the screen never changes hands: it always shows their cards, and
@@ -114,7 +118,7 @@ export function LocalPlayScreen({ onReturnToGateway, quickStart = false }: Local
       onLeave={local.leave}
     >
       {visibility === "handoff" && game.phase !== "gameOver" ? (
-        <HandoffModal playerName={activePlayer.name} previousTurnSummary={session.previousTurnSummary} onReady={local.ready} />
+        <HandoffModal playerName={activePlayer.name} previousTurnSummary={session.previousTurnSummary ? names.sentence(session.previousTurnSummary, getHudsonHustleMapByConfigId(configId)) : session.previousTurnSummary} onReady={local.ready} />
       ) : null}
     </GameplayScreen>
   );

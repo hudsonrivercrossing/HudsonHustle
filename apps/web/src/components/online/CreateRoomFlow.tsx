@@ -1,4 +1,5 @@
 import { useLanguage } from "../../app/language";
+import { useNames } from "../../app/namesInLanguage";
 import type { BotDifficulty } from "@hudson-hustle/game-core";
 import { botName, type HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
 import { FormField } from "../ui/primitives/FormField";
@@ -62,6 +63,7 @@ export function CreateRoomFlow({
   onCreateRoom
 }: CreateRoomFlowProps): JSX.Element {
   const { t } = useLanguage();
+  const names = useNames();
   const createRoom = () =>
     onCreateRoom({
       hostName: hostName.trim() || "Host",
@@ -122,7 +124,7 @@ export function CreateRoomFlow({
                 meta: isHostSeat
                   ? "You, the host"
                   : isBotSeat
-                    ? `${botName(configId, botDifficulty, setupSeatIds.slice(0, index).filter((id) => botSeatIds.includes(id)).length)} · ${botDifficultyLabels[botDifficulty]} bot`
+                    ? `${names.player(botName(configId, botDifficulty, setupSeatIds.slice(0, index).filter((id) => botSeatIds.includes(id)).length))} · ${botDifficultyLabels[botDifficulty]} bot`
                     : "Open for a friend to join",
                 isBot: isBotSeat,
                 testId: `seat-plan-${seatId}`,

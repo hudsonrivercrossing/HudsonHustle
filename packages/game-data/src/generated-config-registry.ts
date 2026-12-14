@@ -12,31 +12,37 @@ import releaseBerlinMeta from "../../../configs/hudson-hustle/releases/berlin/me
 import releaseBerlinRules from "../../../configs/hudson-hustle/releases/berlin/rules.json" with { type: "json" };
 import releaseBerlinTickets from "../../../configs/hudson-hustle/releases/berlin/tickets.json" with { type: "json" };
 import releaseBerlinVisuals from "../../../configs/hudson-hustle/releases/berlin/visuals.json" with { type: "json" };
+import releaseBerlinNames from "../../../configs/hudson-hustle/releases/berlin/names.json" with { type: "json" };
 import releaseChinaMap from "../../../configs/hudson-hustle/releases/china/map.json" with { type: "json" };
 import releaseChinaMeta from "../../../configs/hudson-hustle/releases/china/meta.json" with { type: "json" };
 import releaseChinaRules from "../../../configs/hudson-hustle/releases/china/rules.json" with { type: "json" };
 import releaseChinaTickets from "../../../configs/hudson-hustle/releases/china/tickets.json" with { type: "json" };
 import releaseChinaVisuals from "../../../configs/hudson-hustle/releases/china/visuals.json" with { type: "json" };
+import releaseChinaNames from "../../../configs/hudson-hustle/releases/china/names.json" with { type: "json" };
 import releaseEightyDaysMap from "../../../configs/hudson-hustle/releases/eighty-days/map.json" with { type: "json" };
 import releaseEightyDaysMeta from "../../../configs/hudson-hustle/releases/eighty-days/meta.json" with { type: "json" };
 import releaseEightyDaysRules from "../../../configs/hudson-hustle/releases/eighty-days/rules.json" with { type: "json" };
 import releaseEightyDaysTickets from "../../../configs/hudson-hustle/releases/eighty-days/tickets.json" with { type: "json" };
 import releaseEightyDaysVisuals from "../../../configs/hudson-hustle/releases/eighty-days/visuals.json" with { type: "json" };
+import releaseEightyDaysNames from "../../../configs/hudson-hustle/releases/eighty-days/names.json" with { type: "json" };
 import releaseEurasiaRingMap from "../../../configs/hudson-hustle/releases/eurasia-ring/map.json" with { type: "json" };
 import releaseEurasiaRingMeta from "../../../configs/hudson-hustle/releases/eurasia-ring/meta.json" with { type: "json" };
 import releaseEurasiaRingRules from "../../../configs/hudson-hustle/releases/eurasia-ring/rules.json" with { type: "json" };
 import releaseEurasiaRingTickets from "../../../configs/hudson-hustle/releases/eurasia-ring/tickets.json" with { type: "json" };
 import releaseEurasiaRingVisuals from "../../../configs/hudson-hustle/releases/eurasia-ring/visuals.json" with { type: "json" };
+import releaseEurasiaRingNames from "../../../configs/hudson-hustle/releases/eurasia-ring/names.json" with { type: "json" };
 import releaseHenanMap from "../../../configs/hudson-hustle/releases/henan/map.json" with { type: "json" };
 import releaseHenanMeta from "../../../configs/hudson-hustle/releases/henan/meta.json" with { type: "json" };
 import releaseHenanRules from "../../../configs/hudson-hustle/releases/henan/rules.json" with { type: "json" };
 import releaseHenanTickets from "../../../configs/hudson-hustle/releases/henan/tickets.json" with { type: "json" };
 import releaseHenanVisuals from "../../../configs/hudson-hustle/releases/henan/visuals.json" with { type: "json" };
+import releaseHenanNames from "../../../configs/hudson-hustle/releases/henan/names.json" with { type: "json" };
 import releaseJapanMap from "../../../configs/hudson-hustle/releases/japan/map.json" with { type: "json" };
 import releaseJapanMeta from "../../../configs/hudson-hustle/releases/japan/meta.json" with { type: "json" };
 import releaseJapanRules from "../../../configs/hudson-hustle/releases/japan/rules.json" with { type: "json" };
 import releaseJapanTickets from "../../../configs/hudson-hustle/releases/japan/tickets.json" with { type: "json" };
 import releaseJapanVisuals from "../../../configs/hudson-hustle/releases/japan/visuals.json" with { type: "json" };
+import releaseJapanNames from "../../../configs/hudson-hustle/releases/japan/names.json" with { type: "json" };
 import releaseV03AtlanticHobokenMap from "../../../configs/hudson-hustle/releases/v0.3-atlantic-hoboken/map.json" with { type: "json" };
 import releaseV03AtlanticHobokenMeta from "../../../configs/hudson-hustle/releases/v0.3-atlantic-hoboken/meta.json" with { type: "json" };
 import releaseV03AtlanticHobokenRules from "../../../configs/hudson-hustle/releases/v0.3-atlantic-hoboken/rules.json" with { type: "json" };
@@ -52,17 +58,20 @@ import releaseV05RiverCrossingsMeta from "../../../configs/hudson-hustle/release
 import releaseV05RiverCrossingsRules from "../../../configs/hudson-hustle/releases/v0.5-river-crossings/rules.json" with { type: "json" };
 import releaseV05RiverCrossingsTickets from "../../../configs/hudson-hustle/releases/v0.5-river-crossings/tickets.json" with { type: "json" };
 import releaseV05RiverCrossingsVisuals from "../../../configs/hudson-hustle/releases/v0.5-river-crossings/visuals.json" with { type: "json" };
+import releaseV05RiverCrossingsNames from "../../../configs/hudson-hustle/releases/v0.5-river-crossings/names.json" with { type: "json" };
 import releaseWesternRegionsMap from "../../../configs/hudson-hustle/releases/western-regions/map.json" with { type: "json" };
 import releaseWesternRegionsMeta from "../../../configs/hudson-hustle/releases/western-regions/meta.json" with { type: "json" };
 import releaseWesternRegionsRules from "../../../configs/hudson-hustle/releases/western-regions/rules.json" with { type: "json" };
 import releaseWesternRegionsTickets from "../../../configs/hudson-hustle/releases/western-regions/tickets.json" with { type: "json" };
 import releaseWesternRegionsVisuals from "../../../configs/hudson-hustle/releases/western-regions/visuals.json" with { type: "json" };
+import releaseWesternRegionsNames from "../../../configs/hudson-hustle/releases/western-regions/names.json" with { type: "json" };
 import releaseXiyouMap from "../../../configs/hudson-hustle/releases/xiyou/map.json" with { type: "json" };
 import releaseXiyouMeta from "../../../configs/hudson-hustle/releases/xiyou/meta.json" with { type: "json" };
 import releaseXiyouRules from "../../../configs/hudson-hustle/releases/xiyou/rules.json" with { type: "json" };
 import releaseXiyouTickets from "../../../configs/hudson-hustle/releases/xiyou/tickets.json" with { type: "json" };
 import releaseXiyouVisuals from "../../../configs/hudson-hustle/releases/xiyou/visuals.json" with { type: "json" };
-import type { RegisteredConfigBundle, SnapshotMap, SnapshotMeta, SnapshotRules, SnapshotTickets, SnapshotVisuals } from "./config-types.js";
+import releaseXiyouNames from "../../../configs/hudson-hustle/releases/xiyou/names.json" with { type: "json" };
+import type { RegisteredConfigBundle, SnapshotMap, SnapshotMeta, SnapshotNames, SnapshotRules, SnapshotTickets, SnapshotVisuals } from "./config-types.js";
 
 export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfigBundle> = {
   "current-working": {
@@ -83,7 +92,8 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     map: releaseBerlinMap as SnapshotMap,
     tickets: releaseBerlinTickets as SnapshotTickets,
     rules: releaseBerlinRules as SnapshotRules,
-    visuals: releaseBerlinVisuals as SnapshotVisuals
+    visuals: releaseBerlinVisuals as SnapshotVisuals,
+    names: releaseBerlinNames as SnapshotNames
   },
   "china": {
     configId: "china",
@@ -93,7 +103,8 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     map: releaseChinaMap as SnapshotMap,
     tickets: releaseChinaTickets as SnapshotTickets,
     rules: releaseChinaRules as SnapshotRules,
-    visuals: releaseChinaVisuals as SnapshotVisuals
+    visuals: releaseChinaVisuals as SnapshotVisuals,
+    names: releaseChinaNames as SnapshotNames
   },
   "eighty-days": {
     configId: "eighty-days",
@@ -103,7 +114,8 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     map: releaseEightyDaysMap as SnapshotMap,
     tickets: releaseEightyDaysTickets as SnapshotTickets,
     rules: releaseEightyDaysRules as SnapshotRules,
-    visuals: releaseEightyDaysVisuals as SnapshotVisuals
+    visuals: releaseEightyDaysVisuals as SnapshotVisuals,
+    names: releaseEightyDaysNames as SnapshotNames
   },
   "eurasia-ring": {
     configId: "eurasia-ring",
@@ -113,7 +125,8 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     map: releaseEurasiaRingMap as SnapshotMap,
     tickets: releaseEurasiaRingTickets as SnapshotTickets,
     rules: releaseEurasiaRingRules as SnapshotRules,
-    visuals: releaseEurasiaRingVisuals as SnapshotVisuals
+    visuals: releaseEurasiaRingVisuals as SnapshotVisuals,
+    names: releaseEurasiaRingNames as SnapshotNames
   },
   "henan": {
     configId: "henan",
@@ -123,7 +136,8 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     map: releaseHenanMap as SnapshotMap,
     tickets: releaseHenanTickets as SnapshotTickets,
     rules: releaseHenanRules as SnapshotRules,
-    visuals: releaseHenanVisuals as SnapshotVisuals
+    visuals: releaseHenanVisuals as SnapshotVisuals,
+    names: releaseHenanNames as SnapshotNames
   },
   "japan": {
     configId: "japan",
@@ -133,7 +147,8 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     map: releaseJapanMap as SnapshotMap,
     tickets: releaseJapanTickets as SnapshotTickets,
     rules: releaseJapanRules as SnapshotRules,
-    visuals: releaseJapanVisuals as SnapshotVisuals
+    visuals: releaseJapanVisuals as SnapshotVisuals,
+    names: releaseJapanNames as SnapshotNames
   },
   "v0.3-atlantic-hoboken": {
     configId: "v0.3-atlantic-hoboken",
@@ -163,7 +178,8 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     map: releaseV05RiverCrossingsMap as SnapshotMap,
     tickets: releaseV05RiverCrossingsTickets as SnapshotTickets,
     rules: releaseV05RiverCrossingsRules as SnapshotRules,
-    visuals: releaseV05RiverCrossingsVisuals as SnapshotVisuals
+    visuals: releaseV05RiverCrossingsVisuals as SnapshotVisuals,
+    names: releaseV05RiverCrossingsNames as SnapshotNames
   },
   "western-regions": {
     configId: "western-regions",
@@ -173,7 +189,8 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     map: releaseWesternRegionsMap as SnapshotMap,
     tickets: releaseWesternRegionsTickets as SnapshotTickets,
     rules: releaseWesternRegionsRules as SnapshotRules,
-    visuals: releaseWesternRegionsVisuals as SnapshotVisuals
+    visuals: releaseWesternRegionsVisuals as SnapshotVisuals,
+    names: releaseWesternRegionsNames as SnapshotNames
   },
   "xiyou": {
     configId: "xiyou",
@@ -183,6 +200,7 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     map: releaseXiyouMap as SnapshotMap,
     tickets: releaseXiyouTickets as SnapshotTickets,
     rules: releaseXiyouRules as SnapshotRules,
-    visuals: releaseXiyouVisuals as SnapshotVisuals
+    visuals: releaseXiyouVisuals as SnapshotVisuals,
+    names: releaseXiyouNames as SnapshotNames
   }
 };

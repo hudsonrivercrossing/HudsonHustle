@@ -56,7 +56,7 @@ export function ReplayScreen({ game, config, visuals, onClose }: ReplayScreenPro
   }
 
   return (
-    <div className="app-shell app-shell--gameplay-hud replay-screen" data-config-theme={visuals.theme}>
+    <div className="app-shell app-shell--gameplay-hud replay-screen" data-names={config.namesTranslated ? "translated" : undefined} data-config-theme={visuals.theme}>
       <header className="replay-screen__header">
         <h1 className="replay-screen__title">Replay</h1>
         <Button onClick={onClose}>Back to results</Button>

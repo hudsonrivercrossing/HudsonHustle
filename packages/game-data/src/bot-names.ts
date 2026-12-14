@@ -1,4 +1,4 @@
-import type { BotDifficulty } from "@hudson-hustle/game-core";
+import type { BotDifficulty, NameLanguage } from "@hudson-hustle/game-core";
 
 /**
  * What the bots are called. Every bot is somebody: a figure the map's own place, period or book
@@ -79,6 +79,99 @@ export function botName(configId: string, difficulty: BotDifficulty, index: numb
   const name = names[index % names.length];
   // A fourth bot cannot be seated today; if it ever is, it still gets a name of its own.
   return index < names.length ? name : `${name} ${Math.floor(index / names.length) + 1}`;
+}
+
+/**
+ * Each bot's name in the languages its set was not written in. A bot is seated under the name in its
+ * set, and that is the name a game or a room stores; these are only what a reader of another language
+ * is shown. Each is the name the figure already goes by in that language: the usual Chinese name of
+ * a foreign figure, pinyin (or the long-standing English name) of a Chinese one, romaji of a Japanese one.
+ */
+export const botNameTranslations: Record<string, Partial<Record<NameLanguage, string>>> = {
+  "Don Quixote": { zh: "堂吉诃德" },
+  "Sancho Panza": { zh: "桑丘·潘沙" },
+  "Mr Toad": { zh: "蛤蟆先生" },
+  "Casey Jones": { zh: "凯西·琼斯" },
+  "John Henry": { zh: "约翰·亨利" },
+  "Dr Watson": { zh: "华生医生" },
+  "George Stephenson": { zh: "乔治·斯蒂芬森" },
+  "I. K. Brunel": { zh: "布鲁内尔" },
+  "Sherlock Holmes": { zh: "福尔摩斯" },
+
+  "Rip Van Winkle": { zh: "瑞普·凡·温克尔" },
+  "Ichabod Crane": { zh: "伊卡博德·克兰" },
+  "Henry Hudson": { zh: "亨利·哈德逊" },
+  "Nellie Bly": { zh: "娜丽·布莱" },
+  "Mayor La Guardia": { zh: "拉瓜迪亚市长" },
+  "Commodore Vanderbilt": { zh: "范德比尔特" },
+  "J. P. Morgan": { zh: "J. P. 摩根" },
+  "Emily Roebling": { zh: "艾米莉·罗布林" },
+
+  "Hans im Glück": { zh: "幸运的汉斯" },
+  "Struwwelpeter": { zh: "蓬头彼得" },
+  "Till Eulenspiegel": { zh: "梯尔·欧伦施皮格尔" },
+  "Baron Münchhausen": { zh: "闵希豪森男爵" },
+  "Hauptmann von Köpenick": { zh: "科佩尼克上尉" },
+  "Werner von Siemens": { zh: "维尔纳·冯·西门子" },
+  "August Borsig": { zh: "奥古斯特·博尔西希" },
+  "A. von Humboldt": { zh: "亚历山大·冯·洪堡" },
+
+  Passepartout: { zh: "路路通" },
+  "Detective Fix": { zh: "费克斯侦探" },
+  "Mrs Aouda": { zh: "艾娥达夫人" },
+  "Phileas Fogg": { zh: "斐利亚·福克" },
+
+  王维: { en: "Wang Wei" },
+  岑参: { en: "Cen Shen" },
+  王之涣: { en: "Wang Zhihuan" },
+  石染典: { en: "Shi Randian" },
+  慧超: { en: "Hyecho" },
+  杜环: { en: "Du Huan" },
+  玄奘: { en: "Xuanzang" },
+  张骞: { en: "Zhang Qian" },
+  高仙芝: { en: "Gao Xianzhi" },
+
+  愚公: { en: "Yu Gong" },
+  花木兰: { en: "Hua Mulan" },
+  杜甫: { en: "Du Fu" },
+  张择端: { en: "Zhang Zeduan" },
+  老子: { en: "Laozi" },
+  岳飞: { en: "Yue Fei" },
+  包青天: { en: "Judge Bao" },
+
+  阿斗: { en: "Adou" },
+  赵括: { en: "Zhao Kuo" },
+  南郭先生: { en: "Mr Nanguo" },
+  徐霞客: { en: "Xu Xiake" },
+  郑和: { en: "Zheng He" },
+  诸葛亮: { en: "Zhuge Liang" },
+  孙武: { en: "Sun Tzu" },
+  詹天佑: { en: "Zhan Tianyou" },
+
+  "弥次さん": { en: "Yaji-san", zh: "弥次" },
+  "喜多さん": { en: "Kita-san", zh: "喜多" },
+  浦島太郎: { en: "Urashima Tarō", zh: "浦岛太郎" },
+  桃太郎: { en: "Momotarō" },
+  牛若丸: { en: "Ushiwakamaru" },
+  松尾芭蕉: { en: "Matsuo Bashō" },
+  伊能忠敬: { en: "Inō Tadataka" },
+  宮本武蔵: { en: "Miyamoto Musashi", zh: "宫本武藏" },
+  十河信二: { en: "Sogō Shinji" },
+
+  红孩儿: { en: "Red Boy" },
+  金角大王: { en: "King Golden Horn" },
+  黄风怪: { en: "Yellow Wind Demon" },
+  二郎神: { en: "Erlang Shen" },
+  牛魔王: { en: "Bull Demon King" },
+  太上老君: { en: "Taishang Laojun" }
+};
+
+/**
+ * A player's name as a reader of `language` is shown it: a bot's name in that language where it has
+ * one, and anything else, a person's own name included, exactly as it was given.
+ */
+export function botNameIn(name: string, language: NameLanguage): string {
+  return botNameTranslations[name]?.[language] ?? name;
 }
 
 /** Every config id that has a name set of its own, for tests. */

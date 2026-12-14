@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { botDifficulties } from "@hudson-hustle/game-core";
-import { botName, botNameConfigIds, hudsonHustleReleasedConfigs } from "../src/index";
+import { botName, botNameConfigIds, botNameIn, botNameTranslations, hudsonHustleReleasedConfigs } from "../src/index";
 
 const everyConfigId = [...new Set([...botNameConfigIds, ...hudsonHustleReleasedConfigs.map((config) => config.configId), "a-map-with-no-set"])];
 
@@ -44,5 +44,31 @@ describe("botName", () => {
 
   it("still tells a fourth bot apart", () => {
     expect(botName("henan", "easy", 3)).toBe("愚公 2");
+  });
+});
+
+describe("botNameIn", () => {
+  it("shows a bot under the name its figure goes by in the reader's language", () => {
+    expect(botNameIn("Sherlock Holmes", "zh")).toBe("福尔摩斯");
+    expect(botNameIn("玄奘", "en")).toBe("Xuanzang");
+    expect(botNameIn("宮本武蔵", "en")).toBe("Miyamoto Musashi");
+    expect(botNameIn("宮本武蔵", "zh")).toBe("宫本武藏");
+  });
+
+  it("leaves a name as it is in its own language, and a person's name always", () => {
+    expect(botNameIn("Sherlock Holmes", "en")).toBe("Sherlock Holmes");
+    expect(botNameIn("玄奘", "zh")).toBe("玄奘");
+    expect(botNameIn("Ada", "zh")).toBe("Ada");
+  });
+
+  it("translates only names that some set uses, each short enough for a seat", () => {
+    const used = new Set(everyConfigId.flatMap((configId) => botDifficulties.flatMap((difficulty) => [0, 1, 2].map((index) => botName(configId, difficulty, index)))));
+    expect(Object.keys(botNameTranslations).filter((name) => !used.has(name))).toEqual([]);
+    for (const [name, byLanguage] of Object.entries(botNameTranslations)) {
+      for (const shown of Object.values(byLanguage)) {
+        expect(shown.length, name).toBeGreaterThan(0);
+        expect(shown.length, name).toBeLessThanOrEqual(24);
+      }
+    }
   });
 });

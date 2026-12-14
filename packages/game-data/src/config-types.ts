@@ -1,4 +1,4 @@
-import type { MapConfig, MapVocabulary, PlaceQuote, PlaceRecordRow } from "@hudson-hustle/game-core";
+import type { CityNameTranslation, MapConfig, MapVocabulary, NameLanguage, PlaceQuote, PlaceRecordRow } from "@hudson-hustle/game-core";
 import type { BoardPoint } from "./cartography.js";
 
 export interface BoardBackdropArea {
@@ -229,6 +229,18 @@ export interface SnapshotVisuals {
   notes?: string[];
 }
 
+/**
+ * names.json: the names of a map in the languages it was not drawn in. It is a file of its own so that
+ * the scripts that write map.json never touch it. A station or a language left out keeps the map's own name.
+ */
+export interface SnapshotNames {
+  schemaVersion: number;
+  /** The map's own name in each other language. */
+  map?: Partial<Record<NameLanguage, string>>;
+  /** By station id, then by language. */
+  stations: Record<string, Partial<Record<NameLanguage, CityNameTranslation>>>;
+}
+
 export interface RegisteredConfigBundle {
   configId: string;
   configPath: string;
@@ -238,4 +250,5 @@ export interface RegisteredConfigBundle {
   tickets: SnapshotTickets;
   rules: SnapshotRules;
   visuals: SnapshotVisuals;
+  names?: SnapshotNames;
 }

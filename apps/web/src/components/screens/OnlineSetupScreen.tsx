@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { hudsonHustleCurrentConfigId, type HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
 import type { BotDifficulty, ReconnectState, RoomSummary } from "@hudson-hustle/game-core";
+import { useNames } from "../../app/namesInLanguage";
 import { StateSurface } from "../ui/primitives/StateSurface";
 import {
   ModeSwitch,
@@ -37,7 +38,7 @@ interface OnlineSetupScreenProps {
 }
 
 export function OnlineSetupScreen({
-  releasedConfigs,
+  releasedConfigs: knownConfigs,
   reconnectState,
   roomPreview,
   error,
@@ -51,6 +52,9 @@ export function OnlineSetupScreen({
   onJoinRoom
 }: OnlineSetupScreenProps): JSX.Element {
   const setupHeroImageUrl = "/setup/landing-bg.webp";
+  // Map names are shown in the chosen language.
+  const names = useNames();
+  const releasedConfigs = useMemo(() => names.maps(knownConfigs), [knownConfigs, names]);
   // A new room starts on the game's current map, as a local game does. The list is in name order, so
   // its last entry is whichever map sorts last, not the newest; it is only the fallback.
   const latestConfigId =

@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "map": {
+    "en": "Japan 1988 · Ippon Rettō",
+    "zh": "日本 1988 · 一本列岛"
+  },
+  "stations": {
+    "sapporo": {
+      "en": {
+        "name": "Sapporo",
+        "labelSub": "札幌"
+      },
+      "zh": {
+        "name": "札幌"
+      }
+    },
+    "asahikawa": {
+      "en": {
+        "name": "Asahikawa",
+        "labelSub": "旭川"
+      },
+      "zh": {
+        "name": "旭川"
+      }
+    },
+    "kushiro": {
+      "en": {
+        "name": "Kushiro",
+        "labelSub": "釧路"
+      },
+      "zh": {
+        "name": "钏路"
+      }
+    },
+    "muroran": {
+      "en": {
+        "name": "Muroran",
+        "labelSub": "室蘭"
+      },
+      "zh": {
+        "name": "室兰"
+      }
+    },
+    "hakodate": {
+      "en": {
+        "name": "Hakodate",
+        "labelSub": "函館"
+      },
+      "zh": {
+        "name": "函馆"
+      }
+    },
+    "aomori": {
+      "en": {
+        "name": "Aomori",
+        "labelSub": "青森"
+      },
+      "zh": {
+        "name": "青森"
+      }
+    },
+    "akita": {
+      "en": {
+        "name": "Akita",
+        "labelSub": "秋田"
+      },
+      "zh": {
+        "name": "秋田"
+      }
+    },
+    "morioka": {
+      "en": {
+        "name": "Morioka",
+        "labelSub": "盛岡"
+      },
+      "zh": {
+        "name": "盛冈"
+      }
+    },
+    "sendai": {
+      "en": {
+        "name": "Sendai",
+        "labelSub": "仙台"
+      },
+      "zh": {
+        "name": "仙台"
+      }
+    },
+    "niigata": {
+      "en": {
+        "name": "Niigata",
+        "labelSub": "新潟"
+      },
+      "zh": {
+        "name": "新潟"
+      }
+    },
+    "nagano": {
+      "en": {
+        "name": "Nagano",
+        "labelSub": "長野"
+      },
+      "zh": {
+        "name": "长野"
+      }
+    },
+    "tokyo": {
+      "en": {
+        "name": "Tokyo",
+        "labelSub": "東京"
+      },
+      "zh": {
+        "name": "东京"
+      }
+    },
+    "kanazawa": {
+      "en": {
+        "name": "Kanazawa",
+        "labelSub": "金沢"
+      },
+      "zh": {
+        "name": "金泽"
+      }
+    },
+    "shizuoka": {
+      "en": {
+        "name": "Shizuoka",
+        "labelSub": "静岡"
+      },
+      "zh": {
+        "name": "静冈"
+      }
+    },
+    "nagoya": {
+      "en": {
+        "name": "Nagoya",
+        "labelSub": "名古屋"
+      },
+      "zh": {
+        "name": "名古屋"
+      }
+    },
+    "kyoto": {
+      "en": {
+        "name": "Kyoto",
+        "labelSub": "京都"
+      },
+      "zh": {
+        "name": "京都"
+      }
+    },
+    "osaka": {
+      "en": {
+        "name": "Osaka",
+        "labelSub": "大阪",
+        "labelAnchor": "middle",
+        "labelDx": 28,
+        "labelDy": 32
+      },
+      "zh": {
+        "name": "大阪"
+      }
+    },
+    "okayama": {
+      "en": {
+        "name": "Okayama",
+        "labelSub": "岡山"
+      },
+      "zh": {
+        "name": "冈山"
+      }
+    },
+    "matsue": {
+      "en": {
+        "name": "Matsue",
+        "labelSub": "松江"
+      },
+      "zh": {
+        "name": "松江"
+      }
+    },
+    "hiroshima": {
+      "en": {
+        "name": "Hiroshima",
+        "labelSub": "広島"
+      },
+      "zh": {
+        "name": "广岛"
+      }
+    },
+    "shimonoseki": {
+      "en": {
+        "name": "Shimonoseki",
+        "labelSub": "下関"
+      },
+      "zh": {
+        "name": "下关"
+      }
+    },
+    "takamatsu": {
+      "en": {
+        "name": "Takamatsu",
+        "labelSub": "高松",
+        "labelAnchor": "start",
+        "labelDx": -4,
+        "labelDy": 32
+      },
+      "zh": {
+        "name": "高松"
+      }
+    },
+    "kochi": {
+      "en": {
+        "name": "Kōchi",
+        "labelSub": "高知"
+      },
+      "zh": {
+        "name": "高知"
+      }
+    },
+    "matsuyama": {
+      "en": {
+        "name": "Matsuyama",
+        "labelSub": "松山"
+      },
+      "zh": {
+        "name": "松山"
+      }
+    },
+    "fukuoka": {
+      "en": {
+        "name": "Fukuoka",
+        "labelSub": "福岡"
+      },
+      "zh": {
+        "name": "福冈"
+      }
+    },
+    "oita": {
+      "en": {
+        "name": "Ōita",
+        "labelSub": "大分"
+      },
+      "zh": {
+        "name": "大分"
+      }
+    },
+    "nagasaki": {
+      "en": {
+        "name": "Nagasaki",
+        "labelSub": "長崎"
+      },
+      "zh": {
+        "name": "长崎"
+      }
+    },
+    "kumamoto": {
+      "en": {
+        "name": "Kumamoto",
+        "labelSub": "熊本"
+      },
+      "zh": {
+        "name": "熊本"
+      }
+    },
+    "kagoshima": {
+      "en": {
+        "name": "Kagoshima",
+        "labelSub": "鹿児島"
+      },
+      "zh": {
+        "name": "鹿儿岛"
+      }
+    },
+    "naha": {
+      "en": {
+        "name": "Naha",
+        "labelSub": "那覇"
+      },
+      "zh": {
+        "name": "那霸"
+      }
+    }
+  }
+}

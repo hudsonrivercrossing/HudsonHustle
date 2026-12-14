@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "map": {
+    "en": "Journey to the West · 108,000 Li"
+  },
+  "stations": {
+    "changan": {
+      "en": {
+        "name": "Chang'an",
+        "labelAnchor": "end",
+        "labelDx": -20,
+        "labelDy": -8
+      }
+    },
+    "wuxingshan": {
+      "en": {
+        "name": "Five Elements Mountain",
+        "labelAnchor": "end",
+        "labelDx": 12,
+        "labelDy": -44
+      }
+    },
+    "gaolaozhuang": {
+      "en": {
+        "name": "Gao Village",
+        "labelAnchor": "end",
+        "labelDx": 0,
+        "labelDy": -20
+      }
+    },
+    "liushahe": {
+      "en": {
+        "name": "Flowing Sands River",
+        "labelAnchor": "middle",
+        "labelDx": 12,
+        "labelDy": -20
+      }
+    },
+    "wuzhuangguan": {
+      "en": {
+        "name": "Wuzhuang Temple",
+        "labelAnchor": "middle",
+        "labelDx": 12,
+        "labelDy": 32
+      }
+    },
+    "baihuling": {
+      "en": {
+        "name": "White Tiger Ridge",
+        "labelAnchor": "middle",
+        "labelDx": 12,
+        "labelDy": 32
+      }
+    },
+    "baoxiangguo": {
+      "en": {
+        "name": "Baoxiang Kingdom",
+        "labelAnchor": "middle",
+        "labelDx": 12,
+        "labelDy": 32
+      }
+    },
+    "pingdingshan": {
+      "en": {
+        "name": "Flat-Top Mountain"
+      }
+    },
+    "wujiguo": {
+      "en": {
+        "name": "Wuji Kingdom",
+        "labelAnchor": "start",
+        "labelDx": 4,
+        "labelDy": -20
+      }
+    },
+    "huoyundong": {
+      "en": {
+        "name": "Fire Cloud Cave",
+        "labelAnchor": "middle",
+        "labelDx": 16,
+        "labelDy": -20
+      }
+    },
+    "chechiguo": {
+      "en": {
+        "name": "Chechi Kingdom",
+        "labelAnchor": "start",
+        "labelDx": -24,
+        "labelDy": 32
+      }
+    },
+    "tongtianhe": {
+      "en": {
+        "name": "Heaven-Reaching River",
+        "labelAnchor": "middle",
+        "labelDx": 12,
+        "labelDy": 32
+      }
+    },
+    "nverguo": {
+      "en": {
+        "name": "Women's Kingdom",
+        "labelAnchor": "middle",
+        "labelDx": 12,
+        "labelDy": 32
+      }
+    },
+    "huoyanshan": {
+      "en": {
+        "name": "Flaming Mountain",
+        "labelAnchor": "end",
+        "labelDx": -4,
+        "labelDy": -32
+      }
+    },
+    "jisaiguo": {
+      "en": {
+        "name": "Jisai Kingdom",
+        "labelAnchor": "middle",
+        "labelDx": 12,
+        "labelDy": 32
+      }
+    },
+    "zhuziguo": {
+      "en": {
+        "name": "Zhuzi Kingdom",
+        "labelAnchor": "end",
+        "labelDx": 12,
+        "labelDy": -20
+      }
+    },
+    "shituoling": {
+      "en": {
+        "name": "Lion Camel Ridge",
+        "labelAnchor": "start",
+        "labelDx": -4,
+        "labelDy": 32
+      }
+    },
+    "biqiuguo": {
+      "en": {
+        "name": "Biqiu Kingdom",
+        "labelAnchor": "end",
+        "labelDx": 0,
+        "labelDy": 32
+      }
+    },
+    "wudidong": {
+      "en": {
+        "name": "Bottomless Cave",
+        "labelAnchor": "end",
+        "labelDx": -16,
+        "labelDy": 0
+      }
+    },
+    "tianzhuguo": {
+      "en": {
+        "name": "Tianzhu",
+        "labelAnchor": "end",
+        "labelDx": 0,
+        "labelDy": -20
+      }
+    },
+    "lingshan": {
+      "en": {
+        "name": "Vulture Peak",
+        "labelAnchor": "start",
+        "labelDx": 20,
+        "labelDy": 4
+      }
+    },
+    "sanxingdong": {
+      "en": {
+        "name": "Three Stars Cave"
+      }
+    },
+    "huaguoshan": {
+      "en": {
+        "name": "Flower-Fruit Mountain",
+        "labelAnchor": "end",
+        "labelDx": 20,
+        "labelDy": -20
+      }
+    },
+    "penglai": {
+      "en": {
+        "name": "Penglai"
+      }
+    },
+    "longgong": {
+      "en": {
+        "name": "Dragon Palace",
+        "label": "Dragon",
+        "labelSub": "Palace",
+        "labelAnchor": "end",
+        "labelDx": 4,
+        "labelDy": 48
+      }
+    },
+    "tiangong": {
+      "en": {
+        "name": "Heavenly Palace"
+      }
+    },
+    "putuoshan": {
+      "en": {
+        "name": "Mount Putuo"
+      }
+    },
+    "difu": {
+      "en": {
+        "name": "The Underworld",
+        "label": "Underworld",
+        "labelAnchor": "start",
+        "labelDx": -16,
+        "labelDy": 32
+      }
+    }
+  }
+}
