@@ -1,4 +1,3 @@
-import { useLanguage } from "../../app/language";
 import { Button } from "../ui/primitives";
 import { DepartureBoardTile, SetupShell } from "../setup";
 
@@ -12,25 +11,15 @@ interface SetupGatewayProps {
 
 export function SetupGateway({ onQuickStart, onChooseLocal, onChooseOnline, onOpenGuide }: SetupGatewayProps): JSX.Element {
   const setupHeroImageUrl = "/setup/landing-bg.webp";
-  const { t } = useLanguage();
 
   return (
     <SetupShell
       eyebrow="NYC / NJ transit strategy"
       title="Hudson Hustle"
-      lead="Choose your line"
+      lead="Collect cards, claim routes, connect the cities on your tickets"
       backgroundImageUrl={setupHeroImageUrl}
       className="setup-board-shell--gateway"
     >
-      <div className="setup-first-game">
-        <p className="setup-first-game__copy">
-          {t("Collect cards, claim routes on the map, and connect the cities on your tickets. Most points wins.")}
-        </p>
-        <Button variant="primary" onClick={onQuickStart} data-testid="gateway-first-game">
-          Play your first game
-        </Button>
-        <p className="setup-first-game__note">{t("You against one easy bot on New York Harbor. Tips appear as you play.")}</p>
-      </div>
       <div className="setup-entry-grid setup-entry-grid--gateway">
         <DepartureBoardTile
           className="setup-entry-artifact--local"
@@ -54,14 +43,15 @@ export function SetupGateway({ onQuickStart, onChooseLocal, onChooseOnline, onOp
           status=""
         />
       </div>
-      <Button
-        variant="link"
-        className="setup-guide-link"
-        onClick={onOpenGuide}
-        data-testid="gateway-onboarding"
-      >
-        First time? Open the rulebook →
-      </Button>
+      {/* Two quiet ways in for a newcomer, under the two boards: straight into a game against an easy bot, or the rules. */}
+      <div className="setup-guide-links">
+        <Button variant="link" className="setup-guide-link" onClick={onQuickStart} data-testid="gateway-first-game">
+          First time? Play a game now →
+        </Button>
+        <Button variant="link" className="setup-guide-link" onClick={onOpenGuide} data-testid="gateway-onboarding">
+          Rulebook →
+        </Button>
+      </div>
     </SetupShell>
   );
 }
