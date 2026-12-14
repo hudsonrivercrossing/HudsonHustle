@@ -538,11 +538,10 @@ test("guidebook opens from gateway and local setup without old tutorial chrome",
   });
   expect(playersSectionFontFamily).not.toContain("Fraunces");
 
+  // The table starts as one person against a bot, so the screen is never handed over.
   await page.getByRole("button", { name: "Start local game" }).click();
   await clearInitialTicketChoice(page);
-  await page.getByRole("button", { name: "I'm ready" }).click();
-  await clearInitialTicketChoice(page);
-  await page.getByRole("button", { name: "I'm ready" }).click();
+  await expect(page.getByRole("button", { name: "I'm ready" })).toHaveCount(0);
   await page.getByRole("button", { name: "Guide" }).click();
   await expect(page.getByTestId("guidebook-screen")).toBeVisible();
   await page.getByRole("button", { name: "Back" }).click();

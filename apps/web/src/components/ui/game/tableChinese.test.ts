@@ -51,6 +51,26 @@ describe("a table in Chinese", () => {
     expect(`${36} ${xiyou.train(36)} · ${3} ${xiyou.station(3)}`).toBe("36 脚力 · 3 土地庙");
   });
 
+  it("leaves a sentence alone when it only starts like a button", () => {
+    expect(xiyou.reword("Claim 袈裟")).toBe("用袈裟占");
+    expect(xiyou.reword("Build 袈裟")).toBe("用袈裟建");
+    // The guide's own sentences: not buttons, and not to be half translated.
+    for (const sentence of ["Claim routes for points right away.", "Claim one route.", "Build one station.", "Take one action"]) {
+      expect(plain.reword(sentence)).toBe(sentence);
+    }
+  });
+
+  it("says what a tunnel risks and why a station would be wasted", () => {
+    expect(xiyou.reword("Three cards are turned over when you claim. Each one in your color, and each 七十二变 card, costs one more card.")).toBe(
+      "占的时候翻三张牌。翻出的每一张和你付的同一种的牌，以及每一张七十二变，都要多付一张。"
+    );
+    expect(xiyou.reword("You can cover 2 extra cards.")).toBe("你还付得起 2 张加价。");
+    expect(xiyou.reword("No rival route reaches this city yet, so a station here would not help you now. It uses your turn and gives up the 4 points an unbuilt station scores.")).toBe(
+      "还没有对手的线路通到这个站，现在在这里建土地庙帮不上你。它要用掉这一回合，还会少掉没建的土地庙值的 4 分。"
+    );
+    expect(xiyou.reword("End turn")).toBe("结束回合");
+  });
+
   it("says whose turn it is and how long is left", () => {
     expect(xiyou.reword("Ava's turn")).toBe("轮到 Ava");
     expect(xiyou.reword("Waiting for Beau")).toBe("等 Beau 行动");
@@ -73,7 +93,7 @@ describe("a table in Chinese", () => {
 
   it("says what a route costs and why it cannot be claimed", () => {
     expect(xiyou.reword("Costs 4 cards ivory, at least 1 locomotive among them.")).toBe("要 4 张人参果，其中至少 1 张七十二变。");
-    expect(xiyou.reword("Costs 2 cards rose. Locomotives count as any color. A tunnel can cost up to 3 more.")).toBe("要 2 张蟠桃。七十二变可以当任何牌。劫难最多再加 3 张。");
+    expect(xiyou.reword("Costs 2 cards rose. Locomotives count as any color.")).toBe("要 2 张蟠桃。七十二变可以当任何牌。");
     expect(xiyou.reword("Costs 2 cards of any one color. Locomotives count as any color.")).toBe("要 2 张同一种牌，哪种都行。七十二变可以当任何牌。");
     expect(xiyou.reword("Not enough cards yet. You hold 1 rose and 0 locomotives.")).toBe("牌还不够。你有 1 张蟠桃和 0 张七十二变。");
     expect(xiyou.reword("Already claimed by Beau.")).toBe("已经被 Beau 占了。");

@@ -57,6 +57,8 @@ export const chineseLines: Record<string, string> = {
   "A face-up locomotive cannot be your second card.": "明牌里的{locomotive}不能当第二张拿。",
   "Your action is locked in.": "这一步已经定了。",
   "Check your hand, then hand the screen over.": "看一眼手牌，然后把屏幕交给下一位。",
+  "Check your hand, then end your turn.": "看一眼手牌，然后结束回合。",
+  "End turn": "结束回合",
   // Claiming and building
   "Choose payment color.": "选用哪种牌付。",
   "gray route": "任意一种牌",
@@ -72,6 +74,10 @@ export const chineseLines: Record<string, string> = {
   "Wait for your turn to claim a route.": "等轮到你再占线路。",
   "Choose your tickets before claiming a route.": "先选好{ticket}再占线路。",
   "Finish drawing before claiming a route.": "先把牌抽完再占线路。",
+  "If you cannot pay the extra, the claim fails and your turn is spent. You keep your cards.": "多的付不出，就占不成，这一回合也用掉了。牌还留在手里。",
+  "You have no spare cards: any extra cost fails this claim.": "你手里一张富余都没有：只要加价，这次就占不成。",
+  "You can cover the most it can cost.": "加到最多你也付得起。",
+  "Build here anyway": "还是要在这里建",
   "Build options": "建造选项",
   "Close build panel": "关闭建造面板",
   Close: "关闭",
@@ -212,10 +218,21 @@ const chinesePatterns: Pattern[] = [
   [/^(.+) to (.+), (\d+) points\. (Keeping|Returning)\.$/, (m) => `${m[1]} 到 ${m[2]}，${m[3]} 分。${m[4] === "Keeping" ? "留下" : "还回"}。`],
   // Drawing
   [/^Draw from deck, (\d+) left$/, (m) => `从牌堆抽，还剩 ${m[1]} 张`],
-  [/^Take (.+)$/, (m) => `拿${m[1]}`],
-  // Claiming and building. The card after "Claim" and "Build" is already in the map's words.
-  [/^Claim (.+)$/, (m) => `用${m[1]}占`],
-  [/^Build (.+)$/, (m) => `用${m[1]}建`],
+  [/^Take (\S+)$/, (m) => `拿${m[1]}`],
+  // Claiming and building. The card after "Claim" and "Build" is already in the map's words, and is
+  // one word: a longer sentence that happens to start the same way (the guide has several) is not a button.
+  [/^Claim (\S+)$/, (m) => `用${m[1]}占`],
+  [/^Build (\S+)$/, (m) => `用${m[1]}建`],
+  // The wild card's name is already in the map's words.
+  [
+    /^Three cards are turned over when you claim\. Each one in your color, and each (.+) card, costs one more card\.$/,
+    (m) => `占的时候翻三张牌。翻出的每一张和你付的同一种的牌，以及每一张${m[1]}，都要多付一张。`
+  ],
+  [/^You can cover (\d+) extra cards?\.$/, (m) => `你还付得起 ${m[1]} 张加价。`],
+  [
+    /^No rival route reaches this city yet, so a station here would not help you now\. It uses your turn and gives up the (\d+) points an unbuilt station scores\.$/,
+    (m) => `还没有对手的线路通到这个站，现在在这里建{station}帮不上你。它要用掉这一回合，还会少掉没建的{station}值的 ${m[1]} 分。`
+  ],
   [/^Already claimed by (.+)\.$/, (m) => `已经被 ${m[1]} 占了。`],
   [/^This parallel route is closed in a (\d)-player game because (.+) claimed its twin\.$/, (m) => `${m[1]} 人局里这条并行线路不开放，因为 ${m[2]} 占了另一条。`],
   [/^This route needs (\d+) trains and you have (\d+) left\.$/, (m) => `这条线路要 ${m[1]} {train}，你只剩 ${m[2]}。`],
@@ -224,9 +241,9 @@ const chinesePatterns: Pattern[] = [
   [/^You hold (\d+) locomotives? and no colored cards\.$/, (m) => `你有 ${m[1]} 张{locomotive}，没有别的牌。`],
   [/^You hold (\d+) (\w+) and (\d+) locomotives?\.$/, (m, h) => `你有 ${m[1]} 张${h.card(m[2])}和 ${m[3]} 张{locomotive}。`],
   [
-    /^Costs (\d+) cards? (of any one color|\w+)(?:, at least (\d+) locomotives? among them\.|\. Locomotives count as any color\.)( A tunnel can cost up to 3 more\.)?$/,
+    /^Costs (\d+) cards? (of any one color|\w+)(?:, at least (\d+) locomotives? among them\.|\. Locomotives count as any color\.)$/,
     (m, h) =>
-      `要 ${m[1]} 张${m[2] === "of any one color" ? "同一种牌，哪种都行" : h.card(m[2])}${m[3] ? `，其中至少 ${m[3]} 张{locomotive}。` : "。{locomotive}可以当任何牌。"}${m[4] ? "{tunnel}最多再加 3 张。" : ""}`
+      `要 ${m[1]} 张${m[2] === "of any one color" ? "同一种牌，哪种都行" : h.card(m[2])}${m[3] ? `，其中至少 ${m[3]} 张{locomotive}。` : "。{locomotive}可以当任何牌。"}`
   ],
   // The handoff
   [/^(.+), take over\.?$/, (m) => `${m[1]}，请接手。`],

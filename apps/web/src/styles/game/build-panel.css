@@ -97,6 +97,15 @@
   margin: 0 0 var(--space-stack-sm);
 }
 
+/* What a move risks, said before it is made. */
+.floating-build-panel .detail-card__caution {
+  margin: 0 0 var(--space-stack-xs);
+  color: var(--hud-brass-light-solid);
+  font-size: var(--type-xs);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
 .floating-build-panel .detail-card__prompt {
   font-size: var(--type-xs);
   line-height: 1.3;

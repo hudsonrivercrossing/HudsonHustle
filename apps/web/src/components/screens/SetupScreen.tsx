@@ -53,8 +53,9 @@ export function SetupScreen({
   const [lastSetup] = useState(() => readLastLocalSetup(releasedConfigs.map((config) => config.configId)));
   const [playerCount, setPlayerCount] = useState<number>(lastSetup?.playerCount ?? 2);
   const [names, setNames] = useState<string[]>(lastSetup?.names ?? ["Player 1", "Player 2", "Player 3", "Player 4"]);
-  const [botSeatIds, setBotSeatIds] = useState<string[]>(lastSetup?.botSeatIds ?? []);
-  const [botDifficulty, setBotDifficulty] = useState<BotDifficulty>(lastSetup?.botDifficulty ?? "standard");
+  // Someone setting up their first table is most often alone, so it starts as one person against an easy bot.
+  const [botSeatIds, setBotSeatIds] = useState<string[]>(lastSetup?.botSeatIds ?? ["seat-2"]);
+  const [botDifficulty, setBotDifficulty] = useState<BotDifficulty>(lastSetup?.botDifficulty ?? "easy");
   const [configId, setConfigId] = useState(lastSetup?.configId ?? initialConfigId);
   const [turnTimeLimitSeconds, setTurnTimeLimitSeconds] = useState(lastSetup?.turnTimeLimitSeconds ?? 0);
 
@@ -133,7 +134,7 @@ export function SetupScreen({
             </SetupActions>
           }
         >
-          <SetupSection title="Seats" meta="Seat 1 is always a person. Turn any other seat into a bot.">
+          <SetupSection title="Seats" meta="Seat 1 is you. Every other seat is a person at this screen or a bot.">
             <div className="setup-field-grid">
               <FormField label="Players">
                 <select
@@ -184,18 +185,25 @@ export function SetupScreen({
                   action: isFirstSeat ? (
                     <TokenButton label="Human" tone="human" className="seat-plan__toggle seat-plan__toggle--fixed setup-seat-token" />
                   ) : (
-                    <TokenButton
-                      label={isBotSeat ? "Bot" : "Human"}
-                      tone={isBotSeat ? "bot" : "human"}
-                      selected={isBotSeat}
-                      className="seat-plan__toggle"
-                      testId={`local-seat-plan-toggle-${seatId}`}
-                      onClick={() =>
-                        setBotSeatIds((current) =>
-                          current.includes(seatId) ? current.filter((entry) => entry !== seatId) : [...current, seatId]
-                        )
-                      }
-                    />
+                    // Both choices are on show, so the one that is lit is who sits here.
+                    <div className="seat-plan__kind" role="group" aria-label={`Seat ${index + 1} is played by`}>
+                      <TokenButton
+                        label="Human"
+                        tone="human"
+                        selected={!isBotSeat}
+                        className="seat-plan__toggle"
+                        testId={`local-seat-plan-human-${seatId}`}
+                        onClick={() => setBotSeatIds((current) => current.filter((entry) => entry !== seatId))}
+                      />
+                      <TokenButton
+                        label="Bot"
+                        tone="bot"
+                        selected={isBotSeat}
+                        className="seat-plan__toggle"
+                        testId={`local-seat-plan-toggle-${seatId}`}
+                        onClick={() => setBotSeatIds((current) => (current.includes(seatId) ? current : [...current, seatId]))}
+                      />
+                    </div>
                   )
                 };
               })}

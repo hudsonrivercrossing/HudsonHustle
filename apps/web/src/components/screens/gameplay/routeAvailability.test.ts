@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { reduceGame, startGame, type GameState } from "@hudson-hustle/game-core";
 import { hudsonHustleMap } from "@hudson-hustle/game-data";
-import { canDrawCards, describeRouteCost, getRouteUnavailableReason } from "./routeAvailability";
+import { canDrawCards, describeRouteCost, describeTunnelRisk, getRouteUnavailableReason, tunnelSpareCards } from "./routeAvailability";
 
 function mainPhaseState(playerNames = ["Ava", "Beau"]): GameState {
   let state = startGame(hudsonHustleMap, { playerNames, seed: 7 });
@@ -95,8 +95,37 @@ describe("describeRouteCost", () => {
     expect(describeRouteCost({ ...base, length: 4, color: "gray", type: "ferry", locomotiveCost: 1 })).toBe(
       "Costs 4 cards of any one color, at least 1 locomotive among them."
     );
-    expect(describeRouteCost({ ...base, length: 2, color: "rose", type: "tunnel" })).toBe(
-      "Costs 2 cards rose. Locomotives count as any color. A tunnel can cost up to 3 more."
-    );
+    expect(describeRouteCost({ ...base, length: 2, color: "rose", type: "tunnel" })).toBe("Costs 2 cards rose. Locomotives count as any color.");
+  });
+});
+
+describe("describeTunnelRisk", () => {
+  const tunnel = hudsonHustleMap.routes.find((candidate) => candidate.type === "tunnel" && candidate.color !== "gray" && !candidate.locomotiveCost)!;
+  const color = tunnel.color as Exclude<typeof tunnel.color, "gray">;
+  const cards = (count: number, face: string) => Array.from({ length: count }, (_, index) => ({ id: `${face}-${index}`, color: face })) as GameState["players"][number]["hand"];
+
+  it("says nothing about a route that is not a tunnel", () => {
+    expect(describeTunnelRisk(route.type === "tunnel" ? { ...route, type: "normal" } : route, [], [], "Wild")).toEqual([]);
+  });
+
+  it("explains the surcharge and the lost turn even before the player can pay", () => {
+    expect(describeTunnelRisk(tunnel, [], [], "Wild")).toEqual([
+      "Three cards are turned over when you claim. Each one in your color, and each Wild card, costs one more card.",
+      "If you cannot pay the extra, the claim fails and your turn is spent. You keep your cards."
+    ]);
+  });
+
+  it("warns a hand that holds exactly the price", () => {
+    const hand = cards(tunnel.length, color);
+    expect(tunnelSpareCards(hand, tunnel, [color])).toBe(0);
+    expect(describeTunnelRisk(tunnel, hand, [color], "Wild").at(-1)).toBe("You have no spare cards: any extra cost fails this claim.");
+  });
+
+  it("counts wild cards as spare and stops at the most a tunnel can add", () => {
+    const oneSpare = [...cards(tunnel.length, color), ...cards(1, "locomotive")];
+    expect(describeTunnelRisk(tunnel, oneSpare, [color], "Wild").at(-1)).toBe("You can cover 1 extra card.");
+    const plenty = [...cards(tunnel.length, color), ...cards(5, "locomotive")];
+    expect(tunnelSpareCards(plenty, tunnel, [color])).toBe(3);
+    expect(describeTunnelRisk(tunnel, plenty, [color], "Wild").at(-1)).toBe("You can cover the most it can cost.");
   });
 });

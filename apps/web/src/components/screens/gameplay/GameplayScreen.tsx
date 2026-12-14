@@ -46,7 +46,7 @@ import { ModalShell } from "../../ui/primitives/ModalShell";
 import { SectionHeader } from "../../ui/primitives/SectionHeader";
 import { GuidebookScreen } from "../GuidebookScreen";
 import { ReplayScreen } from "../replay/ReplayScreen";
-import { canDrawCards, describeRouteCost, getRouteUnavailableReason } from "./routeAvailability";
+import { canDrawCards, describeRouteCost, describeTunnelRisk, getRouteUnavailableReason } from "./routeAvailability";
 import { useCardFlight } from "./useCardFlight";
 import { useDrawnCardHighlight } from "./useDrawnCardHighlight";
 import { useFullScreen, useScreenAwake } from "./useImmersive";
@@ -261,6 +261,12 @@ export function GameplayScreen({
   const currentRouteOwner = currentRouteClaim ? game.players.find((player) => player.id === currentRouteClaim.playerId) : null;
   const currentCityOccupied = currentCity ? game.stations.some((station) => station.cityId === currentCity.id) : false;
   const stationCost = ruleStationCost(config.settings.stationsPerPlayer, viewer.stationsLeft);
+  const currentCityHasRivalRoute = currentCity
+    ? game.routeClaims.some((claim) => {
+        const route = claim.playerId === viewer.id ? undefined : config.routes.find((candidate) => candidate.id === claim.routeId);
+        return route !== undefined && (route.from === currentCity.id || route.to === currentCity.id);
+      })
+    : false;
   const highlightedTicket = focusedTicket ?? pinnedTicket;
   const highlightedCityIds = useMemo(() => (highlightedTicket ? [highlightedTicket.from, highlightedTicket.to] : []), [highlightedTicket]);
 
@@ -580,13 +586,17 @@ export function GameplayScreen({
               disabled={!canTakeTurnAction}
               claimedByName={currentRouteOwner?.name ?? null}
               costSummary={words.reword(describeRouteCost(currentRoute))}
+              riskNotes={describeTunnelRisk(currentRoute, viewer.hand, routeOptions, words.cardFace("locomotive")).map((note) => words.reword(note))}
               onClaim={(color) => act({ type: "claim_route", routeId: currentRoute.id, color })}
               onPaymentPreviewEnter={setPaymentPreview}
               onPaymentPreviewLeave={() => setPaymentPreview(null)}
             />
           ) : currentCity ? (
             <StationBuildPanel
+              key={currentCity.id}
               city={currentCity}
+              rivalRouteHere={currentCityHasRivalRoute}
+              stationValue={config.settings.stationValue}
               config={config}
               options={stationOptions}
               cityOccupied={currentCityOccupied}

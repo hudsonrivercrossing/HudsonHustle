@@ -1,4 +1,4 @@
-import { drawsRemaining, type GameState, type MapConfig, type RouteDef, type TrainCard } from "@hudson-hustle/game-core";
+import { canPay, drawsRemaining, type GameState, type MapConfig, type RouteDef, type TrainCard, type TrainCardColor } from "@hudson-hustle/game-core";
 
 /** Whether the viewer may take a card from the market or deck right now. */
 export function canDrawCards(game: GameState, canAct: boolean): boolean {
@@ -60,11 +60,56 @@ function plural(count: number, noun: string): string {
 export function describeRouteCost(route: RouteDef): string {
   const locomotives = route.locomotiveCost ?? 0;
   const colorName = route.color === "gray" ? "of any one color" : route.color;
-  const base =
-    locomotives > 0
-      ? `Costs ${plural(route.length, "card")} ${colorName}, at least ${plural(locomotives, "locomotive")} among them.`
-      : `Costs ${plural(route.length, "card")} ${colorName}. Locomotives count as any color.`;
-  return route.type === "tunnel" ? `${base} A tunnel can cost up to 3 more.` : base;
+  // What a tunnel may add is said beside it, by describeTunnelRisk.
+  return locomotives > 0
+    ? `Costs ${plural(route.length, "card")} ${colorName}, at least ${plural(locomotives, "locomotive")} among them.`
+    : `Costs ${plural(route.length, "card")} ${colorName}. Locomotives count as any color.`;
+}
+
+/** The most a tunnel can add to its price: one for each card turned over. */
+const TUNNEL_CARDS_TURNED = 3;
+
+/**
+ * How many cards beyond the route's price the hand could still pay, in the best of the colours it
+ * can claim with. Zero means any surcharge at all makes the claim fail.
+ */
+export function tunnelSpareCards(hand: ReadonlyArray<TrainCard>, route: RouteDef, colors: ReadonlyArray<TrainCardColor>): number {
+  let best = 0;
+  for (const color of colors) {
+    let spare = 0;
+    while (spare < TUNNEL_CARDS_TURNED && canPay(hand, color, route.length + spare + 1, route.locomotiveCost ?? 0)) {
+      spare += 1;
+    }
+    best = Math.max(best, spare);
+  }
+  return best;
+}
+
+/**
+ * What claiming a tunnel risks, said before the player commits: how the surcharge is drawn, what a
+ * failed claim costs, and how much room this hand has. Empty for any other route. `colors` are the
+ * colours the player can claim with now; with none there is no claim to warn about, only the rule.
+ * `wildName` is what this table's wild card is called on its face.
+ */
+export function describeTunnelRisk(route: RouteDef, hand: ReadonlyArray<TrainCard>, colors: ReadonlyArray<TrainCardColor>, wildName: string): string[] {
+  if (route.type !== "tunnel") {
+    return [];
+  }
+  const lines = [
+    `Three cards are turned over when you claim. Each one in your color, and each ${wildName} card, costs one more card.`,
+    "If you cannot pay the extra, the claim fails and your turn is spent. You keep your cards."
+  ];
+  if (colors.length > 0) {
+    const spare = tunnelSpareCards(hand, route, colors);
+    lines.push(
+      spare === 0
+        ? "You have no spare cards: any extra cost fails this claim."
+        : spare >= TUNNEL_CARDS_TURNED
+          ? "You can cover the most it can cost."
+          : `You can cover ${plural(spare, "extra card")}.`
+    );
+  }
+  return lines;
 }
 
 function describeHolding(hand: TrainCard[], route: RouteDef): string {

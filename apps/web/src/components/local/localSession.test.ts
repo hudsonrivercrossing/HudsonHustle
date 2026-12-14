@@ -13,6 +13,7 @@ import {
   rematchSession,
   saveSession,
   showHand,
+  soloPlayerId,
   startSession,
   type LocalSession
 } from "./localSession";
@@ -77,15 +78,33 @@ describe("a local session", () => {
     expect(() => actInSession(playing, { type: "claim_route", routeId: "no-such-route", color: "amber" })).toThrow();
   });
 
-  it("plays a bot's turns and hands back to the human", () => {
-    const withBot = throughStartingTickets(startSession(setup({ playerNames: ["Ada", "Bot 1"], botSeatIds: ["seat-2"] })));
-    expect(withBot.botPlayerIds).toEqual(["player-2"]);
+  it("plays a bot's turns and hands back to the people at the table", () => {
+    const withBot = throughStartingTickets(startSession(setup({ playerNames: ["Ada", "Ben", "Bot 1"], botSeatIds: ["seat-3"] })));
+    expect(withBot.botPlayerIds).toEqual(["player-3"]);
+    expect(soloPlayerId(withBot)).toBeNull();
     expect(isBotTurn(withBot)).toBe(true);
 
     const after = playBotTurns(withBot);
     expect(isBotTurn(after)).toBe(false);
     expect(after.visibility).toBe("handoff");
     expect(after.previousTurnSummary).toBe("Bot 1 (bot) played.");
+  });
+
+  it("never covers the screen when one person plays against bots", () => {
+    const first = startSession(setup({ playerNames: ["Ada", "Bot 1"], botSeatIds: ["seat-2"] }));
+    expect(soloPlayerId(first)).toBe("player-1");
+
+    const keep = getCurrentPlayer(first.game).pendingTickets.slice(0, 2).map((ticket) => ticket.id);
+    const chosen = actInSession(first, { type: "select_initial_tickets", keptTicketIds: keep });
+    expect(chosen.visibility).toBe("visible");
+    expect(isBotTurn(chosen)).toBe(true);
+
+    const back = playBotTurns(chosen);
+    expect(getCurrentPlayer(back.game).name).toBe("Ada");
+    expect(back.visibility).toBe("visible");
+
+    const drawn = actInSession(actInSession(back, { type: "draw_card", source: "deck" }), { type: "draw_card", source: "deck" });
+    expect(passLaptop(drawn).visibility).toBe("visible");
   });
 
   it("starts a rematch for the same table", () => {
@@ -101,13 +120,13 @@ describe("a local session", () => {
 
 describe("saving a local session", () => {
   it("comes back with its settings, behind a handover", () => {
-    const session = throughStartingTickets(startSession(setup({ playerNames: ["Ada", "Bot 1"], botSeatIds: ["seat-2"], botDifficulty: "hard", turnTimeLimitSeconds: 45 })));
+    const session = throughStartingTickets(startSession(setup({ playerNames: ["Ada", "Ben", "Bot 1"], botSeatIds: ["seat-3"], botDifficulty: "hard", turnTimeLimitSeconds: 45 })));
     saveSession(session);
 
     const restored = readSavedSession();
     expect(restored).not.toBeNull();
     expect(restored!.game).toEqual(session.game);
-    expect(restored!.botPlayerIds).toEqual(["player-2"]);
+    expect(restored!.botPlayerIds).toEqual(["player-3"]);
     expect(restored!.botDifficulty).toBe("hard");
     expect(restored!.turnTimeLimitSeconds).toBe(45);
     expect(restored!.visibility).toBe("handoff");
