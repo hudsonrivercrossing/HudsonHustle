@@ -59,7 +59,7 @@ export function tunnelVerdict(reveal: Pick<TunnelRevealView, "claimed" | "extraC
  * A key or a click first skips to the verdict and then closes it, so the verdict is never skipped unread.
  * It also closes by itself, and never blocks the table for longer than that.
  */
-export function TunnelRevealMoment({ reveal, typeLabel = "Tunnel", phrases, cardPalette, onSettle, onDone }: TunnelRevealMomentProps): JSX.Element {
+export function TunnelRevealMoment({ reveal, typeLabel, phrases, cardPalette, onSettle, onDone }: TunnelRevealMomentProps): JSX.Element {
   const words = useMapWords();
   const [settled, setSettled] = useState(false);
   const [skipped, setSkipped] = useState(false);
@@ -97,22 +97,30 @@ export function TunnelRevealMoment({ reveal, typeLabel = "Tunnel", phrases, card
     return () => window.removeEventListener("keydown", advance, true);
   }, []);
 
-  const verdict = tunnelVerdict(reveal, phrases);
+  // A map's own lines are already in its language; the usual ones are said in the reader's.
+  const verdict = phrases ? tunnelVerdict(reveal, phrases) : words.reword(tunnelVerdict(reveal));
   const paidCard = reveal.paidColor ? words.card(reveal.paidColor) : "";
   const wildCard = words.cardFace("locomotive");
+  const payingLine = `Paying in ${paidCard}. Each ${paidCard} or ${wildCard} card adds one.`;
+  const payingSaid = words.reword(payingLine);
 
   return (
     <div className={`tunnel-moment ${settled ? "tunnel-moment--settled" : ""} ${skipped ? "tunnel-moment--skipped" : ""}`} role="status" onClick={advance}>
       <div className="tunnel-moment__card">
         <p className="tunnel-moment__eyebrow">
-          {typeLabel} · {reveal.routeLabel}
+          {typeLabel ?? words.reword("Tunnel")} · {reveal.routeLabel}
         </p>
-        <p className="tunnel-moment__title">{phrases ? fillTunnelPhrase(phrases.title, { player: reveal.playerName }) : `${reveal.playerName} digs`}</p>
+        <p className="tunnel-moment__title">{phrases ? fillTunnelPhrase(phrases.title, { player: reveal.playerName }) : words.reword(`${reveal.playerName} digs`)}</p>
         {reveal.paidColor ? (
           phrases ? (
             <p className="tunnel-moment__paid">
               <span className="tunnel-moment__swatch" style={{ ["--card-color" as string]: cardPalette[reveal.paidColor] }} aria-hidden="true" />
               {fillTunnelPhrase(phrases.paying, { card: paidCard, wild: wildCard })}
+            </p>
+          ) : payingSaid !== payingLine ? (
+            <p className="tunnel-moment__paid">
+              <span className="tunnel-moment__swatch" style={{ ["--card-color" as string]: cardPalette[reveal.paidColor] }} aria-hidden="true" />
+              {payingSaid}
             </p>
           ) : (
             <p className="tunnel-moment__paid">
@@ -134,14 +142,14 @@ export function TunnelRevealMoment({ reveal, typeLabel = "Tunnel", phrases, card
                 >
                   <TrainCardFace face={face} color={face === "locomotive" ? LOCOMOTIVE_COLOR : cardPalette[face]} />
                   {reveal.paidColor ? (
-                    <span className={`tunnel-moment__tally ${adds ? "tunnel-moment__tally--adds" : ""}`}>{adds ? "+1" : (phrases?.spare ?? "no cost")}</span>
+                    <span className={`tunnel-moment__tally ${adds ? "tunnel-moment__tally--adds" : ""}`}>{adds ? "+1" : (phrases?.spare ?? words.reword("no cost"))}</span>
                   ) : null}
                 </li>
               );
             })}
           </ul>
         ) : (
-          <p className="tunnel-moment__note">{phrases?.noCards ?? "No cards left to turn over."}</p>
+          <p className="tunnel-moment__note">{phrases?.noCards ?? words.reword("No cards left to turn over.")}</p>
         )}
         {settled ? (
           <p className={`tunnel-moment__verdict ${reveal.claimed ? "" : "tunnel-moment__verdict--failed"}`}>{verdict}</p>

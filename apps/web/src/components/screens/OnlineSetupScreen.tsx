@@ -155,7 +155,7 @@ export function OnlineSetupScreen({
     reconnectState === "reconnect-failed" ? "The room may have ended. Enter its code to try again, or start a new one." :
     reconnectState === "attempting-reconnect" ? "This browser was seated at a table. Checking that it is still there." : "Host a table or join one by room code.";
 
-  const title = showInvitation ? "You have a seat" : stage === "gateway" ? "Online" : stage === "create" ? "Start game" : "Join room";
+  const title = showInvitation ? "You have a seat" : stage === "gateway" ? "Online" : stage === "create" ? "Host a room" : "Join room";
   const subtitle =
     showInvitation ? "A friend is holding a place for you at their table." :
     stage === "gateway" ? "Host a room or board by code." :
@@ -173,7 +173,7 @@ export function OnlineSetupScreen({
           <ModeSwitch
             value={stage}
             options={[
-              { value: "create", label: "Start game" },
+              { value: "create", label: "Host a room" },
               { value: "join", label: "Join room" }
             ]}
             onChange={chooseStage}

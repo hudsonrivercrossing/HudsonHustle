@@ -65,7 +65,9 @@ const lines: Record<string, string> = {
   "Station counter": "售票处",
   Online: "联机",
   "Host a room or board by code.": "开一个房间，或者用房间码加入。",
-  "Start game": "开房间",
+  // "Start game" starts the game in the lobby; opening a room is "Host a room".
+  "Host a room": "开房间",
+  "Start game": "开始游戏",
   "Join room": "加入房间",
   "Seat the crew, pick the board, and send the room code.": "安排座位，选好地图，把房间码发出去。",
   "Punch in the code, claim a seat, and board before departure.": "输入房间码，选个座位，开局前入座。",

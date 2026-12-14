@@ -211,7 +211,7 @@ test("switching from a failed join preview to create clears stale setup errors",
   await joinPanel.getByRole("button", { name: "Preview" }).click();
   await expect(page.getByText("Unknown room code.")).toBeVisible();
 
-  await page.getByRole("button", { name: "Start game" }).click();
+  await page.getByRole("button", { name: "Host a room" }).click();
   await expect(page.getByTestId("create-room-panel")).toBeVisible();
   await expect(page.getByText("Unknown room code.")).toHaveCount(0);
 

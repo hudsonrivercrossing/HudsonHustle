@@ -71,6 +71,14 @@ describe("a table in Chinese", () => {
     expect(xiyou.reword("End turn")).toBe("结束回合");
   });
 
+  it("plays out a tunnel in Chinese on a map with no lines of its own for it", () => {
+    expect(plain.reword("Ava digs")).toBe("Ava 过隧道");
+    expect(plain.reword("Paying in 琥珀. Each 琥珀 or 百搭 card adds one.")).toBe("用琥珀付。翻出琥珀或百搭，每张多付一张。");
+    expect(plain.reword("Clear. No extra cost.")).toBe("通过，没有加价。");
+    expect(plain.reword("2 extra cards, paid.")).toBe("多付了 2 张，占下了。");
+    expect(plain.reword("1 extra card needed. The claim fails.")).toBe("要多付 1 张，付不出。这次没占成。");
+  });
+
   it("says whose turn it is and how long is left", () => {
     expect(xiyou.reword("Ava's turn")).toBe("轮到 Ava");
     expect(xiyou.reword("Waiting for Beau")).toBe("等 Beau 行动");

@@ -253,6 +253,8 @@ export function GameplayScreen({
   );
   // The table is read in the language the player chose, whatever language the map was drawn in.
   const { language } = useLanguage();
+  // A map's own phrases are written in the map's language; a reader of the other one gets the usual ones.
+  const mapInReaderLanguage = Boolean(config.lang?.toLowerCase().startsWith("zh")) === (language === "zh");
   const words = useMemo(
     () => tableWords(config, language),
     [config.vocabulary, config.lang, config.typeLabelOverrides, language]
@@ -514,8 +516,8 @@ export function GameplayScreen({
         <TunnelRevealMoment
           key={tunnel.reveal.key}
           reveal={tunnel.reveal}
-          typeLabel={config.typeLabelOverrides?.tunnel}
-          phrases={config.vocabulary?.tunnelMoment}
+          typeLabel={mapInReaderLanguage ? config.typeLabelOverrides?.tunnel : undefined}
+          phrases={mapInReaderLanguage ? config.vocabulary?.tunnelMoment : undefined}
           cardPalette={cardPalette}
           onSettle={tunnel.settle}
           onDone={tunnel.dismiss}
