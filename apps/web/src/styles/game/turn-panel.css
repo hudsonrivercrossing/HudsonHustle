@@ -23,7 +23,13 @@
   font-weight: var(--weight-semibold);
 }
 
+/* The one button that moves the game on. Every other button on the table wears the dark plate;
+   this one keeps a brass face so its dark lettering can be read. */
 .app-shell--gameplay-hud .turn-panel__pass.system-button {
   width: 100%;
   min-height: var(--hit-target-min);
+  border-color: var(--hud-brass-light-solid);
+  background: linear-gradient(180deg, var(--hud-brass-light-solid), color-mix(in oklch, var(--hud-brass-light-solid) 68%, var(--hud-ink)));
+  color: var(--hud-ink);
+  font-weight: var(--weight-bold);
 }

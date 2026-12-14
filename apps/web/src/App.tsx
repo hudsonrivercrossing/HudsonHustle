@@ -23,6 +23,8 @@ export default function App(): JSX.Element {
   const [route, navigate] = useRoute();
   const [notices, setNotices] = useState<GameplayNotification[]>([]);
   const noticeIdRef = useRef(0);
+  // Set by the gateway's first-game button; the local screen starts a game instead of showing setup.
+  const [quickStart, setQuickStart] = useState(false);
 
   const showNotice = useCallback((message: string, tone: "warning" | "success") => {
     noticeIdRef.current += 1;
@@ -94,13 +96,20 @@ export default function App(): JSX.Element {
   }
 
   if (route.name === "local") {
-    return <LocalPlayScreen onReturnToGateway={() => navigate({ name: "gateway" })} />;
+    return <LocalPlayScreen quickStart={quickStart} onReturnToGateway={() => navigate({ name: "gateway" })} />;
   }
 
   if (route.name === "gateway") {
     return (
       <SetupGateway
-        onChooseLocal={() => navigate({ name: "local" })}
+        onQuickStart={() => {
+          setQuickStart(true);
+          navigate({ name: "local" });
+        }}
+        onChooseLocal={() => {
+          setQuickStart(false);
+          navigate({ name: "local" });
+        }}
         onChooseOnline={() => {
           room.clearError();
           navigate({ name: "online" });

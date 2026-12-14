@@ -35,9 +35,18 @@ function mapFor(session: Pick<LocalSession, "configId">) {
   return getHudsonHustleMapByConfigId(session.configId);
 }
 
-/** A screen showing a finished game hides nothing; otherwise a change of player needs a handover. */
-function visibilityAfter(game: GameState): VisibilityMode {
-  return game.phase === "gameOver" ? "visible" : "handoff";
+/** The one person at a table where every other seat is a bot, or null when two or more people share the screen. */
+export function soloPlayerId(session: Pick<LocalSession, "game" | "botPlayerIds">): string | null {
+  const people = session.game.players.filter((player) => !session.botPlayerIds.includes(player.id));
+  return people.length === 1 ? people[0].id : null;
+}
+
+/**
+ * A screen showing a finished game hides nothing, and neither does a table with one person at it:
+ * there is nobody to hide the hand from. Otherwise a change of player needs a handover.
+ */
+function visibilityAfter(session: Pick<LocalSession, "game" | "botPlayerIds">, game: GameState): VisibilityMode {
+  return game.phase === "gameOver" || soloPlayerId(session) !== null ? "visible" : "handoff";
 }
 
 export function isBotTurn(session: LocalSession): boolean {
@@ -75,7 +84,7 @@ export function actInSession(session: LocalSession, action: GameAction): LocalSe
   // Choosing starting tickets passes straight to the next player, whose tickets are now on screen.
   // After any other action the same player stays in front of the screen and ends the turn themselves.
   if (action.type === "select_initial_tickets") {
-    return { ...session, game, visibility: "handoff", previousTurnSummary: null };
+    return { ...session, game, visibility: visibilityAfter(session, game), previousTurnSummary: null };
   }
   return { ...session, game };
 }
@@ -83,7 +92,7 @@ export function actInSession(session: LocalSession, action: GameAction): LocalSe
 /** Ends the finished turn and covers private cards for the handover. */
 export function passLaptop(session: LocalSession): LocalSession {
   const game = reduceGame(session.game, { type: "advance_turn" }, mapFor(session));
-  return { ...session, game, visibility: visibilityAfter(game), previousTurnSummary: session.game.turn.summary };
+  return { ...session, game, visibility: visibilityAfter(session, game), previousTurnSummary: session.game.turn.summary };
 }
 
 /** Plays every bot turn that is due, stopping at the next human or the end of the game. */
@@ -95,7 +104,7 @@ export function playBotTurns(session: LocalSession): LocalSession {
     undefined,
     () => session.botDifficulty
   );
-  return { ...session, game, visibility: visibilityAfter(game), previousTurnSummary: `${getCurrentPlayer(session.game).name} (bot) played.` };
+  return { ...session, game, visibility: visibilityAfter(session, game), previousTurnSummary: `${getCurrentPlayer(session.game).name} (bot) played.` };
 }
 
 export function showHand(session: LocalSession): LocalSession {
@@ -154,14 +163,15 @@ function sessionFromStored(raw: string): LocalSession | null {
   if (!mapExists(configId) || !gameFitsMap(game, getHudsonHustleMapByConfigId(configId))) {
     return null;
   }
+  const botPlayerIds = meta?.botPlayerIds ?? botPlayerIdsFromSavedGame(game);
   return {
     game,
     configId,
-    botPlayerIds: meta?.botPlayerIds ?? botPlayerIdsFromSavedGame(game),
+    botPlayerIds,
     botDifficulty: meta?.botDifficulty ?? "standard",
     turnTimeLimitSeconds: meta?.turnTimeLimitSeconds ?? 0,
     // Whoever reopens the laptop may not be the player whose hand was last on screen.
-    visibility: visibilityAfter(game),
+    visibility: visibilityAfter({ game, botPlayerIds }, game),
     previousTurnSummary: null
   };
 }

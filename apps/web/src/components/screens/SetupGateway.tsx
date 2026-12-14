@@ -2,12 +2,14 @@ import { Button } from "../ui/primitives";
 import { DepartureBoardTile, SetupShell } from "../setup";
 
 interface SetupGatewayProps {
+  /** Straight into a first game: one person, one easy bot, the starter map. */
+  onQuickStart: () => void;
   onChooseLocal: () => void;
   onChooseOnline: () => void;
   onOpenGuide: () => void;
 }
 
-export function SetupGateway({ onChooseLocal, onChooseOnline, onOpenGuide }: SetupGatewayProps): JSX.Element {
+export function SetupGateway({ onQuickStart, onChooseLocal, onChooseOnline, onOpenGuide }: SetupGatewayProps): JSX.Element {
   const setupHeroImageUrl = "/setup/landing-bg.webp";
 
   return (
@@ -18,6 +20,15 @@ export function SetupGateway({ onChooseLocal, onChooseOnline, onOpenGuide }: Set
       backgroundImageUrl={setupHeroImageUrl}
       className="setup-board-shell--gateway"
     >
+      <div className="setup-first-game">
+        <p className="setup-first-game__copy">
+          Collect cards, claim routes on the map, and connect the cities on your tickets. Most points wins.
+        </p>
+        <Button variant="primary" onClick={onQuickStart} data-testid="gateway-first-game">
+          Play your first game
+        </Button>
+        <p className="setup-first-game__note">You against one easy bot on New York Harbor. Tips appear as you play.</p>
+      </div>
       <div className="setup-entry-grid setup-entry-grid--gateway">
         <DepartureBoardTile
           className="setup-entry-artifact--local"

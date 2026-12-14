@@ -16,4 +16,4 @@ export {
   type LocalSaveMeta
 } from "./localSetupStorage";
 export { useLocalGame } from "./useLocalGame";
-export { isBotTurn, type LocalSession } from "./localSession";
+export { isBotTurn, soloPlayerId, type LocalSession } from "./localSession";

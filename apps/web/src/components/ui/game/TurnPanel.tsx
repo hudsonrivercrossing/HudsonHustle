@@ -5,7 +5,8 @@ export type TurnPanelState =
   | { kind: "tickets"; minimumKeep: number }
   | { kind: "idle" }
   | { kind: "drawing" }
-  | { kind: "finished"; summary: string | null; nextPlayerName: string; onPass: () => void }
+  /** `handsOver` is false at a table with one person: the turn ends, but the screen stays where it is. */
+  | { kind: "finished"; summary: string | null; nextPlayerName: string; handsOver?: boolean; onPass: () => void }
   | { kind: "waiting"; activePlayerName: string };
 
 interface TurnPanelProps {
@@ -32,13 +33,15 @@ export function TurnPanel({ state, className = "" }: TurnPanelProps): JSX.Elemen
         {state.kind === "finished" ? (
           <>
             <p className="turn-panel__lead">{words.reword(state.summary ?? "Your action is locked in.")}</p>
-            <p className="turn-panel__note">{words.reword("Check your hand, then hand the screen over.")}</p>
+            <p className="turn-panel__note">
+              {words.reword(state.handsOver === false ? "Check your hand, then end your turn." : "Check your hand, then hand the screen over.")}
+            </p>
           </>
         ) : null}
       </div>
       {state.kind === "finished" ? (
         <Button variant="primary" className="turn-panel__pass" onClick={state.onPass}>
-          {words.reword(`End turn — pass to ${state.nextPlayerName}`)}
+          {words.reword(state.handsOver === false ? "End turn" : `End turn — pass to ${state.nextPlayerName}`)}
         </Button>
       ) : null}
     </div>

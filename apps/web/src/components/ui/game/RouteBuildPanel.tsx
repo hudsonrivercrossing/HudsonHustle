@@ -18,6 +18,8 @@ interface RouteBuildPanelProps {
   claimedByName?: string | null;
   /** The route's price in plain words, shown while it is still open. */
   costSummary: string;
+  /** What a tunnel risks, a sentence a line; the last says how much room this hand has. Empty for other routes. */
+  riskNotes?: string[];
 }
 
 export function RouteBuildPanel({
@@ -31,7 +33,8 @@ export function RouteBuildPanel({
   onPaymentPreviewEnter,
   onPaymentPreviewLeave,
   claimedByName,
-  costSummary
+  costSummary,
+  riskNotes = []
 }: RouteBuildPanelProps): JSX.Element {
   const words = useMapWords();
   return (
@@ -51,6 +54,13 @@ export function RouteBuildPanel({
           ) : null}
         </div>
         {claimedByName ? null : <p className="detail-card__prompt">{costSummary}</p>}
+        {claimedByName
+          ? null
+          : riskNotes.map((note) => (
+              <p key={note} className="detail-card__caution">
+                {note}
+              </p>
+            ))}
         {route.story ? <p className="detail-card__story">{route.story}</p> : null}
       </div>
       <div className="detail-card__decision-shelf chip-row">

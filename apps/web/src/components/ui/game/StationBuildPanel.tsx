@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { MapConfig, PlaceRecordRow, TrainCardColor } from "@hudson-hustle/game-core";
 import { ChoiceChipButton } from "../primitives/ChoiceChipButton";
 import { SurfaceCard } from "../primitives/SurfaceCard";
@@ -16,6 +17,10 @@ interface StationBuildPanelProps {
   config: MapConfig;
   options: TrainCardColor[];
   cityOccupied: boolean;
+  /** A rival has a route into this city, which is the only thing a station here can use. */
+  rivalRouteHere: boolean;
+  /** What each station left unbuilt scores at the end. */
+  stationValue: number;
   stationCost: number;
   cardPalette: Record<string, string>;
   disabled: boolean;
@@ -30,6 +35,8 @@ export function StationBuildPanel({
   config,
   options,
   cityOccupied,
+  rivalRouteHere,
+  stationValue,
   stationCost,
   cardPalette,
   disabled,
@@ -40,13 +47,23 @@ export function StationBuildPanel({
 }: StationBuildPanelProps): JSX.Element {
   const words = useMapWords();
   const station = words.station(1);
+  // A station where no rival has a route does nothing yet. The player may still want one there, so
+  // it is not refused: it is explained, and takes a second press. The table gives each city its own panel.
+  const [buildAnyway, setBuildAnyway] = useState(false);
+  const pointless = !cityOccupied && !rivalRouteHere && options.length > 0 && !buildAnyway;
   return (
     <SurfaceCard variant="detail" className="detail-card" title={city.name}>
       <div className="detail-card__summary">
         <div className="detail-card__facts">
           <span className="detail-card__fact">{station.charAt(0).toUpperCase() + station.slice(1)}</span>
         </div>
-        <p className="detail-card__prompt">{words.reword("Choose payment color.")}</p>
+        {pointless ? (
+          <p className="detail-card__caution">
+            {words.reword(`No rival route reaches this city yet, so a station here would not help you now. It uses your turn and gives up the ${stationValue} points an unbuilt station scores.`)}
+          </p>
+        ) : (
+          <p className="detail-card__prompt">{words.reword("Choose payment color.")}</p>
+        )}
         {city.story ? <p className="detail-card__story">{city.story}</p> : null}
         {city.record && city.record.length > 0 ? (
           <details className="detail-card__record">
@@ -65,6 +82,10 @@ export function StationBuildPanel({
       <div className="detail-card__decision-shelf chip-row">
         {cityOccupied ? (
           <span className="muted-copy">{words.reword("A station is already built in this city.")}</span>
+        ) : pointless ? (
+          <ChoiceChipButton disabled={disabled} onClick={() => setBuildAnyway(true)}>
+            {words.reword("Build here anyway")}
+          </ChoiceChipButton>
         ) : options.length > 0 ? (
           options.map((color) => (
             <ChoiceChipButton

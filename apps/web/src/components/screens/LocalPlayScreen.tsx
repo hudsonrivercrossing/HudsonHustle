@@ -1,19 +1,21 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getCurrentPlayer } from "@hudson-hustle/game-core";
-import { hudsonHustleCurrentConfigId, hudsonHustleReleasedConfigs, getHudsonHustleMapByConfigId, getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";
+import { botName, hudsonHustleCurrentConfigId, hudsonHustleReleasedConfigs, getHudsonHustleMapByConfigId, getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";
 import { TurnPanel, type TurnPanelState } from "../ui/game";
 import { GuidebookScreen } from "./GuidebookScreen";
-import { HandoffModal, isBotTurn, useLocalGame } from "../local";
+import { HandoffModal, isBotTurn, soloPlayerId, useLocalGame } from "../local";
 import { SetupScreen } from "./SetupScreen";
 import { GameplayScreen } from "./gameplay/GameplayScreen";
 import { useGameNotifications } from "./gameplay/useGameNotifications";
 
 interface LocalPlayScreenProps {
   onReturnToGateway?: () => void;
+  /** Skip setup and start a first game: one person against an easy bot on the starter map. */
+  quickStart?: boolean;
 }
 
 /** Pass-and-play: chooses between setup and the table, and hands the table what the local session holds. */
-export function LocalPlayScreen({ onReturnToGateway }: LocalPlayScreenProps): JSX.Element {
+export function LocalPlayScreen({ onReturnToGateway, quickStart = false }: LocalPlayScreenProps): JSX.Element {
   const [guideOpen, setGuideOpen] = useState(false);
   // The notifier needs the game and the game reports its problems through the notifier,
   // so a problem is held here for one render and announced by the effect below.
@@ -21,6 +23,23 @@ export function LocalPlayScreen({ onReturnToGateway }: LocalPlayScreenProps): JS
   const reportProblem = useCallback((message: string) => setProblem((current) => ({ message, id: (current?.id ?? 0) + 1 })), []);
   const local = useLocalGame({ onProblem: reportProblem });
   const { session } = local;
+  // Once per visit, and never over a saved game: that one is offered on the setup screen instead.
+  const quickStarted = useRef(false);
+  useEffect(() => {
+    if (!quickStart || quickStarted.current) {
+      return;
+    }
+    quickStarted.current = true;
+    if (!local.hasSavedGame) {
+      local.start({
+        playerNames: ["Player 1", botName(hudsonHustleCurrentConfigId, "easy", 0)],
+        botSeatIds: ["seat-2"],
+        botDifficulty: "easy",
+        configId: hudsonHustleCurrentConfigId,
+        turnTimeLimitSeconds: 0
+      });
+    }
+  }, [local, quickStart]);
   const configId = session?.configId ?? hudsonHustleCurrentConfigId;
   const localMap = useMemo(() => getHudsonHustleMapByConfigId(configId), [configId]);
   const localVisuals = useMemo(() => getHudsonHustleVisualsByConfigId(configId), [configId]);
@@ -52,6 +71,10 @@ export function LocalPlayScreen({ onReturnToGateway }: LocalPlayScreenProps): JS
   const { game, visibility } = session;
   const isCurrentPlayerLocalBot = isBotTurn(session);
   const activePlayer = getCurrentPlayer(game);
+  // With one person at the table the screen never changes hands: it always shows their cards, and
+  // the bots take their turns in front of them.
+  const soloId = soloPlayerId(session);
+  const viewerId = soloId ?? activePlayer.id;
   const turnFinished = game.turn.stage === "awaitingHandoff";
   const nextPlayer = game.players[(game.activePlayerIndex + 1) % game.players.length];
   const turnPanelState: TurnPanelState = isCurrentPlayerLocalBot
@@ -59,7 +82,7 @@ export function LocalPlayScreen({ onReturnToGateway }: LocalPlayScreenProps): JS
     : activePlayer.pendingTickets.length > 0
       ? { kind: "tickets", minimumKeep: game.phase === "initialTickets" ? 2 : 1 }
       : turnFinished
-        ? { kind: "finished", summary: game.turn.summary, nextPlayerName: nextPlayer.name, onPass: local.pass }
+        ? { kind: "finished", summary: game.turn.summary, nextPlayerName: nextPlayer.name, handsOver: soloId === null, onPass: local.pass }
         : game.turn.stage === "drawing"
           ? { kind: "drawing" }
           : { kind: "idle" };
@@ -70,14 +93,14 @@ export function LocalPlayScreen({ onReturnToGateway }: LocalPlayScreenProps): JS
       config={localMap}
       visuals={localVisuals}
       game={game}
-      viewerPlayerId={activePlayer.id}
+      viewerPlayerId={viewerId}
       canAct={visibility === "visible" && !isCurrentPlayerLocalBot && !turnFinished}
       privateInfoHidden={visibility !== "visible"}
       ticketChoiceSuppressed={isCurrentPlayerLocalBot}
       avatarSeed={game.players.map((player) => player.id).join("|")}
       turnLabel={`${activePlayer.name}'s turn`}
       timerLabel={local.secondsRemaining === null ? null : `${local.secondsRemaining}s left`}
-      announceTurn={game.players.length - session.botPlayerIds.length === 1}
+      announceTurn={soloId !== null}
       sidePanel={visibility === "visible" && game.phase !== "gameOver" ? <TurnPanel state={turnPanelState} /> : <div />}
       notifications={notifications}
       onAction={local.act}

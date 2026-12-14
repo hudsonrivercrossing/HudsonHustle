@@ -893,6 +893,33 @@ Action rows */
   padding-top: 24px;
 }
 
+/* The gateway's shortest way in: what the game is, and one button that starts it. */
+.setup-first-game {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-stack-sm);
+  max-width: 34rem;
+  margin-bottom: var(--space-stack-xl);
+}
+
+.setup-first-game__copy,
+.setup-first-game__note {
+  margin: 0;
+  color: color-mix(in oklch, var(--control-surface-solid) 86%, transparent);
+  font-size: var(--type-md);
+  line-height: var(--lh-normal);
+  text-wrap: pretty;
+}
+
+.setup-first-game__note {
+  font-size: var(--type-sm);
+}
+
+.seat-plan__kind {
+  display: flex;
+  gap: var(--space-stack-xs);
+}
+
 .setup-guide-link {
   margin-top: 16px;
   text-align: left;
