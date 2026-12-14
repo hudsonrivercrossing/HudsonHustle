@@ -3,8 +3,8 @@
 ## Stack at a glance
 
 - **App:** `apps/web/` — React + Vite + TypeScript
-- **Server:** `apps/server/` — Fastify + Socket.IO, Postgres through Drizzle (migrations in `apps/server/drizzle/`)
-- **Rules engine:** `packages/game-core/` — pure, deterministic, no UI imports. `src/rules.ts` holds each rule once (points, payment, open routes, draws, final scoring); the reducer, the bots, the table and the server all call it. A rule copied anywhere else is a bug waiting to happen
+- **Server:** `apps/server/` — Fastify + Socket.IO, Postgres through Drizzle (migrations in `apps/server/drizzle/`). It reads only `DATABASE_URL`; the loose `PG*` variables are ignored on purpose (`src/env.ts`), because the server migrates whatever database it is pointed at
+- **Rules engine:** `packages/game-core/` — pure, deterministic, no UI imports. `src/rules.ts` holds each rule once (points, payment, open and twin routes, the tunnel surcharge, draws, the fewest tickets to keep, what starts the final round, final scoring, and `timeoutAction`, what an absent player does); the reducer, the bots, the table and the server all call it. A rule copied anywhere else is a bug waiting to happen. `startGame` needs a seed (`GameSetup.seed`): the server and the browser each take it from system randomness, never from the clock
 - **Map data:** `packages/game-data/` and `configs/hudson-hustle/`. Maps are checked when loaded (`map-validation.ts`), and `board-geometry.ts` is the one place that says where a route runs, how long each space is and what box a station name takes. A map's `names.json` gives its station and map names in the language it was not drawn in; `mapInLanguage` puts them on the map for the reader, and the app shows that copy. Layout tests in `packages/game-data/tests/` run on every released map, once per language
 - **Styles:** `apps/web/src/styles/` — plain CSS with custom properties, one file per component
 - **Design tokens:** `apps/web/src/styles/theme.css` — the single source of truth
@@ -16,10 +16,11 @@ There is no Storybook and no separate design file. The running app is the refere
 
 ## CSS file map
 
-`apps/web/src/styles.css` lists every stylesheet in cascade order. Keep that order: tokens, then base, layout, primitives, then features.
+`apps/web/src/styles.css` lists every stylesheet in cascade order. Keep that order: fonts, tokens, then base, layout, primitives, then features.
 
 | Folder | What it styles | Component folder |
 |---|---|---|
+| `fonts.css` | The `@font-face` rules: Fraunces, IBM Plex Sans, and the cut-down Chinese and Japanese faces each map uses for its names | — |
 | `theme.css` | All tokens — colour, space, type, radius, motion, stacking | — |
 | `base.css` | Element defaults and the reduced-motion rule | — |
 | `layout/` | App shell and the table: `tabletop.css` places the board, rails and hand, and holds the phone arrangement | `components/screens/` |
@@ -27,7 +28,7 @@ There is no Storybook and no separate design file. The running app is the refere
 | `game/` | Board and score track, transit cards, hand, supply, tickets, seats, turn and tunnel moments, game over, replay, … | `components/ui/game/` + `components/screens/gameplay/` + `components/screens/replay/` |
 | `screens/` | Setup, lobby, guidebook, onboarding tips | `components/setup/` + `components/online/` + `components/screens/` + `components/shared/` |
 
-A rule lives in the file of the component that is doing the styling. `.supply-dock .system-button` belongs in `game/supply-dock.css`, not in `primitives/button.css`. A new component gets a new file and a new `@import` line.
+A rule lives in the file of the component that is doing the styling. `.table-supply .system-button` belongs in `game/table-supply.css`, not in `primitives/button.css`. A new component gets a new file and a new `@import` line. Known debt: `primitives/` still holds rules that begin with a feature prefix such as `.app-shell--gameplay-hud` (most in `modal-shell.css` and `surface-card.css`). Do not add more; move one out when you touch it.
 
 ---
 
@@ -37,15 +38,17 @@ A rule lives in the file of the component that is doing the styling. `.supply-do
 |---|---|
 | `ui/primitives/` | Game-agnostic primitives: Button, Panel, Badge, FormField, ModalShell, SectionHeader, StateSurface, StatusBanner, SurfaceCard, ChoiceChipButton, TimerPicker |
 | `ui/game/` | Game-domain pieces: BoardMap (with the score track), TableSeats, TableTickets, TableSupply, TableHand, TrainCardFace, TurnAnnouncement, TunnelRevealMoment, TurnPanel, the route and station build panels, EndgameGrid… |
-| `screens/` | Full screens — `screens/gameplay/` is shared by local and online play |
+| `screens/` | Full screens — `screens/gameplay/` is shared by local and online play, `screens/replay/` is the move-by-move replay, `screens/guidebook/` holds the rulebook's text in both languages |
 | `local/` | Pass-and-play: the local session (`localSession.ts`, `useLocalGame.ts`), the handoff dialog and storage helpers |
 | `online/` | Online flows (create and join a room) and `useOnlineRoom` |
 | `setup/` | Setup pieces shared by local and online setup |
-| `shared/` | Cross-cutting: ErrorBoundary, CoachHint (tips shown at the moment they apply) |
+| `shared/` | Cross-cutting: ErrorBoundary, CoachHint (tips shown at the moment they apply), LanguageSwitch, safeStorage |
 
 **The one rule:** if a component takes props and renders with no external state, socket, or store — it lives in `ui/`. If it assembles a full screen, it lives in `screens/`. Otherwise pick the right feature folder.
 
-Each folder has one `index.ts`. No folder's index re-exports from a sibling or parent folder.
+Beside `components/` sits `apps/web/src/app/`: the routes (`routes.ts`), the language choice (`language.tsx`), the site's Chinese (`siteChinese.ts`) and `namesInLanguage.ts`, which puts station and bot names in the reader's language inside sentences the rules wrote.
+
+`ui/primitives/`, `ui/game/`, `local/`, `online/` and `setup/` each have one `index.ts`; `shared/` and `screens/` (with its subfolders) have none and are imported by file. No folder's index re-exports from a sibling or parent folder.
 
 ---
 
@@ -88,9 +91,9 @@ Each folder has one `index.ts`. No folder's index re-exports from a sibling or p
 - Colours are written in **OKLCH**. Hex, `rgb()` and `hsl()` are rejected by `pnpm css:debt`.
 - A tint is `color-mix(in oklch, var(--x-solid) 12%, transparent)`, not a second token with the alpha baked in.
 - `z-index` always uses a `--z-*` token. The scale is ordered in `theme.css`; add a named layer rather than a number.
-- Spacing scale: `4 / 8 / 12 / 16 / 24 / 32px` → `--space-stack-xs/sm/md/lg/xl`.
-- No `!important`. The ones left are the reduced-motion rule and the build-panel reset; do not add more — raise the question of why the cascade is being fought instead.
-- One rule per selector per file. If a selector appears twice, merge the two.
+- Spacing scale: `4 / 8 / 16 / 24 / 32px` → `--space-stack-xs/sm/md/lg/xl`.
+- No new `!important`. `pnpm css:debt` counts 33: 4 in the reduced-motion rule in `base.css`, which stay, and 17 in `game/build-panel.css` and 12 in `primitives/surface-card.css`, which are debt to pay down. Do not add more — raise the question of why the cascade is being fought instead.
+- One rule per selector per file. If a selector appears twice, merge the two. `pnpm css:debt` counts the repeats.
 - `backdrop-filter: blur()` capped at 2 layers per viewport.
 - No `border-left` stripes for hierarchy — use token-backed fills or perforation edges.
 - `transition` names its properties; never `transition: all`.
@@ -113,4 +116,4 @@ pnpm css:debt                             # token debt ratchet
 pnpm sim -- --duel hard,standard          # bot balance simulator
 ```
 
-The server tests clear `DATABASE_URL` and `PG*` so they can never reach a real database. The Postgres integration tests run only when `HH_TEST_DATABASE_URL` points at a disposable server.
+The server tests clear `DATABASE_URL` and `PG*` so they can never reach a real database. The Postgres integration tests run only when `HH_TEST_DATABASE_URL` names a disposable server; they drop and create their own databases on it, so never point it at one you care about.

@@ -1,17 +1,17 @@
 # Docs Index
 
-This folder now separates long-lived product docs from versioned playtest artifacts.
+This folder separates long-lived product docs from versioned playtest artifacts. The rules for working in the repo are in [CLAUDE.md](../CLAUDE.md).
 
 ## Product
 - [Design Entry](../DESIGN.md)
 - [PRD](product/prd.md)
-- [Tech Spec](product/tech-spec.md)
+- [Tech Spec](product/tech-spec.md) (partly historical)
 - [Design System](product/design-system.md)
 - [Design Principles](product/design-principles.md)
 - [Color System](product/color-system.md)
 - [Typography And Layout](product/typography-and-layout.md)
 - [Layout Rhythm](product/layout-rhythm.md)
-- [Component System](product/component-system.md)
+- [Component System](product/component-system.md) (historical)
 - [Map Language Boundary](product/map-language-boundary.md)
 - [V2 Docs Index](product/v2/README.md)
 
@@ -25,6 +25,7 @@ This folder now separates long-lived product docs from versioned playtest artifa
 - [Hudson Map Rubric](map/hudson-map-rubric.md)
 
 ## Config
+- [Config Snapshots README](../configs/hudson-hustle/README.md): how to add a map
 - [Config Snapshot Guide](config/config-snapshot-guide.md)
 
 ## Planning
@@ -50,7 +51,7 @@ This folder now separates long-lived product docs from versioned playtest artifa
 
 ### V2.0
 - [V2.0 Playtests Index](playtests/v2.0/README.md)
-- [Staging Smoke Checklist](playtests/v2.0/staging-smoke-checklist.md)
+- [Staging Smoke Checklist](playtests/v2.0/staging-smoke-checklist.md) (historical: staging was retired in November 2026)
 
 ## Assets
 - `docs/assets/` stores README and docs illustration assets.

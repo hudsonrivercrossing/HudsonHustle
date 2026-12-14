@@ -66,7 +66,8 @@ That means:
 ## Standard Commands
 Historical note:
 - the example commands below intentionally use older draft ids to show the workflow shape
-- the released maps are `v0.5-river-crossings` (New York Harbor, the active one) and `berlin`; `v0.3` and `v0.4` are archived
+- there are nine released maps; `v0.5-river-crossings` (New York Harbor) is the active one, and `v0.3` and `v0.4` are archived
+- the seven newest maps did not go through a draft: each has a source script that writes its release folder directly. The steps are in [configs/hudson-hustle/README.md](../../configs/hudson-hustle/README.md)
 
 List available configs:
 
@@ -87,11 +88,7 @@ pnpm config:switch v0.4-next-wave
 pnpm build
 ```
 
-Export the current runtime state back into the working draft:
-
-```bash
-pnpm config:export
-```
+`pnpm config:export` no longer works (its script reads a build path that does not exist). Do not use it.
 
 Freeze a draft into a release:
 

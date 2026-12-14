@@ -1,3 +1,5 @@
+> Partly historical. This spec was written for `v1` and `v2.0` to `v2.2` and has not been kept up with the code. Current truth: [CLAUDE.md](../../CLAUDE.md) for the stack and how to work in it, [configs/hudson-hustle/README.md](../../configs/hudson-hustle/README.md) for maps, [V2 Deployment](v2/v2-deployment.md) for hosting, and the code itself.
+
 # Hudson Hustle Tech Spec
 
 ## Architecture
@@ -340,7 +342,8 @@
 - Use `pnpm config:preview <config-id>` to inspect one snapshot without changing `current.json`.
 - Use `pnpm config:release <draft-id> <release-id> <version>` to promote a draft into a frozen release snapshot.
 - Use `pnpm config:registry` after adding or renaming snapshot folders.
-- Use `pnpm config:export` to refresh `drafts/current-working` from the current runtime data and regenerate the registry.
+- `pnpm config:export` no longer works: its script reads a build path that does not exist. Do not use it.
+- The seven maps added since November 2026 did not go through a draft. Each has a source script that writes its release folder directly. See `configs/hudson-hustle/README.md`.
 
 ### Incremental Map Workflow
 - Config evolution should follow the same anchor-wave logic as the board design process.
@@ -403,7 +406,7 @@
 
 ## Testing
 - `Vitest` covers rules, scoring, serialization, and deterministic random flows.
-- `Playwright` covers local handoff flow, hidden-info transitions, and endgame summary.
+- `Playwright` tests live in `apps/web/tests/`. They cover the online room flows (rooms, reconnect, timers, bot seats, the invite link, the guidebook, changing map after a game) and a local game against a bot. The pass-and-play handoff and the endgame summary have no end-to-end test.
 - Core tests should use fixed seeds for reproducibility.
 
 ## Collaboration Boundaries

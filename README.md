@@ -53,7 +53,19 @@ The highest score wins.
 - **Online.** Create a room, send the invite link, and everyone plays from their own screen.
 - **Against bots.** Fill any seat with an easy, standard or hard bot, on one laptop or online.
 
-There are two maps: the New York and New Jersey map the game is named for, and a Berlin map.
+There are nine maps:
+
+- New York Harbor, the New York and New Jersey map the game is named for
+- Berlin 1961
+- Henan · The Central Plains
+- China · Rivers and Mountains
+- Japan 1988
+- Journey to the West
+- The Western Regions · 732
+- The Silk Road · Land and Sea
+- Eighty Days · 1872
+
+The game can be read in English or Chinese.
 
 After a game you can replay it move by move. If you are new, the game explains each rule the first time it comes up, and the full rulebook is one click away under **Guide**.
 
@@ -76,10 +88,11 @@ You need Node 20 or newer and `pnpm`.
 
 ```bash
 pnpm install
+pnpm build        # once, and again after changing packages/
 pnpm dev:server
 pnpm dev:web
 ```
 
-The game opens at `http://127.0.0.1:5173`. Local play works without the server; online rooms need it.
+The game opens at `http://127.0.0.1:5173`. Local play works without the server; online rooms need it. The server loads the two shared packages from their built `dist/` folders, so on a fresh clone `pnpm dev:server` fails until `pnpm build` has run; the web app reads their sources and needs no build.
 
-Everything about the code, the deployment and how to contribute lives in the [docs index](docs/README.md) and in [AGENTS.md](AGENTS.md). Work happens on short branches that are merged into `main` by pull request, and a merge to `main` is a release.
+Everything about the code, the deployment and how to contribute lives in the [docs index](docs/README.md) and in [CLAUDE.md](CLAUDE.md). Work happens on short branches that are merged into `main` by pull request, and a merge to `main` is a release.

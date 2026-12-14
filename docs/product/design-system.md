@@ -1,3 +1,5 @@
+> Partly historical. The component list below names `Chip`, `UtilityPill`, `CardSlot`, `TicketSlip`, `SeatTile` and `SideTabRail`, which no longer exist. The enforced rules are in [CLAUDE.md](../../CLAUDE.md) and the tokens in `apps/web/src/styles/theme.css`.
+
 # Hudson Hustle Design System
 
 ## Purpose

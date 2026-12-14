@@ -1,6 +1,6 @@
 ---
 name: hudson-hustle-qa-session
-description: Use when running a structured Hudson Hustle QA or playtest session across local, multiplayer, UI, browser, or staging flows and the result should be a concise findings log with severity, repro, and recommended next action.
+description: Use when running a structured Hudson Hustle QA or playtest session across local, multiplayer, UI, browser, or pull request preview flows and the result should be a concise findings log with severity, repro, and recommended next action.
 ---
 
 # Hudson Hustle QA Session
@@ -8,7 +8,7 @@ description: Use when running a structured Hudson Hustle QA or playtest session 
 Use this skill when the task is to:
 - run a focused QA sweep
 - capture playtest or browser findings
-- verify a feature slice on local, staging, or production
+- verify a feature slice on local, a pull request preview, or production
 - produce a clean issue log instead of free-form notes
 
 Do not use this skill for:
@@ -20,7 +20,7 @@ Do not use this skill for:
 1. State the surface under test.
 2. State the environment:
 - local
-- staging
+- pull request preview (it talks to the production API)
 - production
 3. Run the minimum checks that can prove or disprove the suspected behavior.
 4. Log findings in findings-first order.

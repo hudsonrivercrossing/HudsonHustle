@@ -1,3 +1,5 @@
+> Historical. This describes the `v2.1` component plan. `UtilityPill`, `Chip`, `SetupStepper`, `CardSlot`, `TicketSlip`, `SeatTile` and `SideTabRail` no longer exist. The components that do exist are listed in [CLAUDE.md](../../CLAUDE.md) and live in `apps/web/src/components/`.
+
 # Component System
 
 ## Purpose
