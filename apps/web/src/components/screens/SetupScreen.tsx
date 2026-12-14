@@ -175,6 +175,9 @@ export function SetupScreen({
                       aria-label={t(`Player ${index + 1} name`)}
                       value={names[index]}
                       maxLength={24}
+                      autoComplete="off"
+                      autoCorrect="off"
+                      enterKeyHint="done"
                       onChange={(event) =>
                         setNames((current) => {
                           const next = [...current];

@@ -3,7 +3,8 @@
   --guidebook-muted: color-mix(in oklch, var(--control-ink-solid) 68%, transparent);
   min-height: 100vh;
   min-height: 100svh;
-  padding: clamp(18px, 4vw, 48px);
+  --shell-pad: clamp(18px, 4vw, 48px);
+  padding: max(var(--shell-pad), env(safe-area-inset-top)) max(var(--shell-pad), env(safe-area-inset-right)) max(var(--shell-pad), env(safe-area-inset-bottom)) max(var(--shell-pad), env(safe-area-inset-left));
   display: grid;
   place-items: start center;
   position: relative;
@@ -111,7 +112,7 @@
 
 @media (max-width: 720px) {
   .guidebook-shell {
-    padding: 14px;
+    --shell-pad: 14px;
     place-items: start center;
   }
 

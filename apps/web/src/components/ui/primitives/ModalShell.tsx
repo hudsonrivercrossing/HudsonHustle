@@ -1,5 +1,8 @@
-import { useRef, type HTMLAttributes, type ReactNode } from "react";
+import { useEffect, useRef, type HTMLAttributes, type ReactNode } from "react";
 import { useDialogFocus } from "./useDialogFocus";
+
+/** Modals on screen. The page is released when the last one closes. */
+let openModals = 0;
 
 type ModalVariant = "default" | "tutorial";
 type ModalWidth = "md" | "lg";
@@ -27,6 +30,18 @@ export function ModalShell({
 }: ModalShellProps): JSX.Element {
   const cardRef = useRef<HTMLDivElement>(null);
   useDialogFocus(cardRef, { trap: true, onEscape: onDismiss });
+
+  // The page behind a modal holds still. Without this a drag on the dimmed backdrop scrolls a long form under it.
+  useEffect(() => {
+    openModals += 1;
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      openModals -= 1;
+      if (openModals === 0) {
+        document.documentElement.style.overflow = "";
+      }
+    };
+  }, []);
 
   const overlayClasses = ["modal-shell", `modal-shell--${variant}`, className].filter(Boolean).join(" ");
   const cardClasses = ["modal-shell__card", `modal-shell__card--${width}`, `modal-shell__card--${align}`, cardClassName]

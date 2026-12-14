@@ -59,7 +59,9 @@ export function JoinRoomFlow({
       firstRender.current = false;
       return;
     }
-    rootRef.current?.querySelector<HTMLElement>("input, .token-button, button:not([disabled])")?.focus();
+    // On a touch screen, focusing a text field opens the keyboard over the step that has just appeared.
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    rootRef.current?.querySelector<HTMLElement>(touch ? ".token-button, button:not([disabled])" : "input, .token-button, button:not([disabled])")?.focus();
   }, [step]);
 
   return (

@@ -1,7 +1,7 @@
 /* The beats of a turn: the banner when it becomes yours, and the tunnel turning its cards over. */
 .turn-announcement {
   position: fixed;
-  inset: 72px auto auto 50%;
+  inset: calc(env(safe-area-inset-top) + 72px) auto auto 50%;
   z-index: var(--z-toast);
   margin-left: -140px;
   width: 280px;
@@ -195,7 +195,7 @@
    board below the turn banner and lets clicks through everywhere but on the card itself. */
 .claim-quote {
   position: fixed;
-  inset: 148px 0 auto;
+  inset: calc(env(safe-area-inset-top) + 148px) 0 auto;
   z-index: var(--z-toast);
   display: grid;
   justify-items: center;
@@ -362,7 +362,7 @@
 /* On a phone the claim notice sits just under the seats: the card goes below it, and its type comes down a step. */
 @media (max-width: 760px) {
   .claim-quote {
-    inset: 176px 0 auto;
+    inset: calc(env(safe-area-inset-top) + 176px) 0 auto;
     padding: 0 var(--space-stack-md);
   }
 

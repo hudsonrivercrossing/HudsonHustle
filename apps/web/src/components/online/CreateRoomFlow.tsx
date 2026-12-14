@@ -99,7 +99,7 @@ export function CreateRoomFlow({
       >
         <SetupSection title="Host" meta="You take seat 1 and start the game when everyone is ready.">
           <FormField label="Your name">
-            <input value={hostName} maxLength={24} autoComplete="nickname" onChange={(e) => onChangeHostName(e.target.value)} />
+            <input value={hostName} maxLength={24} autoComplete="nickname" autoCorrect="off" enterKeyHint="go" onChange={(e) => onChangeHostName(e.target.value)} />
           </FormField>
         </SetupSection>
 

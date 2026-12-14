@@ -264,3 +264,8 @@
     transition: none;
   }
 }
+
+/* The tap highlight is off (base.css), so a pressed control has to answer the finger itself. */
+.floating-build-panel__close:active {
+  transform: scale(0.97);
+}

@@ -7,7 +7,7 @@
   max-width: 34rem;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: var(--space-stack-xl) var(--space-stack-lg);
+  padding: max(var(--space-stack-xl), env(safe-area-inset-top)) max(var(--space-stack-lg), env(safe-area-inset-right)) max(var(--space-stack-xl), env(safe-area-inset-bottom)) max(var(--space-stack-lg), env(safe-area-inset-left));
   color: var(--ink);
 }
 
@@ -55,4 +55,9 @@
 .crash-screen__details pre {
   overflow-x: auto;
   white-space: pre-wrap;
+}
+
+/* The tap highlight is off (base.css), so a pressed control has to answer the finger itself. */
+.crash-screen__discard:active {
+  transform: scale(0.97);
 }
