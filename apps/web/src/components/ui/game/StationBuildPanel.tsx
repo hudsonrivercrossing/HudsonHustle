@@ -16,6 +16,8 @@ interface StationBuildPanelProps {
   city: CityDef;
   config: MapConfig;
   options: TrainCardColor[];
+  /** What this map calls the fuller record on a place, when that word is in the reader's language. */
+  recordLabel?: string;
   cityOccupied: boolean;
   /** A rival has a route into this city, which is the only thing a station here can use. */
   rivalRouteHere: boolean;
@@ -34,6 +36,7 @@ export function StationBuildPanel({
   city,
   config,
   options,
+  recordLabel,
   cityOccupied,
   rivalRouteHere,
   stationValue,
@@ -67,7 +70,7 @@ export function StationBuildPanel({
         {city.story ? <p className="detail-card__story">{city.story}</p> : null}
         {city.record && city.record.length > 0 ? (
           <details className="detail-card__record">
-            <summary>{config.vocabulary?.placeRecord ?? words.reword("More about this place")}</summary>
+            <summary>{recordLabel ?? words.reword("More about this place")}</summary>
             <dl>
               {city.record.map((row) => (
                 <div key={row.label}>

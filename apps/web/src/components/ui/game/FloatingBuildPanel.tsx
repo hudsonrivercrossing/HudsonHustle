@@ -6,6 +6,8 @@ interface FloatingBuildPanelProps {
   children: ReactNode;
   onClose: () => void;
   anchor?: { x: number; y: number } | null;
+  /** The thing the panel is about, as it lies on screen. The panel opens beside it when there is room, so the two can be read together. */
+  avoid?: { left: number; top: number; right: number; bottom: number } | null;
   /** On a phone: a sheet along the bottom edge that can be dragged down to close, instead of a card by the tap. */
   sheet?: boolean;
   className?: string;
@@ -28,7 +30,27 @@ function visibleHeight(): number {
   return small > 0 ? Math.min(small, window.innerHeight) : window.innerHeight;
 }
 
-export function FloatingBuildPanel({ children, onClose, anchor = null, sheet = false, className = "" }: FloatingBuildPanelProps): JSX.Element {
+/**
+ * Where a panel of this size goes so that it does not cover `avoid`: beside it, right before left,
+ * then under or over it. Null when none of the four fits the screen.
+ */
+export function placeBeside(
+  avoid: { left: number; top: number; right: number; bottom: number },
+  size: { width: number; height: number },
+  screen: { width: number; height: number },
+  anchor: { x: number; y: number }
+): { top: number; left: number } | null {
+  const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(value, high));
+  const alongside = clamp(anchor.y - size.height / 2, VIEWPORT_PAD, screen.height - size.height - VIEWPORT_PAD);
+  const across = clamp(anchor.x - size.width / 2, VIEWPORT_PAD, screen.width - size.width - VIEWPORT_PAD);
+  if (avoid.right + PANEL_OFFSET + size.width + VIEWPORT_PAD <= screen.width) return { left: avoid.right + PANEL_OFFSET, top: alongside };
+  if (avoid.left - PANEL_OFFSET - size.width >= VIEWPORT_PAD) return { left: avoid.left - PANEL_OFFSET - size.width, top: alongside };
+  if (avoid.bottom + PANEL_OFFSET + size.height + VIEWPORT_PAD <= screen.height) return { left: across, top: avoid.bottom + PANEL_OFFSET };
+  if (avoid.top - PANEL_OFFSET - size.height >= VIEWPORT_PAD) return { left: across, top: avoid.top - PANEL_OFFSET - size.height };
+  return null;
+}
+
+export function FloatingBuildPanel({ children, onClose, anchor = null, avoid = null, sheet = false, className = "" }: FloatingBuildPanelProps): JSX.Element {
   const words = useMapWords();
   const ref = useRef<HTMLDivElement | null>(null);
   const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
@@ -44,6 +66,11 @@ export function FloatingBuildPanel({ children, onClose, anchor = null, sheet = f
       const w = rect.width || PANEL_WIDTH;
       const h = rect.height || 200;
       const viewHeight = visibleHeight();
+      const beside = avoid ? placeBeside(avoid, { width: w, height: h }, { width: window.innerWidth, height: viewHeight }, anchor) : null;
+      if (beside) {
+        setPos((current) => (current && current.top === beside.top && current.left === beside.left ? current : beside));
+        return;
+      }
       let left = anchor.x + PANEL_OFFSET;
       let top = anchor.y + PANEL_OFFSET;
       if (left + w + VIEWPORT_PAD > window.innerWidth) {
@@ -63,7 +90,7 @@ export function FloatingBuildPanel({ children, onClose, anchor = null, sheet = f
     const observer = new ResizeObserver(place);
     observer.observe(panel);
     return () => observer.disconnect();
-  }, [anchor?.x, anchor?.y, sheet]);
+  }, [anchor?.x, anchor?.y, avoid?.left, avoid?.top, avoid?.right, avoid?.bottom, sheet]);
 
   // Focus goes into the panel when it opens and back to the route or station that opened it when it closes.
   useDialogFocus(ref, { onEscape: onClose });

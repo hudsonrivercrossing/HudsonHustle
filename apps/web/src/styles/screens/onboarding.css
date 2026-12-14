@@ -104,6 +104,13 @@
   .table-tip__title {
     font-size: var(--type-body);
   }
+
+  /* These tips arrive with the turn, where the turn banner is still crossing the top of the screen: they wait for it to leave. */
+  .table-tip[data-moment="your-turn"],
+  .table-tip[data-moment="trains"],
+  .table-tip[data-moment="final-round"] {
+    animation-delay: 1200ms;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

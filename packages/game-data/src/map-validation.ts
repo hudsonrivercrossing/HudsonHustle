@@ -1,5 +1,5 @@
 import { trainCardColors } from "@hudson-hustle/game-core";
-import type { SnapshotMap, SnapshotNames, SnapshotRules, SnapshotTickets } from "./config-types.js";
+import type { SnapshotMap, SnapshotNames, SnapshotRules, SnapshotStories, SnapshotTickets } from "./config-types.js";
 
 const ROUTE_TYPES = ["normal", "tunnel", "ferry"];
 const ROUTE_COLORS: readonly string[] = [...trainCardColors, "gray"];
@@ -11,7 +11,7 @@ const NAME_LANGUAGES = ["en", "zh"];
  * Snapshots are hand-edited JSON, so nothing about them is taken on trust: a misspelt route type or a
  * ticket to a station that was switched off is reported here instead of surfacing mid-game.
  */
-export function findSnapshotProblems(map: SnapshotMap, tickets: SnapshotTickets, rules: SnapshotRules, names?: SnapshotNames): string[] {
+export function findSnapshotProblems(map: SnapshotMap, tickets: SnapshotTickets, rules: SnapshotRules, names?: SnapshotNames, stories?: SnapshotStories): string[] {
   const problems: string[] = [];
   const stationIds = map.stations.map((station) => station.id);
   const activeIds = new Set(map.stations.filter((station) => station.active).map((station) => station.id));
@@ -101,6 +101,29 @@ export function findSnapshotProblems(map: SnapshotMap, tickets: SnapshotTickets,
   for (const [language, name] of Object.entries(names?.map ?? {})) {
     if (!NAME_LANGUAGES.includes(language) || !name?.trim()) {
       problems.push(`names.json gives the map no usable name in "${language}"`);
+    }
+  }
+
+  // A story for something the map does not have is a typo waiting to be noticed; so is an empty one.
+  const storied: Array<[string, Record<string, Partial<Record<string, { story?: string; quote?: { text: string }; record?: Array<{ label: string; text: string }> }>>> | undefined, string[]]> = [
+    ["station", stories?.stations, stationIds],
+    ["route", stories?.routes, map.routes.map((route) => route.id)],
+    ["ticket", stories?.tickets, [...tickets.long, ...tickets.regular].map((ticket) => ticket.id)]
+  ];
+  for (const [kind, byId, ids] of storied) {
+    for (const [id, byLanguage] of Object.entries(byId ?? {})) {
+      if (!ids.includes(id)) {
+        problems.push(`stories.json has a story for "${id}", which is not a ${kind}`);
+      }
+      for (const [language, text] of Object.entries(byLanguage)) {
+        const empty =
+          (text?.story !== undefined && !text.story.trim()) ||
+          (text?.quote !== undefined && !text.quote.text?.trim()) ||
+          (text?.record ?? []).some((row) => !row.label?.trim() || !row.text?.trim());
+        if (!NAME_LANGUAGES.includes(language) || !text || empty) {
+          problems.push(`stories.json gives ${kind} "${id}" an unusable text in "${language}"`);
+        }
+      }
     }
   }
 

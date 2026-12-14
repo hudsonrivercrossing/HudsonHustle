@@ -1,0 +1,943 @@
+{
+  "schemaVersion": 1,
+  "stations": {
+    "changan": {
+      "en": {
+        "story": "The capital of the Great Tang. At the Water and Land Mass Guanyin showed her true form, and Xuanzang accepted the emperor’s order to go west; years later he came back here with the true scriptures. (ch. 12–13, 100)",
+        "quote": {
+          "text": "Who will take my order and go to the Western Heaven to worship the Buddha and fetch the scriptures?",
+          "speaker": "Emperor Taizong of Tang",
+          "source": "Chapter 12"
+        }
+      }
+    },
+    "wuxingshan": {
+      "en": {
+        "story": "The Buddha turned his palm over into Five Elements Mountain and pinned the monkey king who had wrecked the Heavenly Palace beneath it for five hundred years. The Tang Monk peeled the golden-lettered seal off the summit and took him as his first disciple. (ch. 7, 14)",
+        "quote": {
+          "text": "His bows done, he stepped up and gently peeled off the six golden characters. A gust of fragrant wind rose and whipped the seal out of his hand into the air…",
+          "source": "Chapter 14"
+        }
+      }
+    },
+    "gaolaozhuang": {
+      "en": {
+        "story": "A village on the border of the land of Wusizang. The son-in-law old Squire Gao had taken in slowly showed his pig’s face; Wukong changed into the daughter and waited for him to come, and so brought Bajie into the fold. (ch. 18–19)",
+        "quote": {
+          "text": "This is the border of the land of Wusizang, and the place is called Gao Village. More than half the families in the village are named Gao, which is how it got the name.",
+          "speaker": "Gao Cai",
+          "source": "Chapter 18"
+        }
+      }
+    },
+    "liushahe": {
+      "en": {
+        "story": "Eight hundred li of Flowing Sands River, where not even a goose feather floats. Muzha came with a red gourd, and the nine skulls from around Wujing’s neck were tied into a magic boat that carried the master across. (ch. 22)",
+        "quote": {
+          "text": "Eight hundred li the flowing sands span; three thousand deep the weak water lies. A goose feather cannot float here; a reed flower sinks straight to the bottom.",
+          "where": "Stone tablet on the bank of Flowing Sands River",
+          "source": "Chapter 22"
+        }
+      }
+    },
+    "wuzhuangguan": {
+      "en": {
+        "story": "The Daoist temple of the Great Immortal Zhenyuan on Longevity Mountain. The ginseng fruit was stolen and the tree pushed over; Wukong searched the three islands of the sea and in the end brought Guanyin’s sweet dew. (ch. 24–26)",
+        "quote": {
+          "text": "Home of immortals who live long and never age; house of Daoists whose years match heaven’s.",
+          "where": "New Year couplet on the second gate of Wuzhuang Temple",
+          "source": "Chapter 24"
+        }
+      }
+    },
+    "baihuling": {
+      "en": {
+        "story": "The Corpse Demon came in three disguises to fool the Tang Monk, and three times Wukong struck it dead. The Tang Monk wrote out a letter of dismissal and sent Wukong back to Flower-Fruit Mountain. (ch. 27)",
+        "quote": {
+          "text": "Monkey, take this as proof: I no longer want you as my disciple. If I ever see you again, may I fall into the Avici hell.",
+          "speaker": "The Tang Monk",
+          "source": "Chapter 27"
+        }
+      }
+    },
+    "baoxiangguo": {
+      "en": {
+        "story": "The princess had been held for thirteen years by the Yellow-Robed Demon in Boyue Cave on Bowl Mountain. The Tang Monk was turned into a tiger, and Bajie had no choice but to go to Flower-Fruit Mountain and ask Wukong back. (ch. 28–31)",
+        "quote": {
+          "text": "There is a city there called Baoxiang Kingdom. I am the third princess of its king, and my childhood name is Baihuaxiu.",
+          "speaker": "Princess Baihuaxiu",
+          "source": "Chapter 29"
+        }
+      }
+    },
+    "pingdingshan": {
+      "en": {
+        "story": "The two demon chiefs of Lotus Cave, Golden Horn and Silver Horn, carry a gourd, a pure vase, a sword, a fan and a golden rope. They were once the two boys who tended Lord Lao’s furnaces. (ch. 32–35)",
+        "quote": {
+          "text": "I won’t cross weapons with you. I’ll just call your name once. Do you dare answer me?",
+          "speaker": "King Silver Horn",
+          "source": "Chapter 34"
+        }
+      }
+    },
+    "wujiguo": {
+      "en": {
+        "story": "The king was pushed into the well in the palace garden and lay there three years, then came by night to Baolin Temple and appeared to the Tang Monk in a dream. Wukong went up to Tushita Palace and begged a single soul-restoring pill. (ch. 36–39)",
+        "quote": {
+          "text": "A sudden wickedness came over him, and with a splash he pushed me down the well and covered its mouth with a stone slab…",
+          "speaker": "The King of Wuji",
+          "source": "Chapter 37"
+        }
+      }
+    },
+    "huoyundong": {
+      "en": {
+        "story": "Withered Pine Ravine on Mount Hao. Not even the dragon kings’ rain could put out the true samadhi fire of Red Boy, the Great King Holy Child. Guanyin borrowed the Tiangang swords, turned them into a lotus throne, and subdued him. (ch. 40–42)",
+        "quote": {
+          "text": "This fire was not drilled from wood by Suiren, nor does it come from Lord Lao’s elixir furnace; it is no fire from heaven and no wildfire, but the true samadhi fire a demon has refined through cultivation.",
+          "where": "Poem on the samadhi fire",
+          "source": "Chapter 41"
+        }
+      }
+    },
+    "chechiguo": {
+      "en": {
+        "story": "Three royal preceptors, Tiger Power, Deer Power and Goat Power, hold sway, and the Buddhist monks are all at hard labor. There are contests at praying for rain, sitting in meditation and guessing what lies behind a board, then wagers on beheading, belly-cutting and a bath in boiling oil. (ch. 44–46)",
+        "quote": {
+          "text": "I can have my head cut off and set it back on; have my belly opened and my heart gouged out, and grow whole again; and take a bath in a cauldron of boiling oil.",
+          "speaker": "The Great Immortal Tiger Power",
+          "source": "Chapter 46"
+        }
+      }
+    },
+    "tongtianhe": {
+      "en": {
+        "story": "Eight hundred li straight across, and few have crossed it since ancient times. Each year Chen Village offered a boy and a girl to the Great King of Miraculous Response; Guanyin came with a bamboo basket and took the goldfish back. The old turtle carried them across, and on the way home tipped them into the water. (ch. 47–49, 99)",
+        "quote": {
+          "text": "The three large characters read “Heaven-Reaching River”; the ten small ones read “Eight hundred li straight across; few have crossed since ancient times.”",
+          "where": "Stone tablet beside Heaven-Reaching River",
+          "source": "Chapter 47"
+        }
+      }
+    },
+    "nverguo": {
+      "en": {
+        "story": "The Women's Kingdom of Western Liang. Having drunk by mistake from the Child-and-Mother River, they had to fetch water from the Abortion Spring on Mount Jieyang; the queen wanted the Tang Monk for a husband, and once out of the city he was carried off by the Scorpion Demon. (ch. 53–55)",
+        "quote": {
+          "text": "Everyone in our kingdom is a woman, and there are no men at all, so we were glad to see you.",
+          "speaker": "An old woman of the Women's Kingdom of Western Liang",
+          "source": "Chapter 53"
+        }
+      }
+    },
+    "huoyanshan": {
+      "en": {
+        "story": "Eight hundred li of flames, with not a blade of grass growing anywhere around. Wukong tried three times for the palm-leaf fan, matched transformations with the Bull Demon King, and only after forty-nine strokes of the fan was the fire cut off at its root. (ch. 59–61)",
+        "quote": {
+          "text": "There are eight hundred li of flames, and not a blade of grass grows anywhere around. Try to cross that mountain and even a skull of bronze and a body of iron would melt to liquid.",
+          "speaker": "An old man at Flaming Mountain",
+          "source": "Chapter 59"
+        }
+      }
+    },
+    "jisaiguo": {
+      "en": {
+        "story": "The treasure on the pagoda of Golden Light Monastery was stolen, and every monk in the monastery was wrongly put in the cangue. The Tang Monk swept the pagoda, and Wukong caught two little demons and went to Green Wave Pool to win back the relic. (ch. 62–63)",
+        "quote": {
+          "text": "When I left Chang'an I made a vow at Famen Temple: on my way west I would burn incense at every shrine, bow to the Buddha at every temple, and sweep every pagoda I saw.",
+          "speaker": "The Tang Monk",
+          "source": "Chapter 62"
+        }
+      }
+    },
+    "zhuziguo": {
+      "en": {
+        "story": "The queen of the Golden Sage Palace was carried off by Sai Taisui, and the king lay ill for three years. Wukong took down the royal notice, read the pulse through hanging threads, then went to Xiezhi Cave on Mount Qilin to face the demon king. (ch. 68–71)",
+        "quote": {
+          "text": "If he cannot bear to see a stranger’s face, I can read a pulse through hanging threads.",
+          "speaker": "Sun Wukong",
+          "source": "Chapter 68"
+        }
+      }
+    },
+    "shituoling": {
+      "en": {
+        "story": "Eight hundred li of Lion Camel Ridge and three demon chiefs: the Blue Lion, the White Elephant and the Great Peng. Believing his master had already been eaten, Wukong went up to Vulture Peak to see the Buddha. (ch. 74–77)",
+        "quote": {
+          "text": "This mountain is called the Eight-Hundred-Li Lion Camel Ridge. In the middle of it is Lion Camel Cave, and in the cave are three demon chiefs.",
+          "speaker": "The Gold Star Taibai",
+          "source": "Chapter 74"
+        }
+      }
+    },
+    "biqiuguo": {
+      "en": {
+        "story": "The king’s father-in-law wanted the hearts and livers of 1,111 little boys as the primer for a medicine. Wukong spirited the goose coops away overnight, and the South Pole Star of Longevity came to take back his white deer. (ch. 78–79)",
+        "quote": {
+          "text": "It calls for nothing but the hearts and livers of one thousand one hundred and eleven little boys, boiled into a broth to take the medicine with.",
+          "speaker": "The post-station master of Biqiu Kingdom",
+          "source": "Chapter 78"
+        }
+      }
+    },
+    "wudidong": {
+      "en": {
+        "story": "The Rat Demon of Mount Xiankong, whose cave runs more than three hundred li around. Wukong carried the spirit tablets she kept on her altar up to heaven and lodged a complaint against Heavenly King Li the Pagoda Bearer. (ch. 80–83)",
+        "quote": {
+          "text": "The Great Sage crouched at the edge of the cave and looked carefully down. Ah, how deep it was! It ran a good three hundred li and more around.",
+          "source": "Chapter 82"
+        }
+      }
+    },
+    "tianzhuguo": {
+      "en": {
+        "story": "The real princess had been blown by a wind to Bujin Monastery; the one tossing an embroidered ball from the festooned tower to choose a husband was the Jade Rabbit from the Moon Palace. The Star Lord of the Moon came in person to take her back. (ch. 93–95)",
+        "quote": {
+          "text": "The demon you are fighting is the Jade Rabbit who pounds the frost-dark elixir in my Palace of Vast Cold.",
+          "speaker": "The Star Lord of the Moon",
+          "source": "Chapter 95"
+        }
+      }
+    },
+    "lingshan": {
+      "en": {
+        "story": "At Lingyun Crossing, in a boat with no bottom, the Tang Monk shed his mortal body. At Thunderclap Monastery they were first handed blank scrolls without a word, and only on going back were these exchanged for the true scriptures with words. (ch. 98)",
+        "quote": {
+          "text": "When the boat drew near, it turned out to be a boat without a bottom.",
+          "source": "Chapter 98"
+        }
+      }
+    },
+    "sanxingdong": {
+      "en": {
+        "story": "In the West Continent of Niuhe: Mount Lingtai Fangcun, the Cave of the Slanting Moon and Three Stars. Patriarch Subhuti named the stone monkey Sun Wukong and taught him the seventy-two transformations and the somersault cloud. (ch. 1–2)",
+        "quote": {
+          "text": "This mountain is called Mount Lingtai Fangcun, and on it is the Cave of the Slanting Moon and Three Stars…",
+          "speaker": "A woodcutter",
+          "source": "Chapter 1"
+        }
+      }
+    },
+    "huaguoshan": {
+      "en": {
+        "story": "The land of Aolai in the East Continent of Shengshen. A magic stone on the summit burst open and out came a stone monkey, who leapt into Water Curtain Cave and became the Handsome Monkey King, and later raised the banner “Great Sage Equal to Heaven.” (ch. 1–7)",
+        "quote": {
+          "text": "On the slab was a line of large characters in regular script, carved with the words “Blessed Land of Flower-Fruit Mountain, Cave Heaven of Water Curtain Cave.”",
+          "where": "Stone slab at Water Curtain Cave",
+          "source": "Chapter 1"
+        }
+      }
+    },
+    "penglai": {
+      "en": {
+        "story": "An immortals’ realm on the Eastern Ocean, where the three Stars of Fortune, Prosperity and Longevity play Go in the shade of the pines. Wukong came here first to ask for a cure to revive the ginseng fruit tree. (ch. 26)",
+        "quote": {
+          "text": "Outside White Cloud Cave, in the shade of the pines, he saw three old men at a game of Go: the one watching was the Star of Longevity, and the two playing were the Stars of Fortune and Prosperity.",
+          "source": "Chapter 26"
+        }
+      }
+    },
+    "longgong": {
+      "en": {
+        "story": "Wukong came asking for a weapon and left with the divine iron that fixed the bed of the Heavenly River, weighing 13,500 jin, then had the dragon kings of the four seas give him a full suit of armor. (ch. 3)",
+        "quote": {
+          "text": "Close by the band was a line of engraved characters that read: “As-You-Wish Gold-Banded Staff, weight thirteen thousand five hundred jin.”",
+          "where": "Inscription on the Gold-Banded Staff",
+          "source": "Chapter 3"
+        }
+      }
+    },
+    "tiangong": {
+      "en": {
+        "story": "Keeper of the Heavenly Stables, the Peach Orchard, the golden elixir of Tushita Palace, the Eight Trigrams Furnace. Later, whenever the road got hard, Wukong would come to the South Gate of Heaven to look into where a demon came from. (ch. 4–7)",
+        "quote": {
+          "text": "As the saying goes, ‘Emperors take turns; next year it comes to my house.’ Just tell him to move out and hand the Heavenly Palace over to me, and that will be the end of it…",
+          "speaker": "Sun Wukong",
+          "source": "Chapter 7"
+        }
+      }
+    },
+    "putuoshan": {
+      "en": {
+        "story": "Mount Luojia in the South Sea, Guanyin’s holy seat. It was she who found the scripture pilgrim and arranged his three disciples, and it is here that Wukong came most often along the way. (ch. 8, 17, 26, 42, 49)",
+        "quote": {
+          "text": "She is the merciful lord of Mount Luojia, the living Guanyin of Tidal Sound Cave.",
+          "where": "Verse in praise of Guanyin",
+          "source": "Chapter 8"
+        }
+      }
+    },
+    "difu": {
+      "en": {
+        "story": "The Realm of Darkness. Wukong was hauled here in his sleep and with one stroke of the brush struck the monkey kind from the Register of Life and Death; later Emperor Taizong of Tang also passed through. (ch. 3, 10–11)",
+        "quote": {
+          "text": "On the city wall was an iron plaque bearing three large characters: “Realm of Darkness.”",
+          "where": "Iron plaque on the city wall of the Realm of Darkness",
+          "source": "Chapter 3"
+        }
+      }
+    }
+  },
+  "routes": {
+    "changan-wuxingshan": {
+      "en": {
+        "story": "Out of Chang'an, past Famen Temple, Gongzhou and Hezhou Garrison; two attendants were lost at Double Fork Ridge before they reached the foot of the Mountain of Two Frontiers. (ch. 13–14)",
+        "quote": {
+          "text": "This mountain is called the Mountain of Two Frontiers. The eastern half is under our Great Tang; the western half is Tartar land.",
+          "speaker": "Liu Boqin",
+          "source": "Chapter 13"
+        }
+      }
+    },
+    "wuxingshan-gaolaozhuang": {
+      "en": {
+        "story": "At Eagle Grief Stream they gained the white dragon horse; at Guanyin Monastery the cassock was lost and won back; then came Gao Village. (ch. 15–18)",
+        "quote": {
+          "text": "As I recall, this place is called Eagle Grief Stream on Coiled Snake Mountain. That must be the water in the stream we hear.",
+          "speaker": "Sun Wukong",
+          "source": "Chapter 15"
+        }
+      }
+    },
+    "gaolaozhuang-liushahe": {
+      "en": {
+        "story": "On Mount Futu they received the Heart Sutra from the Crow’s Nest Zen Master; on Yellow Wind Ridge they came off badly against the samadhi wind; ahead lay Flowing Sands River. (ch. 19–22)",
+        "quote": {
+          "text": "The road is long, but the day will come when you arrive. Only the demons and miasmas are hard to dispel.",
+          "speaker": "The Crow’s Nest Zen Master",
+          "source": "Chapter 19"
+        }
+      }
+    },
+    "liushahe-wuzhuangguan": {
+      "en": {
+        "story": "The Old Mother of Mount Li, with Guanyin, Samantabhadra and Manjushri, took the form of a mother and her daughters to test their resolve, and Bajie spent the night strung up in a tree. (ch. 23)",
+        "quote": {
+          "text": "From deep in the wood came a loud cry: “Master, these ropes are killing me! Save me, and I’ll never dare do it again.”",
+          "source": "Chapter 23"
+        }
+      }
+    },
+    "wuzhuangguan-baihuling": {
+      "en": {
+        "story": "The fruit tree was brought back to life, Wukong and the Great Immortal Zhenyuan became sworn brothers, and the pilgrims took their leave and went on. (ch. 26–27)",
+        "quote": {
+          "text": "Zhenyuan and Wukong became sworn brothers. The two got on so well that he would not let them go, and laid on more hospitality, so that they stayed five or six days.",
+          "source": "Chapter 27"
+        }
+      }
+    },
+    "baihuling-baoxiangguo": {
+      "en": {
+        "story": "With Wukong gone, the Tang Monk walked through the Black Pine Forest straight into the Yellow-Robed Demon’s Boyue Cave on his own. (ch. 28)",
+        "quote": {
+          "text": "Looking closely, he saw it was a pagoda, its golden top gleaming.",
+          "source": "Chapter 28"
+        }
+      }
+    },
+    "baoxiangguo-pingdingshan": {
+      "en": {
+        "story": "The Duty God of the Day came as a woodcutter with a warning: at Lotus Cave on Flat-Top Mountain ahead, the demons had drawn the monks’ portraits and were waiting just for the Tang Monk. (ch. 32)",
+        "quote": {
+          "text": "Elder heading west, stop a moment; I have a word for you. On this mountain is a band of vicious demons who eat just such travelers as you, coming from the east and going west.",
+          "speaker": "The Duty God of the Day",
+          "source": "Chapter 32"
+        }
+      }
+    },
+    "pingdingshan-wujiguo": {
+      "en": {
+        "story": "The five treasures went back to Lord Lao, and they walked on to ask a night’s lodging at the Imperially Founded Baolin Temple. (ch. 35–36)",
+        "quote": {
+          "text": "Take the blue sky for roof tiles, the sun and moon for window lattices, the four mountains and five peaks for beams and pillars, and heaven and earth are like one open hall.",
+          "speaker": "Sun Wukong",
+          "source": "Chapter 36"
+        }
+      }
+    },
+    "wujiguo-huoyundong": {
+      "en": {
+        "story": "In a mountain hollow a stark-naked little boy hung crying for help, and the Tang Monk insisted that Wukong carry him. (ch. 40)",
+        "quote": {
+          "text": "Stark naked, without a stitch on him, his hands and feet bound with hemp rope, he hung high from the top of a pine, crying over and over, “Save me! Save me!”",
+          "source": "Chapter 40"
+        }
+      }
+    },
+    "huoyundong-chechiguo": {
+      "en": {
+        "story": "The Black River lies between. The alligator dragon, disguised as a boatman, dragged the Tang Monk under the water, and the crown prince of the Dragon King of the Western Sea came and seized him. (ch. 43)",
+        "quote": {
+          "text": "The Tang Monk got down from his horse and said, “Disciples, why is this water so murky and black?” Bajie said, “Somebody has tipped over an indigo vat.”",
+          "source": "Chapter 43"
+        }
+      }
+    },
+    "chechiguo-tongtianhe": {
+      "en": {
+        "story": "Leaving Chechi Kingdom they headed west; at dusk they heard water, and a stone tablet by the road read “Heaven-Reaching River.” (ch. 47)",
+        "quote": {
+          "text": "Before they had gone much farther they heard the roar of waves. Bajie said, “That’s it. We’ve come to the end of the road.”",
+          "source": "Chapter 47"
+        }
+      }
+    },
+    "tongtianhe-nverguo": {
+      "en": {
+        "story": "The old turtle carried them over the river. On Mount Jindou the One-Horned Rhinoceros King swept up every weapon with a white ring, until Lord Lao came to lead his blue ox home. (ch. 49–52)",
+        "quote": {
+          "text": "Then the old turtle called again: “Great Sage, don’t build a boat. I will take you and your master across.”",
+          "source": "Chapter 49"
+        }
+      }
+    },
+    "nverguo-huoyanshan": {
+      "en": {
+        "story": "The Scorpion Demon of Mount Dudi; then Wukong killed some bandits and was sent away again, the Six-Eared Macaque passed himself off as him, and the two monkeys fought all the way to the Buddha. (ch. 55–58)",
+        "quote": {
+          "text": "When one person has two minds, disaster follows; doubt and suspicion reach to the ends of the earth.",
+          "where": "Poem on the true and false Monkey King",
+          "source": "Chapter 58"
+        }
+      }
+    },
+    "huoyanshan-jisaiguo": {
+      "en": {
+        "story": "Past Flaming Mountain, they reached Jisai Kingdom as autumn turned to winter, where the city’s monks went begging from door to door in cangues and chains. (ch. 62)",
+        "quote": {
+          "text": "In less than a day they had covered the eight hundred li, and master and disciples strolled on westward at their ease. It was the season when autumn ends and winter begins…",
+          "source": "Chapter 62"
+        }
+      }
+    },
+    "jisaiguo-zhuziguo": {
+      "en": {
+        "story": "The Wood Immortals’ Hermitage on the eight-hundred-li Bramble Ridge, Yellow Brows at the Lesser Thunderclap Monastery, and Rotten Persimmon Lane on Seven Extremes Mountain. (ch. 64–67)",
+        "quote": {
+          "text": "On that ridge the brambles forked and tangled and the creepers wound all about; there were traces of a path, but thorns and needles lined it on both sides.",
+          "source": "Chapter 64"
+        }
+      }
+    },
+    "zhuziguo-shituoling": {
+      "en": {
+        "story": "The seven she-demons of Silk Web Cave and the Hundred-Eyed Demon Lord of Yellow Flower Temple. (ch. 72–73)",
+        "quote": {
+          "text": "That is called Silk Web Ridge. Below the ridge is a cave called Silk Web Cave, and in the cave are seven demons.",
+          "speaker": "The earth god of Silk Web Ridge",
+          "source": "Chapter 72"
+        }
+      }
+    },
+    "shituoling-biqiuguo": {
+      "en": {
+        "story": "The Buddha subdued the Great Peng, Manjushri and Samantabhadra each led their mounts home, and the pilgrims left the Lion Camel Kingdom heading west. (ch. 77–78)",
+        "quote": {
+          "text": "They had asked the Buddha to subdue the demons and free Tang Sanzang and his disciples from their ordeal, and they left Lion Camel City for the west. Several months went by, and winter was already upon them.",
+          "source": "Chapter 78"
+        }
+      }
+    },
+    "biqiuguo-wudidong": {
+      "en": {
+        "story": "In a black pine forest, once again a woman was tied up crying for help, and once again the Tang Monk wanted to save her. (ch. 80)",
+        "quote": {
+          "text": "Clutching at creepers and vines, he went closer to look. There, tied to a great tree, was a woman…",
+          "source": "Chapter 80"
+        }
+      }
+    },
+    "wudidong-tianzhuguo": {
+      "en": {
+        "story": "The Dharma-Destroying Kingdom and Hidden Mist Mountain; beyond them Fengxian Commandery, Yuhua Prefecture and Jinping Prefecture are already the outer districts of Tianzhu. (ch. 84–93)",
+        "quote": {
+          "text": "This is an outer commandery of Tianzhu, by name Fengxian. After years of drought, the governor has sent us to post a notice here seeking a master of the Dharma to pray for rain and save the people.",
+          "speaker": "An official of Fengxian Commandery",
+          "source": "Chapter 87"
+        }
+      }
+    },
+    "tianzhuguo-lingshan": {
+      "en": {
+        "story": "At Tongtai Prefecture, Squire Kou fed the monks; Vulture Peak was now only eight hundred li away. (ch. 96–98)",
+        "quote": {
+          "text": "From here to Vulture Peak is only eight hundred li. It is not far at all.",
+          "speaker": "Squire Kou",
+          "source": "Chapter 96"
+        }
+      }
+    },
+    "changan-gaolaozhuang": {
+      "en": {
+        "story": "A shortcut (not in the novel). Guanyin, coming east to look for a scripture pilgrim, also passed Fuling Mountain first and then Five Elements Mountain on her way to Chang'an. (ch. 8)",
+        "quote": {
+          "text": "Master and disciple traveled five to seven days through wild country. Then one day, as evening drew on, they saw a village in the distance.",
+          "source": "Chapter 18"
+        }
+      }
+    },
+    "gaolaozhuang-baihuling": {
+      "en": {
+        "story": "A shortcut (not in the novel).",
+        "quote": {
+          "text": "Through the ages it has held the primal breath and grown old; a thousand peaks stand tall, cold in the sunlight.",
+          "where": "Verse describing the mountain",
+          "source": "Chapter 27"
+        }
+      }
+    },
+    "wuzhuangguan-huoyundong": {
+      "en": {
+        "story": "A shortcut (not in the novel).",
+        "quote": {
+          "text": "Its roots join the veins of Kunlun; its summit brushes the heavens. White cranes come often to roost in the junipers and cypresses; dark apes hang now and then from the vines.",
+          "where": "Verse describing Longevity Mountain",
+          "source": "Chapter 24"
+        }
+      }
+    },
+    "pingdingshan-nverguo": {
+      "en": {
+        "story": "A shortcut (not in the novel).",
+        "quote": {
+          "text": "There is no telling all the meals eaten hungry and the water drunk thirsty along the way, the nights of rest and the starts at dawn. And now it was the height of spring…",
+          "source": "Chapter 32"
+        }
+      }
+    },
+    "chechiguo-zhuziguo": {
+      "en": {
+        "story": "A shortcut (not in the novel).",
+        "quote": {
+          "text": "Truly they faced the wind and braved the snow, traveling under moon and stars. After they had gone a long while, it was early spring again.",
+          "source": "Chapter 44"
+        }
+      }
+    },
+    "jisaiguo-biqiuguo": {
+      "en": {
+        "story": "A shortcut (not in the novel).",
+        "quote": {
+          "text": "The last petals of the wild chrysanthemum fall; tender buds open on the new plum. Every village brings in its grain; everywhere they eat fragrant stew.",
+          "where": "Verse describing early winter",
+          "source": "Chapter 62"
+        }
+      }
+    },
+    "biqiuguo-tianzhuguo": {
+      "en": {
+        "story": "A shortcut (not in the novel).",
+        "quote": {
+          "text": "The Tang Monk and his three companions ate in the wind and slept by the water, and the road was peaceful for more than half a month. Then one day they saw a high mountain.",
+          "source": "Chapter 93"
+        }
+      }
+    },
+    "shituoling-lingshan": {
+      "en": {
+        "story": "With a single somersault cloud Wukong went up to Vulture Peak, and the Buddha came to the Lion Camel Kingdom along with Manjushri and Samantabhadra. (ch. 77)",
+        "quote": {
+          "text": "He turned at once, mounted his somersault cloud and made straight for Tianzhu. In no more than two hours Vulture Peak was already in sight, not far off.",
+          "source": "Chapter 77"
+        }
+      }
+    },
+    "sanxingdong-lingshan": {
+      "en": {
+        "story": "Both lie in the West Continent of Niuhe. This road is not in the novel.",
+        "quote": {
+          "text": "The Buddha’s land in the west was indeed unlike anywhere else: they saw jewel-like flowers and jade grasses, ancient cypresses and dark green pines…",
+          "source": "Chapter 98"
+        }
+      }
+    },
+    "sanxingdong-wudidong": {
+      "en": {
+        "story": "This road is not in the novel; it is here to give the west one more way through.",
+        "quote": {
+          "text": "He came out of the deep forest, found the path, and crossed a hillside; about seven or eight li on, sure enough, he saw a cave dwelling.",
+          "source": "Chapter 1"
+        }
+      }
+    },
+    "huaguoshan-changan": {
+      "en": {
+        "story": "The Monkey King poled a raft and drifted to the South Continent of Jambu, and spent eight or nine years among people learning their speech and manners. (ch. 1)",
+        "quote": {
+          "text": "He drifted across oceans and seas to seek the way of the immortals, his heart set on achieving a great work.",
+          "where": "Poem on the Monkey King putting out to sea",
+          "source": "Chapter 1"
+        }
+      }
+    },
+    "huaguoshan-longgong": {
+      "en": {
+        "story": "The water under the iron bridge at Water Curtain Cave runs straight through to the Dragon Palace of the Eastern Sea. (ch. 3)",
+        "quote": {
+          "text": "The water under our iron bridge here runs through to the Dragon Palace of the Eastern Sea.",
+          "speaker": "The four old monkeys",
+          "source": "Chapter 3"
+        }
+      }
+    },
+    "penglai-huaguoshan": {
+      "en": {
+        "story": "Both lie on the Eastern Ocean. Seeking a cure for the tree, Wukong went to Penglai first of all. (ch. 26)",
+        "quote": {
+          "text": "He sprang onto his somersault cloud, left Wuzhuang Temple and headed straight for the Eastern Ocean. Through the air he went, fast as lightning, swift as a shooting star, and soon reached the immortal realm of Penglai.",
+          "source": "Chapter 26"
+        }
+      }
+    },
+    "huaguoshan-difu": {
+      "en": {
+        "story": "Two soul-fetchers roped Wukong’s spirit and hauled it to the Realm of Darkness, and he fought his way out with his staff. (ch. 3)",
+        "quote": {
+          "text": "I, Old Sun, have gone beyond the Three Realms and am no longer within the Five Elements. I am not under his rule any more. How can you be so muddled as to come and fetch me?",
+          "speaker": "Sun Wukong",
+          "source": "Chapter 3"
+        }
+      }
+    },
+    "changan-difu": {
+      "en": {
+        "story": "Emperor Taizong’s soul made a journey through the Underworld, where Judge Cui added twenty years to his life. (ch. 10–11)",
+        "quote": {
+          "text": "Set your mind at rest, Your Majesty; you have twenty more years of life. The case has now been heard and settled, so please return to the world of the living.",
+          "speaker": "King Yama",
+          "source": "Chapter 11"
+        }
+      }
+    },
+    "huaguoshan-tiangong": {
+      "en": {
+        "story": "The Gold Star Taibai came twice with an offer of amnesty: the first time for the post of Keeper of the Heavenly Stables, the second for Great Sage Equal to Heaven, a title with no salary. (ch. 3–4)",
+        "quote": {
+          "text": "The Jade Emperor gave his decree: “Then appoint him Keeper of the Heavenly Stables.”",
+          "source": "Chapter 4"
+        }
+      }
+    },
+    "penglai-tiangong": {
+      "en": {
+        "story": "This road is not in the novel; it is here to give Flower-Fruit Mountain one more way up to heaven.",
+        "quote": {
+          "text": "Ten thousand rays of golden light roll with red rainbows; a thousand strands of auspicious vapor breathe purple mist.",
+          "where": "Verse describing the South Gate of Heaven",
+          "source": "Chapter 4"
+        }
+      }
+    },
+    "tiangong-wuxingshan": {
+      "en": {
+        "story": "Wukong fought his way to the doors of the Hall of Divine Mists, and the Buddha pinned him under Five Elements Mountain. (ch. 7)",
+        "quote": {
+          "text": "The Buddha turned his palm and struck, pushing the Monkey King out through the West Gate of Heaven, and changed his five fingers into five joined mountains of metal, wood, water, fire and earth…",
+          "source": "Chapter 7"
+        }
+      }
+    },
+    "tiangong-pingdingshan": {
+      "en": {
+        "story": "The Supreme Lord Lao came to claim his five treasures and take the two boys home. (ch. 35)",
+        "quote": {
+          "text": "One is the boy who tends my gold furnace, the other the boy who tends my silver furnace. They stole my treasures and came down to the world below…",
+          "speaker": "The Supreme Lord Lao",
+          "source": "Chapter 35"
+        }
+      }
+    },
+    "tiangong-nverguo": {
+      "en": {
+        "story": "Wukong went to the Palace of Light at the East Gate of Heaven to ask for the Pleiades Star Lord; at one cock’s crow the Scorpion Demon showed her true form. (ch. 55)",
+        "quote": {
+          "text": "Go to the Palace of Light inside the East Gate of Heaven and ask the Pleiades Star Lord; only he can subdue her.",
+          "speaker": "Guanyin",
+          "source": "Chapter 55"
+        }
+      }
+    },
+    "tiangong-wudidong": {
+      "en": {
+        "story": "Wukong took his complaint to the throne, and Heavenly King Li and Nezha led troops down to Mount Xiankong. (ch. 83)",
+        "quote": {
+          "text": "Just wait while I take these tablets straight up to heaven and lay a complaint before the Jade Emperor himself, and make the Heavenly King and his son give me back my master.",
+          "speaker": "Sun Wukong",
+          "source": "Chapter 83"
+        }
+      }
+    },
+    "putuoshan-liushahe": {
+      "en": {
+        "story": "Wukong went to the South Sea, and Guanyin sent Muzha with a gourd to call Wujing out. (ch. 22)",
+        "quote": {
+          "text": "Take this gourd and go with Sun Wukong to the surface of Flowing Sands River. Just call ‘Wujing’ and he will come out.",
+          "speaker": "Guanyin",
+          "source": "Chapter 22"
+        }
+      }
+    },
+    "putuoshan-wuzhuangguan": {
+      "en": {
+        "story": "Guanyin came to Wuzhuang Temple with the sweet dew in her pure vase, and the fruit tree lived again. (ch. 26)",
+        "quote": {
+          "text": "The sweet dew at the bottom of my pure vase is good for healing immortal trees and sacred shoots.",
+          "speaker": "Guanyin",
+          "source": "Chapter 26"
+        }
+      }
+    },
+    "putuoshan-huoyundong": {
+      "en": {
+        "story": "Wukong was badly burned by the true fire and Bajie was captured as well, so he had to go to the South Sea himself and ask Guanyin. (ch. 42)",
+        "quote": {
+          "text": "Hearing this, the Bodhisattva was furious. “That wretched demon dares to take my form?” With a cry of anger she hurled the jeweled pure vase in her hand into the heart of the sea.",
+          "source": "Chapter 42"
+        }
+      }
+    },
+    "putuoshan-zhuziguo": {
+      "en": {
+        "story": "Guanyin arrived in time to spare Sai Taisui: he was the golden-haired hou she rides. (ch. 71)",
+        "quote": {
+          "text": "He is the golden-haired hou I ride. The herd boy dozed off and failed to keep watch, and the wicked beast bit through his iron chain and ran away…",
+          "speaker": "Guanyin",
+          "source": "Chapter 71"
+        }
+      }
+    },
+    "longgong-putuoshan": {
+      "en": {
+        "story": "From the Eastern Ocean to the South Sea. The rain Wukong borrowed at the Eastern Sea could not put out the fire, so he turned and went to Mount Luojia. (ch. 41–42)",
+        "quote": {
+          "text": "In a panic he went and asked the dragon kings of the four seas to help with rain, but that could not put out my true samadhi fire, and I burned him till he passed out for a while…",
+          "speaker": "Red Boy",
+          "source": "Chapter 42"
+        }
+      }
+    }
+  },
+  "tickets": {
+    "t-changan-lingshan": {
+      "en": {
+        "story": "One hundred and eight thousand li, from the Great Tang in the Eastern Land to Vulture Peak in the Western Heaven. (ch. 13–98)"
+      }
+    },
+    "t-huaguoshan-lingshan": {
+      "en": {
+        "story": "The monkey that burst from a magic stone ends up with the title Victorious Fighting Buddha. (ch. 1, 100)"
+      }
+    },
+    "t-sanxingdong-huaguoshan": {
+      "en": {
+        "story": "The Patriarch sent him down the mountain, and with one somersault cloud Wukong was back at Flower-Fruit Mountain in under two hours. (ch. 2)"
+      }
+    },
+    "t-sanxingdong-changan": {
+      "en": {
+        "story": "The stone monkey learned human ways in the South Continent of Jambu, then drifted across the Western Sea before he found the Patriarch in the West Continent of Niuhe. (ch. 1)"
+      }
+    },
+    "t-lingshan-liushahe": {
+      "en": {
+        "story": "Coming east, Guanyin first met the Curtain-Raising General in Flowing Sands River and told him to wait there for the scripture pilgrim. (ch. 8)"
+      }
+    },
+    "t-gaolaozhuang-lingshan": {
+      "en": {
+        "story": "The son-in-law of Gao Village kept shouting for the party to break up the whole way, yet in the end he reached Vulture Peak and became the Altar Cleanser. (ch. 19, 100)"
+      }
+    },
+    "t-difu-lingshan": {
+      "en": {
+        "story": "The two monkeys fought on from the Underworld to Thunderclap Monastery, where the Buddha spoke the Six-Eared Macaque’s name. (ch. 58)"
+      }
+    },
+    "t-huaguoshan-huoyanshan": {
+      "en": {
+        "story": "Of the seven sworn brothers of Flower-Fruit Mountain, the Bull Demon King was the eldest; five hundred years later they fell out over a fan. (ch. 3–4, 59–61)"
+      }
+    },
+    "t-penglai-biqiuguo": {
+      "en": {
+        "story": "The South Pole Star of Longevity, who once watched the game of Go at Penglai, came looking for his deer and took back the white deer that had slipped down to earth to become the king’s father-in-law. (ch. 79)"
+      }
+    },
+    "t-tiangong-difu": {
+      "en": {
+        "story": "The true Wukong and the false one fought from the South Gate of Heaven to the Hall of Senluo in the Underworld; Diting heard which was which but dared not say. (ch. 58)"
+      }
+    },
+    "t-putuoshan-lingshan": {
+      "en": {
+        "story": "At Vulture Peak Guanyin received the Buddha’s command to go to the Eastern Land and find a scripture pilgrim. (ch. 8)"
+      }
+    },
+    "t-changan-tongtianhe": {
+      "en": {
+        "story": "The old man of Chen Village said it was fifty-four thousand li from the Eastern Land to here. (ch. 47)"
+      }
+    },
+    "t-tongtianhe-lingshan": {
+      "en": {
+        "story": "The second half of the road. On the way back the old turtle asked about the message he had entrusted to them; the Tang Monk had no answer, and he and the scriptures went into the water. (ch. 49–99)"
+      }
+    },
+    "t-wuxingshan-tianzhuguo": {
+      "en": {
+        "story": "From the western border of the Great Tang to the capital of Tianzhu. (ch. 14–93)"
+      }
+    },
+    "t-liushahe-baoxiangguo": {
+      "en": {
+        "story": "The master and his three disciples were scattered for the first time, and came together again in Baoxiang Kingdom. (ch. 22–31)"
+      }
+    },
+    "t-baoxiangguo-huoyundong": {
+      "en": {
+        "story": "Flat-Top Mountain, Wuji Kingdom, and then Red Boy of Mount Hao. (ch. 31–40)"
+      }
+    },
+    "t-huoyundong-nverguo": {
+      "en": {
+        "story": "Red Boy’s uncle, the True Immortal Ruyi, guards the Abortion Spring and is waiting for Sun Wukong to come. (ch. 42, 53)"
+      }
+    },
+    "t-tongtianhe-wudidong": {
+      "en": {
+        "story": "The goldfish of Heaven-Reaching River was raised in Guanyin’s pond, and the rat of Bottomless Cave was Heavenly King Li’s adopted daughter: most demons have someone behind them. (ch. 49, 83)"
+      }
+    },
+    "t-wujiguo-jisaiguo": {
+      "en": {
+        "story": "The monks of Baolin Temple refused them a night’s lodging, and the monks of Golden Light Monastery wore cangues: at one place monks shut the door in their faces, at the other they cleared the monks’ names. (ch. 36, 62)"
+      }
+    },
+    "t-liushahe-shituoling": {
+      "en": {
+        "story": "Eight hundred li of Flowing Sands River, eight hundred li of Lion Camel Ridge. (ch. 22, 74)"
+      }
+    },
+    "t-chechiguo-biqiuguo": {
+      "en": {
+        "story": "The three royal preceptors of Chechi Kingdom and the king’s father-in-law in Biqiu Kingdom were all Daoists who had a king fooled. (ch. 44, 78)"
+      }
+    },
+    "t-wujiguo-shituoling": {
+      "en": {
+        "story": "The false king by the well in Wuji Kingdom and the eldest demon chief of Lion Camel Ridge both turned out, in their true form, to be the blue-haired lion that Manjushri rides. (ch. 39, 77)"
+      }
+    },
+    "t-huoyundong-huoyanshan": {
+      "en": {
+        "story": "Red Boy is the son of the Bull Demon King and Princess Iron Fan. When Wukong came to borrow the fan, that score was the first thing he was asked about. (ch. 42, 59)"
+      }
+    },
+    "t-wuxingshan-huoyanshan": {
+      "en": {
+        "story": "Wukong lay five hundred years under Five Elements Mountain; the fire that fell when he kicked over the elixir furnace burned here for five hundred years too. (ch. 7, 60)"
+      }
+    },
+    "t-nverguo-tianzhuguo": {
+      "en": {
+        "story": "The queen wanted him for a husband, and the princess’s embroidered ball just happened to hit him too. (ch. 54, 93)"
+      }
+    },
+    "t-changan-shituoling": {
+      "en": {
+        "story": "The farther from Chang'an, the greater the demons; at Lion Camel Ridge even Wukong broke down and wept aloud. (ch. 13–77)"
+      }
+    },
+    "t-pingdingshan-zhuziguo": {
+      "en": {
+        "story": "Golden Horn and Silver Horn were Lord Lao’s furnace boys, and Sai Taisui was Guanyin’s mount: at both places the demons had a master who came to claim them. (ch. 35, 71)"
+      }
+    },
+    "t-baoxiangguo-huaguoshan": {
+      "en": {
+        "story": "The white dragon horse begged Bajie in tears; Bajie rode a cloud to Flower-Fruit Mountain and goaded his eldest brother into coming back. (ch. 30–31)"
+      }
+    },
+    "t-baihuling-huaguoshan": {
+      "en": {
+        "story": "Dismissed, Wukong went back alone to Flower-Fruit Mountain and raised the banner of the Great Sage Equal to Heaven once more. (ch. 27–28)"
+      }
+    },
+    "t-wujiguo-tiangong": {
+      "en": {
+        "story": "Wukong went up to Tushita Palace in the Heaven of Parting Sorrow, pestered Lord Lao for a long while, and came away with one Nine-Turn Soul-Restoring Pill. (ch. 39)"
+      }
+    },
+    "t-tongtianhe-putuoshan": {
+      "en": {
+        "story": "Guanyin went into the bamboo grove before she had even dressed her hair, wove a basket, and took back the goldfish that had slipped out of her lotus pond. (ch. 49)"
+      }
+    },
+    "t-nverguo-putuoshan": {
+      "en": {
+        "story": "Guanyin came as an old woman carrying a basket to point the way: to subdue the Scorpion Demon, they must go to the Palace of Light and ask the Pleiades Star Lord. (ch. 55)"
+      }
+    },
+    "t-gaolaozhuang-putuoshan": {
+      "en": {
+        "story": "Coming east, Guanyin stopped at Fuling Mountain and converted Marshal Tianpeng, who had been reborn by mistake as a pig, and named him Zhu Wuneng. (ch. 8)"
+      }
+    },
+    "t-wuxingshan-putuoshan": {
+      "en": {
+        "story": "Passing Five Elements Mountain, Guanyin promised Wukong a way out; later it was also she who sent the tight headband. (ch. 8, 14)"
+      }
+    },
+    "t-changan-putuoshan": {
+      "en": {
+        "story": "Carrying the brocade cassock and the nine-ringed staff, Guanyin took the form of a scabby wandering monk and hawked them on the streets of Chang'an. (ch. 12)"
+      }
+    },
+    "t-wuzhuangguan-penglai": {
+      "en": {
+        "story": "Penglai, Fangzhang, Yingzhou: the immortals of all three islands said this tree could not be brought back to life. (ch. 26)"
+      }
+    },
+    "t-penglai-putuoshan": {
+      "en": {
+        "story": "Only when none of the three islands had a cure did Wukong turn to Mount Luojia. (ch. 26)"
+      }
+    },
+    "t-huoyundong-longgong": {
+      "en": {
+        "story": "Wukong went to the Eastern Ocean to ask the dragon king for rain, but the true samadhi fire only burned hotter when water touched it. (ch. 41)"
+      }
+    },
+    "t-chechiguo-longgong": {
+      "en": {
+        "story": "The Great Immortal Tiger Power burned charms to call for rain, and Wukong, up in midair, held back the Wind Dame, the Thunder Lord and the dragon kings of the four seas. (ch. 45)"
+      }
+    },
+    "t-wuxingshan-longgong": {
+      "en": {
+        "story": "Unable to stand the Tang Monk’s nagging, Wukong went off in a huff to the Eastern Sea, where the dragon king used a painting of the shoe offered at Yi Bridge to coax him into turning back. (ch. 14)"
+      }
+    },
+    "t-tiangong-longgong": {
+      "en": {
+        "story": "The Dragon King of the Eastern Sea sent a memorial to the Jade Emperor, accusing the demon immortal of Flower-Fruit Mountain of forcing his way into the water palace and making off with the Dragon Palace’s divine iron. (ch. 3)"
+      }
+    },
+    "t-huoyanshan-tiangong": {
+      "en": {
+        "story": "Flaming Mountain began as a few bricks that fell when Wukong kicked over the Eight Trigrams Furnace. (ch. 60)"
+      }
+    },
+    "t-tianzhuguo-tiangong": {
+      "en": {
+        "story": "The Jade Rabbit stole open the golden lock on the jade gate and fled the Palace of Vast Cold; the Star Lord of the Moon came with the fairy Heng’e to take her back. (ch. 95)"
+      }
+    },
+    "t-pingdingshan-putuoshan": {
+      "en": {
+        "story": "Lord Lao said the Bodhisattva from the sea had asked him three times before he had the two boys take demon form here to test the pilgrims’ sincerity. (ch. 35)"
+      }
+    }
+  }
+}

@@ -15,7 +15,7 @@ export interface HudsonHustleReleasedConfigSummary {
 }
 
 function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfig {
-  const problems = findSnapshotProblems(bundle.map, bundle.tickets, bundle.rules, bundle.names);
+  const problems = findSnapshotProblems(bundle.map, bundle.tickets, bundle.rules, bundle.names, bundle.stories);
   if (problems.length > 0) {
     throw new Error(`Map config "${bundle.configId}" cannot be used:\n- ${problems.join("\n- ")}`);
   }
@@ -44,9 +44,12 @@ function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfi
     ...(station.record ? { record: station.record } : {})
   }));
   const stationNames = bundle.names?.stations ?? {};
-  const cities = projectGeoDiagramCities(geoCities, boardFrame).cities.map((city) =>
-    stationNames[city.id] ? { ...city, translations: stationNames[city.id] } : city
-  );
+  const stories = bundle.stories ?? { schemaVersion: 1 };
+  const cities = projectGeoDiagramCities(geoCities, boardFrame).cities.map((city) => ({
+    ...city,
+    ...(stationNames[city.id] ? { translations: stationNames[city.id] } : {}),
+    ...(stories.stations?.[city.id] ? { storyTranslations: stories.stations[city.id] } : {})
+  }));
 
   return {
     id: bundle.map.mapId,
@@ -73,7 +76,8 @@ function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfi
       ...(route.twinGroup ? { twinGroup: route.twinGroup } : {}),
       ...(route.waypoints ? { waypoints: route.waypoints } : {}),
       ...(route.story ? { story: route.story } : {}),
-      ...(route.quote ? { quote: route.quote } : {})
+      ...(route.quote ? { quote: route.quote } : {}),
+      ...(stories.routes?.[route.id] ? { storyTranslations: stories.routes[route.id] } : {})
     })),
     tickets: [
       ...bundle.tickets.long.map((ticket) => ({
@@ -82,7 +86,8 @@ function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfi
         to: ticket.to,
         points: ticket.points,
         bucket: "long" as const,
-        ...(ticket.story ? { story: ticket.story } : {})
+        ...(ticket.story ? { story: ticket.story } : {}),
+        ...(stories.tickets?.[ticket.id] ? { storyTranslations: stories.tickets[ticket.id] } : {})
       })),
       ...bundle.tickets.regular.map((ticket) => ({
         id: ticket.id,
@@ -90,7 +95,8 @@ function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfi
         to: ticket.to,
         points: ticket.points,
         bucket: "regular" as const,
-        ...(ticket.story ? { story: ticket.story } : {})
+        ...(ticket.story ? { story: ticket.story } : {}),
+        ...(stories.tickets?.[ticket.id] ? { storyTranslations: stories.tickets[ticket.id] } : {})
       }))
     ]
   };

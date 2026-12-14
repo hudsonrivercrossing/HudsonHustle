@@ -127,6 +127,8 @@ export function GameplayScreen({
   const [selectedRouteId, setSelectedRouteId] = useState<string | null>(null);
   const [selectedCityId, setSelectedCityId] = useState<string | null>(null);
   const [buildAnchor, setBuildAnchor] = useState<{ x: number; y: number } | null>(null);
+  // Where the selected route lies on screen, so its panel can open beside it and not over it.
+  const [buildAvoid, setBuildAvoid] = useState<{ left: number; top: number; right: number; bottom: number } | null>(null);
   const [selectedTicketIds, setSelectedTicketIds] = useState<string[]>([]);
   const [focusedTicket, setFocusedTicket] = useState<TicketDef | null>(null);
   const [pinnedTicket, setPinnedTicket] = useState<TicketDef | null>(null);
@@ -301,12 +303,15 @@ export function GameplayScreen({
     setSelectedCityId(null);
     setPaymentPreview(null);
     setBuildAnchor(position ?? null);
+    const drawn = document.querySelector(`[data-route-id="${CSS.escape(routeId)}"]`)?.getBoundingClientRect();
+    setBuildAvoid(drawn ? { left: drawn.left, top: drawn.top, right: drawn.right, bottom: drawn.bottom } : null);
   }, []);
   const selectCity = useCallback((cityId: string, position?: { x: number; y: number }) => {
     setSelectedCityId(cityId);
     setSelectedRouteId(null);
     setPaymentPreview(null);
     setBuildAnchor(position ?? null);
+    setBuildAvoid(null);
   }, []);
   const cardPalette = visuals.palettes.cards;
   const playerPalette = visuals.palettes.players;
@@ -583,7 +588,7 @@ export function GameplayScreen({
 
       {/* Outside the board: on a phone the board scrolls, and Safari loses taps on a fixed panel inside a scroller. */}
       {(currentRoute || currentCity) && game.phase === "main" && !privateInfoHidden ? (
-        <FloatingBuildPanel anchor={buildAnchor} sheet={phoneTable} onClose={clearSelection}>
+        <FloatingBuildPanel anchor={buildAnchor} avoid={buildAvoid} sheet={phoneTable} onClose={clearSelection}>
           {currentRoute ? (
             <RouteBuildPanel
               route={currentRoute}
@@ -603,6 +608,7 @@ export function GameplayScreen({
             <StationBuildPanel
               key={currentCity.id}
               city={currentCity}
+              recordLabel={mapInReaderLanguage ? config.vocabulary?.placeRecord : undefined}
               rivalRouteHere={currentCityHasRivalRoute}
               stationValue={config.settings.stationValue}
               config={config}

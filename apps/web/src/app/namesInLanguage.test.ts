@@ -36,4 +36,15 @@ describe("gameInLanguage", () => {
   it("returns the same game when there is nothing to rename", () => {
     expect(gameInLanguage(game, newYork, "en")).toBe(game);
   });
+
+  it("shows a ticket in a hand with its story in the reader's language", () => {
+    const map = getHudsonHustleMapByConfigId("xiyou");
+    const game = startGame(map, { playerNames: ["Ada", "Ben"], seed: 3 });
+    const dealt = game.players[0].pendingTickets[0];
+    const shown = gameInLanguage(game, map, "en").players[0].pendingTickets[0];
+    expect(dealt.story).toMatch(/[\u4e00-\u9fff]/);
+    expect(shown.id).toBe(dealt.id);
+    expect(shown.story).not.toMatch(/[\u4e00-\u9fff]/);
+    expect(gameInLanguage(game, map, "zh").players[0].pendingTickets[0].story).toBe(dealt.story);
+  });
 });

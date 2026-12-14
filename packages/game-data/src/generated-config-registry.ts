@@ -25,12 +25,14 @@ import releaseEightyDaysRules from "../../../configs/hudson-hustle/releases/eigh
 import releaseEightyDaysTickets from "../../../configs/hudson-hustle/releases/eighty-days/tickets.json" with { type: "json" };
 import releaseEightyDaysVisuals from "../../../configs/hudson-hustle/releases/eighty-days/visuals.json" with { type: "json" };
 import releaseEightyDaysNames from "../../../configs/hudson-hustle/releases/eighty-days/names.json" with { type: "json" };
+import releaseEightyDaysStories from "../../../configs/hudson-hustle/releases/eighty-days/stories.json" with { type: "json" };
 import releaseEurasiaRingMap from "../../../configs/hudson-hustle/releases/eurasia-ring/map.json" with { type: "json" };
 import releaseEurasiaRingMeta from "../../../configs/hudson-hustle/releases/eurasia-ring/meta.json" with { type: "json" };
 import releaseEurasiaRingRules from "../../../configs/hudson-hustle/releases/eurasia-ring/rules.json" with { type: "json" };
 import releaseEurasiaRingTickets from "../../../configs/hudson-hustle/releases/eurasia-ring/tickets.json" with { type: "json" };
 import releaseEurasiaRingVisuals from "../../../configs/hudson-hustle/releases/eurasia-ring/visuals.json" with { type: "json" };
 import releaseEurasiaRingNames from "../../../configs/hudson-hustle/releases/eurasia-ring/names.json" with { type: "json" };
+import releaseEurasiaRingStories from "../../../configs/hudson-hustle/releases/eurasia-ring/stories.json" with { type: "json" };
 import releaseHenanMap from "../../../configs/hudson-hustle/releases/henan/map.json" with { type: "json" };
 import releaseHenanMeta from "../../../configs/hudson-hustle/releases/henan/meta.json" with { type: "json" };
 import releaseHenanRules from "../../../configs/hudson-hustle/releases/henan/rules.json" with { type: "json" };
@@ -65,13 +67,15 @@ import releaseWesternRegionsRules from "../../../configs/hudson-hustle/releases/
 import releaseWesternRegionsTickets from "../../../configs/hudson-hustle/releases/western-regions/tickets.json" with { type: "json" };
 import releaseWesternRegionsVisuals from "../../../configs/hudson-hustle/releases/western-regions/visuals.json" with { type: "json" };
 import releaseWesternRegionsNames from "../../../configs/hudson-hustle/releases/western-regions/names.json" with { type: "json" };
+import releaseWesternRegionsStories from "../../../configs/hudson-hustle/releases/western-regions/stories.json" with { type: "json" };
 import releaseXiyouMap from "../../../configs/hudson-hustle/releases/xiyou/map.json" with { type: "json" };
 import releaseXiyouMeta from "../../../configs/hudson-hustle/releases/xiyou/meta.json" with { type: "json" };
 import releaseXiyouRules from "../../../configs/hudson-hustle/releases/xiyou/rules.json" with { type: "json" };
 import releaseXiyouTickets from "../../../configs/hudson-hustle/releases/xiyou/tickets.json" with { type: "json" };
 import releaseXiyouVisuals from "../../../configs/hudson-hustle/releases/xiyou/visuals.json" with { type: "json" };
 import releaseXiyouNames from "../../../configs/hudson-hustle/releases/xiyou/names.json" with { type: "json" };
-import type { RegisteredConfigBundle, SnapshotMap, SnapshotMeta, SnapshotNames, SnapshotRules, SnapshotTickets, SnapshotVisuals } from "./config-types.js";
+import releaseXiyouStories from "../../../configs/hudson-hustle/releases/xiyou/stories.json" with { type: "json" };
+import type { RegisteredConfigBundle, SnapshotMap, SnapshotMeta, SnapshotNames, SnapshotRules, SnapshotStories, SnapshotTickets, SnapshotVisuals } from "./config-types.js";
 
 export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfigBundle> = {
   "current-working": {
@@ -115,7 +119,8 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     tickets: releaseEightyDaysTickets as SnapshotTickets,
     rules: releaseEightyDaysRules as SnapshotRules,
     visuals: releaseEightyDaysVisuals as SnapshotVisuals,
-    names: releaseEightyDaysNames as SnapshotNames
+    names: releaseEightyDaysNames as SnapshotNames,
+    stories: releaseEightyDaysStories as SnapshotStories
   },
   "eurasia-ring": {
     configId: "eurasia-ring",
@@ -126,7 +131,8 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     tickets: releaseEurasiaRingTickets as SnapshotTickets,
     rules: releaseEurasiaRingRules as SnapshotRules,
     visuals: releaseEurasiaRingVisuals as SnapshotVisuals,
-    names: releaseEurasiaRingNames as SnapshotNames
+    names: releaseEurasiaRingNames as SnapshotNames,
+    stories: releaseEurasiaRingStories as SnapshotStories
   },
   "henan": {
     configId: "henan",
@@ -190,7 +196,8 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     tickets: releaseWesternRegionsTickets as SnapshotTickets,
     rules: releaseWesternRegionsRules as SnapshotRules,
     visuals: releaseWesternRegionsVisuals as SnapshotVisuals,
-    names: releaseWesternRegionsNames as SnapshotNames
+    names: releaseWesternRegionsNames as SnapshotNames,
+    stories: releaseWesternRegionsStories as SnapshotStories
   },
   "xiyou": {
     configId: "xiyou",
@@ -201,6 +208,7 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     tickets: releaseXiyouTickets as SnapshotTickets,
     rules: releaseXiyouRules as SnapshotRules,
     visuals: releaseXiyouVisuals as SnapshotVisuals,
-    names: releaseXiyouNames as SnapshotNames
+    names: releaseXiyouNames as SnapshotNames,
+    stories: releaseXiyouStories as SnapshotStories
   }
 };

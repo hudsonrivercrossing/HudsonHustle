@@ -29,6 +29,16 @@ export interface PlaceQuote {
   source?: string;
 }
 
+/**
+ * The background text of a station, a route or a ticket in another language than the map was drawn
+ * in. A part left out keeps the map's own. It changes no rule.
+ */
+export interface StoryTranslation {
+  story?: string;
+  quote?: PlaceQuote;
+  record?: PlaceRecordRow[];
+}
+
 /** A station's name in another language than the map was drawn in, and where that name sits when it needs other room. */
 export interface CityNameTranslation {
   name: string;
@@ -65,6 +75,8 @@ export interface CityDef {
   quote?: PlaceQuote;
   /** The fuller record on the place, a row to a question: what it was called, where it is now. It changes no rule. */
   record?: PlaceRecordRow[];
+  /** The story, quote and record for a reader of another language. */
+  storyTranslations?: Partial<Record<NameLanguage, StoryTranslation>>;
 }
 
 export interface PlaceRecordRow {
@@ -87,6 +99,8 @@ export interface RouteDef {
   story?: string;
   /** A line from the map's source text, shown to the whole table when this is claimed. It changes no rule. */
   quote?: PlaceQuote;
+  /** The story and quote for a reader of another language. */
+  storyTranslations?: Partial<Record<NameLanguage, StoryTranslation>>;
 }
 
 export interface TicketDef {
@@ -97,6 +111,8 @@ export interface TicketDef {
   bucket: TicketBucket;
   /** A line of background for the player: history or the map's story. It changes no rule. */
   story?: string;
+  /** The story for a reader of another language. */
+  storyTranslations?: Partial<Record<NameLanguage, StoryTranslation>>;
 }
 
 /** A map's own names for the pieces. Each is used for one and for many; any left out keeps its usual name. */

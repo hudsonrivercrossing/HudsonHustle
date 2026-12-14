@@ -29,16 +29,33 @@ export function sentenceInLanguage(text: string, map: MapConfig, language: Langu
 
 /**
  * A game as a reader of `language` is shown it: bots under their names in that language, and the
- * line that says what the last turn did with its names in that language too. Nothing a rule reads
+ * line that says what the last turn did with its names in that language too, and each ticket's story
+ * in that language where the map has one. Nothing a rule reads
  * is changed. `map` is the map as it was drawn.
  */
 export function gameInLanguage(game: GameState, map: MapConfig, language: Language): GameState {
   const summary = game.turn.summary ? sentenceInLanguage(game.turn.summary, map, language) : game.turn.summary;
   const renamed = game.players.some((player) => botNameIn(player.name, language) !== player.name);
-  if (!renamed && summary === game.turn.summary) return game;
+  // A ticket in a hand carries the story it was dealt with; the reader is shown the one in their language.
+  const stories = new Map<string, string>();
+  for (const ticket of map.tickets) {
+    const story = ticket.storyTranslations?.[language]?.story;
+    if (story) stories.set(ticket.id, story);
+  }
+  if (!renamed && stories.size === 0 && summary === game.turn.summary) return game;
+  const retold = <T extends { id: string; story?: string }>(tickets: T[]): T[] =>
+    stories.size === 0 ? tickets : tickets.map((ticket) => (stories.has(ticket.id) ? { ...ticket, story: stories.get(ticket.id) } : ticket));
   return {
     ...game,
-    players: renamed ? game.players.map((player) => ({ ...player, name: botNameIn(player.name, language) })) : game.players,
+    players:
+      renamed || stories.size > 0
+        ? game.players.map((player) => ({
+            ...player,
+            name: botNameIn(player.name, language),
+            tickets: retold(player.tickets),
+            pendingTickets: retold(player.pendingTickets)
+          }))
+        : game.players,
     turn: { ...game.turn, summary }
   };
 }
