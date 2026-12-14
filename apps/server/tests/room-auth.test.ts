@@ -3,7 +3,7 @@ import { hudsonHustleReleasedConfigs } from "@hudson-hustle/game-data";
 import { MemoryRoomRepository } from "../src/persistence/memory-room-repository";
 import { RoomService } from "../src/room-service";
 
-const CONFIG_ID = "v0.4-flushing-newark-airport";
+const CONFIG_ID = "v0.5-river-crossings";
 
 async function lobby() {
   const repository = new MemoryRoomRepository();

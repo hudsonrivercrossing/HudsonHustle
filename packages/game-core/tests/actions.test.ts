@@ -26,7 +26,6 @@ describe("parseGameAction", () => {
       { type: "draw_card", source: "market", marketIndex: 2 },
       { type: "claim_route", routeId: "r1", color: "cobalt" },
       { type: "draw_tickets" },
-      { type: "cancel_ticket_draw" },
       { type: "keep_drawn_tickets", keptTicketIds: ["a"] },
       { type: "build_station", cityId: "c1", color: "ivory" },
       { type: "advance_turn" }

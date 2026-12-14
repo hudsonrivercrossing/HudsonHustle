@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getTicketProgress, startGame, reduceGame } from "../src/game";
+import { timeoutAction } from "../src/rules";
 import type { GameState, MapConfig } from "../src/types";
 import { hudsonHustleMap } from "../../game-data/src";
 
@@ -248,17 +249,6 @@ describe("game-core", () => {
     expect(getTicketProgress(state, hudsonHustleMap, first.id)[0].completed).toBe(true);
   });
 
-  it("lets a player cancel a freshly drawn ticket choice and restore the deck order", () => {
-    let state = finishInitialTickets(startGame(hudsonHustleMap, { playerNames: ["A", "B"], seed: 21 }));
-    const nextThreeTicketIds = state.regularTickets.slice(0, 3).map((ticket) => ticket.id);
-    state = reduceGame(state, { type: "draw_tickets" }, hudsonHustleMap);
-    expect(state.players[0].pendingTickets.map((ticket) => ticket.id)).toEqual(nextThreeTicketIds);
-    state = reduceGame(state, { type: "cancel_ticket_draw" }, hudsonHustleMap);
-    expect(state.phase).toBe("main");
-    expect(state.players[0].pendingTickets).toEqual([]);
-    expect(state.regularTickets.slice(0, 3).map((ticket) => ticket.id)).toEqual(nextThreeTicketIds);
-  });
-
   it("advances to game over after the final round count is exhausted", () => {
     let state = finishInitialTickets(startGame(hudsonHustleMap, { playerNames: ["A", "B"], seed: 12 }));
     state.players[0].trainsLeft = 2;
@@ -267,5 +257,52 @@ describe("game-core", () => {
     state = reduceGame(state, { type: "advance_turn" }, hudsonHustleMap);
     expect(state.phase).toBe("gameOver");
     expect(state.players[0].endgame).toBeDefined();
+  });
+});
+
+describe("a player who is not there", () => {
+  it("is carried through a whole game by the timeout action without stalling it", () => {
+    let state = startGame(hudsonHustleMap, { playerNames: ["Here", "Away"], seed: 5 });
+    const awayId = state.players[1].id;
+    let steps = 0;
+    while (state.phase !== "gameOver" && steps < 4000) {
+      const action = timeoutAction(state);
+      expect(action).not.toBeNull();
+      state = reduceGame(state, action!, hudsonHustleMap);
+      steps += 1;
+      if (steps === 6) {
+        // Both kept the fewest tickets offered and the first turn is under way.
+        expect(state.players.every((player) => player.tickets.length === 2)).toBe(true);
+      }
+      if (steps > 60 && state.finalRoundRemaining === null && state.turn.stage === "idle") {
+        // Nobody claims anything by timing out, so end the game the way a real table would.
+        state.players[0].trainsLeft = 2;
+        state.finalRoundRemaining = 1;
+      }
+    }
+    expect(state.phase).toBe("gameOver");
+    expect(state.routeClaims.filter((claim) => claim.playerId === awayId)).toEqual([]);
+  });
+
+  it("keeps the cheapest ticket of a later draw", () => {
+    let state = finishInitialTickets(startGame(hudsonHustleMap, { playerNames: ["A", "B"], seed: 21 }));
+    state = reduceGame(state, { type: "draw_tickets" }, hudsonHustleMap);
+    const offered = state.players[0].pendingTickets;
+    const action = timeoutAction(state);
+    expect(action?.type).toBe("keep_drawn_tickets");
+    const kept = (action as { keptTicketIds: string[] }).keptTicketIds;
+    expect(kept).toHaveLength(1);
+    expect(offered.find((ticket) => ticket.id === kept[0])!.points).toBe(Math.min(...offered.map((ticket) => ticket.points)));
+  });
+});
+
+describe("the face-up row", () => {
+  it("is topped up at the start of a turn if it ran short while the deck was empty", () => {
+    let state = finishInitialTickets(startGame(hudsonHustleMap, { playerNames: ["A", "B"], seed: 9 }));
+    state = reduceGame(state, { type: "draw_card", source: "deck" }, hudsonHustleMap);
+    state = reduceGame(state, { type: "draw_card", source: "deck" }, hudsonHustleMap);
+    state.market = state.market.slice(0, 2);
+    state = reduceGame(state, { type: "advance_turn" }, hudsonHustleMap);
+    expect(state.market).toHaveLength(5);
   });
 });

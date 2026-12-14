@@ -1,5 +1,6 @@
 import { trainCardColors, type GameAction, type MapConfig, type RouteDef, type TrainCard, type TrainCardColor } from "./types.js";
 import { chooseHardAction } from "./bot-hard.js";
+import { canTakeMarketCard, scoreTickets } from "./rules.js";
 import {
   canAffordRoute,
   canDrawCard,
@@ -352,7 +353,7 @@ function chooseDrawAction(context: BotDecisionContext, demand: RouteDemand[]): G
             : Number.NEGATIVE_INFINITY
           : desiredColors.get(card.color as TrainCardColor) ?? 0
     }))
-    .filter((candidate) => !(context.game.turn.drawsTaken === 1 && candidate.card.color === "locomotive"))
+    .filter((candidate) => canTakeMarketCard(context.game.turn, candidate.card))
     .sort((left, right) => {
       const score = right.score - left.score;
       if (score !== 0) {
@@ -543,37 +544,12 @@ function highestColorScore(scores: Map<TrainCardColor, number>): number {
   return [...scores.values()].sort((left, right) => right - left)[0] ?? 0;
 }
 
+/** By the rule the final count uses, so a ticket a station already completes is not chased again. */
 function isTicketCompleted(context: BotDecisionContext, from: string, to: string): boolean {
-  const claimedRouteIds = new Set(
-    context.game.routeClaims
-      .filter((claim) => claim.playerId === context.privateState.playerId)
-      .map((claim) => claim.routeId)
-  );
-  const adjacency = new Map<string, string[]>();
-
-  for (const route of context.config.routes) {
-    if (!claimedRouteIds.has(route.id)) {
-      continue;
-    }
-    adjacency.set(route.from, [...(adjacency.get(route.from) ?? []), route.to]);
-    adjacency.set(route.to, [...(adjacency.get(route.to) ?? []), route.from]);
+  const playerId = context.privateState.playerId;
+  if (!playerId) {
+    return false;
   }
-
-  const queue = [from];
-  const visited = new Set<string>(queue);
-  while (queue.length > 0) {
-    const current = queue.shift()!;
-    if (current === to) {
-      return true;
-    }
-    for (const next of adjacency.get(current) ?? []) {
-      if (visited.has(next)) {
-        continue;
-      }
-      visited.add(next);
-      queue.push(next);
-    }
-  }
-
-  return false;
+  const probe = { id: "probe", from, to, points: 1 };
+  return scoreTickets(context.config, context.game.routeClaims, context.game.stations, playerId, [probe]).completedIds.has(probe.id);
 }

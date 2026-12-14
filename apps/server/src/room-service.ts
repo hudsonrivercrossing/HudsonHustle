@@ -1,8 +1,9 @@
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import {
-  drawsRemaining,
   botDifficulties,
   chooseBotAction,
+  gameFitsMap,
+  timeoutAction,
   type BotDifficulty,
   type ControllerType,
   type GameAction,
@@ -108,13 +109,24 @@ function invariant(condition: unknown, message: string, statusCode = 400, code =
 }
 
 const MAX_PLAYER_NAME_LENGTH = 24;
+/** Room codes are six characters from the alphabet `randomToken` draws on. Anything else is not a room. */
+const ROOM_CODE_PATTERN = /^[A-HJ-NP-Z2-9]{6}$/;
+/** How long an untimed table waits for a player who has left before their turn is played for them. */
+const ABSENT_SEAT_GRACE_MS = 90_000;
+/** Far more actions than any run of bot turns needs; reaching it means a bot is going round in circles. */
+const MAX_SERVER_TURN_STEPS = 64;
+
+function readObject<T>(value: T, label: string): T {
+  invariant(typeof value === "object" && value !== null, `${label} is missing.`);
+  return value;
+}
 const MAX_TURN_TIME_LIMIT_SECONDS = 3600;
 
 function assertPlayerName(value: unknown, label: string): asserts value is string {
   invariant(typeof value === "string" && value.length <= MAX_PLAYER_NAME_LENGTH, `${label} must be text of at most ${MAX_PLAYER_NAME_LENGTH} characters.`);
 }
 
-/** Actions a seat may send. Returning drawn tickets is refused because it would reveal three tickets for free. */
+/** Actions a seat may send. */
 function parseClientAction(input: unknown): GameAction {
   let action: GameAction;
   try {
@@ -122,8 +134,13 @@ function parseClientAction(input: unknown): GameAction {
   } catch (error) {
     throw new RoomServiceError(error instanceof Error ? error.message : "Invalid action.", 400, "invalid_action");
   }
-  invariant(action.type !== "cancel_ticket_draw", "That action is not available in online play.", 400, "invalid_action");
   return action;
+}
+
+/** 128 bits from the operating system: a seed no one at the table can guess or search for. */
+function freshShuffleSeed(): [number, number, number, number] {
+  const bytes = randomBytes(16);
+  return [bytes.readUInt32LE(0), bytes.readUInt32LE(4), bytes.readUInt32LE(8), bytes.readUInt32LE(12)];
 }
 
 function nowIso(): string {
@@ -248,15 +265,18 @@ function toStoredRecord(room: ServerRoom): StoredRoomRecord {
   };
 }
 
+/** The host is whoever sits in `hostSeatId`. The per-seat flag is only ever a copy of that. */
+function syncHostFlags(room: ServerRoom): void {
+  for (const seat of room.seats) {
+    seat.isHost = seat.seatId === room.hostSeatId && seatCanOwnHostPrivileges(seat);
+  }
+}
+
 function fromStoredRecord(record: StoredRoomRecord): ServerRoom {
   return {
     ...record,
     deadlineAt: record.deadlineAt ? Date.parse(record.deadlineAt) : null
   };
-}
-
-function hasEnoughBlindCardsForTimedAutoDraw(game: GameState): boolean {
-  return game.trainDeck.length + game.discardPile.length >= drawsRemaining(game);
 }
 
 export class RoomService {
@@ -274,7 +294,9 @@ export class RoomService {
      * A change of map has to reach a client in one piece: the room, the game and the hand sent
      * one after another would leave it holding a new board with the last game's tickets.
      */
-    private readonly onGameStarted?: GameStartedCallback
+    private readonly onGameStarted?: GameStartedCallback,
+    /** Called when the host frees a seat, so the connections that held it can be told and let go. */
+    private readonly onSeatRemoved?: (roomCode: string, seatId: string) => void
   ) {}
 
   /** The tail of each room's work queue. A room's requests run strictly one after another. */
@@ -288,7 +310,6 @@ export class RoomService {
    * the room, both could mutate it, and their saves could overwrite each other.
    */
   private exclusive<T>(roomCode: string, task: () => Promise<T>): Promise<T> {
-    this.lastUsedAt.set(roomCode, Date.now());
     const previous = this.queues.get(roomCode) ?? Promise.resolve();
     const run = previous.then(task, task);
     const tail = run.catch(() => undefined);
@@ -319,6 +340,14 @@ export class RoomService {
       evicted.push(roomCode);
     }
     return evicted;
+  }
+
+  /**
+   * Deletes rooms nobody has changed for `maxAgeMs` from storage for good. A room in memory was used
+   * within the hour, so only rooms long out of memory can be that old.
+   */
+  deleteAbandonedRooms(maxAgeMs: number): Promise<number> {
+    return this.repository.deleteRoomsUnchangedSince(new Date(Date.now() - maxAgeMs).toISOString());
   }
 
   /** Cancels every pending turn timer so the process can exit. */
@@ -353,6 +382,10 @@ export class RoomService {
       `Bot difficulty must be one of: ${botDifficulties.join(", ")}.`
     );
 
+    invariant(
+      this.releasedConfigs.some((config) => config.configId === request.configId),
+      "Unknown released config."
+    );
     const bundle = getHudsonHustleReleasedConfigBundle(request.configId);
     invariant(bundle, "Unknown released config.");
 
@@ -448,17 +481,15 @@ export class RoomService {
 
     invariant(targetSeat, "No open seats are left in this room.");
 
+    // Judged before the seat is filled: a guest who takes the chair an absent host left must become the host.
+    const hostIsSeated = seatCanOwnHostPrivileges(room.seats.find((seat) => seat.seatId === room.hostSeatId) ?? null);
     const timestamp = nowIso();
     targetSeat.playerName = request.playerName.trim() || targetSeat.seatId;
     const issuedSecret = createPlayerSecret();
     targetSeat.playerSecret = hashSecret(issuedSecret);
     targetSeat.controllerType = "human";
     targetSeat.controllerState = createClientControllerState();
-    const currentHost = room.seats.find((seat) => seat.seatId === room.hostSeatId) ?? null;
-    if (!seatCanOwnHostPrivileges(currentHost)) {
-      room.seats.forEach((seat) => {
-        seat.isHost = seat.seatId === targetSeat.seatId;
-      });
+    if (!hostIsSeated) {
       room.hostSeatId = targetSeat.seatId;
     }
     targetSeat.updatedAt = timestamp;
@@ -554,9 +585,9 @@ export class RoomService {
   }
 
   private async startRoomNow(roomCode: string, request: StartRoomRequest): Promise<StartRoomResponse> {
+    readObject(request, "Start request");
     const room = await this.getRoomOrThrow(roomCode);
-    const hostSeat = this.getAuthorizedSeat(room, { seatId: room.hostSeatId, playerSecret: request.playerSecret });
-    invariant(hostSeat.isHost, "Only the host can start the room.");
+    const hostSeat = this.getHostSeat(room, request.playerSecret, "Only the host can start the room.");
     invariant(room.status === "lobby", "The room is already running.");
     invariant(
       room.seats.every((seat) => seat.playerName && (!seatRequiresPlayerSecret(seat.controllerType) || seat.playerSecret)),
@@ -565,7 +596,8 @@ export class RoomService {
     invariant(room.seats.every((seat) => seat.ready), "All players must be ready before starting.");
 
     const nextGame = startGame(getHudsonHustleMapByConfigId(room.configId), {
-      playerNames: room.seats.map((seat) => seat.playerName ?? seat.seatId)
+      playerNames: room.seats.map((seat) => seat.playerName ?? seat.seatId),
+      seed: freshShuffleSeed()
     });
 
     room.game = nextGame;
@@ -589,9 +621,9 @@ export class RoomService {
   }
 
   private async restartRoomNow(roomCode: string, request: RestartRoomRequest): Promise<RestartRoomResponse> {
+    readObject(request, "Restart request");
     const room = await this.getRoomOrThrow(roomCode);
-    const hostSeat = this.getAuthorizedSeat(room, { seatId: room.hostSeatId, playerSecret: request.playerSecret });
-    invariant(hostSeat.isHost, "Only the host can restart the room.");
+    const hostSeat = this.getHostSeat(room, request.playerSecret, "Only the host can restart the room.");
     invariant(room.status === "finished" || room.game?.phase === "gameOver", "The game is not finished yet.");
     invariant(
       room.seats.every((seat) => seat.playerName && (!seatRequiresPlayerSecret(seat.controllerType) || seat.playerSecret)),
@@ -603,7 +635,8 @@ export class RoomService {
     }
 
     const nextGame = startGame(getHudsonHustleMapByConfigId(room.configId), {
-      playerNames: room.seats.map((seat) => seat.playerName ?? seat.seatId)
+      playerNames: room.seats.map((seat) => seat.playerName ?? seat.seatId),
+      seed: freshShuffleSeed()
     });
 
     room.snapshotVersion = 0;
@@ -682,6 +715,7 @@ export class RoomService {
     seat.connected = true;
     seat.updatedAt = nowIso();
     room.updatedAt = seat.updatedAt;
+    this.followPresence(room);
     await this.saveRoom(room);
     return this.buildSnapshot(room, seat.seatId);
   }
@@ -699,6 +733,7 @@ export class RoomService {
     seat.connected = false;
     seat.updatedAt = nowIso();
     room.updatedAt = seat.updatedAt;
+    this.followPresence(room);
     await this.saveRoom(room);
   }
 
@@ -711,30 +746,50 @@ export class RoomService {
     const seat = this.getAuthorizedSeat(room, auth);
 
     if (room.status !== "lobby") {
+      // The seat stays theirs: a game in progress needs its player, and they may come back.
       seat.connected = false;
       seat.updatedAt = nowIso();
       room.updatedAt = seat.updatedAt;
+      this.followPresence(room);
       await this.saveRoom(room);
       return;
     }
 
     const timestamp = nowIso();
-    const nextHost =
-      seat.isHost
-        ? (room.seats.find((candidate) => candidate.seatId !== seat.seatId && seatCanOwnHostPrivileges(candidate)) ?? null)
-        : null;
-
-    if (seat.isHost) {
+    if (seat.seatId === room.hostSeatId) {
+      // With nobody to hand over to, `hostSeatId` keeps pointing at the empty chair and the next guest to join takes it.
+      const nextHost = room.seats.find((candidate) => candidate.seatId !== seat.seatId && seatCanOwnHostPrivileges(candidate));
       if (nextHost) {
-        seat.isHost = false;
         room.hostSeatId = nextHost.seatId;
-        nextHost.isHost = true;
         nextHost.updatedAt = timestamp;
-      } else {
-        seat.isHost = false;
       }
     }
 
+    this.emptySeat(seat, timestamp);
+    room.updatedAt = timestamp;
+    await this.saveRoom(room);
+  }
+
+  /** The host frees a guest's seat in the lobby, so a stranger or a guest who never readies cannot hold the table. */
+  removeSeat(roomCode: string, request: { playerSecret: string; seatId: string }): Promise<RoomSnapshot> {
+    return this.exclusive(roomCode, async () => {
+      readObject(request, "Remove request");
+      const room = await this.getRoomOrThrow(roomCode);
+      const hostSeat = this.getHostSeat(room, request.playerSecret, "Only the host can free a seat.");
+      invariant(room.status === "lobby", "Seats can only be freed before the game starts.");
+      const seat = room.seats.find((entry) => entry.seatId === request.seatId);
+      invariant(seat, "That seat does not exist.", 404, "seat_not_found");
+      invariant(seat.seatId !== hostSeat.seatId && seat.controllerState.ownership === "client", "That seat cannot be freed.");
+      const timestamp = nowIso();
+      this.emptySeat(seat, timestamp);
+      room.updatedAt = timestamp;
+      await this.saveRoom(room);
+      this.onSeatRemoved?.(room.roomCode, seat.seatId);
+      return this.buildSnapshot(room, hostSeat.seatId);
+    });
+  }
+
+  private emptySeat(seat: StoredSeatRecord, timestamp: string): void {
     seat.playerId = null;
     seat.playerName = null;
     seat.ready = false;
@@ -743,8 +798,6 @@ export class RoomService {
     seat.controllerType = "human";
     seat.controllerState = createClientControllerState();
     seat.updatedAt = timestamp;
-    room.updatedAt = timestamp;
-    await this.saveRoom(room);
   }
 
   applyAction(roomCode: string, auth: RoomAuth, payload: GameActionPayload): Promise<RoomSnapshot> {
@@ -771,28 +824,25 @@ export class RoomService {
   private async handleTimeoutNow(roomCode: string): Promise<void> {
     try {
       const room = await this.getRoomOrThrow(roomCode);
-      if (!room.game || room.status !== "active") {
+      // A timer that fires late must not act on a turn it was not set for.
+      if (!room.game || room.status !== "active" || room.deadlineAt === null || this.clock.now() < room.deadlineAt) {
         return;
       }
-      const actingSeat = this.getActiveSeat(room);
-      if (!actingSeat) {
-        return;
-      }
-      const autoDrawsRemaining = drawsRemaining(room.game);
-      if (room.turnTimeLimitSeconds <= 0 || autoDrawsRemaining === 0 || !actingSeat.playerId) {
-        return;
-      }
-      if (!hasEnoughBlindCardsForTimedAutoDraw(room.game)) {
-        this.scheduleTimer(room);
-        await this.saveRoom(room);
+      if (this.turnAllowanceMs(room) === null) {
         return;
       }
 
-      // Out of time: the seat takes its remaining cards blind, which ends the turn.
+      // Out of time, or gone: a seat keeps the fewest tickets or takes its cards blind, which ends its turn.
       const config = getHudsonHustleMapByConfigId(room.configId);
       let nextGame = room.game;
-      for (let index = 0; index < autoDrawsRemaining; index += 1) {
-        nextGame = playAction(nextGame, actingSeat.playerId, { type: "draw_card", source: "deck" }, config);
+      for (const seat of this.seatsBeingTimed(room)) {
+        for (let step = 0; step < 4 && seat.playerId; step += 1) {
+          const action = timeoutAction(nextGame, seat.playerId);
+          if (!action) {
+            break;
+          }
+          nextGame = playAction(nextGame, seat.playerId, action, config);
+        }
       }
       this.commitGame(room, nextGame, null);
       await this.saveRoom(room);
@@ -805,11 +855,26 @@ export class RoomService {
   }
 
   private async getRoomOrThrow(roomCode: string): Promise<ServerRoom> {
+    // Checked before anything is remembered or looked up, so guessing codes costs this server nothing.
+    invariant(typeof roomCode === "string" && ROOM_CODE_PATTERN.test(roomCode), "Unknown room code.", 404, "room_not_found");
     let room = this.rooms.get(roomCode);
     if (!room) {
       const stored = await this.repository.getRoom(roomCode);
       if (stored) {
         room = fromStoredRecord(stored);
+        // A map can change between deploys. A game whose routes or stations it no longer has cannot go on.
+        invariant(
+          !room.game || gameFitsMap(room.game, getHudsonHustleMapByConfigId(room.configId)),
+          "This game was saved on an older version of its map and cannot continue. Start a new room.",
+          410,
+          "room_outdated"
+        );
+        // Nobody is connected to a room this process has only just loaded.
+        for (const seat of room.seats) {
+          if (seat.controllerState.ownership === "client") {
+            seat.connected = false;
+          }
+        }
         this.rooms.set(roomCode, room);
         const activeSeat = this.getActiveSeat(room);
         if (activeSeat?.controllerState.ownership === "server") {
@@ -820,7 +885,15 @@ export class RoomService {
       }
     }
     invariant(room, "Unknown room code.", 404, "room_not_found");
+    this.lastUsedAt.set(roomCode, Date.now());
     return room;
+  }
+
+  /** The host's seat, if `playerSecret` is the host's. */
+  private getHostSeat(room: ServerRoom, playerSecret: unknown, refusal: string): StoredSeatRecord {
+    const hostSeat = room.seats.find((seat) => seat.seatId === room.hostSeatId) ?? null;
+    invariant(seatCanOwnHostPrivileges(hostSeat), refusal, 403, "invalid_credentials");
+    return this.getAuthorizedSeat(room, { seatId: room.hostSeatId, playerSecret: playerSecret as string });
   }
 
   private getAuthorizedSeat(room: ServerRoom, auth: RoomAuth): StoredSeatRecord {
@@ -855,9 +928,74 @@ export class RoomService {
   }
 
   private async saveRoom(room: ServerRoom): Promise<void> {
+    syncHostFlags(room);
     this.rooms.set(room.roomCode, room);
-    await this.repository.saveRoom(toStoredRecord(room));
+    this.lastUsedAt.set(room.roomCode, Date.now());
+    try {
+      await this.repository.saveRoom(toStoredRecord(room));
+    } catch (error) {
+      // The change is in memory but not in storage. Forget the room so the next request reads what was
+      // really saved, instead of every player seeing a move that a restart would undo.
+      this.rooms.delete(room.roomCode);
+      this.clock.cancel(room.roomCode);
+      throw error;
+    }
     this.onRoomChanged?.(room.roomCode);
+  }
+
+  /**
+   * How long the player to move has, or null when nothing is timing them. A timed room times every
+   * turn, ticket choices included. An untimed room only starts counting once that player has left.
+   */
+  private turnAllowanceMs(room: ServerRoom): number | null {
+    if (this.seatsBeingTimed(room).length === 0) {
+      return null;
+    }
+    return room.turnTimeLimitSeconds > 0 ? room.turnTimeLimitSeconds * 1000 : ABSENT_SEAT_GRACE_MS;
+  }
+
+  /**
+   * The seats a running clock would act for: people (never bots) who owe the table a move. At the
+   * start that is everyone still choosing tickets; afterwards it is the player to move. An untimed
+   * room counts only those who have left.
+   */
+  private seatsBeingTimed(room: ServerRoom): StoredSeatRecord[] {
+    const game = room.game;
+    if (!game || room.status !== "active") {
+      return [];
+    }
+    const activeSeat = this.getActiveSeat(room);
+    return room.seats.filter(
+      (seat) =>
+        seat.controllerState.ownership === "client" &&
+        seat.playerId !== null &&
+        (game.phase === "initialTickets" || seat === activeSeat) &&
+        (room.turnTimeLimitSeconds > 0 || !seat.connected) &&
+        timeoutAction(game, seat.playerId) !== null
+    );
+  }
+
+  /** A seat came or went: the clock and the host follow who is actually at the table. */
+  private followPresence(room: ServerRoom): void {
+    if (room.status === "active" && room.turnTimeLimitSeconds === 0) {
+      this.scheduleTimer(room);
+    }
+    this.passHostFromAbsentSeat(room);
+  }
+
+  /** After a game only the host can deal the next one, so the host must be someone who is still here. */
+  private passHostFromAbsentSeat(room: ServerRoom): void {
+    if (room.status !== "finished") {
+      return;
+    }
+    const host = room.seats.find((seat) => seat.seatId === room.hostSeatId);
+    if (host?.connected) {
+      return;
+    }
+    const present = room.seats.find((seat) => seat.connected && seatCanOwnHostPrivileges(seat));
+    if (present) {
+      room.hostSeatId = present.seatId;
+    }
   }
 
   /**
@@ -867,14 +1005,14 @@ export class RoomService {
   private scheduleTimer(room: ServerRoom, requestedDeadlineAt: number | null = null): void {
     this.clock.cancel(room.roomCode);
 
-    const timed = room.game && room.status === "active" && room.turnTimeLimitSeconds > 0;
-    if (!timed || !room.game || drawsRemaining(room.game) === 0 || !hasEnoughBlindCardsForTimedAutoDraw(room.game)) {
+    const allowanceMs = this.turnAllowanceMs(room);
+    if (allowanceMs === null) {
       room.deadlineAt = null;
       this.onTimerChanged?.(room.roomCode, null);
       return;
     }
 
-    room.deadlineAt = requestedDeadlineAt ?? this.clock.now() + room.turnTimeLimitSeconds * 1000;
+    room.deadlineAt = requestedDeadlineAt ?? this.clock.now() + allowanceMs;
     this.onTimerChanged?.(room.roomCode, room.deadlineAt);
     this.clock.arm(room.roomCode, room.deadlineAt, () => void this.handleTimeout(room.roomCode));
   }
@@ -886,6 +1024,7 @@ export class RoomService {
     room.updatedAt = nowIso();
     room.snapshotVersion += 1;
     this.scheduleTimer(room, keepDeadlineAt);
+    this.passHostFromAbsentSeat(room);
   }
 
   private applySeatAction(room: ServerRoom, seat: StoredSeatRecord, action: GameAction): void {
@@ -902,8 +1041,12 @@ export class RoomService {
       throw new RoomServiceError(error instanceof Error ? error.message : "That move is not allowed.", 400, "bad_request");
     }
 
-    // A turn's deadline covers the whole turn: the first of two draws does not restart it.
-    const sameTurn = previousGame.phase === "main" && nextGame.phase === "main" && previousGame.activePlayerIndex === nextGame.activePlayerIndex;
+    // A turn's deadline covers the whole turn: neither the first of two draws nor a ticket draw restarts it.
+    // The opening choice is one shared wait, whoever confirms first.
+    const stillOpening = previousGame.phase === "initialTickets" && nextGame.phase === "initialTickets";
+    const sameTurn =
+      stillOpening ||
+      (previousGame.phase !== "initialTickets" && nextGame.phase !== "gameOver" && previousGame.activePlayerIndex === nextGame.activePlayerIndex);
     this.commitGame(room, nextGame, sameTurn ? room.deadlineAt : null);
   }
 
@@ -932,7 +1075,7 @@ export class RoomService {
   }
 
   private async runServerControlledTurns(room: ServerRoom): Promise<void> {
-    for (let steps = 0; steps < 8; steps += 1) {
+    for (let steps = 0; steps < MAX_SERVER_TURN_STEPS; steps += 1) {
       if (room.status !== "active" || !room.game) {
         return;
       }
@@ -942,11 +1085,22 @@ export class RoomService {
         return;
       }
 
-      this.applySeatAction(room, activeSeat, this.getNextServerControlledAction(room, activeSeat));
+      try {
+        this.applySeatAction(room, activeSeat, this.getNextServerControlledAction(room, activeSeat));
+      } catch (error) {
+        // A bot's mistake is not the fault of the player who just moved. Play the bot's turn the way an
+        // absent player's is played, and leave the trace in the log.
+        this.onError?.(`Bot move refused in room ${room.roomCode}`, error);
+        const fallback = timeoutAction(room.game);
+        if (!fallback) {
+          return;
+        }
+        this.applySeatAction(room, activeSeat, fallback);
+      }
       await this.saveRoom(room);
     }
 
-    throw new RoomServiceError("Server-controlled turn loop exceeded safety limit.", 500, "bot_loop_limit");
+    this.onError?.(`Bot turns in room ${room.roomCode} did not finish`, new Error(`Stopped after ${MAX_SERVER_TURN_STEPS} actions.`));
   }
 
   private async resumeServerControlledTurnsIfNeeded(room: ServerRoom): Promise<void> {

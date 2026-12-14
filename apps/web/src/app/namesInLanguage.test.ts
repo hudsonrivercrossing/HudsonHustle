@@ -23,7 +23,7 @@ describe("sentenceInLanguage", () => {
 });
 
 describe("gameInLanguage", () => {
-  const game = startGame(newYork, { playerNames: ["Ada", "Rip Van Winkle"] });
+  const game = startGame(newYork, { playerNames: ["Ada", "Rip Van Winkle"], seed: 3 });
 
   it("renames bots for the reader and leaves people, and the game itself, as they were", () => {
     const shown = gameInLanguage(game, newYork, "zh");

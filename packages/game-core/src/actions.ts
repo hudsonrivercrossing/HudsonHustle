@@ -64,7 +64,6 @@ export function parseGameAction(input: unknown): GameAction {
     case "build_station":
       return { type: "build_station", cityId: readId(raw.cityId, "cityId"), color: readColor(raw.color) };
     case "draw_tickets":
-    case "cancel_ticket_draw":
     case "advance_turn":
       return { type: raw.type };
     default:

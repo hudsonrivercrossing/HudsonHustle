@@ -1,3 +1,5 @@
+import type { RngSeed } from "./random.js";
+
 export const trainCardColors = [
   "crimson",
   "amber",
@@ -244,7 +246,8 @@ export interface GameState {
   longTickets: TicketDef[];
   discardedTickets: TicketDef[];
   turn: TurnState;
-  rngState: number;
+  /** Games saved before the state grew carry one number here; the shuffle reads either. */
+  rngState: RngSeed;
   finalRoundRemaining: number | null;
   finalRoundTriggeredBy: string | null;
   log: string[];
@@ -296,7 +299,11 @@ export type GameEventInput = GameEventBody;
 
 export interface GameSetup {
   playerNames: string[];
-  seed?: number;
+  /**
+   * Where the shuffle starts. Required: whoever hosts the table supplies it from a real source of
+   * randomness, because a seed anyone can guess (the clock) gives away every hand at the table.
+   */
+  seed: RngSeed;
 }
 
 export type GameAction =
@@ -304,7 +311,6 @@ export type GameAction =
   | { type: "draw_card"; source: "deck" | "market"; marketIndex?: number }
   | { type: "claim_route"; routeId: string; color: TrainCardColor }
   | { type: "draw_tickets" }
-  | { type: "cancel_ticket_draw" }
   | { type: "keep_drawn_tickets"; keptTicketIds: string[] }
   | { type: "build_station"; cityId: string; color: TrainCardColor }
   | { type: "advance_turn" };

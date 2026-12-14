@@ -26,7 +26,7 @@ describe("server limits", () => {
         app.inject({
           method: "POST",
           url: "/rooms",
-          payload: { hostName: "Ava", playerCount: 2, configId: "v0.4-flushing-newark-airport", turnTimeLimitSeconds: 0 }
+          payload: { hostName: "Ava", playerCount: 2, configId: "v0.5-river-crossings", turnTimeLimitSeconds: 0 }
         });
       const statuses: number[] = [];
       for (let attempt = 0; attempt < 12; attempt += 1) {
@@ -45,7 +45,7 @@ describe("server limits", () => {
       const response = await app.inject({
         method: "POST",
         url: "/rooms",
-        payload: { hostName: "x".repeat(20_000), playerCount: 2, configId: "v0.4-flushing-newark-airport", turnTimeLimitSeconds: 0 }
+        payload: { hostName: "x".repeat(20_000), playerCount: 2, configId: "v0.5-river-crossings", turnTimeLimitSeconds: 0 }
       });
       expect(response.statusCode).toBe(413);
     } finally {

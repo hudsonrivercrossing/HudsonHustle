@@ -193,7 +193,8 @@ export interface ServerToClientEvents {
   "room:update": (room: RoomSummary) => void;
   "game:update:public": (game: PublicGameState) => void;
   "game:update:private": (state: SeatPrivateState | null) => void;
-  "game:error": (payload: { message: string }) => void;
+  /** `code` is set when the refusal has a name a client can act on, e.g. `room_not_found` or `seat_removed`. */
+  "game:error": (payload: { message: string; code?: string }) => void;
   "game:timer": (payload: TimerUpdate) => void;
   "game:reconnected": (snapshot: RoomSnapshot) => void;
   /** A finished room has dealt its next game, perhaps on another map: this seat's whole snapshot at once. */

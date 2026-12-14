@@ -9,7 +9,7 @@ import { RoomService } from "../src/room-service";
 // The URL is a server; the tests use the databases hh_fresh, hh_legacy and hh_ancient on it.
 // Never point this at a database you care about: rows are written and tables are created.
 const serverUrl = process.env.HH_TEST_DATABASE_URL;
-const CONFIG_ID = "v0.4-flushing-newark-airport";
+const CONFIG_ID = "v0.5-river-crossings";
 const repositories: PostgresRoomRepository[] = [];
 
 function repositoryFor(database: string): PostgresRoomRepository {
@@ -53,15 +53,15 @@ describe.skipIf(!serverUrl)("PostgresRoomRepository against a real database", ()
 
   it("upgrades an early database and keeps its rooms, including a secret stored as issued", async () => {
     const repository = repositoryFor("hh_ancient");
-    const record = await repository.getRoom("OLDONE");
+    const record = await repository.getRoom("LEGACY");
     expect(record?.seats[0]).toMatchObject({ playerName: "Ava", controllerState: { ownership: "client" } });
 
     const service = new RoomService(repository, hudsonHustleReleasedConfigs);
     const oldCredentials = { seatId: "seat-1", playerSecret: "plain-old-secret" };
-    await service.setReady("OLDONE", oldCredentials, true);
-    const after = await repository.getRoom("OLDONE");
+    await service.setReady("LEGACY", oldCredentials, true);
+    const after = await repository.getRoom("LEGACY");
     expect(after?.seats[0].playerSecret).toMatch(/^sha256:/);
-    await expect(service.getSnapshot("OLDONE", oldCredentials)).resolves.toBeTruthy();
+    await expect(service.getSnapshot("LEGACY", oldCredentials)).resolves.toBeTruthy();
   });
 
   it("plays a game, survives a server restart, and lets a player rejoin", async () => {

@@ -103,7 +103,7 @@ export function fromPlayerView(game: PublicGameState, privateState: SeatPrivateS
     longTickets: [],
     discardedTickets: [],
     turn: game.turn,
-    rngState: 0,
+    rngState: [0, 0, 0, 0],
     finalRoundRemaining: game.finalRoundRemaining,
     finalRoundTriggeredBy: game.finalRoundTriggeredBy,
     log: game.log,

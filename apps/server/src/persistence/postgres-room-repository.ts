@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { eq } from "drizzle-orm";
+import { eq, inArray, lt } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
@@ -28,7 +28,8 @@ export class PostgresRoomRepository implements RoomRepository {
 
   constructor(databaseUrl: string) {
     // `onnotice` is silenced because the idempotent baseline migration reports every table it skips.
-    this.sql = postgres(databaseUrl, { max: 1, onnotice: () => undefined });
+    // A few connections, so one slow statement does not hold up every other room's save.
+    this.sql = postgres(databaseUrl, { max: 5, onnotice: () => undefined });
     this.db = drizzle(this.sql);
     this.ready = migrate(this.db, { migrationsFolder });
   }
@@ -165,6 +166,21 @@ export class PostgresRoomRepository implements RoomRepository {
         updatedAt: seat.updatedAt.toISOString()
       }))
     };
+  }
+
+  async deleteRoomsUnchangedSince(cutoffIso: string): Promise<number> {
+    await this.ready;
+    return this.db.transaction(async (tx) => {
+      const stale = await tx.select({ roomCode: roomsTable.roomCode }).from(roomsTable).where(lt(roomsTable.updatedAt, new Date(cutoffIso)));
+      const roomCodes = stale.map((room) => room.roomCode);
+      if (roomCodes.length === 0) {
+        return 0;
+      }
+      await tx.delete(gameSnapshotsTable).where(inArray(gameSnapshotsTable.roomCode, roomCodes));
+      await tx.delete(roomSeatsTable).where(inArray(roomSeatsTable.roomCode, roomCodes));
+      await tx.delete(roomsTable).where(inArray(roomsTable.roomCode, roomCodes));
+      return roomCodes.length;
+    });
   }
 
   async close(): Promise<void> {

@@ -40,4 +40,6 @@ export interface StoredRoomRecord {
 export interface RoomRepository {
   saveRoom(record: StoredRoomRecord): Promise<void>;
   getRoom(roomCode: string): Promise<StoredRoomRecord | null>;
+  /** Deletes every room last changed before `cutoffIso`, and returns how many went. */
+  deleteRoomsUnchangedSince(cutoffIso: string): Promise<number>;
 }

@@ -53,9 +53,14 @@ export function isBotTurn(session: LocalSession): boolean {
   return session.game.phase !== "gameOver" && session.botPlayerIds.includes(getCurrentPlayer(session.game).id);
 }
 
+/** A seed from the browser's own randomness, so a shuffle cannot be guessed from the time a game began. */
+function freshShuffleSeed(): number[] {
+  return Array.from(crypto.getRandomValues(new Uint32Array(4)));
+}
+
 export function startSession(setup: LocalStartSetup): LocalSession {
   return {
-    game: startGame(getHudsonHustleMapByConfigId(setup.configId), { playerNames: setup.playerNames }),
+    game: startGame(getHudsonHustleMapByConfigId(setup.configId), { playerNames: setup.playerNames, seed: freshShuffleSeed() }),
     configId: setup.configId,
     botPlayerIds: botPlayerIdsFromSeatIds(setup.botSeatIds),
     botDifficulty: setup.botDifficulty,
@@ -69,7 +74,7 @@ export function startSession(setup: LocalStartSetup): LocalSession {
 export function rematchSession(session: LocalSession): LocalSession {
   return {
     ...session,
-    game: startGame(mapFor(session), { playerNames: session.game.players.map((player) => player.name) }),
+    game: startGame(mapFor(session), { playerNames: session.game.players.map((player) => player.name), seed: freshShuffleSeed() }),
     visibility: "visible",
     previousTurnSummary: null
   };

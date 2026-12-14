@@ -6,20 +6,6 @@ export interface ServerEnv {
   roomCreateLimitPerMinute: number;
 }
 
-function buildDatabaseUrlFromPgEnv(): string | null {
-  const host = process.env.PGHOST;
-  const port = process.env.PGPORT;
-  const user = process.env.PGUSER;
-  const password = process.env.PGPASSWORD;
-  const database = process.env.PGDATABASE;
-
-  if (!host || !port || !user || !password || !database) {
-    return null;
-  }
-
-  return `postgres://${encodeURIComponent(user)}:${encodeURIComponent(password)}@${host}:${port}/${database}?sslmode=require`;
-}
-
 function positiveInt(raw: string | undefined, fallback: number): number {
   const value = Number(raw);
   return Number.isInteger(value) && value > 0 ? value : fallback;
@@ -31,7 +17,19 @@ export function readServerEnv(): ServerEnv {
     corsOrigin:
       process.env.CORS_ORIGIN ??
       "http://127.0.0.1:5173,http://127.0.0.1:5174,http://127.0.0.1:5175,http://127.0.0.1:4173,http://localhost:5173,http://localhost:5174,http://localhost:5175,http://localhost:4173",
-    databaseUrl: process.env.DATABASE_URL ?? buildDatabaseUrlFromPgEnv(),
+    // Only `DATABASE_URL`. The loose `PG*` variables are deliberately not read: a developer's shell often
+    // exports them for another project, and this server migrates whatever database it is pointed at.
+    databaseUrl: process.env.DATABASE_URL?.trim() || null,
     roomCreateLimitPerMinute: positiveInt(process.env.ROOM_CREATE_LIMIT_PER_MINUTE, 10)
   };
+}
+
+/** Where rooms will be kept, without the password: for the boot log. */
+export function describeDatabase(databaseUrl: string): string {
+  try {
+    const url = new URL(databaseUrl);
+    return `${url.hostname}${url.port ? `:${url.port}` : ""}${url.pathname}`;
+  } catch {
+    return "a database whose address could not be read";
+  }
 }
