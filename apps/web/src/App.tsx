@@ -56,12 +56,14 @@ export default function App(): JSX.Element {
   const { snapshot, credentials } = room;
   const roomCode = credentials?.roomCode ?? null;
 
-  // Being seated in a room puts its code in the address, so the link can be shared.
+  // Being seated in a room puts its code in the address, so the link can be shared. The browser's
+  // Back button does not leave a room (Leave room does), so the address is put back if it moves.
+  const addressIsRoom = route.name === "room" && route.roomCode === roomCode;
   useEffect(() => {
-    if (roomCode) {
+    if (roomCode && !addressIsRoom) {
       navigate({ name: "room", roomCode }, { replace: true });
     }
-  }, [navigate, roomCode]);
+  }, [addressIsRoom, navigate, roomCode]);
 
   // A seat that is gone leaves its room's address too, so the reason is read on a page that is not an invitation.
   useEffect(() => {
