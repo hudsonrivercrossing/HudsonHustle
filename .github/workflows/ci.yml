@@ -94,7 +94,8 @@ jobs:
         run: pnpm audit --prod --audit-level high
 
   e2e:
-    runs-on: ubuntu-latest
+    # Pinned: the Playwright release in use installs its browser only on Ubuntu releases it knows.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:
