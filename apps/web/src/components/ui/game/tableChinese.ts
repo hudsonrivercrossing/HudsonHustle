@@ -137,6 +137,9 @@ export const chineseLines: Record<string, string> = {
   "Chat messages": "聊天记录",
   You: "你",
   "Message the table": "对全桌说点什么",
+  "No messages yet. Say hello to the table.": "还没有人说话，跟大家打个招呼吧。",
+  "Local play has no chat.": "同屏对局没有聊天。",
+  Send: "发送",
   "Reconnecting…": "正在重连…",
   Message: "消息",
   // Turn summaries the rules write
