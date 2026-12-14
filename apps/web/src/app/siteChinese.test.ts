@@ -43,6 +43,11 @@ describe("the interface in Chinese", () => {
     expect(siteChinese("Waiting for Ada and Ben.")).toBe("等 Ada、Ben 准备。");
     expect(siteChinese("Easy bot")).toBe("简单机器人");
     expect(siteChinese("Seat 2")).toBe("2 号座");
+  });
+
+  it("keeps starting a game apart from opening a room", () => {
+    expect(siteChinese("Start game")).toBe("开始游戏");
+    expect(siteChinese("Host a room")).toBe("开房间");
     expect(siteChinese("1/2 occupied · 0/2 ready")).toBe("已入座 1/2 · 已准备 0/2");
   });
 

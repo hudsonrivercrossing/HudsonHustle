@@ -49,7 +49,7 @@ export function TableHand({ hand, cardPalette, paymentPreview = null, highlighte
       <h2 className="table-hand__label" aria-hidden="true">
         {words.reword("Your hand")}
       </h2>
-      {held.length === 0 ? <p className="table-hand__empty">No cards yet. Draw from the deck or the face-up cards.</p> : null}
+      {held.length === 0 ? <p className="table-hand__empty">{words.reword("No cards yet. Draw from the deck or the face-up cards.")}</p> : null}
       <ul className="table-hand__stacks">
         {held.map((face) => {
           const count = counts[face];

@@ -107,14 +107,22 @@ interface PlayedEvent {
 export function completedMoments(events: ReadonlyArray<PlayedEvent>, viewerId: string): CoachMoment[] {
   const done = new Set<CoachMoment>();
   let cardsDrawn = 0;
+  let hasClaimed = false;
   for (const event of events) {
     if (event.type === "game_over") done.add("final-round");
     if (event.playerId !== viewerId) continue;
     if (event.type === "tickets_kept" && event.initial) done.add("choose-tickets");
     if (event.type === "card_drawn") cardsDrawn += 1;
-    if (event.type === "route_claimed") done.add("route-selected");
+    const moved = ["card_drawn", "route_claimed", "tunnel_failed", "station_built", "tickets_drawn"].includes(event.type);
+    // The trains tip describes no move of its own. It has one turn to be read: the first move
+    // after the player's first claim retires it.
+    if (moved && hasClaimed) done.add("trains");
+    if (event.type === "route_claimed") {
+      done.add("route-selected");
+      hasClaimed = true;
+    }
     if (event.type === "station_built") done.add("city-selected");
-    if (["card_drawn", "route_claimed", "tunnel_failed", "station_built", "tickets_drawn"].includes(event.type)) done.add("your-turn");
+    if (moved) done.add("your-turn");
   }
   if (cardsDrawn >= 2) done.add("second-card");
   return [...done];
