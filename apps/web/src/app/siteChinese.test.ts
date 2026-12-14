@@ -28,7 +28,7 @@ describe("the interface in Chinese", () => {
   it("has Chinese for the labels the setup screens pass as plain text", () => {
     const labels = [
       "Back", "Guide", "Start local game", "Create room", "Mark ready", "Mark not ready", "Start game", "How to play", "Copy invite link",
-      "Join the table", "Enter a different code", "Play your first game", "First time? Open the rulebook →", "Set the table", "Seats", "Board", "Pace",
+      "Join the table", "Enter a different code", "First time? Play a game now →", "Rulebook →", "Set the table", "Seats", "Board", "Pace",
       "Pass-and-play", "Local table", "Room lobby", "Boarding", "Station counter", "Online", "Join room", "You have a seat", "Human", "Bot", "Open", "Host",
       "Untimed", "Easy", "Standard", "Hard", "Waiting for one more player.", "Everyone is ready.", "Mark yourself ready."
     ];
