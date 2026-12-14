@@ -1,7 +1,7 @@
 {
   "name": "Hudson Hustle",
   "short_name": "Hudson Hustle",
-  "description": "A route-building strategy game across New York and New Jersey.",
+  "description": "A route-building strategy game on nine maps, from New York Harbor to the Silk Road.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0d1419",
