@@ -1,13 +1,13 @@
 import postgres from "postgres";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { hudsonHustleReleasedConfigs } from "@hudson-hustle/game-data";
 import { PostgresRoomRepository } from "../src/persistence/postgres-room-repository";
 import { RoomService } from "../src/room-service";
 
 // Runs only when pointed at a disposable database, e.g.
 //   HH_TEST_DATABASE_URL=postgres://hh@127.0.0.1:54329 pnpm --filter @hudson-hustle/server test
-// The URL is a server; the tests use the databases hh_fresh, hh_legacy and hh_ancient on it.
-// Never point this at a database you care about: rows are written and tables are created.
+// The URL is a server; the tests drop and recreate the databases hh_fresh, hh_legacy and hh_ancient on it.
+// Never point this at a server you care about.
 const serverUrl = process.env.HH_TEST_DATABASE_URL;
 const CONFIG_ID = "v0.5-river-crossings";
 const repositories: PostgresRoomRepository[] = [];
@@ -35,7 +35,46 @@ async function playedRoom(service: RoomService) {
   return { roomCode: created.roomCode, host, guest };
 }
 
+/** The tables as the server's old startup code made them, before migrations existed. */
+const LEGACY_TABLES = `
+  CREATE TABLE rooms (room_code text PRIMARY KEY, status text NOT NULL, host_seat_id text NOT NULL, player_count integer NOT NULL,
+    config_id text NOT NULL, config_version text NOT NULL, config_summary text NOT NULL, map_name text NOT NULL,
+    turn_time_limit_seconds integer NOT NULL, created_at timestamptz NOT NULL, updated_at timestamptz NOT NULL, deadline_at timestamptz);
+  CREATE TABLE room_seats (room_code text NOT NULL, seat_id text NOT NULL, player_id text, player_name text, player_secret text,
+    controller_type text NOT NULL, controller_state jsonb NOT NULL, ready boolean NOT NULL, connected boolean NOT NULL,
+    joined_at timestamptz NOT NULL, updated_at timestamptz NOT NULL, PRIMARY KEY (room_code, seat_id));
+  CREATE TABLE game_snapshots (room_code text PRIMARY KEY, snapshot_version integer NOT NULL, snapshot jsonb NOT NULL, updated_at timestamptz NOT NULL);
+  CREATE TABLE game_events (id integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY, room_code text NOT NULL, sequence integer NOT NULL,
+    event_type text NOT NULL, payload jsonb NOT NULL, created_at timestamptz NOT NULL);
+`;
+
+/** An early database: no deadline, no controller state, secrets stored as issued, and one room in it. */
+const ANCIENT_TABLES = `
+  CREATE TABLE rooms (room_code text PRIMARY KEY, status text NOT NULL, host_seat_id text NOT NULL, player_count integer NOT NULL,
+    config_id text NOT NULL, config_version text NOT NULL, config_summary text NOT NULL, map_name text NOT NULL,
+    turn_time_limit_seconds integer NOT NULL, created_at timestamptz NOT NULL, updated_at timestamptz NOT NULL);
+  CREATE TABLE room_seats (room_code text NOT NULL, seat_id text NOT NULL, player_id text, player_name text, player_secret text NOT NULL,
+    controller_type text NOT NULL, ready boolean NOT NULL, connected boolean NOT NULL,
+    joined_at timestamptz NOT NULL, updated_at timestamptz NOT NULL, PRIMARY KEY (room_code, seat_id));
+  INSERT INTO rooms VALUES ('LEGACY', 'lobby', 'seat-1', 2, '${CONFIG_ID}', 'v0.5', 'An early room', 'Hudson Hustle', 0, now(), now());
+  INSERT INTO room_seats VALUES ('LEGACY', 'seat-1', NULL, 'Ava', 'plain-old-secret', 'human', false, false, now(), now());
+`;
+
 describe.skipIf(!serverUrl)("PostgresRoomRepository against a real database", () => {
+  beforeAll(async () => {
+    const admin = postgres(`${serverUrl}/postgres`, { max: 1, onnotice: () => undefined });
+    for (const database of ["hh_fresh", "hh_legacy", "hh_ancient"]) {
+      await admin.unsafe(`DROP DATABASE IF EXISTS ${database} WITH (FORCE)`);
+      await admin.unsafe(`CREATE DATABASE ${database}`);
+    }
+    await admin.end();
+    for (const [database, ddl] of [["hh_legacy", LEGACY_TABLES], ["hh_ancient", ANCIENT_TABLES]] as const) {
+      const sql = postgres(`${serverUrl}/${database}`, { max: 1, onnotice: () => undefined });
+      await sql.unsafe(ddl);
+      await sql.end();
+    }
+  });
+
   afterAll(async () => {
     await Promise.all(repositories.map((repository) => repository.close()));
   });
@@ -114,6 +153,25 @@ describe.skipIf(!serverUrl)("PostgresRoomRepository against a real database", ()
     expect(stored.seats).toHaveLength(2);
     // Two draws were accepted and one refused: the stored game is two versions on, with both cards in hand.
     expect(stored.game?.players[0].hand).toHaveLength(6);
+    service.dispose();
+  });
+
+  it("deletes rooms nobody has changed for a long time, with their seats and games, and keeps the rest", async () => {
+    const repository = repositoryFor("hh_fresh");
+    const service = new RoomService(repository, hudsonHustleReleasedConfigs);
+    const old = await playedRoom(service);
+    const recent = await playedRoom(service);
+    const stale = (await repository.getRoom(old.roomCode))!;
+    await repository.saveRoom({ ...stale, updatedAt: new Date(Date.now() - 40 * 24 * 60 * 60 * 1000).toISOString() });
+
+    expect(await repository.deleteRoomsUnchangedSince(new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString())).toBe(1);
+    expect(await repository.getRoom(old.roomCode)).toBeNull();
+    expect((await repository.getRoom(recent.roomCode))?.game).toBeTruthy();
+
+    const sql = postgres(`${serverUrl}/hh_fresh`, { max: 1 });
+    const [orphans] = await sql`SELECT (SELECT count(*) FROM room_seats WHERE room_code = ${old.roomCode}) + (SELECT count(*) FROM game_snapshots WHERE room_code = ${old.roomCode}) AS left_behind`;
+    expect(Number(orphans.left_behind)).toBe(0);
+    await sql.end();
     service.dispose();
   });
 });

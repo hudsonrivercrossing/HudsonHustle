@@ -23,5 +23,10 @@
     "config:basemap-candidate": "node scripts/config/generate-basemap-candidate.mjs",
     "config:export": "pnpm --filter @hudson-hustle/game-data build && node scripts/config/export-current-config.mjs && node scripts/config/generate-config-registry.mjs",
     "sim": "pnpm --filter @hudson-hustle/game-core build && pnpm --filter @hudson-hustle/game-data build && node scripts/sim/balance-sim.mjs"
+  },
+  "pnpm": {
+    "overrides": {
+      "ws": "^8.23.0"
+    }
   }
 }
