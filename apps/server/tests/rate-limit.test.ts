@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createRateLimiter, createServerApp } from "../src/app";
+import { clientAddress, createRateLimiter, createServerApp } from "../src/app";
 
 describe("createRateLimiter", () => {
   it("allows the limit within a window, then refuses until the window passes", () => {
@@ -51,5 +51,18 @@ describe("server limits", () => {
     } finally {
       await close();
     }
+  });
+});
+
+describe("the address a limit is kept for", () => {
+  it("is the one the edge proxy names, not the first entry of a list a client can forge", () => {
+    expect(clientAddress({ ip: "10.0.0.1", headers: { "x-real-ip": "203.0.113.9", "x-forwarded-for": "1.2.3.4, 203.0.113.9" } })).toBe("203.0.113.9");
+    expect(clientAddress({ ip: "10.0.0.1", headers: { "x-real-ip": "2001:db8::7" } })).toBe("2001:db8::7");
+  });
+
+  it("falls back to the framework's reading when the proxy named nothing usable", () => {
+    expect(clientAddress({ ip: "127.0.0.1", headers: {} })).toBe("127.0.0.1");
+    expect(clientAddress({ ip: "127.0.0.1", headers: { "x-real-ip": "not an address; drop table" } })).toBe("127.0.0.1");
+    expect(clientAddress({ ip: "127.0.0.1", headers: { "x-real-ip": ["a", "b"] } })).toBe("127.0.0.1");
   });
 });

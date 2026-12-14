@@ -99,6 +99,17 @@ export function createRateLimiter(limit: number, windowMs: number) {
   };
 }
 
+/**
+ * The address a request came from, for the per-address limits. The host's edge proxy names the
+ * client in `X-Real-IP`; that is used when it is a plain address. `X-Forwarded-For` is a list any
+ * client can start, so its first entry is not trusted on its own; without `X-Real-IP` (local runs,
+ * tests) the framework's own reading stands.
+ */
+export function clientAddress(request: { ip: string; headers: Record<string, string | string[] | undefined> }): string {
+  const named = request.headers["x-real-ip"];
+  return typeof named === "string" && /^[0-9a-fA-F:.]{3,45}$/.test(named.trim()) ? named.trim() : request.ip;
+}
+
 export async function createServerApp() {
   const env = readServerEnv();
   const app = Fastify({
@@ -216,7 +227,7 @@ export async function createServerApp() {
   const roomRequestLimiter = createRateLimiter(env.roomRequestLimitPerMinute, 60_000);
 
   app.addHook("onRequest", async (request) => {
-    if (request.url.startsWith("/rooms/") && !roomRequestLimiter.allow(request.ip)) {
+    if (request.url.startsWith("/rooms/") && !roomRequestLimiter.allow(clientAddress(request))) {
       throw new RoomServiceError("Too many requests from this address. Try again in a minute.", 429, "rate_limited");
     }
   });
@@ -232,7 +243,7 @@ export async function createServerApp() {
   app.get("/released-configs", async () => roomService.listReleasedConfigs());
 
   app.post<{ Body: CreateRoomRequest }>("/rooms", async (request) => {
-    if (!roomCreationLimiter.allow(request.ip)) {
+    if (!roomCreationLimiter.allow(clientAddress(request))) {
       throw new RoomServiceError("Too many rooms created from this address. Try again in a minute.", 429, "rate_limited");
     }
     return roomService.createRoom(request.body);
