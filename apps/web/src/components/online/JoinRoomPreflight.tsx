@@ -37,7 +37,7 @@ export function JoinRoomPreflight({
         <div className="setup-summary-stack">
           <SetupSummaryRow label="Room" value={joinRoomCode || "------"} />
           {roomPreview ? <SetupSummaryRow label="Status" value={`${openSeatCount} open`} /> : null}
-          {step >= 2 ? <SetupSummaryRow label="Seat" value={preferredSeatId ?? "Pick one"} /> : null}
+          {step >= 2 ? <SetupSummaryRow label="Seat" value={preferredSeatId ? `Seat ${preferredSeatId.replace("seat-", "")}` : "Pick one"} /> : null}
         </div>
       ) : null}
     </div>

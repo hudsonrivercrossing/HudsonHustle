@@ -66,7 +66,7 @@ export function CreateRoomFlow({
   const names = useNames();
   const createRoom = () =>
     onCreateRoom({
-      hostName: hostName.trim() || "Host",
+      hostName: hostName.trim() || t("Host"),
       playerCount,
       configId,
       turnTimeLimitSeconds,

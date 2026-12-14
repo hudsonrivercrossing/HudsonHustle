@@ -63,7 +63,7 @@ export function ReplayScreen({ game, config, visuals, onClose }: ReplayScreenPro
         <Button onClick={onClose}>{words.reword("Back to results")}</Button>
       </header>
 
-      <Panel variant="neutral" className="board-stage board-panel replay-screen__board">
+      <Panel as="main" variant="neutral" className="board-stage board-panel replay-screen__board">
         <div className="board-stage__map">
         <BoardMap
           config={config}

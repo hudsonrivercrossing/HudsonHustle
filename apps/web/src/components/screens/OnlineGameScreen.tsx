@@ -81,7 +81,8 @@ export function OnlineGameScreen({ room, snapshot, playerId, notices, onLeave }:
       timerLabel={secondsRemaining !== null ? `${secondsRemaining}s left` : turnTimeLimitSeconds > 0 ? `Timer ${turnTimeLimitSeconds}s` : null}
       sidePanel={<ChatPanel messages={room.chatMessages} ownSeatId={room.credentials?.seatId ?? null} onSendMessage={room.sendChatMessage} canSend={!offline} />}
       notifications={[...notifications, ...notices]}
-      connectionNotice={offline ? "Connection lost. Reconnecting…" : null}
+      // Said only once the link has failed; the handshake on entry is not a lost connection.
+      connectionNotice={room.realtimeStatus === "failed" ? "Connection lost. Reconnecting…" : null}
       onAction={room.sendGameAction}
       copy={{
         initialTicketsTitle: "Choose starting tickets",

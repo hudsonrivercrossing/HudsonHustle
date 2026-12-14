@@ -95,7 +95,6 @@
 
 .replay-screen__score--active {
   color: var(--hud-paper-bright);
-  font-weight: var(--weight-semibold);
 }
 
 .replay-screen__swatch {

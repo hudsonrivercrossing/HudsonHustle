@@ -125,7 +125,16 @@ export function SetupScreen({
       preflight={localPreflight}
       className="setup-board-shell--local"
     >
-      <div className="setup-flow-grid setup-flow-grid--local" data-testid="local-setup-panel">
+      {/* A form, so Enter in a name field and the phone keyboard's return key start the game. */}
+      <form
+        className="setup-flow-grid setup-flow-grid--local"
+        data-testid="local-setup-panel"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (canResume) setConfirmingStart(true);
+          else start();
+        }}
+      >
         <SetupStepPanel
           eyebrow="Table"
           title="Set the table"
@@ -134,7 +143,7 @@ export function SetupScreen({
             <SetupActions>
               <Button onClick={onOpenGuide}>Guide</Button>
               {canResume ? <Button onClick={onResume}>Resume saved game</Button> : null}
-              <Button variant="primary" onClick={canResume ? () => setConfirmingStart(true) : start}>
+              <Button type="submit" variant="primary">
                 Start local game
               </Button>
             </SetupActions>
@@ -177,6 +186,9 @@ export function SetupScreen({
                       maxLength={24}
                       autoComplete="off"
                       autoCorrect="off"
+                      spellCheck={false}
+                      data-1p-ignore
+                      data-lpignore="true"
                       enterKeyHint="done"
                       onChange={(event) =>
                         setNames((current) => {
@@ -245,7 +257,7 @@ export function SetupScreen({
             </FormField>
           </SetupSection>
         </SetupStepPanel>
-      </div>
+      </form>
       {confirmingStart ? (
         <ModalShell width="md" align="center" aria-label={t("Start a new game?")} onDismiss={() => setConfirmingStart(false)}>
           <SectionHeader eyebrow={t("Saved game")} title={t("Start a new game?")} variant="ceremony" />

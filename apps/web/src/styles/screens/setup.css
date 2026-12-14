@@ -1311,7 +1311,7 @@ Action rows */
   }
 
   /* On a phone the form is two screens long, so the buttons that finish it stay in reach at the bottom.
-     The primary one takes a row of its own; with only two buttons they share one row. */
+     The primary one, last in the markup, takes the last row to itself; with only two buttons they share one row. */
   .setup-step-panel:not(.lobby-seat-panel) > .setup-step-panel__actions {
     position: sticky;
     bottom: 0;
@@ -1336,7 +1336,6 @@ Action rows */
 
   .setup-step-panel:not(.lobby-seat-panel) .setup-actions--station:has(.system-button:nth-child(3)) .primary-button {
     flex-basis: 100%;
-    order: -1;
   }
 
   .setup-field-grid--launch {

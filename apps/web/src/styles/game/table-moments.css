@@ -55,7 +55,8 @@
   place-items: center;
   padding: var(--space-stack-lg);
   background: color-mix(in oklch, black 58%, transparent);
-  animation: fade-in 200ms ease-out both;
+  /* The same time and curve as the card it sits behind, so the two arrive as one thing. */
+  animation: fade-in 250ms cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
 /* Until the price is read out the table behind is blacked out, so nothing there gives the result away. */

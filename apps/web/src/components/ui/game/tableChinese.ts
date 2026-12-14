@@ -231,6 +231,7 @@ export const chineseLines: Record<string, string> = {
   // What a screen reader is told about the board
   "Board map. Arrow keys move between stations and routes; Enter opens one.": "地图。方向键在城和线路之间移动，回车打开。",
   "Board map": "地图",
+  "Final scoreboard": "最终计分",
   to: "到",
   "any color": "任意一种牌",
   open: "还没人占",
@@ -346,6 +347,7 @@ const chinesePatterns: Pattern[] = [
   // What a screen reader is told about the board. These come last: they are loose, and a sentence
   // with wording of its own above must win.
   [/^claimed by (.+)$/, (m) => `已被 ${m[1]} 占下`],
+  [/^, (\d+) would be spent$/, (m) => `，其中 ${m[1]} 张会被用掉`],
   [/^Your hand: (\d+) cards?$/, (m) => `你的手牌：${m[1]} 张`],
   [/^(.+): (\d+) points?$/, (m) => `${m[1]}：${m[2]} 分`],
   [/^(.+) game table$/, (m) => `${m[1]} 的牌桌`],

@@ -37,7 +37,7 @@ export function TableSeats({ seats, activePlayerId, viewerPlayerId, playerPalett
               {seat.avatarName ? <img src={`/avatars/avatar-${seat.avatarName}.svg`} alt="" /> : null}
             </span>
             <span className="table-seat__who">
-              <strong className="table-seat__name">
+              <strong className="table-seat__name" title={seat.name}>
                 {seat.name}
                 {seat.id === viewerPlayerId ? <span className="table-seat__you">{words.reword(" (you)")}</span> : null}
               </strong>

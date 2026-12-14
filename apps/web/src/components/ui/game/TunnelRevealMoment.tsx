@@ -96,6 +96,10 @@ export function TunnelRevealMoment({ reveal, typeLabel, phrases, cardPalette, on
   useEffect(() => {
     // Only the keys that mean "go on". Tab, Shift or a screen reader's own keys must not skip the verdict.
     const onKey = (event: KeyboardEvent) => {
+      // Someone typing in the chat when a rival digs keeps their keys.
+      if (event.target instanceof HTMLElement && event.target.closest("input, textarea, select, [contenteditable]")) {
+        return;
+      }
       if (event.key === "Enter" || event.key === " " || event.key === "Escape") {
         event.preventDefault();
         advance();

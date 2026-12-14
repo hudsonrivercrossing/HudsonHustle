@@ -24,6 +24,7 @@ import { readLanguage } from "../../app/language";
 import { storageGet, storageRemove, storageSet } from "../shared/safeStorage";
 import { encodeReconnectToken, onlineSessionKey as sessionKey, readReconnectCredentials, type ReconnectCredentials } from "../../reconnect-token";
 
+// The local address is for development only; a deployed build is refused without the real one (vite.config.ts).
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8787";
 const wsUrl = import.meta.env.VITE_WS_URL ?? apiBaseUrl;
 const HANDSHAKE_TIMEOUT_MS = 8000;
@@ -74,6 +75,8 @@ function saveSession(credentials: ReconnectCredentials | null): void {
   storageSet(sessionKey, encodeReconnectToken(credentials));
 }
 
+const UNREACHABLE_MESSAGE = "Can't reach the game server. Check your connection and try again.";
+
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${apiBaseUrl}${path}`, {
     ...init,
@@ -85,13 +88,13 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
 
   if (!response.ok) {
     const payload = (await response.json().catch(() => null)) as { message?: string; code?: string } | null;
-    throw new ApiError(payload?.message ?? `Request failed: ${response.status}`, response.status, payload?.code);
+    // An answer with no message of its own (a proxy's 502 during a deploy) is the server being away, not a refusal.
+    throw new ApiError(payload?.message ?? UNREACHABLE_MESSAGE, response.status, payload?.code);
   }
 
   return (await response.json()) as T;
 }
 
-const UNREACHABLE_MESSAGE = "Can't reach the game server. Check your connection and try again.";
 
 function errorMessage(caught: unknown, fallback: string): string {
   // fetch reports a dropped connection as a TypeError whose text ("Failed to fetch") means nothing to a player.
@@ -105,7 +108,7 @@ function errorMessage(caught: unknown, fallback: string): string {
 }
 
 /** A request the player started and is waiting on; a second press is ignored until it settles. */
-export type PendingRequest = "preview" | "join" | "start" | "restart";
+export type PendingRequest = "preview" | "join" | "start" | "restart" | "remove";
 
 interface UseOnlineRoomOptions {
   /** Try to rejoin the room saved in this browser when the app opens. */
@@ -223,6 +226,8 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
         const seatLost = caught instanceof ApiError && (caught.status === 403 || caught.status === 404 || caught.status === 410);
         if (seatLost) {
           saveSession(null);
+          // The room is gone: leave its address, so the page does not sit waiting for a table that will not come.
+          setSeatsLost((count) => count + 1);
         }
         awaitingSocketHandshakeRef.current = false;
         setReconnectState("reconnect-failed");
@@ -462,8 +467,10 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
     }
   }
 
-  /** The host frees a guest's seat in the lobby. */
-  async function removeSeat(seatId: string) {
+  /** The host frees a guest's seat in the lobby. A second press while the first is on its way does nothing. */
+  const removeSeat = (seatId: string) => whilePending("remove", () => postRemoveSeat(seatId));
+
+  async function postRemoveSeat(seatId: string) {
     if (!credentials || !snapshot) {
       return;
     }

@@ -434,6 +434,13 @@ text.board-label.board-label-sub {
   animation: car-land 260ms cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
+/* Each car waits its turn on a delay; with motion reduced none of them should wait, invisible. */
+@media (prefers-reduced-motion: reduce) {
+  .route-car--landing {
+    animation: none;
+  }
+}
+
 @keyframes car-land {
   from {
     opacity: 0;

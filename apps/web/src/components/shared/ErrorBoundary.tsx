@@ -1,4 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import { readLanguage } from "../../app/language";
+import { siteChinese } from "../../app/siteChinese";
 import { onlineSessionKey } from "../../reconnect-token";
 import { storageRemove } from "./safeStorage";
 
@@ -30,13 +32,15 @@ export class ErrorBoundary extends Component<Props, State> {
     if (!error) {
       return this.props.children;
     }
+    // The boundary sits outside the language provider, so it reads the choice itself.
+    const say = (text: string) => (readLanguage() === "zh" ? (siteChinese(text) ?? text) : text);
     return (
       <main className="crash-screen" role="alert">
-        <h1 className="crash-screen__title">The game hit a problem</h1>
-        <p className="crash-screen__copy">Reloading usually fixes it and keeps your seat in an online room. Back to start leaves the room on this browser.</p>
+        <h1 className="crash-screen__title">{say("The game hit a problem")}</h1>
+        <p className="crash-screen__copy">{say("Reloading usually fixes it and keeps your seat in an online room. Back to start leaves the room on this browser.")}</p>
         <div className="crash-screen__actions">
           <button type="button" className="system-button primary-button" onClick={() => window.location.reload()}>
-            <span className="system-button__content">Reload</span>
+            <span className="system-button__content">{say("Reload")}</span>
           </button>
           <button
             type="button"
@@ -47,7 +51,7 @@ export class ErrorBoundary extends Component<Props, State> {
               window.location.assign("/");
             }}
           >
-            <span className="system-button__content">Back to start</span>
+            <span className="system-button__content">{say("Back to start")}</span>
           </button>
         </div>
         <button
@@ -58,7 +62,7 @@ export class ErrorBoundary extends Component<Props, State> {
             window.location.assign("/");
           }}
         >
-          Still broken? Discard the saved local game and start over
+          {say("Still broken? Discard the saved local game and start over")}
         </button>
         {import.meta.env.DEV ? (
           <details className="crash-screen__details">

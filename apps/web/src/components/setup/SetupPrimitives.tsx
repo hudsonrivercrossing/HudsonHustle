@@ -353,8 +353,8 @@ export function MapThumbnail({ configId, mapName, version }: MapThumbnailProps):
   const kind = mapThumbnailKindByConfigId[configId] ?? "hudson";
   const { shortLabel, water, routes } = mapThumbnails[kind];
   return (
-    <div className={`map-thumbnail map-thumbnail--${kind === "eightyDays" ? "eighty-days" : kind === "westernRegions" ? "western-regions" : kind === "eurasiaRing" ? "eurasia-ring" : kind}`} aria-label={`${mapName} map preview`}>
-      <svg viewBox="0 0 320 180" role="img" aria-hidden="true" focusable="false">
+    <div className={`map-thumbnail map-thumbnail--${kind === "eightyDays" ? "eighty-days" : kind === "westernRegions" ? "western-regions" : kind === "eurasiaRing" ? "eurasia-ring" : kind}`} role="img" aria-label={mapName}>
+      <svg viewBox="0 0 320 180" aria-hidden="true" focusable="false">
         <path className="map-thumbnail__water" d={water} />
         <path className="map-thumbnail__route map-thumbnail__route--a" d={routes[0]} />
         <path className="map-thumbnail__route map-thumbnail__route--b" d={routes[1]} />

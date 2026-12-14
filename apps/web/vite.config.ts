@@ -18,6 +18,11 @@ function siteOrigin(): string {
   return vercel ? `https://${vercel}` : "";
 }
 
+// A deployed page with no API address would send every player to their own computer for the game server.
+if (process.env.VERCEL && !process.env.VITE_API_BASE_URL?.trim()) {
+  throw new Error("VITE_API_BASE_URL is not set for this Vercel build. Set it to the API's public address.");
+}
+
 export default defineConfig({
   plugins: [
     react(),
