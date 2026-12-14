@@ -115,7 +115,7 @@ export function CoachHint({ moment, resetToken = 0, completed = [] }: CoachHintP
   return (
     <>
       {ring ? <div className="table-tip__ring" style={ring} aria-hidden="true" /> : null}
-      <aside ref={tipRef} className="table-tip" role="status" aria-live="polite" style={phoneTop === null ? undefined : { top: phoneTop }}>
+      <aside ref={tipRef} className="table-tip" data-moment={active} role="status" aria-live="polite" style={phoneTop === null ? undefined : { top: phoneTop }}>
         <p className="table-tip__eyebrow">
           {words.reword("Tip")} · {words.reword(hint.eyebrow)}
         </p>

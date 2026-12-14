@@ -603,6 +603,7 @@ export function GameplayScreen({
             <StationBuildPanel
               key={currentCity.id}
               city={currentCity}
+              recordLabel={mapInReaderLanguage ? config.vocabulary?.placeRecord : undefined}
               rivalRouteHere={currentCityHasRivalRoute}
               stationValue={config.settings.stationValue}
               config={config}

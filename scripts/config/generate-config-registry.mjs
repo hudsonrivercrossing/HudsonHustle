@@ -64,6 +64,12 @@ async function main() {
       importLines.push(`import ${varBase}Names from "${importBase}/names.json" with { type: "json" };`);
     }
 
+    // stories.json is optional too: the map's stories, quotes and records in a second language.
+    const hasStories = existsSync(path.join(rootDir, entry.configPath, "stories.json"));
+    if (hasStories) {
+      importLines.push(`import ${varBase}Stories from "${importBase}/stories.json" with { type: "json" };`);
+    }
+
     objectEntries.push(`  "${entry.id}": {
     configId: "${entry.id}",
     configPath: "${entry.configPath}",
@@ -72,7 +78,7 @@ async function main() {
     map: ${varBase}Map as SnapshotMap,
     tickets: ${varBase}Tickets as SnapshotTickets,
     rules: ${varBase}Rules as SnapshotRules,
-    visuals: ${varBase}Visuals as SnapshotVisuals${hasNames ? `,\n    names: ${varBase}Names as SnapshotNames` : ""}
+    visuals: ${varBase}Visuals as SnapshotVisuals${hasNames ? `,\n    names: ${varBase}Names as SnapshotNames` : ""}${hasStories ? `,\n    stories: ${varBase}Stories as SnapshotStories` : ""}
   }`);
   }
 
@@ -81,7 +87,7 @@ async function main() {
 // Edit the config snapshots, then regenerate this file instead of hand-editing it.
 
 ${importLines.join("\n")}
-import type { RegisteredConfigBundle, SnapshotMap, SnapshotMeta, SnapshotNames, SnapshotRules, SnapshotTickets, SnapshotVisuals } from "./config-types.js";
+import type { RegisteredConfigBundle, SnapshotMap, SnapshotMeta, SnapshotNames, SnapshotRules, SnapshotStories, SnapshotTickets, SnapshotVisuals } from "./config-types.js";
 
 export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfigBundle> = {
 ${objectEntries.join(",\n")}
