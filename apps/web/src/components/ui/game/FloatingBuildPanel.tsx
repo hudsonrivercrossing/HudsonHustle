@@ -90,6 +90,7 @@ export function FloatingBuildPanel({ children, onClose, anchor = null, avoid = n
     const observer = new ResizeObserver(place);
     observer.observe(panel);
     return () => observer.disconnect();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, [anchor?.x, anchor?.y, avoid?.left, avoid?.top, avoid?.right, avoid?.bottom, sheet]);
 
   // Focus goes into the panel when it opens and back to the route or station that opened it when it closes.

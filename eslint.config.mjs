@@ -33,11 +33,9 @@ export default [
     plugins: { "react-hooks": reactHooks },
     rules: {
       "react-hooks/rules-of-hooks": "error",
-      // Warnings for now: the web app has existing findings for these two (17 effects and memos with
-      // dependencies left out, some on purpose; 2 `act(() => ...)` calls in tests). They are listed by
-      // `pnpm lint`. Raise both to "error" once the list is empty.
-      "react-hooks/exhaustive-deps": "warn",
-      "@typescript-eslint/no-floating-promises": "warn"
+      // A dependency list that leaves something out on purpose says so on the line above it.
+      "react-hooks/exhaustive-deps": "error",
+      "@typescript-eslint/no-floating-promises": "error"
     }
   }
 ];

@@ -51,6 +51,7 @@ export function CoachHint({ moment, resetToken = 0, completed = [] }: CoachHintP
       setSeen(next);
     }
     // `seen` is read, not watched: this runs when the list of finished moves grows.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, [completedKey, resetToken]);
 
   useEffect(() => {

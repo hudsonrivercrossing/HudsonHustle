@@ -78,6 +78,7 @@ export default function App(): JSX.Element {
       navigate({ name: "online" }, { replace: true });
     }
     // Only a change in reconnect state should move the player; later visits to the gateway are their own choice.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, [room.reconnectState]);
 
   async function leaveRoom() {

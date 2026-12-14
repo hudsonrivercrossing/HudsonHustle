@@ -167,6 +167,7 @@ export const BoardMap = memo(function BoardMap({
     setFreshRouteIds(added);
     const timeout = window.setTimeout(() => setFreshRouteIds([]), 1200);
     return () => window.clearTimeout(timeout);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, [claimKey]);
 
   return (

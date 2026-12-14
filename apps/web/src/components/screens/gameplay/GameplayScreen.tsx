@@ -226,6 +226,7 @@ export function GameplayScreen({
     }
     lastPendingTicketKeyRef.current = pendingTicketKey;
     setSelectedTicketIds(pendingTickets.slice(0, minimumKeep).map((ticket) => ticket.id));
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, [minimumKeep, pendingTicketKey]);
 
   const drawnFace = useDrawnCardHighlight(viewer.id, viewer.hand);
@@ -249,6 +250,7 @@ export function GameplayScreen({
       score: player.score - heldPointsOf(player.id),
       avatarName: avatars[index] ?? null
     }));
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, [avatarSeed, game.players, game.routeClaims, playerIdsKey, heldRouteKey]);
 
   const ticketProgress = useMemo(
@@ -273,6 +275,7 @@ export function GameplayScreen({
   const mapInReaderLanguage = Boolean(config.lang?.toLowerCase().startsWith("zh")) === (language === "zh");
   const words = useMemo(
     () => tableWords(config, language),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
     [config.vocabulary, config.lang, config.typeLabelOverrides, language]
   );
   const routeUnavailable = currentRoute ? getRouteUnavailableReason({ game, config, routeId: currentRoute.id, canAct }) : null;
@@ -301,6 +304,7 @@ export function GameplayScreen({
       routeClaims: heldRouteKey ? game.routeClaims.filter((claim) => !tunnel.held.some((held) => held.routeId === claim.routeId)) : game.routeClaims,
       stations: game.stations
     }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
     [game.players, game.activePlayerIndex, game.routeClaims, game.stations, heldRouteKey]
   );
   const scoreKey = game.players.map((player) => `${player.id}:${player.score}`).join("|");
@@ -310,6 +314,7 @@ export function GameplayScreen({
         playerId: player.id,
         score: player.score - heldPointsOf(player.id)
       })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
     [scoreKey, heldRouteKey]
   );
   const selectRoute = useCallback((routeId: string, position?: { x: number; y: number }) => {

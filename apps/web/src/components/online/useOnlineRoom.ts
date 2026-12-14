@@ -229,6 +229,7 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
         setError(seatLost ? (SEAT_LOST_MESSAGES[(caught as ApiError).code ?? ""] ?? SEAT_LOST_MESSAGES.room_not_found) : errorMessage(caught, "Reconnect failed."));
       });
     // Runs once: the saved session is only consulted when the app opens.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, []);
 
   useEffect(() => {

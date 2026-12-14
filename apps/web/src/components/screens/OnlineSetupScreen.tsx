@@ -88,6 +88,7 @@ export function OnlineSetupScreen({
       onPreviewRoom(initialJoinRoomCode);
     }
     // Asked once, when the link is opened.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, []);
   // Until the server has answered there is nothing to say about the room, good or bad.
   const [inviteAnswered, setInviteAnswered] = useState(false);

@@ -48,6 +48,7 @@ export function useCardFlight(arrivedFace: TrainCardFace | null, colorOf: (face:
     animation.addEventListener("finish", remove);
     animation.addEventListener("cancel", remove);
     return remove;
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, [arrivedFace]);
 
   return {

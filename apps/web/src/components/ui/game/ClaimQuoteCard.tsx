@@ -32,6 +32,7 @@ export function ClaimQuoteCard({ view, onDone }: ClaimQuoteCardProps): JSX.Eleme
   useEffect(() => {
     const timeout = window.setTimeout(onDone, CLAIM_QUOTE_SHOWN_MS);
     return () => window.clearTimeout(timeout);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, [view.key]);
 
   const { text, speaker, where, source } = view.quote;

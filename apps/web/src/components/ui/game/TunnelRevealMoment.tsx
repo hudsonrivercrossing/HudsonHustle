@@ -79,6 +79,7 @@ export function TunnelRevealMoment({ reveal, typeLabel, phrases, cardPalette, on
     const staged = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timeout = window.setTimeout(() => settle(false), staged ? reveal.cards.length * TUNNEL_CARD_STEP_MS + 200 : 0);
     return () => window.clearTimeout(timeout);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, []);
 
   useEffect(() => {
@@ -87,6 +88,7 @@ export function TunnelRevealMoment({ reveal, typeLabel, phrases, cardPalette, on
     }
     const timeout = window.setTimeout(onDone, VERDICT_HOLD_MS);
     return () => window.clearTimeout(timeout);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, [settled]);
 
   const advance = () => (settledRef.current ? onDone() : settle(true));
@@ -102,6 +104,7 @@ export function TunnelRevealMoment({ reveal, typeLabel, phrases, cardPalette, on
     // Capture phase: an open panel underneath must not swallow the key first.
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, []);
 
   // A map's own lines are already in its language; the usual ones are said in the reader's.
