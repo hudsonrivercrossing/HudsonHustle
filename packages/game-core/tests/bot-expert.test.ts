@@ -1,0 +1,105 @@
+import { describe, expect, it } from "vitest";
+import { chooseExpertAction } from "../src/bot-expert";
+import { chooseHardAction } from "../src/bot-hard";
+import { findShortestPath, type BotDecisionContext } from "../src/bot-shared";
+import { reduceGame, startGame } from "../src/game";
+import { toPrivateState, toPublicGameState } from "../src/projection";
+import type { GameState, RouteDef, TicketDef, TrainCard, TrainCardColor } from "../src/types";
+import { cards, claimFor, scenario, ticket } from "./bot-test-helpers";
+import { hudsonHustleMap } from "../../game-data/src";
+
+const map = hudsonHustleMap;
+const plain = (route: RouteDef) => route.type === "normal" && route.color !== "gray" && !route.locomotiveCost && !route.twinGroup;
+/** A link the bot can pay for with plain cards: no tunnel, ferry or locomotive cost, any colour. */
+const payable = (route: RouteDef) => route.type === "normal" && !route.locomotiveCost && !route.twinGroup;
+const ends = (routes: RouteDef[]) => new Set(routes.flatMap((route) => [route.from, route.to]));
+
+function contextOf(state: GameState): BotDecisionContext {
+  const player = state.players[state.activePlayerIndex]!;
+  return { config: map, game: toPublicGameState(state), privateState: toPrivateState(state, player.id, "seat-1")!, difficulty: "expert" };
+}
+
+/**
+ * A rival's way along a map ticket: the routes it already owns (`lead`) and the one open link
+ * (`last`) whose loss costs it the longest detour, among links `accept` allows.
+ */
+function rivalApproach(accept: (link: RouteDef) => boolean): { lead: RouteDef[]; last: RouteDef } {
+  let best: { lead: RouteDef[]; last: RouteDef; detour: number } | null = null;
+  for (const mapTicket of map.tickets) {
+    const path = findShortestPath(map, map.routes, mapTicket.from, mapTicket.to, (route) => route.length);
+    for (const last of path) {
+      if (!accept(last) || last.length > 3 || path.length < 2) {
+        continue;
+      }
+      const lead = path.filter((route) => route !== last);
+      const owned = new Set(lead.map((route) => route.id));
+      const cost = (route: RouteDef) => (owned.has(route.id) ? 0 : route.length);
+      const around = findShortestPath(map, map.routes.filter((route) => route.id !== last.id), mapTicket.from, mapTicket.to, cost);
+      const detour = (around.length === 0 ? 99 : around.reduce((total, route) => total + cost(route), 0)) - last.length;
+      if (!best || detour > best.detour) {
+        best = { lead, last, detour };
+      }
+    }
+  }
+  if (!best) {
+    throw new Error("No ticket on the map has a link the test can use.");
+  }
+  return best;
+}
+
+function colorFor(route: RouteDef): TrainCardColor {
+  return route.color === "gray" ? "crimson" : route.color;
+}
+
+describe("expert bot", () => {
+  it("claims the planned route a rival is closing in on before its other planned routes", () => {
+    const { lead, last: contested } = rivalApproach(payable);
+    const busy = ends([...lead, contested]);
+    const other = map.routes.find(
+      (route) => plain(route) && route.color !== colorFor(contested) && route.length <= 3 && ![route.from, route.to].some((city) => busy.has(city))
+    )!;
+    const tickets: TicketDef[] = [ticket(other.from, other.to, 5), ticket(contested.from, contested.to, 4)];
+    const hand: TrainCard[] = cards(colorFor(contested), contested.length).concat(cards(colorFor(other), other.length));
+    const state = scenario(tickets, hand);
+    lead.forEach((route) => claimFor(state, 1, route));
+
+    const hard = chooseHardAction(contextOf(state));
+    expect(hard).toMatchObject({ type: "claim_route", routeId: other.id });
+    expect(chooseExpertAction(contextOf(state))).toMatchObject({ type: "claim_route", routeId: contested.id });
+  });
+
+  it("blocks the last open link a rival's network is heading for", () => {
+    const { lead, last } = rivalApproach(payable);
+    const state = scenario([], cards(colorFor(last), last.length));
+    lead.forEach((route) => claimFor(state, 1, route));
+    expect(chooseExpertAction(contextOf(state))).toMatchObject({ type: "claim_route", routeId: last.id });
+  });
+
+  it("does not block a route whose twin stays open", () => {
+    const { lead, last } = rivalApproach((route) => Boolean(route.twinGroup) && !route.locomotiveCost);
+    // At four seats both routes of a twin pair can be claimed, so taking one shuts nobody out.
+    const state = scenario([], cards(colorFor(last), last.length), 4);
+    lead.forEach((route) => claimFor(state, 1, route));
+    const action = chooseExpertAction(contextOf(state));
+    expect(action).not.toMatchObject({ type: "claim_route", routeId: last.id });
+  });
+
+  it("spends its last turn scoring, not blocking", () => {
+    const { lead, last } = rivalApproach(payable);
+    const busy = ends([...lead, last]);
+    const own = map.routes.find((route) => plain(route) && route.color !== colorFor(last) && ![route.from, route.to].some((city) => busy.has(city)))!;
+    const state = scenario([ticket(own.from, own.to, 10)], cards(colorFor(last), last.length).concat(cards(colorFor(own), own.length)));
+    lead.forEach((route) => claimFor(state, 1, route));
+    state.finalRoundRemaining = 1;
+    expect(chooseExpertAction(contextOf(state))).toMatchObject({ type: "claim_route", routeId: own.id });
+  });
+
+  it("plays like hard when its rivals have shown nothing", () => {
+    let state = startGame(map, { playerNames: ["A", "B"], seed: 21 });
+    while (state.phase === "initialTickets") {
+      const action = chooseHardAction(contextOf(state))!;
+      state = reduceGame(state, action, map);
+    }
+    expect(chooseExpertAction(contextOf(state))).toEqual(chooseHardAction(contextOf(state)));
+  });
+});

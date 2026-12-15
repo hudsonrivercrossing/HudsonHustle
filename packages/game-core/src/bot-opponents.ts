@@ -2,7 +2,7 @@
 // tickets each one is probably building, which open routes it still wants, and which cards it
 // must be holding. Nothing here reads a hidden hand, ticket or the deck order.
 import type { MapConfig, RouteDef, TicketDef, TrainCardFace } from "./types.js";
-import { trainDeckCounts } from "./rules.js";
+import { isRouteOpen, trainDeckCounts } from "./rules.js";
 import { countHand, getAvailableRoutes, type BotDecisionContext } from "./bot-shared.js";
 
 export interface RivalRead {
@@ -95,6 +95,35 @@ function plainTable(config: MapConfig): Distances {
   return table;
 }
 
+/**
+ * One seat's cheapest ways around the board: its own routes cost nothing, open routes their
+ * length, and every other route is out of reach. `taken` are routes treated as claimed by
+ * someone else, with the twin rule applied, to ask what losing them would cost.
+ */
+function networkTable(context: BotDecisionContext, playerId: string, taken: string[] = []): Distances {
+  const { config, game } = context;
+  const claims = game.routeClaims.concat(taken.map((routeId) => ({ routeId, playerId: "", colorUsed: "crimson" as const, cardsSpent: [], tunnelExtraCost: 0 })));
+  const ownIds = new Set(game.routeClaims.filter((claim) => claim.playerId === playerId).map((claim) => claim.routeId));
+  const usable = config.routes.filter((route) => ownIds.has(route.id) || isRouteOpen(route, claims, game.players.length, config));
+  return allPairs(config, usable, (route) => (ownIds.has(route.id) ? 0 : route.length));
+}
+
+/**
+ * How many more trains `playerId` would need for the worst hit of `tickets` if `routeId` were
+ * taken from it, capped at `cap` (also when a ticket could no longer be finished at all).
+ */
+export function ticketDetour(context: BotDecisionContext, playerId: string, tickets: TicketDef[], routeId: string, cap: number): number {
+  const now = networkTable(context, playerId);
+  const using = tickets.filter((ticket) => pathBetween(now, ticket.from, ticket.to).some((route) => route.id === routeId));
+  if (using.length === 0) {
+    return 0;
+  }
+  const without = networkTable(context, playerId, [routeId]);
+  return Math.max(
+    ...using.map((ticket) => Math.min(cap, distance(without, ticket.from, ticket.to) - distance(now, ticket.from, ticket.to)))
+  );
+}
+
 export function readRivals(context: BotDecisionContext): RivalRead[] {
   const { config, game, privateState } = context;
   const plain = plainTable(config);
@@ -106,9 +135,7 @@ export function readRivals(context: BotDecisionContext): RivalRead[] {
   return game.players
     .filter((player) => player.id !== privateState.playerId)
     .map((player) => {
-      const ownIds = new Set(game.routeClaims.filter((claim) => claim.playerId === player.id).map((claim) => claim.routeId));
-      const usable = open.concat(config.routes.filter((route) => ownIds.has(route.id)));
-      const table = allPairs(config, usable, (route) => (ownIds.has(route.id) ? 0 : route.length));
+      const table = networkTable(context, player.id);
 
       const likelyTickets = candidates
         .map((ticket) => {

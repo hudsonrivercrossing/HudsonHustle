@@ -31,9 +31,9 @@ export function playToEnd(config: MapConfig, tiers: BotTier[], seed: number, onS
   return state;
 }
 
-/** A two-player game in the main phase where player 1 holds exactly `tickets` and `hand`. */
-export function scenario(tickets: TicketDef[], hand: TrainCard[]): GameState {
-  let state = startGame(hudsonHustleMap, { playerNames: ["A", "B"], seed: 7 });
+/** A game in the main phase where player 1 holds exactly `tickets` and `hand`. Two players unless told otherwise. */
+export function scenario(tickets: TicketDef[], hand: TrainCard[], playerCount = 2): GameState {
+  let state = startGame(hudsonHustleMap, { playerNames: ["A", "B", "C", "D"].slice(0, playerCount), seed: 7 });
   while (state.phase === "initialTickets") {
     const player = state.players[state.activePlayerIndex];
     state = reduceGame(

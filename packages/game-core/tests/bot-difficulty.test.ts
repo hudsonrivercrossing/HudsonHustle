@@ -54,7 +54,7 @@ describe("bot difficulty", () => {
   });
 });
 
-describe.each(botDifficulties)("%s bot", (tier) => {
+describe.each(botTiers)("%s bot", (tier) => {
   it.each(maps)("plays whole 2- and 4-player games on %s with only legal actions", (_name, config) => {
     for (const seed of [1, 2, 3]) {
       expect(playToEnd(config, [tier, tier], seed).phase).toBe("gameOver");

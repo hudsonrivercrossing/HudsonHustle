@@ -5,30 +5,57 @@
 //     head-to-head between bot tiers, one seat per tier named (2-4), seats rotated every seed.
 //   pnpm sim -- --duel expert,hard --seeds 1000 --seed-start 10001
 //     seeds run from --seed-start (default 1); tuning and acceptance use separate ranges.
+//   pnpm sim -- --duel expert,hard --expert-tuning off.json
+//     expert seats play by the default expert tuning with the file's values laid over it.
 //     Prints to the terminal only; no report file is written.
 // It measures the map against one deterministic bot, not against people: use it to find
 // routes nobody takes and tickets nobody finishes, not to predict how a table of humans plays.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { botTiers, chooseBotActionForActivePlayer, getCurrentPlayer, getTicketProgress, playAction, startGame } from "../../packages/game-core/dist/index.js";
+import {
+  botTiers,
+  chooseBotActionForActivePlayer,
+  chooseExpertAction,
+  expertTuning,
+  getCurrentPlayer,
+  getTicketProgress,
+  playAction,
+  startGame,
+  toPrivateState,
+  toPublicGameState
+} from "../../packages/game-core/dist/index.js";
 import { getHudsonHustleMapByConfigId, hudsonHustleReleasedConfigs } from "../../packages/game-data/dist/index.js";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const MAX_ACTIONS_PER_GAME = 4000;
 
 function readArgs(argv) {
-  const args = { config: null, seeds: 300, players: [2, 3, 4], out: path.join(rootDir, "docs/playtests/sim"), duel: null, seedStart: 1 };
+  const args = { config: null, seeds: 300, players: [2, 3, 4], out: path.join(rootDir, "docs/playtests/sim"), duel: null, seedStart: 1, expertTuning: null };
   for (let index = 0; index < argv.length; index += 1) {
     const value = argv[index + 1];
     if (argv[index] === "--config") args.config = value;
     if (argv[index] === "--seeds") args.seeds = Number(value);
     if (argv[index] === "--seed-start") args.seedStart = Number(value);
+    if (argv[index] === "--expert-tuning") args.expertTuning = { ...expertTuning, ...JSON.parse(readFileSync(path.resolve(value), "utf8")) };
     if (argv[index] === "--players") args.players = value.split(",").map(Number);
     if (argv[index] === "--out") args.out = path.resolve(value);
     if (argv[index] === "--duel") args.duel = (value ?? "").split(",");
   }
   return args;
+}
+
+let expertOverride = null;
+
+/** The active seat's move; expert seats play by `expertOverride` when one was given. */
+function chooseMove(state, config, tier) {
+  if (tier === "expert" && expertOverride) {
+    const playerId = getCurrentPlayer(state).id;
+    const context = { config, game: toPublicGameState(state), privateState: toPrivateState(state, playerId, "seat"), difficulty: "expert" };
+    const action = chooseExpertAction(context, expertOverride);
+    if (action) return action;
+  }
+  return chooseBotActionForActivePlayer(state, config, tier);
 }
 
 /** Plays one all-bot game. `onDecision(tier, ms)` hears how long each move took to choose. */
@@ -40,7 +67,7 @@ function playGame(config, playerCount, seed, difficultyOf = () => "standard", on
     const playerId = getCurrentPlayer(state).id;
     const tier = difficultyOf(playerId);
     const started = performance.now();
-    const action = chooseBotActionForActivePlayer(state, config, tier);
+    const action = chooseMove(state, config, tier);
     onDecision(tier, performance.now() - started);
     state = playAction(state, playerId, action, config);
     actions += 1;
@@ -244,6 +271,7 @@ function printDuel(summary, tiers, seedCount, result) {
 }
 
 const args = readArgs(process.argv.slice(2));
+expertOverride = args.expertTuning;
 const configs = hudsonHustleReleasedConfigs.filter((summary) => !args.config || summary.configId === args.config);
 if (configs.length === 0) {
   console.error(`No released config matches "${args.config}". Available: ${hudsonHustleReleasedConfigs.map((summary) => summary.configId).join(", ")}`);
