@@ -64,6 +64,8 @@ export interface ExpertTuning extends HardTuning {
   searchTicketChoice: number;
   /** Standard errors by which another move must beat the heuristic's, world by world, to replace it. */
   searchConfidence: number;
+  /** 1: play-outs use the expert's own moves (without look-ahead) for every seat. 0: the hard bot's. */
+  searchPlayoutExpert: number;
 }
 
 export const expertTuning: ExpertTuning = {
@@ -90,7 +92,8 @@ export const expertTuning: ExpertTuning = {
   searchPlayoutActions: 400,
   searchTicketDraws: 0,
   searchTicketChoice: 0,
-  searchConfidence: 2
+  searchConfidence: 2,
+  searchPlayoutExpert: 0
 };
 
 /** A detour longer than this many trains counts as this many: past it the ticket is lost either way. */
@@ -117,7 +120,7 @@ export function chooseExpertAction(context: BotDecisionContext, tuning: ExpertTu
     context,
     rivals,
     candidates,
-    { worlds: tuning.searchWorlds, playoutTier: "hard", maxPlayoutActions: tuning.searchPlayoutActions, confidence: tuning.searchConfidence },
+    { worlds: tuning.searchWorlds, playoutTier: tuning.searchPlayoutExpert > 0 ? "expert" : "hard", maxPlayoutActions: tuning.searchPlayoutActions, confidence: tuning.searchConfidence },
     (state, playerId, action) => playAction(state, playerId, action, config),
     (state, tier) => playAction(state, getCurrentPlayer(state).id, chooseBotActionForActivePlayer(state, config, tier), config),
     (state) => projectedScores(state, config)
