@@ -3,7 +3,7 @@ import { chooseExpertAction, expertTuning, type ExpertTuning } from "../src/bot-
 import { chooseHardAction } from "../src/bot-hard";
 import { findShortestPath, type BotDecisionContext } from "../src/bot-shared";
 import { reduceGame, startGame } from "../src/game";
-import { toPrivateState, toPublicGameState } from "../src/projection";
+import { playAction, toPrivateState, toPublicGameState } from "../src/projection";
 import type { GameState, RouteDef, TicketDef, TrainCard, TrainCardColor } from "../src/types";
 import { cards, claimFor, playToEnd, scenario, ticket } from "./bot-test-helpers";
 import { getHudsonHustleMapByConfigId, hudsonHustleMap } from "../../game-data/src";
@@ -175,4 +175,28 @@ describe("expert bot", () => {
     }
     expect(chooseExpertAction(contextOf(state))).toEqual(chooseHardAction(contextOf(state)));
   });
+
+  it("looks ahead the same way every time, and only from what its seat can see", () => {
+    const searching: ExpertTuning = { ...expertTuning, searchWorlds: 3, searchTicketChoice: 1 };
+    let state = startGame(map, { playerNames: ["A", "B"], seed: 31 });
+    let checked = 0;
+    for (let actions = 0; state.phase !== "gameOver" && checked < 25; actions += 1) {
+      const player = state.players[state.activePlayerIndex]!;
+      const action = player.id === "player-1" ? chooseExpertAction(contextOf(state), searching)! : chooseHardAction(contextOf(state))!;
+      if (player.id === "player-1") {
+        checked += 1;
+        expect(chooseExpertAction(contextOf(state), searching)).toEqual(action);
+        // Rearranging everything this seat cannot see must not change what it looks ahead to.
+        const hidden = structuredClone(state);
+        hidden.trainDeck.reverse();
+        hidden.regularTickets.reverse();
+        hidden.players[1]!.hand = hidden.players[1]!.hand.map((card, index) => ({ id: card.id, color: index % 2 === 0 ? "locomotive" : "rose" }));
+        hidden.players[1]!.tickets = [...hidden.players[1]!.tickets].reverse();
+        expect(chooseExpertAction(contextOf(hidden), searching)).toEqual(action);
+      }
+      state = playAction(state, player.id, action, map);
+    }
+    expect(checked).toBe(25);
+  });
 });
+
