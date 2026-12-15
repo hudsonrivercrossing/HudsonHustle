@@ -8,7 +8,7 @@ This document captures seeded self-play runs on the active `v0.4-next-wave` draf
 
 Artifacts:
 
-- [Playtest harness](../../../scripts/playtests/v0.4-agent-vs-agent-playtest.mjs)
+- [Playtest harness](../../../scripts/playtests/v0.4-agent-vs-agent-playtest.mjs) (kept as a record; it no longer runs, because it imports TypeScript sources directly and plays the default map, which is no longer `v0.4`. Use `pnpm sim` instead)
 - [Raw log, seed 42](raw/seed-42-raw.md)
 - [Raw log, seed 1337](raw/seed-1337-raw.md)
 

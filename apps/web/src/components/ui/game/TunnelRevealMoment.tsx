@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import type { TrainCardColor, TrainCardFace as Face, TunnelMomentPhrases } from "@hudson-hustle/game-core";
+import { tunnelSurcharge, type TrainCardColor, type TrainCardFace as Face, type TunnelMomentPhrases } from "@hudson-hustle/game-core";
 import { useMapWords } from "./mapWords";
+import { tableMessage, type TableLine } from "./tableMessages";
 import { LOCOMOTIVE_COLOR, TrainCardFace } from "./TrainCardFace";
 
 export interface TunnelRevealView {
@@ -37,7 +38,7 @@ const VERDICT_HOLD_MS = 2400;
 
 /** Whether a turned-over card adds one to the price of a claim paid in `paidColor`. */
 export function addsToTunnelCost(face: Face, paidColor: TrainCardColor | null): boolean {
-  return paidColor !== null && (face === "locomotive" || face === paidColor);
+  return paidColor !== null && tunnelSurcharge([face], paidColor) > 0;
 }
 
 /** A map's line with its blanks filled in. */
@@ -45,13 +46,15 @@ export function fillTunnelPhrase(phrase: string, blanks: { player?: string; card
   return phrase.replace(/\{(player|card|wild|count)\}/g, (_, name: "player" | "card" | "wild" | "count") => String(blanks[name] ?? ""));
 }
 
-/** How the attempt came out, in the map's words or the usual ones. */
-export function tunnelVerdict(reveal: Pick<TunnelRevealView, "claimed" | "extraCost">, phrases?: TunnelMomentPhrases): string {
+/** How the attempt came out: in the map's own words where it has them, already said; otherwise a line of the table's. */
+export function tunnelVerdict(reveal: Pick<TunnelRevealView, "claimed" | "extraCost">, phrases?: TunnelMomentPhrases): TableLine {
   if (phrases) {
     return fillTunnelPhrase(reveal.claimed ? (reveal.extraCost === 0 ? phrases.clear : phrases.paid) : phrases.failed, { count: reveal.extraCost });
   }
-  const cards = `${reveal.extraCost} extra ${reveal.extraCost === 1 ? "card" : "cards"}`;
-  return reveal.claimed ? (reveal.extraCost === 0 ? "Clear. No extra cost." : `${cards}, paid.`) : `${cards} needed. The claim fails.`;
+  if (!reveal.claimed) {
+    return tableMessage("tunnelFailed", { count: reveal.extraCost });
+  }
+  return reveal.extraCost === 0 ? "Clear. No extra cost." : tableMessage("tunnelPaid", { count: reveal.extraCost });
 }
 
 /**
@@ -79,6 +82,7 @@ export function TunnelRevealMoment({ reveal, typeLabel, phrases, cardPalette, on
     const staged = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timeout = window.setTimeout(() => settle(false), staged ? reveal.cards.length * TUNNEL_CARD_STEP_MS + 200 : 0);
     return () => window.clearTimeout(timeout);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, []);
 
   useEffect(() => {
@@ -87,22 +91,36 @@ export function TunnelRevealMoment({ reveal, typeLabel, phrases, cardPalette, on
     }
     const timeout = window.setTimeout(onDone, VERDICT_HOLD_MS);
     return () => window.clearTimeout(timeout);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, [settled]);
 
   const advance = () => (settledRef.current ? onDone() : settle(true));
 
   useEffect(() => {
+    // Only the keys that mean "go on". Tab, Shift or a screen reader's own keys must not skip the verdict.
+    const onKey = (event: KeyboardEvent) => {
+      // Someone typing in the chat when a rival digs keeps their keys.
+      if (event.target instanceof HTMLElement && event.target.closest("input, textarea, select, [contenteditable]")) {
+        return;
+      }
+      if (event.key === "Enter" || event.key === " " || event.key === "Escape") {
+        event.preventDefault();
+        advance();
+      }
+    };
     // Capture phase: an open panel underneath must not swallow the key first.
-    window.addEventListener("keydown", advance, true);
-    return () => window.removeEventListener("keydown", advance, true);
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, []);
 
   // A map's own lines are already in its language; the usual ones are said in the reader's.
-  const verdict = phrases ? tunnelVerdict(reveal, phrases) : words.reword(tunnelVerdict(reveal));
+  const said = tunnelVerdict(reveal, phrases);
+  const verdict = phrases && typeof said === "string" ? said : words.show(said);
   const paidCard = reveal.paidColor ? words.card(reveal.paidColor) : "";
   const wildCard = words.cardFace("locomotive");
-  const payingLine = `Paying in ${paidCard}. Each ${paidCard} or ${wildCard} card adds one.`;
-  const payingSaid = words.reword(payingLine);
+  // Where the colour's name stands differs by language, so the line comes in the pieces around the swatch.
+  const payingName = reveal.paidColor ? words.say("tunnelPayingName", { card: reveal.paidColor }) : "";
 
   return (
     <div className={`tunnel-moment ${settled ? "tunnel-moment--settled" : ""} ${skipped ? "tunnel-moment--skipped" : ""}`} role="status" onClick={advance}>
@@ -110,23 +128,19 @@ export function TunnelRevealMoment({ reveal, typeLabel, phrases, cardPalette, on
         <p className="tunnel-moment__eyebrow">
           {typeLabel ?? words.reword("Tunnel")} · {reveal.routeLabel}
         </p>
-        <p className="tunnel-moment__title">{phrases ? fillTunnelPhrase(phrases.title, { player: reveal.playerName }) : words.reword(`${reveal.playerName} digs`)}</p>
+        <p className="tunnel-moment__title">{phrases ? fillTunnelPhrase(phrases.title, { player: reveal.playerName }) : words.say("digs", { player: reveal.playerName })}</p>
         {reveal.paidColor ? (
           phrases ? (
             <p className="tunnel-moment__paid">
               <span className="tunnel-moment__swatch" style={{ ["--card-color" as string]: cardPalette[reveal.paidColor] }} aria-hidden="true" />
               {fillTunnelPhrase(phrases.paying, { card: paidCard, wild: wildCard })}
             </p>
-          ) : payingSaid !== payingLine ? (
-            <p className="tunnel-moment__paid">
-              <span className="tunnel-moment__swatch" style={{ ["--card-color" as string]: cardPalette[reveal.paidColor] }} aria-hidden="true" />
-              {payingSaid}
-            </p>
           ) : (
             <p className="tunnel-moment__paid">
-              Paying in
+              {words.say("tunnelPayingLead", {})}
               <span className="tunnel-moment__swatch" style={{ ["--card-color" as string]: cardPalette[reveal.paidColor] }} aria-hidden="true" />
-              <strong>{paidCard}</strong>. Each {paidCard} or {wildCard} card adds one.
+              {payingName ? <strong>{payingName}</strong> : null}
+              {words.say("tunnelPayingRest", { card: reveal.paidColor })}
             </p>
           )
         ) : null}

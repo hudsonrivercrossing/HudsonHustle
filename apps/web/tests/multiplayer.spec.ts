@@ -5,7 +5,7 @@ import { getHudsonHustleMapByConfigId } from "@hudson-hustle/game-data";
 import { decodeReconnectToken } from "../src/reconnect-token";
 
 const SESSION_KEY = "hudson-hustle-multiplayer-session-v2";
-const API_BASE_URL = "http://127.0.0.1:8787";
+const API_BASE_URL = `http://127.0.0.1:${process.env.HH_E2E_API_PORT ?? 8791}`;
 
 /**
  * The first-run tour covers the ticket chooser until it is dismissed. These tests are about the
@@ -110,7 +110,7 @@ async function joinRoom(
   await joinPanel.getByRole("button", { name: "Preview" }).click();
   await expect(page.getByRole("button", { name: `Seat ${seatId.replace("seat-", "")}` })).toBeVisible();
   await page.getByRole("button", { name: `Seat ${seatId.replace("seat-", "")}` }).click();
-  await joinPanel.getByRole("button", { name: "Enter table" }).click();
+  await joinPanel.getByRole("button", { name: "Take a seat" }).click();
   await joinPanel.getByLabel("Your name").fill(playerName);
   await joinPanel.getByRole("button", { name: "Join room" }).click();
   await expect(page.getByTestId("lobby-status-banner")).toBeVisible({ timeout: 10000 });
@@ -209,11 +209,11 @@ test("switching from a failed join preview to create clears stale setup errors",
   const joinPanel = await openJoinRoomPanel(page);
   await joinPanel.getByLabel("Room code").fill("ABC123");
   await joinPanel.getByRole("button", { name: "Preview" }).click();
-  await expect(page.getByText("Unknown room code.")).toBeVisible();
+  await expect(page.getByText("No room has that code. Check it and try again.")).toBeVisible();
 
   await page.getByRole("button", { name: "Host a room" }).click();
   await expect(page.getByTestId("create-room-panel")).toBeVisible();
-  await expect(page.getByText("Unknown room code.")).toHaveCount(0);
+  await expect(page.getByText("No room has that code. Check it and try again.")).toHaveCount(0);
 
   await context.close();
 });
@@ -249,7 +249,7 @@ test("join flow clears stale seat selections when previewing a different room", 
   await guestPage.getByTestId("join-room-panel").getByRole("button", { name: "Preview" }).click();
 
   await expect(guestPage.getByText("1 open").first()).toBeVisible();
-  await expect(guestPage.getByTestId("join-room-panel").getByRole("button", { name: "Enter table" })).toBeDisabled();
+  await expect(guestPage.getByTestId("join-room-panel").getByRole("button", { name: "Take a seat" })).toBeDisabled();
   await expect(guestPage.getByRole("button", { name: "Seat 2" })).toBeVisible();
 
   await hostOneContext.close();
@@ -372,6 +372,8 @@ test("host can leave the lobby without stranding the room", async ({ browser }) 
   await joinRoom(guestPage, roomCode);
 
   await hostPage.getByRole("button", { name: "Leave room" }).click();
+  // Leaving the lobby gives up the seat, so it is asked once more.
+  await hostPage.getByRole("dialog").getByRole("button", { name: "Leave room" }).click();
 
   await expect(hostPage.getByRole("heading", { name: "Hudson Hustle" })).toBeVisible();
   await expect(hostPage.getByTestId("gateway-online")).toBeVisible();
@@ -439,7 +441,7 @@ test("normal setup can create a mixed room with multiple bot seats and only leav
   await expect(guestPage.getByRole("button", { name: "Seat 2" })).toHaveCount(0);
   await expect(guestPage.getByRole("button", { name: "Seat 3" })).toHaveCount(0);
   await guestPage.getByRole("button", { name: "Seat 4" }).click();
-  await joinPanel.getByRole("button", { name: "Enter table" }).click();
+  await joinPanel.getByRole("button", { name: "Take a seat" }).click();
   await joinPanel.getByLabel("Your name").fill("Guest");
   await joinPanel.getByRole("button", { name: "Join room" }).click();
 
@@ -568,12 +570,23 @@ test("the lobby invite button copies a link that opens this room", async ({ brow
 type SeatSession = { roomCode: string; seatId: string; playerSecret: string };
 
 async function seatSnapshot(session: SeatSession): Promise<RoomSnapshot> {
-  const response = await fetch(`${API_BASE_URL}/rooms/${session.roomCode}/snapshot`, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ seatId: session.seatId, playerSecret: session.playerSecret })
-  });
-  return (await response.json()) as RoomSnapshot;
+  // The server allows one address 300 room requests a minute, and the whole suite is one address.
+  // A refusal is waited out, not read as a snapshot: its body has no game in it.
+  for (let attempt = 0; ; attempt += 1) {
+    const response = await fetch(`${API_BASE_URL}/rooms/${session.roomCode}/snapshot`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ seatId: session.seatId, playerSecret: session.playerSecret })
+    });
+    if (response.status === 429 && attempt < 40) {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      continue;
+    }
+    if (!response.ok) {
+      throw new Error(`Snapshot of room ${session.roomCode} was refused: ${response.status}`);
+    }
+    return (await response.json()) as RoomSnapshot;
+  }
 }
 
 /**

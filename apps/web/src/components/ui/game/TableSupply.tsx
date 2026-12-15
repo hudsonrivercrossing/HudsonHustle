@@ -25,7 +25,7 @@ export function TableSupply({ market, deckCount, cardPalette, disabled, isMarket
         className="table-supply__deck"
         disabled={disabled || deckCount === 0}
         onClick={onDrawFromDeck}
-        aria-label={words.reword(`Draw from deck, ${deckCount} left`)}
+        aria-label={words.say("drawFromDeck", { left: deckCount })}
         data-draw-source="deck"
       >
         <TrainCardFace face="locomotive" color={LOCOMOTIVE_COLOR} back />
@@ -44,7 +44,7 @@ export function TableSupply({ market, deckCount, cardPalette, disabled, isMarket
               className="table-supply__card"
               disabled={disabled || Boolean(isMarketCardDisabled?.(card))}
               onClick={() => onDrawFromMarket(index)}
-              aria-label={words.reword(`Take ${words.card(card.color)}`)}
+              aria-label={words.say("takeCard", { card: card.color })}
               data-draw-source="market"
             >
               <TrainCardFace face={card.color} color={card.color === "locomotive" ? LOCOMOTIVE_COLOR : cardPalette[card.color]} />

@@ -45,7 +45,7 @@ export function TableHand({ hand, cardPalette, paymentPreview = null, highlighte
   const held = faces.filter((face) => counts[face] > 0);
 
   return (
-    <section className="table-hand" aria-label={`Your hand: ${hand.length} cards`}>
+    <section className="table-hand" aria-label={words.say("yourHand", { count: hand.length })}>
       <h2 className="table-hand__label" aria-hidden="true">
         {words.reword("Your hand")}
       </h2>
@@ -62,7 +62,7 @@ export function TableHand({ hand, cardPalette, paymentPreview = null, highlighte
               className={["table-hand__stack", face === highlightedFace ? "table-hand__stack--drawn" : "", leaving > 0 ? "table-hand__stack--paying" : ""].filter(Boolean).join(" ")}
               data-face={face}
               style={{ ["--stack-size" as string]: shown }}
-              aria-label={`${count} ${words.card(face)}${leaving > 0 ? `, ${leaving} would be spent` : ""}`}
+              aria-label={`${count} ${words.card(face)}${leaving > 0 ? words.say("wouldBeSpent", { count: leaving }) : ""}`}
             >
               {Array.from({ length: shown }, (_, index) => (
                 <TrainCardFace

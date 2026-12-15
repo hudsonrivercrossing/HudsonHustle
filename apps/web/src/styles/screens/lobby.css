@@ -9,6 +9,13 @@
   margin-top: var(--space-stack-md);
 }
 
+/* These buttons change their words when pressed ("Mark ready" / "Mark not ready", "Copy invite link" /
+   "Link copied"). Wide enough for the longer one, so the row does not shift under the finger. */
+.lobby-actions .system-button,
+.invite-link .system-button {
+  min-width: 11rem;
+}
+
 .seat-stack {
   display: grid;
   gap: 12px;

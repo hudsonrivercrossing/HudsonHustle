@@ -71,4 +71,15 @@ describe("botNameIn", () => {
       }
     }
   });
+
+  it("has a name a reader of either language can read for every bot", () => {
+    const used = new Set(everyConfigId.flatMap((configId) => botDifficulties.flatMap((difficulty) => [0, 1, 2].map((index) => botName(configId, difficulty, index)))));
+    const unreadable: string[] = [];
+    for (const name of used) {
+      // Kana and Chinese characters need a Latin form for an English reader; a Latin name needs a Chinese one.
+      if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(botNameIn(name, "en"))) unreadable.push(`${name} (en)`);
+      if (!/[\u4e00-\u9fff]/.test(botNameIn(name, "zh"))) unreadable.push(`${name} (zh)`);
+    }
+    expect(unreadable).toEqual([]);
+  });
 });

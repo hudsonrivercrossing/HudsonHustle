@@ -75,7 +75,7 @@ Board-first sizing. The board is 4:3 and on every laptop screen its height is wh
   overflow-x: hidden;
   background: radial-gradient(circle at 62% 18%, oklch(98.49% 0.0204 91.58 / 0.08), transparent 34%), linear-gradient(180deg, oklch(18.71% 0.0163 244.69 / 0.72), oklch(15.18% 0.011 247.71 / 0.9));
   color: oklch(94.58% 0.0233 82.12);
-  padding: var(--space-stack-sm) var(--space-stack-md) var(--space-stack-md);
+  padding: max(var(--space-stack-sm), env(safe-area-inset-top)) max(var(--space-stack-md), env(safe-area-inset-right)) max(var(--space-stack-md), env(safe-area-inset-bottom)) max(var(--space-stack-md), env(safe-area-inset-left));
 }
 
 /* Game layout — 3-column visual structure via nested grids:
@@ -91,6 +91,7 @@ Board-first sizing. The board is 4:3 and on every laptop screen its height is wh
 
 @media (max-width: 820px) {
   .app-shell--gameplay-hud {
-    padding: 12px;
+    --shell-pad: 12px;
+    padding: max(var(--shell-pad), env(safe-area-inset-top)) max(var(--shell-pad), env(safe-area-inset-right)) max(var(--shell-pad), env(safe-area-inset-bottom)) max(var(--shell-pad), env(safe-area-inset-left));
   }
 }

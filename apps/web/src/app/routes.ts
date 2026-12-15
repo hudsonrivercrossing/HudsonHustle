@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useLanguage } from "./language";
 
 export type Route =
   | { name: "gateway" }
@@ -35,17 +36,17 @@ export function routePath(route: Route): string {
 
 const SITE_NAME = "Hudson Hustle";
 
-/** What the tab and the history list call a route. */
-export function routeTitle(route: Route): string {
+/** What the tab and the history list call a route. `say` puts the words in the reader's language. */
+export function routeTitle(route: Route, say: (text: string) => string = (text) => text): string {
   switch (route.name) {
     case "local":
-      return `Local game · ${SITE_NAME}`;
+      return `${say("Local game")} · ${SITE_NAME}`;
     case "online":
-      return `Play online · ${SITE_NAME}`;
+      return `${say("Play online")} · ${SITE_NAME}`;
     case "guide":
-      return `Rulebook · ${SITE_NAME}`;
+      return `${say("Rulebook")} · ${SITE_NAME}`;
     case "room":
-      return `Room ${route.roomCode} · ${SITE_NAME}`;
+      return `${say("Room")} ${route.roomCode} · ${SITE_NAME}`;
     default:
       return SITE_NAME;
   }
@@ -61,8 +62,10 @@ export function useRoute(): [Route, (route: Route, options?: { replace?: boolean
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
-  const title = routeTitle(route);
+  const { t } = useLanguage();
+  const title = routeTitle(route, t);
   const isRoom = route.name === "room";
+  const path = routePath(route);
   useEffect(() => {
     document.title = title;
     // A room link is a private invitation; search engines are asked not to keep it.
@@ -75,7 +78,20 @@ export function useRoute(): [Route, (route: Route, options?: { replace?: boolean
     if (robots) {
       robots.content = isRoom ? "noindex" : "index, follow";
     }
-  }, [title, isRoom]);
+    // Every address answers with this one page, so each real page names itself as the one to keep.
+    // A room is nobody's page to keep and names none.
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (isRoom) {
+      canonical?.remove();
+    } else {
+      if (!canonical) {
+        canonical = document.createElement("link");
+        canonical.rel = "canonical";
+        document.head.append(canonical);
+      }
+      canonical.href = `${window.location.origin}${path}`;
+    }
+  }, [title, isRoom, path]);
 
   const navigate = useCallback((next: Route, options?: { replace?: boolean }) => {
     const path = routePath(next);

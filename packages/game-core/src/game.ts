@@ -1,6 +1,19 @@
 import { parseGameAction } from "./actions.js";
 import { shuffleWithSeed } from "./random.js";
-import { canPay, canTakeMarketCard, isRouteOpen, longestPath, paymentSpend, routePoints, scoreTickets, stationCost } from "./rules.js";
+import {
+  TUNNEL_REVEAL_COUNT,
+  canPay,
+  canTakeMarketCard,
+  isRouteOpen,
+  longestPath,
+  minimumTicketsToKeep,
+  paymentSpend,
+  routePoints,
+  scoreTickets,
+  stationCost,
+  triggersFinalRound,
+  tunnelSurcharge
+} from "./rules.js";
 import {
   type CityDef,
   type GameAction,
@@ -11,9 +24,7 @@ import {
   type GameState,
   type MapConfig,
   type PlayerState,
-  type RouteClaim,
   type RouteDef,
-  type StationPlacement,
   type TicketDef,
   type TrainCard,
   type TrainCardColor,
@@ -270,7 +281,7 @@ function beginAwaitingHandoff(state: GameState, summary: string): void {
 }
 
 function maybeTriggerFinalRound(state: GameState, config: MapConfig, player: PlayerState): void {
-  if (state.finalRoundRemaining === null && (player.trainsLeft <= 2 || !hasOpenRoute(state, config))) {
+  if (state.finalRoundRemaining === null && (triggersFinalRound(player.trainsLeft) || !hasOpenRoute(state, config))) {
     state.finalRoundRemaining = state.players.length - 1;
     state.finalRoundTriggeredBy = player.id;
     appendLog(state, `${player.name} triggered the final round.`);
@@ -280,8 +291,7 @@ function maybeTriggerFinalRound(state: GameState, config: MapConfig, player: Pla
 
 export function startGame(config: MapConfig, setup: GameSetup): GameState {
   invariant(setup.playerNames.length >= 2 && setup.playerNames.length <= 4, "Hudson Hustle supports 2-4 players.");
-  const seed = (setup.seed ?? Date.now()) >>> 0;
-  const shuffledTrainDeck = shuffleWithSeed(buildTrainDeck(), seed);
+  const shuffledTrainDeck = shuffleWithSeed(buildTrainDeck(), setup.seed);
   const longTickets = shuffleWithSeed(
     config.tickets.filter((ticket) => ticket.bucket === "long"),
     shuffledTrainDeck.nextState
@@ -355,7 +365,7 @@ export function reduceGame(state: GameState, untrustedAction: GameAction, config
     case "select_initial_tickets": {
       invariant(nextState.phase === "initialTickets", "Initial ticket selection is already complete.");
       invariant(player.pendingTickets.length === 4, "Expected pending initial tickets.");
-      invariant(action.keptTicketIds.length >= 2, "Keep at least two tickets.");
+      invariant(action.keptTicketIds.length >= minimumTicketsToKeep("initialTickets"), "Keep at least two tickets.");
       const kept = player.pendingTickets.filter((ticket) => action.keptTicketIds.includes(ticket.id));
       invariant(kept.length === action.keptTicketIds.length, "Unknown ticket selection.");
       player.tickets.push(...kept);
@@ -428,10 +438,10 @@ export function reduceGame(state: GameState, untrustedAction: GameAction, config
       const route = getRoute(config, action.routeId);
       invariant(!nextState.routeClaims.some((claim) => claim.routeId === route.id), "This route is already claimed.");
 
-      if (route.twinGroup && nextState.players.length <= 3) {
-        const twinIds = config.routes.filter((item) => item.twinGroup === route.twinGroup).map((item) => item.id);
-        invariant(!nextState.routeClaims.some((claim) => twinIds.includes(claim.routeId)), "Only one of these parallel routes is available in a 2-3 player game.");
-      }
+      invariant(
+        isRouteOpen(route, nextState.routeClaims, nextState.players.length, config),
+        "Only one of these parallel routes is available in a 2-3 player game."
+      );
 
       const expectedColor = route.color === "gray" ? action.color : route.color;
       invariant(expectedColor === action.color, "This route requires a different color.");
@@ -446,14 +456,12 @@ export function reduceGame(state: GameState, untrustedAction: GameAction, config
         // Revealed cards reach the discard pile only after the reveal, so a reshuffle during it
         // cannot turn the same card over twice.
         const revealedCards: TrainCard[] = [];
-        for (let index = 0; index < 3 && nextState.trainDeck.length + nextState.discardPile.length > 0; index += 1) {
+        for (let index = 0; index < TUNNEL_REVEAL_COUNT && nextState.trainDeck.length + nextState.discardPile.length > 0; index += 1) {
           const card = drawCardFromDeck(nextState);
           revealedCards.push(card);
           tunnelReveal.push(card.color);
-          if (card.color === action.color || card.color === "locomotive") {
-            tunnelExtraCost += 1;
-          }
         }
+        tunnelExtraCost = tunnelSurcharge(tunnelReveal, action.color);
         nextState.discardPile.push(...revealedCards);
         nextState.turn.latestTunnelReveal = tunnelReveal;
         if (!canPay(player.hand, action.color, route.length + tunnelExtraCost, route.locomotiveCost ?? 0)) {
@@ -506,19 +514,9 @@ export function reduceGame(state: GameState, untrustedAction: GameAction, config
       recordEvent(nextState, { type: "tickets_drawn", playerId: player.id, count: player.pendingTickets.length });
       return nextState;
     }
-    case "cancel_ticket_draw": {
-      invariant(nextState.phase === "ticketChoice", "There is no ticket draw to cancel.");
-      invariant(player.pendingTickets.length > 0, "There are no pending tickets to return.");
-      nextState.regularTickets = [...player.pendingTickets, ...nextState.regularTickets];
-      player.pendingTickets = [];
-      nextState.phase = "main";
-      nextState.turn.summary = null;
-      appendLog(nextState, `${player.name} put back newly drawn tickets.`);
-      return nextState;
-    }
     case "keep_drawn_tickets": {
       invariant(nextState.phase === "ticketChoice", "There are no pending ticket choices.");
-      invariant(action.keptTicketIds.length >= 1, "Keep at least one ticket.");
+      invariant(action.keptTicketIds.length >= minimumTicketsToKeep("ticketChoice"), "Keep at least one ticket.");
       const kept = player.pendingTickets.filter((ticket) => action.keptTicketIds.includes(ticket.id));
       invariant(kept.length === action.keptTicketIds.length, "Unknown ticket selection.");
       player.tickets.push(...kept);
@@ -579,6 +577,10 @@ export function reduceGame(state: GameState, untrustedAction: GameAction, config
         if (nextState.finalRoundRemaining !== null && nextState.finalRoundRemaining > 0) {
           nextState.finalRoundRemaining -= 1;
         }
+
+        // The face-up row is refilled when a card is taken from it. If it ran short while the deck
+        // was empty, nobody may take from it again, so each new turn tops it up too.
+        normalizeMarket(nextState);
 
         if (hasLegalAction(nextState, config)) {
           break;

@@ -11,4 +11,15 @@ export class MemoryRoomRepository implements RoomRepository {
     const room = this.rooms.get(roomCode);
     return room ? structuredClone(room) : null;
   }
+
+  async deleteRoomsUnchangedSince(cutoffIso: string): Promise<number> {
+    let deleted = 0;
+    for (const [roomCode, room] of this.rooms) {
+      if (room.updatedAt < cutoffIso) {
+        this.rooms.delete(roomCode);
+        deleted += 1;
+      }
+    }
+    return deleted;
+  }
 }

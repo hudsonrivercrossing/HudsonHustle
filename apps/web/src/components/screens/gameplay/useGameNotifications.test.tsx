@@ -2,6 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { reduceGame, startGame, type GameState } from "@hudson-hustle/game-core";
 import { hudsonHustleMap } from "@hudson-hustle/game-data";
+import { usualText } from "../../ui/game";
 import { useGameNotifications } from "./useGameNotifications";
 
 function mainPhaseState(): GameState {
@@ -42,8 +43,8 @@ describe("useGameNotifications", () => {
       game = playTurn(game);
       rerender({ current: game });
       const expectedName = turn % 2 === 0 ? "Ava" : "Beau";
-      expect(result.current.notifications.at(-1)?.message).toBe(`${expectedName} drew 2 cards from the deck.`);
-      act(() => vi.advanceTimersByTime(4500));
+      expect(usualText(result.current.notifications.at(-1)!.message)).toBe(`${expectedName} drew 2 cards from the deck.`);
+      void act(() => vi.advanceTimersByTime(4500));
       expect(result.current.notifications).toEqual([]);
     }
   });

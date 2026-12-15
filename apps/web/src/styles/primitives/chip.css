@@ -98,7 +98,7 @@
   border-radius: var(--control-radius);
   background: linear-gradient(180deg, color-mix(in oklch, var(--choice-chip-accent) 12%, var(--control-face) 88%), var(--control-face-strong));
   box-shadow: inset 0 1px 0 color-mix(in oklch, var(--control-surface-solid) 8%, transparent), 0 3px 0 color-mix(in oklch, var(--control-shadow-solid) 20%, transparent);
-  transition: transform var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard), background-color var(--duration-fast) var(--easing-standard);
+  transition: transform var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard), background-color var(--duration-fast) var(--easing-standard);
   position: relative;
   overflow: hidden;
 }
@@ -121,7 +121,7 @@
   padding: 10px 14px;
   border: 1px solid color-mix(in oklch, var(--choice-chip-accent) 34%, color-mix(in oklch, var(--control-ink-solid) 18%, transparent));
   border-radius: var(--control-radius);
-  transition: transform var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard), background-color var(--duration-fast) var(--easing-standard);
+  transition: transform var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard), background-color var(--duration-fast) var(--easing-standard);
   position: relative;
   overflow: hidden;
   color: color-mix(in oklch, var(--control-surface-solid) 94%, transparent);

@@ -1,12 +1,13 @@
 import { Button } from "../primitives/Button";
 import { useMapWords } from "./mapWords";
+import type { TableMessage } from "./tableMessages";
 
 export type TurnPanelState =
   | { kind: "tickets"; minimumKeep: number }
   | { kind: "idle" }
   | { kind: "drawing" }
   /** `handsOver` is false at a table with one person: the turn ends, but the screen stays where it is. */
-  | { kind: "finished"; summary: string | null; nextPlayerName: string; handsOver?: boolean; onPass: () => void }
+  | { kind: "finished"; summary: TableMessage | null; nextPlayerName: string; handsOver?: boolean; onPass: () => void }
   | { kind: "waiting"; activePlayerName: string };
 
 interface TurnPanelProps {
@@ -29,10 +30,10 @@ export function TurnPanel({ state, className = "" }: TurnPanelProps): JSX.Elemen
             <p className="turn-panel__note">{words.reword("A face-up locomotive cannot be your second card.")}</p>
           </>
         ) : null}
-        {state.kind === "waiting" ? <p className="turn-panel__note">{words.reword(`${state.activePlayerName} is playing. The board updates as they move.`)}</p> : null}
+        {state.kind === "waiting" ? <p className="turn-panel__note">{words.say("isPlaying", { player: state.activePlayerName })}</p> : null}
         {state.kind === "finished" ? (
           <>
-            <p className="turn-panel__lead">{words.reword(state.summary ?? "Your action is locked in.")}</p>
+            <p className="turn-panel__lead">{state.summary ? words.show(state.summary) : words.reword("Your action is locked in.")}</p>
             <p className="turn-panel__note">
               {words.reword(state.handsOver === false ? "Check your hand, then end your turn." : "Check your hand, then hand the screen over.")}
             </p>
@@ -41,7 +42,7 @@ export function TurnPanel({ state, className = "" }: TurnPanelProps): JSX.Elemen
       </div>
       {state.kind === "finished" ? (
         <Button variant="primary" className="turn-panel__pass" onClick={state.onPass}>
-          {words.reword(state.handsOver === false ? "End turn" : `End turn — pass to ${state.nextPlayerName}`)}
+          {state.handsOver === false ? words.reword("End turn") : words.say("endTurnPassTo", { player: state.nextPlayerName })}
         </Button>
       ) : null}
     </div>

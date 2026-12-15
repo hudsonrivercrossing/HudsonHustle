@@ -1,13 +1,13 @@
 /**
- * The table in Chinese. Every sentence the table shows is written once, in English, where it is used;
- * on a map whose language is Chinese the same sentence is looked up here just before it is shown. A
- * sentence that is not here is shown in English, so nothing is ever blank.
+ * The table's fixed sentences in Chinese. A sentence with nothing to fill in is written once, in
+ * English, where it is used; on a Chinese table the same sentence is looked up here, whole, just
+ * before it is shown. One that is not here is shown in English, so nothing is ever blank.
  *
  * In a Chinese line `{train}`, `{locomotive}`, `{ticket}`, `{station}`, `{tunnel}` and `{ferry}` stand
  * for what the map calls those things, or the usual Chinese word where the map has none of its own.
  */
 
-/** What the map being played calls its pieces, and its cards by their English colour name. */
+/** What the map being played calls its pieces. */
 export interface ChineseHelpers {
   train: string;
   locomotive: string;
@@ -15,11 +15,12 @@ export interface ChineseHelpers {
   station: string;
   tunnel: string;
   ferry: string;
-  /** "crimson", "locomotive" and so on, as the map names that card. */
-  card(color: string): string;
 }
 
-/** Sentences that are always the same. */
+/**
+ * Sentences that are always the same, found by the whole English sentence: nothing is taken apart.
+ * A sentence with a name, a number or a card in it is not here; it is in tableMessages.ts.
+ */
 export const chineseLines: Record<string, string> = {
   // The bar along the top
   Menu: "菜单",
@@ -100,7 +101,6 @@ export const chineseLines: Record<string, string> = {
   "Got it": "知道了",
   // The end of the game
   "Game over": "终局",
-  "Game over.": "对局结束。",
   "Final scores are in.": "终局分数出来了。",
   "Play again": "再来一局",
   Replay: "回放",
@@ -137,11 +137,11 @@ export const chineseLines: Record<string, string> = {
   "Chat messages": "聊天记录",
   You: "你",
   "Message the table": "对全桌说点什么",
+  "No messages yet. Say hello to the table.": "还没有人说话，跟大家打个招呼吧。",
+  "Local play has no chat.": "同屏对局没有聊天。",
+  Send: "发送",
   "Reconnecting…": "正在重连…",
   Message: "消息",
-  // Turn summaries the rules write
-  "Starting tickets chosen.": "开局的{ticket}选好了。",
-  "All players are ready.": "所有人都准备好了。",
   // Tips
   Tip: "提示",
   "Turn off tips": "关闭提示",
@@ -198,106 +198,44 @@ export const chineseLines: Record<string, string> = {
   "Keep at least two tickets.": "至少留两张{ticket}。",
   "Finish the current turn first.": "先把这一回合走完。",
   "Something went wrong.": "出了点问题。",
+  // Moves the rules or the room refuse
+  "It is not your turn.": "还没轮到你。",
+  "Claiming a route uses your full turn.": "占线路要用掉整个回合。",
+  "Building a station uses your full turn.": "建{station}要用掉整个回合。",
+  "The current turn is not ready to advance.": "这个回合还没走完。",
+  "Unknown ticket selection.": "选的{ticket}不对，请重选。",
+  "You do not have starting tickets to confirm right now.": "你现在没有要选的开局{ticket}。",
+  "That move is not allowed.": "这一步不能走。",
+  "You are sending too fast. Wait a moment and try again.": "操作太快了，稍等一下再试。",
+  "Could not apply that action.": "这一步没有成功，请再试一次。",
+  "Could not send chat message.": "消息没发出去。",
+  "The game is not finished yet.": "这一局还没结束。",
+  "All seats must be filled before restarting.": "每个座位都有人才能再开一局。",
+  "Only the host can restart the room.": "只有房主能再开一局。",
+  "The game has not started yet.": "这一局还没开始。",
+  "Too many requests from this address. Try again in a minute.": "请求太频繁了，过一分钟再试。",
+  // The replay
+  "Back to results": "回到结果",
+  "Previous move": "上一步",
+  "Next move": "下一步",
+  Pause: "暂停",
+  Play: "播放",
+  Move: "步数",
+  "Routes and stations only": "只看线路和{station}",
+  "Points shown are from routes. Tickets, stations and the longest network are scored when the game ends, and cards drawn from the deck stay face down.":
+    "这里的分数只算线路。{ticket}、{station}和最长线路到终局才计分，从牌堆抽的牌不公开。",
+  "The board before the first move.": "第一步之前的地图。",
+  // What a screen reader is told about the board
+  "Board map. Arrow keys move between stations and routes; Enter opens one.": "地图。方向键在城和线路之间移动，回车打开。",
+  "Board map": "地图",
+  "Final scoreboard": "最终计分",
+  to: "到",
+  "any color": "任意一种牌",
+  open: "还没人占",
+  "Time is up. The turn was finished for you.": "时间到了，这一回合已替你走完。",
+  "A bot could not finish its turn. Leave this game from the menu and start a new one.": "机器人没能走完这一回合。请从菜单离开，再开一局。",
   "Local bot could not complete its turn.": "本地机器人没能走完这一步。"
 };
-
-type Pattern = [RegExp, (match: RegExpExecArray, helpers: ChineseHelpers) => string];
-
-/** A route as the table writes it: "A → B". */
-const ROUTE = "(.+ → .+?)";
-
-/** Sentences with a name, a number or a card in them. The first that fits is used. */
-const chinesePatterns: Pattern[] = [
-  // Another map for the room's next game
-  [/^(\d+) stops · (\d+) routes · about (\d+) min$/, (m) => `${m[1]} 座城 · ${m[2]} 条线路 · 约 ${m[3]} 分钟`],
-  [/^Not connected right now: (.+)$/, (m) => `现在不在线：${m[1]}`],
-  [/^New game on (.+)\.$/, (m) => `新的一局开始了，地图是${m[1]}。`],
-  // Whose turn, and the clock
-  [/^(.+)'s turn$/, (m) => `轮到 ${m[1]}`],
-  [/^Waiting for (.+)$/, (m) => `等 ${m[1]} 行动`],
-  [/^(\d+)s left$/, (m) => `还剩 ${m[1]} 秒`],
-  [/^Timer (\d+)s$/, (m) => `每回合 ${m[1]} 秒`],
-  [/^(\d+) seconds left\.$/, (m) => `还剩 ${m[1]} 秒。`],
-  // Seats
-  [/^(\d+) points?$/, (m) => `${m[1]} 分`],
-  // Tickets
-  [/^(.+), choose starting tickets$/, (m) => `${m[1]}，选开局的{ticket}`],
-  [/^(.+), keep new tickets$/, (m) => `${m[1]}，留下新抽的{ticket}`],
-  [/^Keep at least (\d+)\. A ticket you keep and do not connect costs its points\.$/, (m) => `至少留 ${m[1]} 张。留下却没连通的{ticket}要扣它的分。`],
-  [/^Keep (\d+) tickets?$/, (m) => `留 ${m[1]} 张{ticket}`],
-  [/^Your tickets: (\d+) of (\d+) connected$/, (m) => `你的{ticket}：${m[2]} 张里连通了 ${m[1]} 张`],
-  [/^(.+) to (.+), (\d+) points, (connected|not connected yet)\. Show on the map\.$/, (m) => `${m[1]} 到 ${m[2]}，${m[3]} 分，${m[4] === "connected" ? "已连通" : "尚未连通"}。在地图上显示。`],
-  [/^(.+) to (.+), (\d+) points\. (Keeping|Returning)\.$/, (m) => `${m[1]} 到 ${m[2]}，${m[3]} 分。${m[4] === "Keeping" ? "留下" : "还回"}。`],
-  // Drawing
-  [/^Draw from deck, (\d+) left$/, (m) => `从牌堆抽，还剩 ${m[1]} 张`],
-  [/^Take (\S+)$/, (m) => `拿${m[1]}`],
-  // Claiming and building. The card after "Claim" and "Build" is already in the map's words, and is
-  // one word: a longer sentence that happens to start the same way (the guide has several) is not a button.
-  [/^Claim (\S+)$/, (m) => `用${m[1]}占`],
-  [/^Build (\S+)$/, (m) => `用${m[1]}建`],
-  // The wild card's name is already in the map's words.
-  [
-    /^Three cards are turned over when you claim\. Each one in your color, and each (.+) card, costs one more card\.$/,
-    (m) => `占的时候翻三张牌。翻出的每一张和你付的同一种的牌，以及每一张${m[1]}，都要多付一张。`
-  ],
-  [/^(.+) digs$/, (m) => `${m[1]} 过{tunnel}`],
-  [/^Paying in (.+)\. Each (.+) or (.+) card adds one\.$/, (m) => `用${m[1]}付。翻出${m[2]}或${m[3]}，每张多付一张。`],
-  [/^(\d+) extra cards?, paid\.$/, (m) => `多付了 ${m[1]} 张，占下了。`],
-  [/^(\d+) extra cards? needed\. The claim fails\.$/, (m) => `要多付 ${m[1]} 张，付不出。这次没占成。`],
-  [/^You can cover (\d+) extra cards?\.$/, (m) => `你还付得起 ${m[1]} 张加价。`],
-  [
-    /^No rival route reaches this city yet, so a station here would not help you now\. It uses your turn and gives up the (\d+) points an unbuilt station scores\.$/,
-    (m) => `还没有对手的线路通到这个站，现在在这里建{station}帮不上你。它要用掉这一回合，还会少掉没建的{station}值的 ${m[1]} 分。`
-  ],
-  [/^Already claimed by (.+)\.$/, (m) => `已经被 ${m[1]} 占了。`],
-  [/^This parallel route is closed in a (\d)-player game because (.+) claimed its twin\.$/, (m) => `${m[1]} 人局里这条并行线路不开放，因为 ${m[2]} 占了另一条。`],
-  [/^This route needs (\d+) trains and you have (\d+) left\.$/, (m) => `这条线路要 ${m[1]} {train}，你只剩 ${m[2]}。`],
-  [/^Not enough cards yet\. (.+)$/, (m, h) => `牌还不够。${toChinese(m[1], h) ?? m[1]}`],
-  [/^Your best set is (\d+) (\w+) plus (\d+) locomotives?\.$/, (m, h) => `你最多的一组是 ${m[1]} 张${h.card(m[2])}，加 ${m[3]} 张{locomotive}。`],
-  [/^You hold (\d+) locomotives? and no colored cards\.$/, (m) => `你有 ${m[1]} 张{locomotive}，没有别的牌。`],
-  [/^You hold (\d+) (\w+) and (\d+) locomotives?\.$/, (m, h) => `你有 ${m[1]} 张${h.card(m[2])}和 ${m[3]} 张{locomotive}。`],
-  [
-    /^Costs (\d+) cards? (of any one color|\w+)(?:, at least (\d+) locomotives? among them\.|\. Locomotives count as any color\.)$/,
-    (m, h) =>
-      `要 ${m[1]} 张${m[2] === "of any one color" ? "同一种牌，哪种都行" : h.card(m[2])}${m[3] ? `，其中至少 ${m[3]} 张{locomotive}。` : "。{locomotive}可以当任何牌。"}`
-  ],
-  // The handoff
-  [/^(.+), take over\.?$/, (m) => `${m[1]}，请接手。`],
-  [/^(.+) \(bot\) played\.$/, (m) => `${m[1]}（机器人）走完了。`],
-  [/^(.+) is playing\. The board updates as they move\.$/, (m) => `${m[1]} 正在行动，棋盘会跟着更新。`],
-  [/^End turn — pass to (.+)$/, (m) => `结束回合，交给 ${m[1]}`],
-  // What just happened, in the bar
-  [
-    new RegExp(`^(.+) claimed ${ROUTE} for (\\d+) points?(?:, paying (\\d+) extra cards? for the tunnel|(, with no extra cost for the tunnel))?\\.$`),
-    (m) => `${m[1]} 占了 ${m[2]}，得 ${m[3]} 分${m[4] ? `，过{tunnel}多付了 ${m[4]} 张` : m[5] ? "，{tunnel}没有加价" : ""}。`
-  ],
-  [
-    new RegExp(`^(.+) could not cover the tunnel surcharge on ${ROUTE}(?: \\((\\d+) extra cards? needed\\))?\\.$`),
-    (m) => `${m[1]} 付不出 ${m[2]} 的{tunnel}加价${m[3] ? `（还差 ${m[3]} 张）` : ""}。`
-  ],
-  [/^(.+) could not cover the tunnel surcharge\.$/, (m) => `${m[1]} 付不出{tunnel}的加价。`],
-  [new RegExp(`^(.+) claimed ${ROUTE}\\.$`), (m) => `${m[1]} 占了 ${m[2]}。`],
-  [/^(.+) built a station in (.+)\.$/, (m) => `${m[1]} 在 ${m[2]} 建了{station}。`],
-  [/^(.+) triggered the final round\.$/, (m) => `${m[1]} 触发了最后一轮。`],
-  [
-    /^(.+) took (.+) from the market(?: and drew (\d+) cards? from the deck)?\.$/,
-    (m, h) => `${m[1]} 从明牌里拿了${m[2].split(" and ").map((color) => h.card(color)).join("、")}${m[3] ? `，又从牌堆抽了 ${m[3]} 张` : ""}。`
-  ],
-  [/^(.+) drew (\d+) cards? from the deck\.$/, (m) => `${m[1]} 从牌堆抽了 ${m[2]} 张。`],
-  [/^(.+) took a face-up (\w+) card\.$/, (m, h) => `${m[1]} 拿了一张明牌：${h.card(m[2])}。`],
-  [/^(.+) drew a card from the deck\.$/, (m) => `${m[1]} 从牌堆抽了一张。`],
-  [/^(.+) finished drawing cards\.$/, (m) => `${m[1]} 抽完牌了。`],
-  [/^(.+) kept (\d+) new tickets\.$/, (m) => `${m[1]} 留下了 ${m[2]} 张新{ticket}。`],
-  [/^(.+) is choosing tickets\.$/, (m) => `${m[1]} 正在选{ticket}。`],
-  // The final count
-  [/^(.+) wins$/, (m) => `${m[1]} 获胜`],
-  [/^(.+) and (.+) tie$/, (m) => `${m[1].split(", ").join("、")} 和 ${m[2]} 并列`],
-  [/^(\d+) points\.$/, (m) => `${m[1]} 分。`],
-  [/^(\d+) points, (\d+) ahead of (.+)\.$/, (m) => `${m[1]} 分，领先 ${m[3]} ${m[2]} 分。`],
-  [/^(\d+)th$/, (m) => `第 ${m[1]}`],
-  [/^(\d+) unused stations?$/, (m) => `没用掉的{station} ${m[1]} 个`],
-  [/^(\d+) trains? = (\d+) points?$/, (m) => `${m[1]} {train} = ${m[2]} 分`]
-];
 
 function fill(line: string, helpers: ChineseHelpers): string {
   return line.replace(/\{(train|locomotive|ticket|station|tunnel|ferry)\}/g, (_, name: "train" | "locomotive" | "ticket" | "station" | "tunnel" | "ferry") => helpers[name]);
@@ -306,14 +244,5 @@ function fill(line: string, helpers: ChineseHelpers): string {
 /** The sentence in Chinese, or null when the table has no Chinese for it. */
 export function toChinese(text: string, helpers: ChineseHelpers): string | null {
   const line = chineseLines[text];
-  if (line !== undefined) {
-    return fill(line, helpers);
-  }
-  for (const [pattern, say] of chinesePatterns) {
-    const match = pattern.exec(text);
-    if (match) {
-      return fill(say(match, helpers), helpers);
-    }
-  }
-  return null;
+  return line === undefined ? null : fill(line, helpers);
 }

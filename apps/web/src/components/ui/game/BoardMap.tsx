@@ -167,6 +167,7 @@ export const BoardMap = memo(function BoardMap({
     setFreshRouteIds(added);
     const timeout = window.setTimeout(() => setFreshRouteIds([]), 1200);
     return () => window.clearTimeout(timeout);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, [claimKey]);
 
   return (
@@ -178,7 +179,7 @@ export const BoardMap = memo(function BoardMap({
         role="group"
         lang={config.namesTranslated ? undefined : config.lang}
         data-names={config.namesTranslated ? "translated" : undefined}
-        aria-label={interactive ? "Board map. Arrow keys move between stations and routes; Enter opens one." : "Board map"}
+        aria-label={words.reword(interactive ? "Board map. Arrow keys move between stations and routes; Enter opens one." : "Board map")}
         onKeyDown={interactive ? moveFocus : undefined}
       >
         {scores ? (
@@ -487,11 +488,11 @@ export const BoardMap = memo(function BoardMap({
                 onKeyDown={(event) => activateFromKeyboard(event, (position) => onSelectRoute(route.id, position))}
                 {...navProps(`route:${route.id}`)}
                 aria-label={[
-                  `${getCityName(config, route.from)} to ${getCityName(config, route.to)}`,
+                  `${getCityName(config, route.from)} ${words.reword("to")} ${getCityName(config, route.to)}`,
                   `${route.length} ${words.train(route.length)}`,
-                  route.color === "gray" ? "any color" : words.card(route.color).toLowerCase(),
-                  route.type === "normal" ? null : (config.typeLabelOverrides?.[route.type] ?? route.type),
-                  claimingPlayer ? `claimed by ${claimingPlayer.name}` : "open"
+                  route.color === "gray" ? words.reword("any color") : words.card(route.color).toLowerCase(),
+                  route.type === "normal" ? null : (config.typeLabelOverrides?.[route.type] ?? words.reword(route.type)),
+                  claimingPlayer ? words.say("claimedBy", { player: claimingPlayer.name }) : words.reword("open")
                 ]
                   .filter(Boolean)
                   .join(", ")}
@@ -532,7 +533,7 @@ export const BoardMap = memo(function BoardMap({
                 onClick={(event) => onSelectCity(city.id, { x: event.clientX, y: event.clientY })}
                 onKeyDown={(event) => activateFromKeyboard(event, (position) => onSelectCity(city.id, position))}
                 {...navProps(`city:${city.id}`)}
-                aria-label={`${city.name} station${station ? ", station built" : ""}`}
+                aria-label={words.say("cityOnBoard", { city: city.name, built: Boolean(station) })}
                 aria-pressed={selected}
                 className="city-hitbox"
               />
@@ -582,7 +583,7 @@ export const BoardMap = memo(function BoardMap({
         <ul className="visually-hidden">
           {scores.map(({ playerId, score }) => (
             <li key={playerId}>
-              {game.players.find((item) => item.id === playerId)?.name}: {score} points
+              {words.say("playerScore", { player: String(game.players.find((item) => item.id === playerId)?.name), points: score })}
             </li>
           ))}
         </ul>

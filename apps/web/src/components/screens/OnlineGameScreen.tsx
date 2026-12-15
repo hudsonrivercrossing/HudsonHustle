@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { fromPlayerView, type RoomSnapshot } from "@hudson-hustle/game-core";
 import { getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";
 import { useNames, useTableInLanguage } from "../../app/namesInLanguage";
-import { ChatPanel, type GameplayNotification } from "../ui/game";
+import { ChatPanel, tableMessage, type GameplayNotification } from "../ui/game";
 import { ChangeMapDialog } from "../online";
 import type { OnlineRoom } from "../online/useOnlineRoom";
 import { GameplayScreen } from "./gameplay/GameplayScreen";
@@ -52,7 +52,7 @@ export function OnlineGameScreen({ room, snapshot, playerId, notices, onLeave }:
     }
     if (warnedDeadlineRef.current !== deadline) {
       warnedDeadlineRef.current = deadline;
-      notify(`${TIMER_WARNING_SECONDS} seconds left.`, "warning");
+      notify(tableMessage("secondsLeft", { seconds: TIMER_WARNING_SECONDS }), "warning");
     }
   }, [notify, ownTimer, secondsRemaining, timer?.deadlineAt]);
 
@@ -77,11 +77,12 @@ export function OnlineGameScreen({ room, snapshot, playerId, notices, onLeave }:
       viewerPlayerId={playerId}
       canAct={canAct}
       avatarSeed={roomCode}
-      turnLabel={activePlayer?.id === playerId ? "Your turn" : `Waiting for ${activePlayerName}`}
-      timerLabel={secondsRemaining !== null ? `${secondsRemaining}s left` : turnTimeLimitSeconds > 0 ? `Timer ${turnTimeLimitSeconds}s` : null}
+      turnLabel={activePlayer?.id === playerId ? "Your turn" : tableMessage("waitingFor", { player: activePlayerName })}
+      timerLabel={secondsRemaining !== null ? tableMessage("secondsLeftShort", { seconds: secondsRemaining }) : turnTimeLimitSeconds > 0 ? tableMessage("timerLimit", { seconds: turnTimeLimitSeconds }) : null}
       sidePanel={<ChatPanel messages={room.chatMessages} ownSeatId={room.credentials?.seatId ?? null} onSendMessage={room.sendChatMessage} canSend={!offline} />}
       notifications={[...notifications, ...notices]}
-      connectionNotice={offline ? "Connection lost. Reconnecting…" : null}
+      // Said only once the link has failed; the handshake on entry is not a lost connection.
+      connectionNotice={room.realtimeStatus === "failed" ? "Connection lost. Reconnecting…" : null}
       onAction={room.sendGameAction}
       copy={{
         initialTicketsTitle: "Choose starting tickets",

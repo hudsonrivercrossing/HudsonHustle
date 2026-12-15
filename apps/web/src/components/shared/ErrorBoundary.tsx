@@ -1,4 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import { readLanguage } from "../../app/language";
+import { siteChinese } from "../../app/siteChinese";
+import { onlineSessionKey } from "../../reconnect-token";
 import { storageRemove } from "./safeStorage";
 
 /** The local game and its settings, as written by local play. A broken save is the likeliest cause of a crash on resume. */
@@ -29,16 +32,26 @@ export class ErrorBoundary extends Component<Props, State> {
     if (!error) {
       return this.props.children;
     }
+    // The boundary sits outside the language provider, so it reads the choice itself.
+    const say = (text: string) => (readLanguage() === "zh" ? (siteChinese(text) ?? text) : text);
     return (
       <main className="crash-screen" role="alert">
-        <h1 className="crash-screen__title">The game hit a problem</h1>
-        <p className="crash-screen__copy">Reloading usually fixes it. An online seat is kept, so you can rejoin your room after a reload.</p>
+        <h1 className="crash-screen__title">{say("The game hit a problem")}</h1>
+        <p className="crash-screen__copy">{say("Reloading usually fixes it and keeps your seat in an online room. Back to start leaves the room on this browser.")}</p>
         <div className="crash-screen__actions">
           <button type="button" className="system-button primary-button" onClick={() => window.location.reload()}>
-            <span className="system-button__content">Reload</span>
+            <span className="system-button__content">{say("Reload")}</span>
           </button>
-          <button type="button" className="system-button secondary-button" onClick={() => window.location.assign("/")}>
-            <span className="system-button__content">Back to start</span>
+          <button
+            type="button"
+            className="system-button secondary-button"
+            onClick={() => {
+              // Otherwise the start page would walk straight back into the room that just crashed.
+              storageRemove(onlineSessionKey);
+              window.location.assign("/");
+            }}
+          >
+            <span className="system-button__content">{say("Back to start")}</span>
           </button>
         </div>
         <button
@@ -49,7 +62,7 @@ export class ErrorBoundary extends Component<Props, State> {
             window.location.assign("/");
           }}
         >
-          Still broken? Discard the saved local game and start over
+          {say("Still broken? Discard the saved local game and start over")}
         </button>
         {import.meta.env.DEV ? (
           <details className="crash-screen__details">

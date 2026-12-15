@@ -14,7 +14,7 @@ export function SetupGateway({ onQuickStart, onChooseLocal, onChooseOnline, onOp
 
   return (
     <SetupShell
-      eyebrow="NYC / NJ transit strategy"
+      eyebrow="A route-building game on nine maps"
       title="Hudson Hustle"
       lead="Collect cards, claim routes, connect the cities on your tickets"
       backgroundImageUrl={setupHeroImageUrl}
@@ -37,9 +37,9 @@ export function SetupGateway({ onQuickStart, onChooseLocal, onChooseOnline, onOp
           onClick={onChooseOnline}
           testId="gateway-online"
           ariaLabel="Choose Online mode"
-          kicker="Start Game"
+          kicker="Play with friends"
           code="ONLINE"
-          copy="Create a room, claim a seat."
+          copy="Open a room and send friends the link."
           status=""
         />
       </div>

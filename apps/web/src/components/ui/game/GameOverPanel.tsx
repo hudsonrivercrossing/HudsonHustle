@@ -30,7 +30,7 @@ export function GameOverPanel({ title, subtitle, actions, headlineDelayMs, child
   }, []);
 
   return (
-    <section ref={layerRef} className={`game-over-layer ${settled ? "game-over-layer--settled" : ""}`} aria-label="Final scoreboard" onClick={settle}>
+    <section ref={layerRef} className={`game-over-layer ${settled ? "game-over-layer--settled" : ""}`} aria-label={words.reword("Final scoreboard")} onClick={settle}>
       <div className="game-over-layer__header">
         <div className="game-over-layer__headline" style={{ animationDelay: `${headlineDelayMs}ms` }}>
           <SectionHeader eyebrow={words.reword("Game over")} title={title} variant="ceremony" />

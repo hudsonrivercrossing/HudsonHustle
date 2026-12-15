@@ -1,10 +1,11 @@
 import { getCityName, type GameMove, type GameState, type MapConfig, type RouteClaim, type StationPlacement } from "@hudson-hustle/game-core";
+import { tableMessage, type TableLine } from "../../ui/game";
 
 /** The board as it stood after one move, plus what to say about that move. */
 export interface ReplayStep {
   /** "board" steps change the map; "hand" steps are card draws and ticket choices. */
   kind: "start" | "board" | "hand";
-  caption: string;
+  caption: TableLine;
   playerId: string | null;
   routeClaims: RouteClaim[];
   stations: StationPlacement[];
@@ -35,8 +36,6 @@ function movesOf(game: GameState): GameMove[] {
   ];
 }
 
-const faceLabel = (face: string) => (face === "locomotive" ? "locomotive" : `${face} card`);
-
 /** Step 0 is the empty board; each later step is one public move. */
 export function buildReplaySteps(game: GameState, config: MapConfig, options: ReplayOptions = {}): ReplayStep[] {
   const nameOf = (playerId: string) => game.players.find((player) => player.id === playerId)?.name ?? "A player";
@@ -46,7 +45,7 @@ export function buildReplaySteps(game: GameState, config: MapConfig, options: Re
   const ticketsKept = zero();
   const routeClaims: RouteClaim[] = [];
   const stations: StationPlacement[] = [];
-  const snapshot = (kind: ReplayStep["kind"], caption: string, playerId: string | null): ReplayStep => ({
+  const snapshot = (kind: ReplayStep["kind"], caption: TableLine, playerId: string | null): ReplayStep => ({
     kind,
     caption,
     playerId,
@@ -65,7 +64,7 @@ export function buildReplaySteps(game: GameState, config: MapConfig, options: Re
   for (const move of movesOf(game)) {
     const name = nameOf(move.playerId);
     let kind: ReplayStep["kind"] = "hand";
-    let caption: string;
+    let caption: TableLine;
     if (move.type === "route_claimed") {
       const claim = game.routeClaims.find((entry) => entry.routeId === move.routeId);
       const ends = endsOf(move.routeId);
@@ -75,8 +74,7 @@ export function buildReplaySteps(game: GameState, config: MapConfig, options: Re
       routeClaims.push(claim);
       routePoints[move.playerId] = (routePoints[move.playerId] ?? 0) + move.points;
       kind = "board";
-      const surcharge = move.tunnel && move.tunnel.extraCost > 0 ? `, paying ${move.tunnel.extraCost} extra for the tunnel` : "";
-      caption = move.points > 0 ? `${name} claimed ${ends} for ${move.points}${surcharge}.` : `${name} claimed ${ends}${surcharge}.`;
+      caption = tableMessage("replayClaimed", { player: name, route: ends, points: move.points, extra: move.tunnel?.extraCost ?? 0 });
     } else if (move.type === "station_built") {
       const station = game.stations.find((entry) => entry.cityId === move.cityId);
       if (!station) {
@@ -84,16 +82,15 @@ export function buildReplaySteps(game: GameState, config: MapConfig, options: Re
       }
       stations.push(station);
       kind = "board";
-      caption = `${name} built a station in ${getCityName(config, move.cityId)}.`;
+      caption = tableMessage("builtStation", { player: name, city: getCityName(config, move.cityId) });
     } else if (move.type === "card_drawn") {
       cardsDrawn[move.playerId] = (cardsDrawn[move.playerId] ?? 0) + 1;
-      caption = move.source === "market" ? `${name} took a face-up ${faceLabel(move.color)}.` : `${name} drew a card from the deck.`;
+      caption = move.source === "market" ? tableMessage("replayTookFaceUp", { player: name, card: move.color }) : tableMessage("replayDrewFromDeck", { player: name });
     } else if (move.type === "tickets_kept") {
       ticketsKept[move.playerId] = (ticketsKept[move.playerId] ?? 0) + move.count;
-      const tickets = move.count === 1 ? "1 ticket" : `${move.count} tickets`;
-      caption = move.initial ? `${name} kept ${tickets} to start.` : `${name} drew tickets and kept ${move.count}.`;
+      caption = tableMessage(move.initial ? "keptToStart" : "drewTicketsKept", { player: name, count: move.count });
     } else {
-      caption = `${name} tried the tunnel ${endsOf(move.routeId) ?? "route"} and could not pay the extra cost.`;
+      caption = tableMessage("triedTunnel", { player: name, route: endsOf(move.routeId) ?? "route" });
     }
     if (kind === "hand" && options.boardOnly) {
       continue;

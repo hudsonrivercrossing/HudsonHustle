@@ -1,3 +1,4 @@
-# Room pages are private invitations, not pages to list.
+# Room pages are private invitations. They are served with an X-Robots-Tag: noindex header
+# (vercel.json), which a crawler can only see if it is allowed to fetch the page, so nothing is disallowed here.
 User-agent: *
-Disallow: /room/
+Allow: /

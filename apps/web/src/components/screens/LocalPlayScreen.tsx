@@ -1,12 +1,14 @@
+import { readLanguage } from "../../app/language";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { getCurrentPlayer } from "@hudson-hustle/game-core";
+import { getCurrentPlayer, minimumTicketsToKeep } from "@hudson-hustle/game-core";
 import { useNames, useTableInLanguage } from "../../app/namesInLanguage";
-import { botName, hudsonHustleCurrentConfigId, hudsonHustleReleasedConfigs, getHudsonHustleMapByConfigId, getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";
-import { TurnPanel, type TurnPanelState } from "../ui/game";
-import { GuidebookScreen } from "./GuidebookScreen";
-import { HandoffModal, isBotTurn, soloPlayerId, useLocalGame } from "../local";
+import { botName, hudsonHustleCurrentConfigId, hudsonHustleReleasedConfigs, getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";
+import { TurnPanel, tableMessage, type TableLine, type TurnPanelState } from "../ui/game";
+import { GuidebookScreen } from "./lazyScreens";
+import { HandoffModal, isBotTurn, soloPlayerId, turnEndingMove, useLocalGame } from "../local";
 import { SetupScreen } from "./SetupScreen";
 import { GameplayScreen } from "./gameplay/GameplayScreen";
+import { turnSummaryMessage } from "./gameplay/gameNotifications";
 import { useGameNotifications } from "./gameplay/useGameNotifications";
 
 interface LocalPlayScreenProps {
@@ -20,8 +22,8 @@ export function LocalPlayScreen({ onReturnToGateway, quickStart = false }: Local
   const [guideOpen, setGuideOpen] = useState(false);
   // The notifier needs the game and the game reports its problems through the notifier,
   // so a problem is held here for one render and announced by the effect below.
-  const [problem, setProblem] = useState<{ message: string; id: number } | null>(null);
-  const reportProblem = useCallback((message: string) => setProblem((current) => ({ message, id: (current?.id ?? 0) + 1 })), []);
+  const [problem, setProblem] = useState<{ message: TableLine; id: number } | null>(null);
+  const reportProblem = useCallback((message: TableLine) => setProblem((current) => ({ message, id: (current?.id ?? 0) + 1 })), []);
   const local = useLocalGame({ onProblem: reportProblem });
   const { session } = local;
   // Once per visit, and never over a saved game: that one is offered on the setup screen instead.
@@ -33,7 +35,7 @@ export function LocalPlayScreen({ onReturnToGateway, quickStart = false }: Local
     quickStarted.current = true;
     if (!local.hasSavedGame) {
       local.start({
-        playerNames: ["Player 1", botName(hudsonHustleCurrentConfigId, "easy", 0)],
+        playerNames: [readLanguage() === "zh" ? "玩家 1" : "Player 1", botName(hudsonHustleCurrentConfigId, "easy", 0)],
         botSeatIds: ["seat-2"],
         botDifficulty: "easy",
         configId: hudsonHustleCurrentConfigId,
@@ -81,12 +83,22 @@ export function LocalPlayScreen({ onReturnToGateway, quickStart = false }: Local
   const viewerId = soloId ?? activePlayer.id;
   const turnFinished = game.turn.stage === "awaitingHandoff";
   const nextPlayer = game.players[(game.activePlayerIndex + 1) % game.players.length];
+  // What a turn did is said from the move the rules recorded, with the names this reader is shown:
+  // the game on screen already has bots and stations in the chosen language.
+  const said = { players: game.players, config: localMap };
+  const finishedMove = turnEndingMove(game);
+  const previous = session.previousTurn;
+  const previousTurnSummary = !previous
+    ? null
+    : previous.kind === "move"
+      ? turnSummaryMessage(previous.move, said)
+      : tableMessage("botPlayed", { player: game.players.find((player) => player.id === previous.playerId)?.name ?? "" });
   const turnPanelState: TurnPanelState = isCurrentPlayerLocalBot
     ? { kind: "waiting", activePlayerName: activePlayer.name }
     : activePlayer.pendingTickets.length > 0
-      ? { kind: "tickets", minimumKeep: game.phase === "initialTickets" ? 2 : 1 }
+      ? { kind: "tickets", minimumKeep: minimumTicketsToKeep(game.phase) }
       : turnFinished
-        ? { kind: "finished", summary: game.turn.summary, nextPlayerName: nextPlayer.name, handsOver: soloId === null, onPass: local.pass }
+        ? { kind: "finished", summary: finishedMove ? turnSummaryMessage(finishedMove, said) : null, nextPlayerName: nextPlayer.name, handsOver: soloId === null, onPass: local.pass }
         : game.turn.stage === "drawing"
           ? { kind: "drawing" }
           : { kind: "idle" };
@@ -102,15 +114,15 @@ export function LocalPlayScreen({ onReturnToGateway, quickStart = false }: Local
       privateInfoHidden={visibility !== "visible"}
       ticketChoiceSuppressed={isCurrentPlayerLocalBot}
       avatarSeed={game.players.map((player) => player.id).join("|")}
-      turnLabel={`${activePlayer.name}'s turn`}
-      timerLabel={local.secondsRemaining === null ? null : `${local.secondsRemaining}s left`}
+      turnLabel={tableMessage("turnOf", { player: activePlayer.name })}
+      timerLabel={local.secondsRemaining === null ? null : tableMessage("secondsLeftShort", { seconds: local.secondsRemaining })}
       announceTurn={soloId !== null}
       sidePanel={visibility === "visible" && game.phase !== "gameOver" ? <TurnPanel state={turnPanelState} /> : <div />}
       notifications={notifications}
       onAction={local.act}
       copy={{
-        initialTicketsTitle: `${activePlayer.name}, choose starting tickets`,
-        drawnTicketsTitle: `${activePlayer.name}, keep new tickets`,
+        initialTicketsTitle: tableMessage("chooseStartingTicketsFor", { player: activePlayer.name }),
+        drawnTicketsTitle: tableMessage("keepNewTicketsFor", { player: activePlayer.name }),
         leaveLabel: "Leave game",
         leaveBody: "You will return to setup and the saved game will be deleted."
       }}
@@ -118,7 +130,7 @@ export function LocalPlayScreen({ onReturnToGateway, quickStart = false }: Local
       onLeave={local.leave}
     >
       {visibility === "handoff" && game.phase !== "gameOver" ? (
-        <HandoffModal playerName={activePlayer.name} previousTurnSummary={session.previousTurnSummary ? names.sentence(session.previousTurnSummary, getHudsonHustleMapByConfigId(configId)) : session.previousTurnSummary} onReady={local.ready} />
+        <HandoffModal playerName={activePlayer.name} previousTurnSummary={previousTurnSummary} onReady={local.ready} />
       ) : null}
     </GameplayScreen>
   );

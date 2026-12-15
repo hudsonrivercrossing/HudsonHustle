@@ -25,7 +25,7 @@ export function EndgameGrid({ ledgers, playerPalette, revealStepMs, totalBeat }:
         >
           <header className="endgame-card__header">
             <span className="endgame-card__rank" style={finale}>
-              {words.reword(ledger.isWinner ? "Winner" : (ordinals[ledger.rank - 1] ?? `${ledger.rank}th`))}
+              {ledger.isWinner ? words.reword("Winner") : ordinals[ledger.rank - 1] ? words.reword(ordinals[ledger.rank - 1]) : words.say("nthPlace", { rank: ledger.rank })}
             </span>
             <h3 className="endgame-card__name">
               <span className="endgame-card__chip" aria-hidden="true" />

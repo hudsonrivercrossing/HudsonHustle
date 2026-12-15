@@ -42,7 +42,7 @@ export function EndgameBreakdown({ ledger, revealStepMs, totalBeat }: EndgameBre
       ))}
       <div className="endgame-breakdown__row" style={at()}>
         <dt>
-          {words.reword(`${ledger.stationsLeft} unused ${ledger.stationsLeft === 1 ? "station" : "stations"}`)}
+          {words.say("unusedStations", { count: ledger.stationsLeft })}
         </dt>
         <dd>{signed(ledger.stationBonus)}</dd>
       </div>

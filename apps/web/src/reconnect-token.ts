@@ -4,6 +4,9 @@ export interface ReconnectCredentials {
   playerSecret: string;
 }
 
+/** Where a browser keeps its seat in an online room. */
+export const onlineSessionKey = "hudson-hustle-multiplayer-session-v2";
+
 const reconnectTokenPrefix = "hh1.";
 
 function bytesToBase64(bytes: Uint8Array): string {

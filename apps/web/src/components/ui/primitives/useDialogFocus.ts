@@ -2,6 +2,9 @@ import { useEffect, type RefObject } from "react";
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+/** Dialogs that are open, in the order they opened. Escape and the Tab trap belong to the last one only. */
+const openDialogs: HTMLElement[] = [];
+
 interface DialogFocusOptions {
   /** Keep Tab inside the container. Off for a panel that sits beside content the user may still reach. */
   trap?: boolean;
@@ -22,8 +25,10 @@ export function useDialogFocus(containerRef: RefObject<HTMLElement>, { trap = fa
     const previous = document.activeElement instanceof HTMLElement || document.activeElement instanceof SVGElement ? document.activeElement : null;
     const first = container.querySelector<HTMLElement>("[data-autofocus]") ?? container.querySelector<HTMLElement>(FOCUSABLE) ?? container;
     first.focus({ preventScroll: true });
+    openDialogs.push(container);
 
     return () => {
+      openDialogs.splice(openDialogs.indexOf(container), 1);
       // Only move focus if it is still inside the dialog; the user may have moved on already.
       if (!container.contains(document.activeElement) && document.activeElement !== document.body) {
         return;
@@ -38,7 +43,8 @@ export function useDialogFocus(containerRef: RefObject<HTMLElement>, { trap = fa
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       const container = containerRef.current;
-      if (!container) {
+      // A dialog opened over this one answers the key; one press must not close both.
+      if (!container || openDialogs.at(-1) !== container) {
         return;
       }
       if (event.key === "Escape" && onEscape) {

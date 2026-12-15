@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useLanguage } from "../../app/language";
+import type { SiteSay } from "../../app/siteMessages";
 import { LanguageSwitch } from "../shared/LanguageSwitch";
 import { Button } from "../ui/primitives/Button";
 
@@ -31,6 +32,8 @@ export function SetupShell({
   const { t } = useLanguage();
   return (
     <main
+      tabIndex={-1}
+      data-focus-fallback
       className={["setup-board-shell", className].filter(Boolean).join(" ")}
       style={{
         ["--setup-gateway-image" as string]: `url("${backgroundImageUrl}")`
@@ -175,7 +178,7 @@ interface ModeSwitchProps<T extends string> {
   label?: string;
 }
 
-export function ModeSwitch<T extends string>({ options, value, onChange, label = "Setup mode" }: ModeSwitchProps<T>): JSX.Element {
+export function ModeSwitch<T extends string>({ options, value, onChange, label = "Host or join" }: ModeSwitchProps<T>): JSX.Element {
   const { t } = useLanguage();
   return (
     <div className="setup-mode-selector" role="group" aria-label={t(label)}>
@@ -330,25 +333,31 @@ const mapThumbnails = {
   }
 } as const;
 
-function mapThumbnailKind(configId: string, mapName: string): keyof typeof mapThumbnails {
-  const text = `${configId} ${mapName}`.toLowerCase();
-  if (text.includes("berlin")) return "berlin";
-  if (text.includes("henan") || text.includes("河南")) return "henan";
-  if (text.includes("china") || text.includes("中国")) return "china";
-  if (text.includes("japan") || text.includes("日本")) return "japan";
-  if (text.includes("xiyou") || text.includes("西游")) return "xiyou";
-  if (text.includes("eighty")) return "eightyDays";
-  if (text.includes("western-regions") || text.includes("西域")) return "westernRegions";
-  if (text.includes("eurasia") || text.includes("丝路")) return "eurasiaRing";
-  return "hudson";
-}
+/**
+ * Which picture each map has, by config id. Every map a player can pick must be listed here: a test
+ * fails for a released map that is not, because the only thing to show for an unknown id is New York.
+ */
+export const mapThumbnailKindByConfigId: Record<string, keyof typeof mapThumbnails> = {
+  "v0.3-atlantic-hoboken": "hudson",
+  "v0.4-flushing-newark-airport": "hudson",
+  "v0.5-river-crossings": "hudson",
+  berlin: "berlin",
+  henan: "henan",
+  china: "china",
+  japan: "japan",
+  xiyou: "xiyou",
+  "eighty-days": "eightyDays",
+  "western-regions": "westernRegions",
+  "eurasia-ring": "eurasiaRing"
+};
 
 export function MapThumbnail({ configId, mapName, version }: MapThumbnailProps): JSX.Element {
-  const kind = mapThumbnailKind(configId, mapName);
+  // A room can be on a map this build of the page does not have; New York stands in for it.
+  const kind = mapThumbnailKindByConfigId[configId] ?? "hudson";
   const { shortLabel, water, routes } = mapThumbnails[kind];
   return (
-    <div className={`map-thumbnail map-thumbnail--${kind === "eightyDays" ? "eighty-days" : kind === "westernRegions" ? "western-regions" : kind === "eurasiaRing" ? "eurasia-ring" : kind}`} aria-label={`${mapName} map preview`}>
-      <svg viewBox="0 0 320 180" role="img" aria-hidden="true" focusable="false">
+    <div className={`map-thumbnail map-thumbnail--${kind === "eightyDays" ? "eighty-days" : kind === "westernRegions" ? "western-regions" : kind === "eurasiaRing" ? "eurasia-ring" : kind}`} role="img" aria-label={mapName}>
+      <svg viewBox="0 0 320 180" aria-hidden="true" focusable="false">
         <path className="map-thumbnail__water" d={water} />
         <path className="map-thumbnail__route map-thumbnail__route--a" d={routes[0]} />
         <path className="map-thumbnail__route map-thumbnail__route--b" d={routes[1]} />
@@ -397,11 +406,12 @@ interface MapChoice {
 /**
  * The maps as a picker should list them: smallest first, each with its size and length, and the
  * smallest marked as the one to learn on. A name alone tells a new player nothing about which to pick.
+ * `say` words each label in the reader's language.
  */
-export function mapChoices<T extends MapChoice>(maps: ReadonlyArray<T>): Array<{ configId: string; label: string }> {
+export function mapChoices<T extends MapChoice>(maps: ReadonlyArray<T>, say: SiteSay): Array<{ configId: string; label: string }> {
   const bySize = [...maps].sort((left, right) => left.routeCount - right.routeCount || left.mapName.localeCompare(right.mapName));
   return bySize.map((map, index) => ({
     configId: map.configId,
-    label: `${map.mapName} · ${map.cityCount} stops · about ${estimatedMinutes(map.routeCount)} min${index === 0 && bySize.length > 1 ? " · good first map" : ""}`
+    label: say("mapChoice", { map: map.mapName, stops: map.cityCount, minutes: estimatedMinutes(map.routeCount), goodFirst: index === 0 && bySize.length > 1 })
   }));
 }

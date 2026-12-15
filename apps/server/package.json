@@ -12,13 +12,13 @@
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
-    "@fastify/cors": "^10.0.2",
+    "@fastify/cors": "^10.1.0",
     "@hudson-hustle/game-core": "workspace:*",
     "@hudson-hustle/game-data": "workspace:*",
-    "drizzle-orm": "^0.39.1",
-    "fastify": "^5.2.1",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.9",
     "postgres": "^3.4.5",
-    "socket.io": "^4.8.1"
+    "socket.io": "^4.8.4"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

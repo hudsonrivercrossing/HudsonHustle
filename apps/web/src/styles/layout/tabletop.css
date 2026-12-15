@@ -24,15 +24,19 @@
 }
 
 /* The last thing that happened at the table, said once in the bar instead of popping up over the board. */
+/* Two lines, because in a local game this is the only record of what a bot just did. */
 .tabletop__news {
+  display: -webkit-box;
   min-width: 0;
   margin: 0;
   overflow: hidden;
   color: var(--hud-paper-soft);
   font-size: var(--type-sm);
+  line-height: 1.25;
   text-align: right;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 /* The bar sits above the table, so what opens from it (the scoring note) is not covered by the board or the cards. */

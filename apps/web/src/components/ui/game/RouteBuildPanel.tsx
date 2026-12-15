@@ -53,12 +53,12 @@ export function RouteBuildPanel({
       <div className="detail-card__summary">
         <div className="detail-card__facts">
           <span className="detail-card__fact">{route.length} {words.train(route.length)}</span>
-          <span className="detail-card__fact">{kind}</span>
+          {route.type === "normal" ? null : <span className="detail-card__fact">{kind}</span>}
           <span className="detail-card__fact">{route.color === "gray" ? words.reword("gray route") : words.card(route.color).toLowerCase()}</span>
           {route.locomotiveCost ? (
             <span className="detail-card__fact">{route.locomotiveCost} {words.locomotive(route.locomotiveCost)}</span>
           ) : null}
-          <span className="detail-card__fact detail-card__fact--worth">{words.reword(`${points} ${points === 1 ? "point" : "points"}`)}</span>
+          <span className="detail-card__fact detail-card__fact--worth">{words.say("routeWorth", { points })}</span>
         </div>
         {claimedByName ? null : <p className="detail-card__prompt">{costSummary}</p>}
         {claimedByName
@@ -85,7 +85,7 @@ export function RouteBuildPanel({
               onClick={() => onClaim(color)}
             >
               <CardSwatch face={color} color={cardPalette[color]} />
-              {words.reword(`Claim ${words.card(color)}`)}
+              {words.say("claimWith", { card: color })}
             </ChoiceChipButton>
           ))
         ) : (

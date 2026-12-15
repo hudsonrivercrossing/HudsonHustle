@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useDialogFocus } from "../primitives/useDialogFocus";
+import { useQuietExit } from "../primitives/useQuietExit";
 import { useMapWords } from "./mapWords";
 
 interface FloatingBuildPanelProps {
@@ -90,23 +91,31 @@ export function FloatingBuildPanel({ children, onClose, anchor = null, avoid = n
     const observer = new ResizeObserver(place);
     observer.observe(panel);
     return () => observer.disconnect();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, [anchor?.x, anchor?.y, avoid?.left, avoid?.top, avoid?.right, avoid?.bottom, sheet]);
 
   // Focus goes into the panel when it opens and back to the route or station that opened it when it closes.
   useDialogFocus(ref, { onEscape: onClose });
+  useQuietExit(ref);
 
   // Dragging the sheet down follows the finger; past a third of its height, or a quick flick, lets it go.
   const drag = useRef<{ startY: number; startTime: number } | null>(null);
-  const [pull, setPull] = useState<number | null>(null);
+  // The sheet is moved by writing its style directly: a render for every pointer move would be work
+  // the finger has to wait for.
+  const follow = (pull: number | null) => {
+    if (!ref.current) return;
+    ref.current.style.transform = pull === null ? "" : `translateY(${pull}px)`;
+    ref.current.style.transition = pull === null ? "" : "none";
+  };
   const grip = sheet
     ? {
         onPointerDown: (event: React.PointerEvent<HTMLDivElement>) => {
           drag.current = { startY: event.clientY, startTime: event.timeStamp };
           event.currentTarget.setPointerCapture(event.pointerId);
-          setPull(0);
+          follow(0);
         },
         onPointerMove: (event: React.PointerEvent<HTMLDivElement>) => {
-          if (drag.current) setPull(Math.max(0, event.clientY - drag.current.startY));
+          if (drag.current) follow(Math.max(0, event.clientY - drag.current.startY));
         },
         onPointerUp: (event: React.PointerEvent<HTMLDivElement>) => {
           const start = drag.current;
@@ -115,20 +124,18 @@ export function FloatingBuildPanel({ children, onClose, anchor = null, avoid = n
           const distance = Math.max(0, event.clientY - start.startY);
           const speed = distance / Math.max(1, event.timeStamp - start.startTime);
           const height = ref.current?.offsetHeight ?? 240;
-          setPull(null);
+          follow(null);
           if (distance > height / 3 || speed > 0.6) onClose();
         },
         onPointerCancel: () => {
           drag.current = null;
-          setPull(null);
+          follow(null);
         }
       }
     : null;
 
   const style: React.CSSProperties = sheet
-    ? pull === null
-      ? {}
-      : { transform: `translateY(${pull}px)`, transition: "none" }
+    ? {}
     : pos
     ? { position: "fixed", top: pos.top, left: pos.left }
     : {};

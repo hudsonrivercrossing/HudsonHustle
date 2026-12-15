@@ -15,7 +15,7 @@ import {
   type BotDecisionContext,
   type SeatTicket
 } from "./bot-shared.js";
-import { longestTrail, paymentSpend, routePoints, scoreTickets, stationCost as ruleStationCost } from "./rules.js";
+import { longestTrail, paymentSpend, routePoints, scoreTickets, stationCost as ruleStationCost, triggersFinalRound } from "./rules.js";
 
 
 const tuning = {
@@ -402,7 +402,7 @@ function spareValue(board: Board, route: RouteDef): number {
 }
 
 function wouldEndOwnGame(board: Board, route: RouteDef): boolean {
-  return board.me.trainsLeft - route.length <= 2;
+  return triggersFinalRound(board.me.trainsLeft - route.length);
 }
 
 /** Claims the most important planned route it can pay for, or builds a planned station. */

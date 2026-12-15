@@ -90,6 +90,16 @@
   .table-supply__card:hover:not(:disabled) {
     transform: translateY(-4px);
   }
+
+  /* The lift would carry the card out from under a cursor resting on its bottom edge, and the hover
+     would flicker. A strip below the lifted card keeps the cursor on it. */
+  .table-supply__deck:hover:not(:disabled)::after,
+  .table-supply__card:hover:not(:disabled)::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--space-stack-xs);
+  }
 }
 
 @media (max-width: 760px), (orientation: landscape) and (max-height: 500px) and (min-width: 560px) {

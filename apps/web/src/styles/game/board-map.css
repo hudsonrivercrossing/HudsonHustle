@@ -75,8 +75,8 @@
 
 /* A Chinese table sets its sentences in the system's face (theme.css), but the board keeps the map's own:
    the smaller name under a station is set in the body face, and the map's subset holds its characters. */
-.board-map[lang="zh-Hans"] {
-  --font-body: "IBM Plex Sans", "LXGW WenKai", "Klee One", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+.board-map[lang|="zh"] {
+  --font-body: "IBM Plex Sans", var(--map-face, "LXGW WenKai"), "Klee One", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
 /* The same name in a second script, small, under the name; it is a .board-label too, so it takes that
@@ -432,6 +432,13 @@ text.board-label.board-label-sub {
   transform-box: fill-box;
   transform-origin: center;
   animation: car-land 260ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+/* Each car waits its turn on a delay; with motion reduced none of them should wait, invisible. */
+@media (prefers-reduced-motion: reduce) {
+  .route-car--landing {
+    animation: none;
+  }
 }
 
 @keyframes car-land {

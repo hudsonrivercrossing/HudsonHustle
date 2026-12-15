@@ -46,7 +46,7 @@ export function ChangeMapDialog({ maps, currentConfigId, offlineNames, starting,
           {selected ? (
             <p className="change-map__meta">
               {/* ~0.6 min per route + 20 min base from playtesting, as on the setup screen */}
-              {words.reword(`${selected.cityCount} stops · ${selected.routeCount} routes · about ${estimatedMinutes(selected.routeCount)} min`)}
+              {words.say("mapFacts", { stops: selected.cityCount, routes: selected.routeCount, minutes: estimatedMinutes(selected.routeCount) })}
             </p>
           ) : null}
         </div>
@@ -54,7 +54,7 @@ export function ChangeMapDialog({ maps, currentConfigId, offlineNames, starting,
       <p>{words.reword("Everyone keeps their seat. The new game starts for the whole room as soon as you start it.")}</p>
       {offlineNames.length > 0 ? (
         <p className="change-map__offline" role="status">
-          {words.reword(`Not connected right now: ${offlineNames.join(", ")}`)}
+          {words.say("notConnected", { names: offlineNames })}
         </p>
       ) : null}
       <div className="setup-actions">

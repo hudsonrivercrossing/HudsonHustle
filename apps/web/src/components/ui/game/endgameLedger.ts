@@ -1,4 +1,5 @@
 import { getCityName, type GameState, type MapConfig } from "@hudson-hustle/game-core";
+import { tableMessage, type TableMessage } from "./tableMessages";
 
 type Player = GameState["players"][number];
 
@@ -63,25 +64,21 @@ export function buildEndgameLedgers(players: Player[], config: MapConfig): Endga
 }
 
 /** "Cy wins", or the names of everyone tied for first. */
-export function describeWinner(ledgers: EndgameLedger[]): string {
+export function describeWinner(ledgers: EndgameLedger[]): TableMessage {
   const winners = ledgers.filter((ledger) => ledger.isWinner).map((ledger) => ledger.name);
-  if (winners.length === 1) {
-    return `${winners[0]} wins`;
-  }
-  return `${winners.slice(0, -1).join(", ")} and ${winners[winners.length - 1]} tie`;
+  return winners.length === 1 ? tableMessage("wins", { player: winners[0] }) : tableMessage("tie", { players: winners });
 }
 
 /** How far ahead the winner finished, worded for the line under the headline. */
-export function describeMargin(ledgers: EndgameLedger[]): string {
+export function describeMargin(ledgers: EndgameLedger[]): TableMessage | null {
   const [first, second] = ledgers;
   if (!first) {
-    return "";
+    return null;
   }
   if (!second || first.total === second.total) {
-    return `${first.total} points.`;
+    return tableMessage("finalPoints", { points: first.total });
   }
-  const gap = first.total - second.total;
-  return `${first.total} points, ${gap} ahead of ${second.name}.`;
+  return tableMessage("finalMargin", { points: first.total, gap: first.total - second.total, runnerUp: second.name });
 }
 
 export function signed(points: number): string {

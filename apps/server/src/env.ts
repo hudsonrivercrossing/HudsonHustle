@@ -4,20 +4,8 @@ export interface ServerEnv {
   databaseUrl: string | null;
   /** Rooms one address may create per minute. Raised for the end-to-end suite, which creates many from one machine. */
   roomCreateLimitPerMinute: number;
-}
-
-function buildDatabaseUrlFromPgEnv(): string | null {
-  const host = process.env.PGHOST;
-  const port = process.env.PGPORT;
-  const user = process.env.PGUSER;
-  const password = process.env.PGPASSWORD;
-  const database = process.env.PGDATABASE;
-
-  if (!host || !port || !user || !password || !database) {
-    return null;
-  }
-
-  return `postgres://${encodeURIComponent(user)}:${encodeURIComponent(password)}@${host}:${port}/${database}?sslmode=require`;
+  /** Requests one address may make about rooms per minute. A table of four uses a few dozen; the end-to-end suite uses far more. */
+  roomRequestLimitPerMinute: number;
 }
 
 function positiveInt(raw: string | undefined, fallback: number): number {
@@ -31,7 +19,20 @@ export function readServerEnv(): ServerEnv {
     corsOrigin:
       process.env.CORS_ORIGIN ??
       "http://127.0.0.1:5173,http://127.0.0.1:5174,http://127.0.0.1:5175,http://127.0.0.1:4173,http://localhost:5173,http://localhost:5174,http://localhost:5175,http://localhost:4173",
-    databaseUrl: process.env.DATABASE_URL ?? buildDatabaseUrlFromPgEnv(),
-    roomCreateLimitPerMinute: positiveInt(process.env.ROOM_CREATE_LIMIT_PER_MINUTE, 10)
+    // Only `DATABASE_URL`. The loose `PG*` variables are deliberately not read: a developer's shell often
+    // exports them for another project, and this server migrates whatever database it is pointed at.
+    databaseUrl: process.env.DATABASE_URL?.trim() || null,
+    roomCreateLimitPerMinute: positiveInt(process.env.ROOM_CREATE_LIMIT_PER_MINUTE, 10),
+    roomRequestLimitPerMinute: positiveInt(process.env.ROOM_REQUEST_LIMIT_PER_MINUTE, 300)
   };
+}
+
+/** Where rooms will be kept, without the password: for the boot log. */
+export function describeDatabase(databaseUrl: string): string {
+  try {
+    const url = new URL(databaseUrl);
+    return `${url.hostname}${url.port ? `:${url.port}` : ""}${url.pathname}`;
+  } catch {
+    return "a database whose address could not be read";
+  }
 }

@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
 import type { GameEvent, MapConfig } from "@hudson-hustle/game-core";
-import { notificationsFromEvents, type NotificationContext } from "./gameNotifications";
+import { mapWords } from "../../ui/game";
+import { notificationsFromEvents as notificationsOf, turnSummaryMessage, type NotificationContext, type PendingDraws } from "./gameNotifications";
+
+const english = mapWords(undefined);
+const chinese = mapWords(undefined, { lang: "zh" });
+
+/** The notifications as an English table shows them: these are the sentences a player reads. */
+function notificationsFromEvents(events: GameEvent[], context: NotificationContext, pendingDraws: PendingDraws | null) {
+  const result = notificationsOf(events, context, pendingDraws);
+  return { ...result, messages: result.messages.map((entry) => ({ ...entry, message: english.show(entry.message) })) };
+}
 
 const context: NotificationContext = {
   players: [
@@ -134,5 +144,33 @@ describe("notificationsFromEvents", () => {
       null
     );
     expect(messages[0].message).toBe("A player claimed nowhere for 1 point.");
+  });
+});
+
+describe("turnSummaryMessage", () => {
+  const said = (body: Record<string, unknown>, words = english) => {
+    const message = turnSummaryMessage(event(body), context);
+    return message ? words.show(message) : null;
+  };
+
+  it("says what ended a turn in the words the rules used to write", () => {
+    expect(said({ type: "card_drawn", playerId: "p1", source: "deck" })).toBe("Ava finished drawing cards.");
+    expect(said({ type: "route_claimed", playerId: "p2", routeId: "sec-penn", points: 4 })).toBe("Beau claimed Secaucus → Penn District.");
+    expect(said({ type: "tunnel_failed", playerId: "p1", routeId: "sec-penn" })).toBe("Ava could not cover the tunnel surcharge.");
+    expect(said({ type: "station_built", playerId: "p2", cityId: "penn" })).toBe("Beau built a station in Penn District.");
+    expect(said({ type: "tickets_kept", playerId: "p1", count: 2, initial: false })).toBe("Ava kept 2 new tickets.");
+  });
+
+  it("says the same in Chinese, with the names it was given", () => {
+    expect(said({ type: "card_drawn", playerId: "p1", source: "deck" }, chinese)).toBe("Ava 抽完牌了。");
+    expect(said({ type: "route_claimed", playerId: "p2", routeId: "sec-penn", points: 4 }, chinese)).toBe("Beau 占了 Secaucus → Penn District。");
+    expect(said({ type: "tunnel_failed", playerId: "p1", routeId: "sec-penn" }, chinese)).toBe("Ava 付不出隧道的加价。");
+    expect(said({ type: "station_built", playerId: "p2", cityId: "penn" }, chinese)).toBe("Beau 在 Penn District 建了车站。");
+    expect(said({ type: "tickets_kept", playerId: "p1", count: 2, initial: false }, chinese)).toBe("Ava 留下了 2 张新车票。");
+  });
+
+  it("has nothing to say about an event that does not end a turn", () => {
+    expect(said({ type: "turn_started", playerId: "p1" })).toBeNull();
+    expect(said({ type: "game_over" })).toBeNull();
   });
 });

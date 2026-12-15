@@ -5,7 +5,7 @@ import type { StoredRoomRecord } from "../src/persistence/types";
 import { SystemTurnClock } from "../src/turn-clock";
 import { RoomService } from "../src/room-service";
 
-const CONFIG_ID = "v0.4-flushing-newark-airport";
+const CONFIG_ID = "v0.5-river-crossings";
 
 /** A repository whose writes take time, and which notices if two overlap for the same room. */
 class SlowRepository extends MemoryRoomRepository {

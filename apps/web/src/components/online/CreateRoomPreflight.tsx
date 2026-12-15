@@ -20,16 +20,16 @@ export function CreateRoomPreflight({
   selectedConfig,
   configId
 }: CreateRoomPreflightProps): JSX.Element {
-  const { t } = useLanguage();
+  const { t, say } = useLanguage();
   return (
     <div className="setup-preflight-card">
-      <span className="setup-preflight-card__eyebrow">{t("Table preflight")}</span>
+      <span className="setup-preflight-card__eyebrow">{t("This table")}</span>
       <MapThumbnail configId={selectedConfig?.configId ?? configId} mapName={selectedConfig?.mapName ?? "Hudson Hustle"} version={selectedConfig?.version} />
       <div className="setup-summary-stack">
         <SetupSummaryRow label="Host" value={hostName.trim() || "Host"} />
-        <SetupSummaryRow label="Seats" value={`${Math.max(1, playerCount - plannedBotCount)} human`} detail={`${plannedBotCount} bot`} />
+        <SetupSummaryRow label="Seats" value={say("humans", { count: Math.max(1, playerCount - plannedBotCount) })} detail={say("bots", { count: plannedBotCount })} />
         <SetupSummaryRow label="Map" value={selectedConfig?.mapName ?? "Map"} />
-        <SetupSummaryRow label="Timer" value={turnTimeLimitSeconds === 0 ? "Untimed" : `${turnTimeLimitSeconds}s`} />
+        <SetupSummaryRow label="Timer" value={turnTimeLimitSeconds === 0 ? "Untimed" : say("seconds", { seconds: turnTimeLimitSeconds })} />
       </div>
     </div>
   );

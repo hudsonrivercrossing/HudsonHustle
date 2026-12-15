@@ -137,6 +137,7 @@ const english = (n: GuideNumbers): GuideContent => ({
       points: [
         "One screen: players take turns at the same device. Between turns the cards are covered until the next player says they are ready. Alone against bots, nothing is covered.",
         "Online: one player opens a room and sends the link. Everyone marks ready, and the host starts the game.",
+        "With a turn timer, a turn that runs out is finished for you: the fewest tickets are kept, or cards are drawn from the deck. Online, the same is done for a player who has left the table.",
         "Bots follow the same rules and score the same way as people.",
         "Tips appear the first time each thing comes up at the table. In a game, this page has a button that shows them again."
       ]
@@ -245,6 +246,7 @@ const chinese = (n: GuideNumbers): GuideContent => ({
       points: [
         "同屏：大家在同一台设备上轮流走。换人时手牌会盖住，等下一位说准备好了再亮出来。一个人对机器人时什么都不盖。",
         "联机：一个人开房间，把链接发出去。每个人点准备，然后房主开局。",
+        "开了计时的桌上，时间用完会替你走完这一回合：车票留最少的几张，或者从牌堆抽牌。联机时，离开牌桌的玩家也这样处理。",
         "机器人和人守同样的规则，也一样计分。",
         "每件事第一次出现时桌上会有提示。在对局里，这一页有个按钮可以让提示重新出现。"
       ]

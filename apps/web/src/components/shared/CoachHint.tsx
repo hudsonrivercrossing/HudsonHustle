@@ -1,3 +1,4 @@
+import { useQuietExit } from "../ui/primitives/useQuietExit";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useMapWords } from "../ui/game";
 import { coachHints, markMomentSeen, readSeenMoments, turnOffTips, type CoachMoment } from "./coachHints";
@@ -51,6 +52,7 @@ export function CoachHint({ moment, resetToken = 0, completed = [] }: CoachHintP
       setSeen(next);
     }
     // `seen` is read, not watched: this runs when the list of finished moves grows.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, [completedKey, resetToken]);
 
   useEffect(() => {
@@ -62,6 +64,7 @@ export function CoachHint({ moment, resetToken = 0, completed = [] }: CoachHintP
     return () => window.removeEventListener("keydown", onKey);
   }, [active]);
 
+  useQuietExit(tipRef);
   const target = hint?.target;
   useEffect(() => {
     const el = target ? document.querySelector<HTMLElement>(`[data-tour-target="${target}"]`) : null;
@@ -77,12 +80,19 @@ export function CoachHint({ moment, resetToken = 0, completed = [] }: CoachHintP
       setRing({ top: box.top - RING_PADDING, left: box.left - RING_PADDING, width: box.width + RING_PADDING * 2, height: box.height + RING_PADDING * 2 });
     }
     measure();
+    // A window being dragged wider fires many times a frame; one measurement a frame is enough.
+    let frame = 0;
+    const onResize = () => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(measure);
+    };
     const observer = new ResizeObserver(measure);
     observer.observe(el);
-    window.addEventListener("resize", measure);
+    window.addEventListener("resize", onResize);
     return () => {
       observer.disconnect();
-      window.removeEventListener("resize", measure);
+      window.removeEventListener("resize", onResize);
+      window.cancelAnimationFrame(frame);
     };
   }, [target]);
 
@@ -108,14 +118,20 @@ export function CoachHint({ moment, resetToken = 0, completed = [] }: CoachHintP
     setPhoneTop(above >= TIP_GAP ? above : below + natural.height <= window.innerHeight - TIP_GAP ? below : null);
   }, [active, ring]);
 
+  // The region a screen reader listens to is on the page before any tip is, and the tip's words are
+  // put into it: a region that arrives already holding its message is usually not read out.
   if (!active || !hint) {
-    return null;
+    return <div className="visually-hidden" role="status" aria-live="polite" />;
   }
 
   return (
     <>
+      {/* Three pieces, not one sentence, so no language's punctuation is imposed on another's words. */}
+      <div className="visually-hidden" role="status" aria-live="polite">
+        <span>{words.reword("Tip")}</span> <span>{words.reword(hint.title)}</span> <span>{words.reword(hint.body)}</span>
+      </div>
       {ring ? <div className="table-tip__ring" style={ring} aria-hidden="true" /> : null}
-      <aside ref={tipRef} className="table-tip" data-moment={active} role="status" aria-live="polite" style={phoneTop === null ? undefined : { top: phoneTop }}>
+      <aside ref={tipRef} className="table-tip" data-moment={active} aria-label={words.reword("Tip")} style={phoneTop === null ? undefined : { top: phoneTop }}>
         <p className="table-tip__eyebrow">
           {words.reword("Tip")} · {words.reword(hint.eyebrow)}
         </p>

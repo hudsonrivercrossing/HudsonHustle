@@ -1,15 +1,22 @@
 // Measures how far the stylesheets are from the "tokens only" rule and refuses to let it get worse.
 //   node scripts/css/css-debt.mjs            compare against the baseline; exit 1 if any count grew
-//   node scripts/css/css-debt.mjs --update   write the current counts as the new baseline
+//   node scripts/css/css-debt.mjs --update   write the current counts as the new baseline; refuses if any count grew
+//   node scripts/css/css-debt.mjs --update --allow-growth   record growth on purpose (say why in the commit)
 //   node scripts/css/css-debt.mjs --list <metric>   print the offending lines for one metric
+// For trying the script on a copy: --source <dir> reads that folder instead of apps/web/src, and
+// --baseline <file> reads and writes that file instead of the checked-in baseline.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+const args = process.argv.slice(2);
+const hasFlag = (name) => args.includes(name);
+const flagValue = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
+
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const stylesDir = path.join(rootDir, "apps/web/src/styles");
-const sourceDir = path.join(rootDir, "apps/web/src");
-const baselinePath = path.join(rootDir, "scripts/css/css-debt-baseline.json");
+const sourceDir = path.resolve(flagValue("--source") ?? path.join(rootDir, "apps/web/src"));
+const stylesDir = path.join(sourceDir, "styles");
+const baselinePath = path.resolve(flagValue("--baseline") ?? path.join(rootDir, "scripts/css/css-debt-baseline.json"));
 const TOKEN_FILE = "theme.css";
 
 function stripComments(css) {
@@ -36,48 +43,101 @@ const tsxText = walk(sourceDir, (name) => /\.tsx?$/.test(name))
   .map((file) => readFileSync(file, "utf8"))
   .join("\n");
 
-/** Every declaration outside the token file, as { file, line, property, value }. */
-function declarations() {
-  const found = [];
-  for (const file of componentCss) {
-    file.text.split("\n").forEach((lineText, index) => {
-      const match = lineText.match(/^\s*([a-z-]+)\s*:\s*([^;{}]+);?\s*$/);
-      if (match && !match[1].startsWith("--")) {
-        found.push({ file: file.name, line: index + 1, property: match[1], value: match[2].trim() });
-      }
-    });
-  }
-  return found;
-}
-
-/** Selectors written more than once at the top level of a file (rules inside @media are not compared). */
-function repeatedSelectors(file) {
-  const seen = new Set();
-  const repeated = [];
-  let depth = 0;
+/**
+ * Reads one stylesheet into its declarations and its rules. A declaration may run over several
+ * lines (a gradient, a list of shadows); a rule knows which at-rules and parent rules it sits in.
+ */
+function parse(file) {
+  const declarations = [];
+  const rules = [];
+  const stack = [];
   let buffer = "";
+  let bufferLine = 1;
+  let line = 1;
+  let parens = 0;
+  let quote = null;
+  const declare = () => {
+    const match = buffer.trim().match(/^(--[\w-]+|[a-z-]+)\s*:\s*([\s\S]+)$/i);
+    if (match && stack.length > 0) {
+      declarations.push({ file: file.name, line: bufferLine, property: match[1], value: match[2].replace(/\s+/g, " ").trim(), context: stack.map((block) => block.prelude) });
+    }
+    buffer = "";
+  };
   for (const character of file.text) {
-    if (character === "{") {
-      const selector = buffer.replace(/\s+/g, " ").trim();
-      if (depth === 0 && selector && !selector.startsWith("@")) {
-        if (seen.has(selector)) repeated.push(`${file.name} ${selector.slice(0, 80)}`);
-        seen.add(selector);
+    if (character === "\n") line += 1;
+    if (buffer.trim() === "" && character.trim() !== "") bufferLine = line;
+    if (quote) {
+      if (character === quote) quote = null;
+      buffer += character;
+    } else if (character === '"' || character === "'") {
+      quote = character;
+      buffer += character;
+    } else if (character === "(") {
+      parens += 1;
+      buffer += character;
+    } else if (character === ")") {
+      parens -= 1;
+      buffer += character;
+    } else if (parens > 0) {
+      buffer += character;
+    } else if (character === "{") {
+      const prelude = buffer.replace(/\s+/g, " ").trim();
+      if (prelude && !prelude.startsWith("@")) {
+        rules.push({ file: file.name, line: bufferLine, selector: prelude, context: stack.map((block) => block.prelude) });
       }
-      depth += 1;
+      stack.push({ prelude });
       buffer = "";
     } else if (character === "}") {
-      depth -= 1;
-      buffer = "";
+      declare();
+      stack.pop();
     } else if (character === ";") {
-      buffer = "";
+      declare();
     } else {
       buffer += character;
     }
   }
+  return { declarations, rules };
+}
+
+const parsed = componentCss.map((file) => parse(file));
+const everyDeclaration = parsed.flatMap((sheet) => sheet.declarations);
+/** Declarations of ordinary properties outside the token file. */
+const allDeclarations = everyDeclaration.filter((entry) => !entry.property.startsWith("--"));
+/** Custom properties declared outside the token file: tokens in all but address. */
+const customDeclarations = everyDeclaration.filter((entry) => entry.property.startsWith("--"));
+
+/**
+ * Selectors written more than once in the same place in a file: at the top level, or inside the
+ * same at-rule (two `@media (max-width: 760px)` blocks count as one place). Keyframe steps are
+ * not selectors and are left out.
+ */
+function repeatedSelectors(rules) {
+  const seen = new Set();
+  const repeated = [];
+  for (const rule of rules) {
+    if (rule.context.some((prelude) => /^@(-webkit-)?keyframes\b/.test(prelude))) continue;
+    const place = rule.context.join(" > ");
+    const key = `${place} || ${rule.selector}`;
+    if (seen.has(key)) repeated.push(`${rule.file}:${rule.line} ${place ? `[${place}] ` : ""}${rule.selector.slice(0, 80)}`);
+    seen.add(key);
+  }
   return repeated;
 }
 
-const allDeclarations = declarations();
+const LEGACY_COLOR = /#[0-9a-f]{3,8}\b|\b(rgba?|hsla?)\(/i;
+const LITERAL_OKLCH = /\boklch\(\s*[\d.]/i;
+// The reduced-motion rule is the one place a time is written out on purpose.
+const isMotion = (entry) => /^(transition|animation)(-duration)?$/.test(entry.property) && !entry.context.some((prelude) => prelude.includes("prefers-reduced-motion"));
+/** A time that is not zero, written out instead of taken from a --duration-* token. */
+const LITERAL_TIME = /(?<![\w.-])(?!0m?s\b)\d*\.?\d+m?s\b/;
+const LITERAL_EASING = /\b(cubic-bezier|steps)\(|(?<![\w-])(ease|ease-in|ease-out|ease-in-out|linear)(?![\w-])/;
+/** The value with every var(...) taken out, so a token's fallback does not count as a literal. */
+const withoutVars = (value) => {
+  let out = value;
+  while (/var\([^()]*\)/.test(out)) out = out.replace(/var\([^()]*\)/g, "");
+  return out;
+};
+
 const definedTokens = new Set();
 for (const file of cssFiles) {
   for (const match of file.text.matchAll(/(--[a-z0-9-]+)\s*:/gi)) {
@@ -114,10 +174,15 @@ const metrics = {
   important: allDeclarations.filter((entry) => entry.value.includes("!important")).map((entry) => `${where(entry)} ${entry.property}`),
   // Colours are written in OKLCH; hex and rgb() are not allowed back in at all.
   legacyColors: allDeclarations
-    .filter((entry) => /#[0-9a-f]{3,8}\b|\b(rgba?|hsla?)\(/i.test(entry.value))
+    .filter((entry) => LEGACY_COLOR.test(entry.value))
     .map((entry) => `${where(entry)} ${entry.property}: ${entry.value}`),
   literalColors: allDeclarations
-    .filter((entry) => /\boklch\(\s*[\d.]/i.test(entry.value))
+    .filter((entry) => LITERAL_OKLCH.test(entry.value))
+    .map((entry) => `${where(entry)} ${entry.property}: ${entry.value}`),
+  // A custom property declared outside theme.css with a colour written into it is a literal colour
+  // by another name, and a token the token file does not know about.
+  customPropertyColors: customDeclarations
+    .filter((entry) => LITERAL_OKLCH.test(entry.value) || LEGACY_COLOR.test(entry.value))
     .map((entry) => `${where(entry)} ${entry.property}: ${entry.value}`),
   literalFontWeights: allDeclarations
     // A range of two weights is only valid in @font-face, where it describes the file, not a style.
@@ -142,39 +207,63 @@ const metrics = {
     .filter(([token, uses]) => !definedTokens.has(token) && uses.some((use) => use.hasFallback))
     .map(([token, uses]) => `${where(uses.find((use) => use.hasFallback))} ${token}`),
   // One rule per selector per file.
-  duplicateSelectors: componentCss.flatMap((file) => repeatedSelectors(file)),
+  duplicateSelectors: parsed.flatMap((sheet) => repeatedSelectors(sheet.rules)),
+  // Motion takes its times from --duration-* and its curves from --easing-*.
+  literalDurations: allDeclarations
+    .filter((entry) => isMotion(entry) && LITERAL_TIME.test(withoutVars(entry.value)))
+    .map((entry) => `${where(entry)} ${entry.property}: ${entry.value}`),
+  literalEasings: allDeclarations
+    .filter((entry) => /^(transition|animation)(-timing-function)?$/.test(entry.property) && LITERAL_EASING.test(withoutVars(entry.value)))
+    .map((entry) => `${where(entry)} ${entry.property}: ${entry.value}`),
   transitionAll: allDeclarations
     .filter((entry) => entry.property === "transition" && /^all\b/.test(entry.value))
     .map((entry) => `${where(entry)}`)
 };
 
 const counts = Object.fromEntries(Object.entries(metrics).map(([name, entries]) => [name, entries.length]));
-const [, , flag, flagValue] = process.argv;
 
-if (flag === "--list") {
-  if (!metrics[flagValue]) {
+if (hasFlag("--list")) {
+  const metric = flagValue("--list");
+  if (!metrics[metric]) {
     console.error(`Unknown metric. Choose one of: ${Object.keys(metrics).join(", ")}`);
     process.exit(2);
   }
-  console.log(metrics[flagValue].join("\n"));
+  console.log(metrics[metric].join("\n"));
   process.exit(0);
 }
 
-if (flag === "--update") {
+let baseline = {};
+try {
+  baseline = JSON.parse(readFileSync(baselinePath, "utf8"));
+} catch (error) {
+  if (error.code !== "ENOENT" || !hasFlag("--update")) throw error;
+}
+// A metric the baseline has never recorded is new to the script, not new debt: it starts at whatever it finds.
+const grew = Object.entries(counts).filter(([name, count]) => name in baseline && count > baseline[name]);
+const unrecorded = Object.keys(counts).filter((name) => !(name in baseline));
+const shrank = Object.entries(counts).filter(([name, count]) => name in baseline && count < baseline[name]);
+const growth = grew.map(([name, count]) => `${name} ${baseline[name]} → ${count}`).join(", ");
+
+if (hasFlag("--update")) {
+  if (grew.length > 0 && !hasFlag("--allow-growth")) {
+    console.error(`Not updated. CSS debt grew: ${growth}.`);
+    console.error("The baseline only moves down. Fix the lines (node scripts/css/css-debt.mjs --list <metric>), or record the growth on purpose with --update --allow-growth.");
+    process.exit(1);
+  }
   writeFileSync(baselinePath, `${JSON.stringify(counts, null, 2)}\n`);
-  console.log("CSS debt baseline updated:", counts);
+  console.log(grew.length > 0 ? `CSS debt baseline updated, with growth allowed (${growth}):` : "CSS debt baseline updated:", counts);
   process.exit(0);
 }
-
-const baseline = JSON.parse(readFileSync(baselinePath, "utf8"));
-const grew = Object.entries(counts).filter(([name, count]) => count > (baseline[name] ?? 0));
-const shrank = Object.entries(counts).filter(([name, count]) => count < (baseline[name] ?? 0));
 
 for (const [name, count] of Object.entries(counts)) {
-  console.log(`${name.padEnd(20)} ${String(count).padStart(5)}  (baseline ${baseline[name] ?? 0})`);
+  console.log(`${name.padEnd(22)} ${String(count).padStart(5)}  (baseline ${baseline[name] ?? "not recorded"})`);
+}
+if (unrecorded.length > 0) {
+  console.error(`\nThe baseline has no count for: ${unrecorded.join(", ")}. Record it with: pnpm css:debt --update`);
+  process.exit(1);
 }
 if (grew.length > 0) {
-  console.error(`\nCSS debt grew: ${grew.map(([name, count]) => `${name} ${baseline[name] ?? 0} → ${count}`).join(", ")}.`);
+  console.error(`\nCSS debt grew: ${growth}.`);
   console.error("Use a token from theme.css instead. To see the lines: node scripts/css/css-debt.mjs --list <metric>");
   process.exit(1);
 }

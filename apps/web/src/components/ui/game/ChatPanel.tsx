@@ -70,7 +70,7 @@ export function ChatPanel({ messages = [], ownSeatId = null, onSendMessage, canS
               </p>
             ))
           ) : (
-            <p className="chat-panel__empty">{onSendMessage ? "No messages yet. Say hello to the table." : "Local play has no chat."}</p>
+            <p className="chat-panel__empty">{words.reword(onSendMessage ? "No messages yet. Say hello to the table." : "Local play has no chat.")}</p>
           )}
         </div>
         {onSendMessage ? (
@@ -87,7 +87,7 @@ export function ChatPanel({ messages = [], ownSeatId = null, onSendMessage, canS
               onChange={(event) => setDraft(event.target.value)}
             />
             <button type="submit" className="chat-panel__send" disabled={!text || !canSend}>
-              Send
+              {words.reword("Send")}
             </button>
           </div>
         ) : null}

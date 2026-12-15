@@ -1,7 +1,10 @@
 import { useMapWords } from "./mapWords";
+import type { TableLine } from "./tableMessages";
+
 export type GameplayNotification = {
   id: string;
-  message: string;
+  /** A sentence of the table by its id, or text that arrives whole: a refusal from the rules or the server. */
+  message: TableLine;
   tone?: "neutral" | "success" | "warning";
 };
 
@@ -21,7 +24,7 @@ export function NotificationStack({ notifications }: NotificationStackProps): JS
             notification.tone ? `notification-pipe__item--${notification.tone}` : ""
           ].filter(Boolean).join(" ")}
         >
-          {words.reword(notification.message)}
+          {words.show(notification.message)}
         </div>
       ))}
     </div>

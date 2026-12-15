@@ -1,6 +1,6 @@
 // The rules as plain questions with plain answers. The reducer applies them, the bots plan with them,
 // and the table and the server ask them, so a rule is written once and every part of the game agrees.
-import type { MapConfig, RouteDef, TrainCard, TrainCardColor } from "./types.js";
+import type { GameAction, GamePhase, GameState, MapConfig, RouteDef, TicketDef, TrainCard, TrainCardColor } from "./types.js";
 
 // ---------------------------------------------------------------------------------------------
 // Points
@@ -20,19 +20,58 @@ export function stationCost(stationsPerPlayer: number, stationsLeft: number): nu
 // ---------------------------------------------------------------------------------------------
 // Routes
 
+/** Tables this size or smaller use only one route of a twin pair. With more players both can be claimed. */
+export const TWIN_ROUTES_SHARED_UP_TO_PLAYERS = 3;
+
 /**
- * Whether a route can still be claimed. With two or three players, claiming one route of a twin
- * pair closes the other.
+ * The claim on a route's twin that closes this route, or null. With two or three players, claiming
+ * one route of a twin pair closes the other.
  */
+export function closingTwinClaim<Claim extends { routeId: string }>(
+  route: RouteDef,
+  routeClaims: ReadonlyArray<Claim>,
+  playerCount: number,
+  config: MapConfig
+): Claim | null {
+  if (!route.twinGroup || playerCount > TWIN_ROUTES_SHARED_UP_TO_PLAYERS) {
+    return null;
+  }
+  const twinIds = config.routes.filter((item) => item.twinGroup === route.twinGroup && item.id !== route.id).map((item) => item.id);
+  return routeClaims.find((claim) => twinIds.includes(claim.routeId)) ?? null;
+}
+
+/** Whether a route can still be claimed. */
 export function isRouteOpen(route: RouteDef, routeClaims: ReadonlyArray<{ routeId: string }>, playerCount: number, config: MapConfig): boolean {
-  if (routeClaims.some((claim) => claim.routeId === route.id)) {
-    return false;
-  }
-  if (route.twinGroup && playerCount <= 3) {
-    const twinIds = config.routes.filter((item) => item.twinGroup === route.twinGroup).map((item) => item.id);
-    return !routeClaims.some((claim) => twinIds.includes(claim.routeId));
-  }
-  return true;
+  return !routeClaims.some((claim) => claim.routeId === route.id) && closingTwinClaim(route, routeClaims, playerCount, config) === null;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Tunnels
+
+/** Cards turned over from the deck when a tunnel is claimed. */
+export const TUNNEL_REVEAL_COUNT = 3;
+
+/** Extra cards a tunnel costs: one for each revealed card in the colour paid, and one for each wild card. */
+export function tunnelSurcharge(revealed: ReadonlyArray<string>, paidColor: TrainCardColor): number {
+  return revealed.filter((color) => color === paidColor || color === "locomotive").length;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Tickets
+
+/** Tickets a player must keep from the ones offered: two of the opening four, one of a later draw. */
+export function minimumTicketsToKeep(phase: GamePhase): number {
+  return phase === "initialTickets" ? 2 : 1;
+}
+
+// ---------------------------------------------------------------------------------------------
+// The end of the game
+
+/** A player left with this many trains or fewer after a claim starts the final round. */
+export const FINAL_ROUND_TRAINS = 2;
+
+export function triggersFinalRound(trainsLeft: number): boolean {
+  return trainsLeft <= FINAL_ROUND_TRAINS;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -85,6 +124,44 @@ export function drawsRemaining(game: { phase: string; turn: DrawTurn }): number 
 /** A face-up locomotive may be taken only as the first card of a turn. */
 export function canTakeMarketCard(turn: { drawsTaken: number }, card: { color: string }): boolean {
   return !(turn.drawsTaken === 1 && card.color === "locomotive");
+}
+
+// ---------------------------------------------------------------------------------------------
+// A player who is not there
+
+/**
+ * What a player does when their time runs out or they have left the table: the next single action,
+ * or null if nothing can be done for them. They keep the fewest, cheapest tickets offered, and
+ * otherwise draw blind, so an absent player never stalls a game and never plays a hand for it.
+ * `playerId` defaults to the player to move; it matters at the start, when everyone chooses at once.
+ */
+export function timeoutAction(game: GameState, playerId: string | undefined = game.players[game.activePlayerIndex]?.id): GameAction | null {
+  const player = game.players.find((entry) => entry.id === playerId);
+  if (!player || game.phase === "gameOver") {
+    return null;
+  }
+  const cheapestFirst = [...player.pendingTickets].sort((left: TicketDef, right: TicketDef) => left.points - right.points);
+  const keptTicketIds = cheapestFirst.slice(0, minimumTicketsToKeep(game.phase)).map((ticket) => ticket.id);
+  if (game.phase === "initialTickets") {
+    return keptTicketIds.length > 0 ? { type: "select_initial_tickets", keptTicketIds } : null;
+  }
+  if (player.id !== game.players[game.activePlayerIndex]?.id) {
+    return null;
+  }
+  if (game.turn.stage === "awaitingHandoff") {
+    return { type: "advance_turn" };
+  }
+  if (game.phase === "ticketChoice") {
+    return { type: "keep_drawn_tickets", keptTicketIds };
+  }
+  if (drawsRemaining(game) === 0) {
+    return null;
+  }
+  if (game.trainDeck.length + game.discardPile.length > 0) {
+    return { type: "draw_card", source: "deck" };
+  }
+  const marketIndex = game.market.findIndex((card) => canTakeMarketCard(game.turn, card));
+  return marketIndex >= 0 ? { type: "draw_card", source: "market", marketIndex } : null;
 }
 
 // ---------------------------------------------------------------------------------------------

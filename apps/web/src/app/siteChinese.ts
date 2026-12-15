@@ -1,11 +1,31 @@
 /**
- * The interface outside the table, in Chinese: the gateway, setup, rooms and the lobby. Every
- * sentence is written once, in English, where it is used, and looked up here just before it is
- * shown. The table itself has its own file, `tableChinese.ts`, because its words change with the map.
+ * The interface outside the table, in Chinese: the gateway, setup, rooms and the lobby. A sentence
+ * with nothing to fill in is written once, in English, where it is used, and looked up here, whole,
+ * just before it is shown. One with a name or a number in it is in `siteMessages.ts`. The table
+ * itself has its own files, `tableChinese.ts` and `tableMessages.ts`, because its words change with the map.
  */
 const lines: Record<string, string> = {
   // Shared
   Back: "返回",
+  "The timer starts when the next turn begins.": "下一个回合开始时计时才会启动。",
+  "Seats and who is ready show here until the host starts the game.": "座位和准备情况都在这里，等房主开局。",
+  "Waiting for players": "等人入座",
+  "Type a name and join": "填个名字就进去",
+  "Join the room": "进入房间",
+  "Take a seat": "入座",
+  "Host or join": "开房或加入",
+  "This table": "这一桌",
+  "Room details": "房间信息",
+  "See who is there, then pick a seat.": "先看看这桌，再选座位入座。",
+  "I have a room code": "我有房间码",
+  "I am hosting": "我来开房",
+  "Enter the code, pick a seat, and join before the game starts.": "输入房间码，选个座位，开局前入座。",
+  "Open a room, or join one with its code.": "开一个房间，或者用房间码加入。",
+  Rooms: "联机房间",
+  "Choose the seats and pass the screen. Each hand stays hidden from the others.": "安排好座位，轮流传屏幕，各人的手牌不让别人看到。",
+  "Open a room and send friends the link.": "开个房间，把链接发给朋友。",
+  "Play with friends": "和朋友玩",
+  "A route-building game on nine maps": "九张地图上的铺线游戏",
   Guide: "规则",
   Map: "地图",
   Timer: "计时",
@@ -24,7 +44,7 @@ const lines: Record<string, string> = {
   "Set the table": "布置牌桌",
   Board: "地图",
   Pace: "节奏",
-  "Seconds per turn. Leave at 0 for an untimed game.": "每回合的秒数。留 0 就不计时。",
+  "Time each player has for a turn. Untimed means no clock.": "每位玩家每回合的时间。不计时就没有倒计时。",
   "Turn timer": "回合计时",
   "Bot difficulty": "机器人难度",
   Easy: "简单",
@@ -34,25 +54,21 @@ const lines: Record<string, string> = {
   "Builds toward its tickets at a steady pace.": "稳稳地朝自己的车票修过去。",
   "Finishes long tickets and uses stations to get through.": "能连通长车票，路被堵了会用车站借道。",
   // Gateway
-  "NYC / NJ transit strategy": "纽约 / 新泽西 · 轨道策略",
   "Collect cards, claim routes, connect the cities on your tickets": "收集牌，占线路，连起车票上的两座城",
   "Pass-and-play": "同屏轮流",
   "One screen. All players welcome.": "一块屏幕，大家轮着玩。",
-  "Start Game": "和朋友玩",
-  "Create a room, claim a seat.": "开个房间，把链接发给朋友。",
   "Choose Local mode": "选择同屏模式",
   "Choose Online mode": "选择联机模式",
   "First time? Play a game now →": "第一次玩？直接来一局 →",
   "Rulebook →": "规则书 →",
   // Local setup
   "Local table": "同屏牌桌",
-  "Seat the rivals, pass the screen, and keep every private hand off-screen.": "安排好座位，轮流传屏幕，各人的手牌不让别人看到。",
   "Seat 1 is you. Every other seat is a person at this screen or a bot.": "1 号座是你。其余座位要么是同屏的朋友，要么是机器人。",
   "Human seat": "真人座位",
   "Bot seat": "机器人座位",
   "Start local game": "开始这一局",
   "Resume saved game": "继续存档",
-  Save: "存档",
+  "Ready to resume": "可以接着玩",
   Ready: "就绪",
   "Saved game": "存档",
   "Start a new game?": "开一局新的？",
@@ -60,21 +76,13 @@ const lines: Record<string, string> = {
   "Keep the saved game": "保留存档",
   "Start a new game": "开新的一局",
   // Online gateway and creating a room
-  "Station counter": "售票处",
   Online: "联机",
-  "Host a room or board by code.": "开一个房间，或者用房间码加入。",
   // "Start game" starts the game in the lobby; opening a room is "Host a room".
   "Host a room": "开房间",
   "Start game": "开始游戏",
   "Join room": "加入房间",
-  "Seat the crew, pick the board, and send the room code.": "安排座位，选好地图，把房间码发出去。",
-  "Punch in the code, claim a seat, and board before departure.": "输入房间码，选个座位，开局前入座。",
-  "Host flow": "我来开房",
-  "Guest flow": "我有房间码",
-  "Seat the table, pick the board, then share the code.": "安排座位，选地图，然后把房间码发给朋友。",
-  "Preview the table, claim a seat, and board.": "先看看这桌，再选座位入座。",
-  "Room board": "房间信息",
-  "Code ticket": "房间码",
+  "Seat the table, pick the map, and send the invite link.": "安排座位，选好地图，把邀请链接发出去。",
+  "Seat the table, pick the map, then send the invite link.": "安排座位，选地图，然后把邀请链接发给朋友。",
   "Start an online room": "开一个联机房间",
   "Join an online room": "加入一个联机房间",
   "You take seat 1 and start the game when everyone is ready.": "你坐 1 号座，等大家都准备好就由你开局。",
@@ -83,8 +91,6 @@ const lines: Record<string, string> = {
   "Open for a friend to join": "留给朋友",
   "Create room": "创建房间",
   "Creating room…": "正在创建…",
-  "Table preflight": "这一桌",
-  "Setup mode": "开房或加入",
   // Joining by code
   Now: "现在",
   "Room code": "房间码",
@@ -93,12 +99,11 @@ const lines: Record<string, string> = {
   Preview: "查看房间",
   Seat: "座位",
   "Preview a room to reveal seats.": "先查看房间，才能看到座位。",
-  "Enter table": "入座",
   "No open human seats left in this room.": "这个房间没有空位了。",
-  "Enter room": "进入房间",
-  "Name the seat and enter": "填个名字就进去",
-  "Room ticket": "房间码",
   Room: "房间",
+  "Local game": "同屏对局",
+  "Play online": "联机",
+  Rulebook: "规则书",
   Status: "状态",
   "Pick one": "选一个",
   "No room preview yet": "还没有查看房间",
@@ -128,8 +133,6 @@ const lines: Record<string, string> = {
   "Host a table or join one by room code.": "开一桌，或者用房间码加入一桌。",
   // The lobby
   "Room lobby": "房间大厅",
-  Boarding: "等人入座",
-  "Seats, readiness, and departure stay here until the host starts the table.": "座位和准备情况都在这里，等房主开局。",
   "Leave room": "离开房间",
   "Everyone is ready.": "大家都准备好了。",
   "Start the game when you like.": "想开始就开始。",
@@ -153,56 +156,48 @@ const lines: Record<string, string> = {
   "Player · you": "玩家 · 你",
   Player: "玩家",
   Offline: "离线",
+  Remove: "请出",
+  Stay: "留下",
+  "Leave this room?": "离开这个房间？",
+  "Free this seat?": "请这位离座？",
+  "Your seat opens for someone else. You can come back with the invite link while a seat is free.": "你的座位会空出来给别人。只要还有空位，你可以用邀请链接回来。",
+  "They can come back with the invite link while a seat is free.": "只要还有空位，对方可以用邀请链接回来。",
+  Reload: "刷新",
+  "Try again": "再试一次",
+  "The room is taking a while to answer. Still trying to connect.": "房间迟迟没有回应，还在继续连接。",
+  "Connection lost. Trying to reconnect.": "连接断了，正在重连。",
+  "The game hit a problem": "游戏出了点问题",
+  "Reloading usually fixes it and keeps your seat in an online room. Back to start leaves the room on this browser.": "刷新通常就能好，联机房间里的座位也会保留。回到开始则会在这个浏览器上离开房间。",
+  "Back to start": "回到开始",
+  "Still broken? Discard the saved local game and start over": "还是不行？丢掉本机存的那一局，重新开始",
+  "This room is on a new map": "这个房间用的是一张新地图",
+  "The game has been updated": "游戏更新了",
+  "Reload the page to get it. Your seat is kept.": "刷新页面就能载入，你的座位还在。",
+  "That room is no longer open. Start a new one.": "这个房间已经不在了，请新开一个。",
+  "Your seat in that room is no longer yours. Join again with the invite link.": "你在这个房间的座位已经失效，请用邀请链接重新加入。",
+  "The host freed your seat. You can join again with the invite link.": "房主把你的座位空出来了，可以用邀请链接重新加入。",
+  "That game was saved on an older version of its map and cannot continue. Start a new room.": "这局是在旧版地图上存的，无法继续，请新开一个房间。",
+  "Can't reach the game server. Check your connection and try again.": "连不上游戏服务器，请检查网络后再试。",
+  "Could not free that seat.": "没能空出这个座位。",
+  "No room has that code. Check it and try again.": "没有这个房间码，检查一下再试。",
+  "All players must be ready before starting.": "所有人都准备好才能开局。",
+  "All seats must be filled before starting.": "每个座位都有人才能开局。",
+  "No open seats are left in this room.": "这个房间没有空位了。",
+  "Only the host can start the room.": "只有房主能开局。",
+  "Only the host can free a seat.": "只有房主能请人离座。",
+  "That seat is already taken.": "这个座位已经有人了。",
+  "That seat does not exist.": "没有这个座位。",
+  "The room has already started.": "这一桌已经开局了。",
+  "Too many requests from this address. Try again in a minute.": "请求太频繁了，过一分钟再试。",
+  "Too many rooms created from this address. Try again in a minute.": "开房间太频繁了，过一分钟再试。",
+  "Could not update ready state.": "没能更新准备状态，请再试一次。",
+  "Could not subscribe to the room.": "没能连上这个房间，请再试一次。",
+  "Room credentials do not match.": "你在这个房间的座位已经失效。",
   Waiting: "未准备",
-  "Timer will activate when the next live turn begins.": "下一个回合开始时计时才会启动。",
-  "Realtime connection is still being established. Ready and start stay disabled until the live room link is confirmed.": "实时连接还在建立，连上之前不能点准备和开局。",
-  "Realtime connection failed. Seat presence and ready/start controls are disabled until the live room link recovers.": "实时连接失败。恢复之前看不到谁在线，也不能点准备和开局。"
+  "The live connection failed. You cannot see who is here, mark ready or start until it is back.": "实时连接失败。恢复之前看不到谁在线，也不能点准备和开局。"
 };
-
-type Pattern = [RegExp, (match: RegExpExecArray) => string];
-
-const difficulty: Record<string, string> = { Easy: "简单", Standard: "标准", Hard: "困难" };
-
-const patterns: Pattern[] = [
-  [/^(\d+) human · (\d+) bot · (.+)$/, (m) => `${m[1]} 位真人 · ${m[2]} 个机器人 · ${m[3]}`],
-  [/^(\d+) bot · (\d+) human open · (.+)$/, (m) => `${m[1]} 个机器人 · ${m[2]} 个空位 · ${m[3]}`],
-  [/^(\d+) stations · (\d+) routes · about (\d+) min$/, (m) => `${m[1]} 座城 · ${m[2]} 条线路 · 约 ${m[3]} 分钟`],
-  [/^(.+) · (\d+) stops · about (\d+) min( · good first map)?$/, (m) => `${m[1]} · ${m[2]} 座城 · 约 ${m[3]} 分钟${m[4] ? " · 适合第一局" : ""}`],
-  [/^(\d+) stops · about (\d+) min$/, (m) => `${m[1]} 座城 · 约 ${m[2]} 分钟`],
-  [/^(\d+) human$/, (m) => `${m[1]} 位真人`],
-  [/^(\d+) bot$/, (m) => `${m[1]} 个机器人`],
-  [/^(\d+) open$/, (m) => `${m[1]} 个空位`],
-  [/^(\d+) ready$/, (m) => `${m[1]} 人已准备`],
-  [/^(\d+)\/(\d+) occupied · (\d+)\/(\d+) ready$/, (m) => `已入座 ${m[1]}/${m[2]} · 已准备 ${m[3]}/${m[4]}`],
-  [/^(\d+)s$/, (m) => `${m[1]} 秒`],
-  [/^(\d+)s a turn$/, (m) => `每回合 ${m[1]} 秒`],
-  [/^(\d+) players$/, (m) => `${m[1]} 人`],
-  [/^about (\d+) min$/, (m) => `约 ${m[1]} 分钟`],
-  [/^Room (.+)$/, (m) => `房间 ${m[1]}`],
-  [/^Seat (\d+)$/, (m) => `${m[1]} 号座`],
-  [/^Seat (\d+) is played by$/, (m) => `${m[1]} 号座由谁来坐`],
-  [/^Player (\d+)$/, (m) => `玩家 ${m[1]}`],
-  [/^Player (\d+) name$/, (m) => `玩家 ${m[1]} 的名字`],
-  [/^(Easy|Standard|Hard) bot$/, (m) => `${difficulty[m[1]]}机器人`],
-  [/^(.+) · (Easy|Standard|Hard) bot$/, (m) => `${m[1]} · ${difficulty[m[2]]}机器人`],
-  [/^Waiting for (\d+) more players\.$/, (m) => `还差 ${m[1]} 位玩家。`],
-  [/^Waiting for (.+)\.$/, (m) => `等 ${m[1].split(" and ").join("、")} 准备。`],
-  [/^(.+) invited you to play$/, (m) => `${m[1]} 邀请你来玩`],
-  [/^This game has already started\. Ask (.+) for a link to the next one\.$/, (m) => `这一局已经开始了。请${m[1] === "the host" ? "房主" : ` ${m[1]} `}发下一局的链接给你。`],
-  [/^Every seat at this table is taken\. Ask (.+) to open one\.$/, (m) => `这一桌坐满了。请${m[1] === "the host" ? "房主" : ` ${m[1]} `}空出一个座位。`]
-];
 
 /** The sentence in Chinese, or null when there is no Chinese for it yet. */
 export function siteChinese(text: string): string | null {
-  const line = lines[text];
-  if (line !== undefined) {
-    return line;
-  }
-  for (const [pattern, say] of patterns) {
-    const match = pattern.exec(text);
-    if (match) {
-      return say(match);
-    }
-  }
-  return null;
+  return lines[text] ?? null;
 }

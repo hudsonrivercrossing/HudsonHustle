@@ -18,17 +18,47 @@ function siteOrigin(): string {
   return vercel ? `https://${vercel}` : "";
 }
 
+// A deployed page with no API address would send every player to their own computer for the game server.
+if (process.env.VERCEL && !process.env.VITE_API_BASE_URL?.trim()) {
+  throw new Error("VITE_API_BASE_URL is not set for this Vercel build. Set it to the API's public address.");
+}
+
 export default defineConfig({
   plugins: [
     react(),
     {
       name: "site-origin",
-      transformIndexHtml: (html) => html.replaceAll("%SITE_ORIGIN%", siteOrigin())
+      transformIndexHtml: (html) => html.replaceAll("%SITE_ORIGIN%", siteOrigin()),
+      // The four pages worth listing, when the build knows its public address. Rooms are never listed.
+      generateBundle() {
+        const origin = siteOrigin();
+        if (!origin) return;
+        const pages = ["/", "/local", "/online", "/guide"].map((page) => `  <url><loc>${origin}${page}</loc></url>`).join("\n");
+        this.emitFile({
+          type: "asset",
+          fileName: "sitemap.xml",
+          source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages}\n</urlset>\n`
+        });
+      }
     }
   ],
   server: {
     host: "127.0.0.1",
     port: 5173
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        // The maps and the libraries change far less often than the app's own code. In files of their
+        // own they stay in a returning player's cache across releases, and download beside the app
+        // instead of inside it.
+        manualChunks(id) {
+          if (id.includes("/configs/hudson-hustle/")) return "maps";
+          if (id.includes("/node_modules/react") || id.includes("/node_modules/scheduler")) return "react";
+          return undefined;
+        }
+      }
+    }
   },
   resolve: {
     alias: {

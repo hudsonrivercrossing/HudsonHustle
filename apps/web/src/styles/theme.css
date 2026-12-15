@@ -86,7 +86,6 @@
   --type-lg: 1.1875rem;     /* 19px  — card titles, small headings */
   --type-xl: 1.375rem;      /* 22px  — panel titles */
   --type-display: 1.75rem;  /* 28px  — ceremonial titles */
-  --type-display-lg: clamp(1.45rem, 2.4vw, 1.95rem);
   --type-board: 13px;        /* numbers printed on the board, in map units rather than rem */
   --type-board-lg: 17px;
   --type-score: 3rem;        /* 48px  — a final score */
@@ -220,9 +219,23 @@
    holds only the characters of its names, and a sentence drawn half in one face and half in another reads
    badly; names on the board and headings keep the display face, where the subset comes first. The rule is
    on the element that carries the language, not on everything inside it, so the board can set its own. */
-[lang="zh-Hans"] {
+[lang|="zh"] {
   --font-body: "IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   font-family: var(--font-body);
+}
+
+/* The interface read in Chinese sets its headings in the system's Kai face. The map-name subsets hold
+   only station names, so a heading set in them changed face from one character to the next, and a
+   page that merely listed the maps fetched every map's font files. Tables on a Chinese map ask for
+   their own subset below. */
+:root[lang|="zh"] {
+  --font-display: "Fraunces", "Fraunces Fallback", Georgia, "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "Noto Serif CJK SC", serif;
+}
+
+/* A table on a Chinese map names that map's own face (`--map-face`, set on the table) ahead of the shared
+   family, so its names come from its own two font files and no other map's. */
+[data-map-face] {
+  --font-display: "Fraunces", var(--map-face), "Fraunces Fallback", Georgia, "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "Noto Serif CJK SC", serif;
 }
 
 /* Station names shown in a language the map was not drawn in are set in the system's faces. The subset

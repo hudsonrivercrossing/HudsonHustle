@@ -53,6 +53,7 @@ export function useClaimQuote(game: GameState, config: MapConfig, palette: Recor
       const { seatColor, ...rest } = found;
       setView({ ...rest, color: palette[seatColor] ?? seatColor });
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
   }, [latestSeq]);
 
   return { view, dismiss: () => setView(null) };

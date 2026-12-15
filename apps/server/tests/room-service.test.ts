@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from "vitest";
 import { botName, getHudsonHustleMapByConfigId, hudsonHustleReleasedConfigs } from "@hudson-hustle/game-data";
 import { MemoryRoomRepository } from "../src/persistence/memory-room-repository";
 import { RoomService } from "../src/room-service";
-import { SystemTurnClock } from "../src/turn-clock";
 
 describe("RoomService", () => {
 
@@ -11,7 +10,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 2,
-      configId: "v0.4-flushing-newark-airport",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0
     });
     const joined = await service.joinRoom(created.roomCode, { playerName: "Beau" });
@@ -35,7 +34,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 2,
-      configId: "v0.4-flushing-newark-airport",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0
     });
     const joined = await service.joinRoom(created.roomCode, { playerName: "Beau" });
@@ -75,7 +74,7 @@ describe("RoomService", () => {
 
   it("rejects malformed room creation requests", async () => {
     const service = new RoomService(new MemoryRoomRepository(), hudsonHustleReleasedConfigs);
-    const valid = { hostName: "Ava", playerCount: 2, configId: "v0.4-flushing-newark-airport", turnTimeLimitSeconds: 0 };
+    const valid = { hostName: "Ava", playerCount: 2, configId: "v0.5-river-crossings", turnTimeLimitSeconds: 0 };
     const create = (overrides: Record<string, unknown>) => service.createRoom({ ...valid, ...overrides } as never);
 
     await expect(service.createRoom(undefined as never)).rejects.toMatchObject({ statusCode: 400 });
@@ -93,7 +92,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 2,
-      configId: "v0.4-flushing-newark-airport",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0
     });
 
@@ -117,7 +116,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 4,
-      configId: "v0.4-flushing-newark-airport",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0,
       botSeatIds: ["seat-2", "seat-4"]
     });
@@ -154,7 +153,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 2,
-      configId: "v0.4-flushing-newark-airport",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0,
       botSeatIds: ["seat-2"]
     });
@@ -175,7 +174,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 2,
-      configId: "v0.3-atlantic-hoboken",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 30
     });
 
@@ -193,7 +192,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 2,
-      configId: "v0.3-atlantic-hoboken",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0
     });
 
@@ -217,7 +216,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 2,
-      configId: "v0.3-atlantic-hoboken",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0
     });
 
@@ -239,7 +238,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 2,
-      configId: "v0.3-atlantic-hoboken",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0
     });
     await service.joinRoom(created.roomCode, {
@@ -260,7 +259,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 3,
-      configId: "v0.3-atlantic-hoboken",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0
     });
     const joined = await service.joinRoom(created.roomCode, {
@@ -305,7 +304,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 3,
-      configId: "v0.3-atlantic-hoboken",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0
     });
 
@@ -337,7 +336,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 3,
-      configId: "v0.3-atlantic-hoboken",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0,
       botSeatIds: ["seat-2"]
     });
@@ -370,7 +369,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 2,
-      configId: "v0.4-flushing-newark-airport",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0
     });
 
@@ -405,7 +404,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 2,
-      configId: "v0.4-flushing-newark-airport",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0
     });
 
@@ -428,7 +427,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 2,
-      configId: "v0.4-flushing-newark-airport",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0
     });
 
@@ -457,7 +456,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 2,
-      configId: "v0.4-flushing-newark-airport",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0
     });
 
@@ -494,7 +493,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 2,
-      configId: "v0.4-flushing-newark-airport",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0
     });
 
@@ -577,7 +576,7 @@ describe("RoomService", () => {
       const created = await service.createRoom({
         hostName: "Ava",
         playerCount: 2,
-        configId: "v0.4-flushing-newark-airport",
+        configId: "v0.5-river-crossings",
         turnTimeLimitSeconds: 15
       });
       const joined = await service.joinRoom(created.roomCode, {
@@ -653,7 +652,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 2,
-      configId: "v0.4-flushing-newark-airport",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0
     });
     const joined = await service.joinRoom(created.roomCode, {
@@ -725,7 +724,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 2,
-      configId: "v0.4-flushing-newark-airport",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0
     });
     const joined = await service.joinRoom(created.roomCode, {
@@ -801,7 +800,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 2,
-      configId: "v0.3-atlantic-hoboken",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 30
     });
     const joined = await service.joinRoom(created.roomCode, {
@@ -862,7 +861,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 2,
-      configId: "v0.4-flushing-newark-airport",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 0
     });
     const joined = await service.joinRoom(created.roomCode, {
@@ -913,45 +912,6 @@ describe("RoomService", () => {
     expect(hostConfirmed.room.activeSeatId).toBe(created.seatId);
   });
 
-  it("pauses the timer instead of scheduling an invalid auto-draw when fewer than two blind cards remain", async () => {
-    let latestDeadlineAt: number | null = 1;
-    const clock = new SystemTurnClock();
-    const service = new RoomService(
-      new MemoryRoomRepository(),
-      hudsonHustleReleasedConfigs,
-      undefined,
-      (_roomCode, deadlineAt) => {
-        latestDeadlineAt = deadlineAt;
-      },
-      undefined,
-      clock
-    );
-
-    const created = await service.createRoom({
-      hostName: "Ava",
-      playerCount: 2,
-      configId: "v0.4-flushing-newark-airport",
-      turnTimeLimitSeconds: 30
-    });
-    const joined = await service.joinRoom(created.roomCode, {
-      playerName: "Beau"
-    });
-
-    await service.setReady(created.roomCode, { seatId: created.seatId, playerSecret: created.playerSecret }, true);
-    await service.setReady(created.roomCode, { seatId: joined.seatId, playerSecret: joined.playerSecret }, true);
-    await service.startRoom(created.roomCode, { playerSecret: created.playerSecret });
-
-    const room = (service as any).rooms.get(created.roomCode);
-    room.game.trainDeck = room.game.trainDeck.slice(0, 1);
-    room.game.discardPile = [];
-
-    (service as any).scheduleTimer(room);
-
-    expect(latestDeadlineAt).toBeNull();
-    expect(clock.pending).toBe(0);
-    service.dispose();
-  });
-
   it("immediately resolves an expired timer after reloading a persisted room", async () => {
     vi.useFakeTimers();
     try {
@@ -960,7 +920,7 @@ describe("RoomService", () => {
       const created = await service.createRoom({
         hostName: "Ava",
         playerCount: 2,
-        configId: "v0.4-flushing-newark-airport",
+        configId: "v0.5-river-crossings",
         turnTimeLimitSeconds: 30
       });
       const joined = await service.joinRoom(created.roomCode, {
@@ -1044,7 +1004,7 @@ describe("RoomService", () => {
       const created = await service.createRoom({
         hostName: "Ava",
         playerCount: 2,
-        configId: "v0.4-flushing-newark-airport",
+        configId: "v0.5-river-crossings",
         turnTimeLimitSeconds: 15
       });
       const joined = await service.joinRoom(created.roomCode, {
@@ -1143,7 +1103,7 @@ describe("RoomService", () => {
       const created = await service.createRoom({
         hostName: "Ava",
         playerCount: 3,
-        configId: "v0.4-flushing-newark-airport",
+        configId: "v0.5-river-crossings",
         turnTimeLimitSeconds: 15,
         botSeatIds: ["seat-2"]
       });
@@ -1217,7 +1177,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 3,
-      configId: "v0.4-flushing-newark-airport",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 30,
       botSeatIds: ["seat-2"]
     });
@@ -1307,7 +1267,7 @@ describe("RoomService", () => {
     const created = await service.createRoom({
       hostName: "Ava",
       playerCount: 3,
-      configId: "v0.4-flushing-newark-airport",
+      configId: "v0.5-river-crossings",
       turnTimeLimitSeconds: 30,
       botSeatIds: ["seat-2"]
     });

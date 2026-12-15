@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { readdir, writeFile } from "node:fs/promises";
+import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const rootDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -30,7 +30,11 @@ async function listSnapshotDirs(modeDir) {
 }
 
 async function main() {
-  const draftIds = await listSnapshotDirs(path.join(configRoot, "drafts"));
+  // Every registered snapshot is compiled into the web app and the server. Releases, archived ones
+  // included, must all be there: a saved game or room names its map by id. A draft is only ever
+  // loaded as the active config, so it is registered only while current.json points at it.
+  const pointer = JSON.parse(await readFile(path.join(configRoot, "current.json"), "utf8"));
+  const draftIds = (await listSnapshotDirs(path.join(configRoot, "drafts"))).filter((id) => pointer.mode === "draft" && pointer.activeConfigId === id);
   const releaseIds = await listSnapshotDirs(path.join(configRoot, "releases"));
 
   const entries = [

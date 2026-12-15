@@ -19,7 +19,7 @@ describe("useDrawnCardHighlight", () => {
     rerender({ viewer: "p1", cards: [...hand, card("b", "locomotive")] });
     expect(result.current).toBe("locomotive");
 
-    act(() => vi.advanceTimersByTime(2000));
+    void act(() => vi.advanceTimersByTime(2000));
     expect(result.current).toBeNull();
   });
 

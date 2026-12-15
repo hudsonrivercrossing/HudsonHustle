@@ -118,3 +118,9 @@
     animation: none;
   }
 }
+
+/* The tap highlight is off (base.css), so a pressed control has to answer the finger itself. */
+.table-tip__dismiss:active,
+.table-tip__off:active {
+  transform: scale(0.97);
+}

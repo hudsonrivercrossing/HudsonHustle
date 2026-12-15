@@ -37,7 +37,7 @@ export function TableSeats({ seats, activePlayerId, viewerPlayerId, playerPalett
               {seat.avatarName ? <img src={`/avatars/avatar-${seat.avatarName}.svg`} alt="" /> : null}
             </span>
             <span className="table-seat__who">
-              <strong className="table-seat__name">
+              <strong className="table-seat__name" title={seat.name}>
                 {seat.name}
                 {seat.id === viewerPlayerId ? <span className="table-seat__you">{words.reword(" (you)")}</span> : null}
               </strong>
@@ -45,7 +45,7 @@ export function TableSeats({ seats, activePlayerId, viewerPlayerId, playerPalett
                 {seat.trainsLeft} {words.train(2)} · {seat.stationsLeft} {words.station(seat.stationsLeft)} · {seat.ticketCount} {words.ticket(seat.ticketCount)}
               </span>
             </span>
-            <span className="table-seat__score" aria-label={words.reword(`${seat.score} points`)}>
+            <span className="table-seat__score" aria-label={words.say("score", { points: seat.score })}>
               {seat.score}
             </span>
           </li>

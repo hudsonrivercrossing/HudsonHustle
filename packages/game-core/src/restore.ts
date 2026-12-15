@@ -5,6 +5,20 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 const PHASES = ["initialTickets", "main", "ticketChoice", "gameOver"];
+const TURN_STAGES = ["idle", "drawing", "awaitingHandoff"];
+
+function isCard(value: unknown): boolean {
+  return isRecord(value) && typeof value.id === "string" && typeof value.color === "string";
+}
+
+function isNullableNumber(value: unknown): boolean {
+  return value === null || typeof value === "number";
+}
+
+/** One number (saves from before the shuffle state grew) or four whole numbers. */
+function isRngSeed(value: unknown): boolean {
+  return typeof value === "number" || (Array.isArray(value) && value.length === 4 && value.every((word) => Number.isInteger(word)));
+}
 
 /**
  * Turns something read back from storage into a game state, or null if it is not one this build can
@@ -16,11 +30,31 @@ export function restoreGameState(input: unknown): GameState | null {
     return null;
   }
   const { players, activePlayerIndex, turn, log } = input;
-  const lists = [input.routeClaims, input.stations, input.trainDeck, input.discardPile, input.market, input.regularTickets, input.longTickets, log];
-  if (!Array.isArray(players) || players.length < 2 || lists.some((list) => !Array.isArray(list))) {
+  const lists = [
+    input.routeClaims,
+    input.stations,
+    input.trainDeck,
+    input.discardPile,
+    input.market,
+    input.regularTickets,
+    input.longTickets,
+    input.discardedTickets,
+    log
+  ];
+  if (!Array.isArray(players) || players.length < 2 || players.length > 4 || lists.some((list) => !Array.isArray(list))) {
     return null;
   }
-  if (typeof activePlayerIndex !== "number" || !players[activePlayerIndex] || !isRecord(turn) || typeof turn.stage !== "string") {
+  if (typeof activePlayerIndex !== "number" || !players[activePlayerIndex]) {
+    return null;
+  }
+  if (!isRecord(turn) || !TURN_STAGES.includes(turn.stage as string) || typeof turn.drawsTaken !== "number" || typeof turn.tookFaceUpLocomotive !== "boolean") {
+    return null;
+  }
+  if (!isRngSeed(input.rngState) || !isNullableNumber(input.finalRoundRemaining)) {
+    return null;
+  }
+  const cards = [input.trainDeck, input.discardPile, input.market] as unknown[][];
+  if (!cards.every((pile) => pile.every(isCard))) {
     return null;
   }
   const playersOk = players.every(
@@ -28,7 +62,9 @@ export function restoreGameState(input: unknown): GameState | null {
       isRecord(player) &&
       typeof player.id === "string" &&
       typeof player.name === "string" &&
+      typeof player.score === "number" &&
       Array.isArray(player.hand) &&
+      player.hand.every(isCard) &&
       Array.isArray(player.tickets) &&
       Array.isArray(player.pendingTickets) &&
       typeof player.trainsLeft === "number" &&

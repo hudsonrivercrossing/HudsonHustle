@@ -29,6 +29,8 @@ interface JoinRoomFlowProps {
   onJoinRoom: (form: { roomCode: string; playerName: string; preferredSeatId?: string }) => void;
   /** The request in flight, if any; its button shows it and cannot be pressed twice. */
   pending?: "preview" | "join" | null;
+  /** Why the code was refused, said under the field it belongs to. */
+  codeError?: string | null;
 }
 
 export function JoinRoomFlow({
@@ -44,10 +46,11 @@ export function JoinRoomFlow({
   onChangePreferredSeatId,
   onPreviewRoom,
   onJoinRoom,
-  pending = null
+  pending = null,
+  codeError = null
 }: JoinRoomFlowProps): JSX.Element {
   const codeComplete = joinRoomCode.length >= ROOM_CODE_LENGTH;
-  const { t } = useLanguage();
+  const { t, say } = useLanguage();
   const names = useNames();
 
   // Each step replaces the last one on screen. Focus goes with it, to the step's first control,
@@ -59,7 +62,9 @@ export function JoinRoomFlow({
       firstRender.current = false;
       return;
     }
-    rootRef.current?.querySelector<HTMLElement>("input, .token-button, button:not([disabled])")?.focus();
+    // On a touch screen, focusing a text field opens the keyboard over the step that has just appeared.
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    rootRef.current?.querySelector<HTMLElement>(touch ? ".token-button, button:not([disabled])" : "input, .token-button, button:not([disabled])")?.focus();
   }, [step]);
 
   return (
@@ -75,9 +80,11 @@ export function JoinRoomFlow({
               }
             }}
           >
-            <FormField label="Room code" helper={`${ROOM_CODE_LENGTH}-character code`}>
+            <FormField label="Room code" helper={`${ROOM_CODE_LENGTH}-character code`} error={codeError ? <span id="room-code-error" role="alert">{t(codeError)}</span> : undefined}>
               <input
                 value={joinRoomCode}
+                aria-invalid={codeError ? true : undefined}
+                aria-describedby={codeError ? "room-code-error" : undefined}
                 onChange={(e) => onChangeJoinRoomCode(e.target.value)}
                 maxLength={ROOM_CODE_LENGTH}
                 placeholder="------"
@@ -96,7 +103,7 @@ export function JoinRoomFlow({
             <div className="room-preview room-preview--ticket">
               <MapThumbnail configId={roomPreview.configId} mapName={names.mapName(roomPreview.configId, roomPreview.mapName)} version={roomPreview.configVersion} />
               <p className="muted-copy">
-                {t(roomPreview.turnTimeLimitSeconds === 0 ? "Untimed" : `${roomPreview.turnTimeLimitSeconds}s`)} · {t(`${openSeats.length} open`)}
+                {roomPreview.turnTimeLimitSeconds === 0 ? t("Untimed") : say("seconds", { seconds: roomPreview.turnTimeLimitSeconds })} · {say("openSeats", { count: openSeats.length })}
               </p>
             </div>
           ) : null}
@@ -107,7 +114,7 @@ export function JoinRoomFlow({
         <SetupStepPanel
           eyebrow="Now"
           title="Seat"
-          meta={roomPreview ? `${openSeats.length} open` : "Preview a room to reveal seats."}
+          meta={roomPreview ? say("openSeats", { count: openSeats.length }) : "Preview a room to reveal seats."}
           actions={
             <SetupActions>
               <Button onClick={() => onChangeStep(0)}>Back</Button>
@@ -116,7 +123,7 @@ export function JoinRoomFlow({
                 disabled={!roomPreview || !preferredSeatId || !openSeats.some((s) => s.seatId === preferredSeatId)}
                 onClick={() => onChangeStep(2)}
               >
-                Enter table
+                Take a seat
               </Button>
             </SetupActions>
           }
@@ -126,7 +133,7 @@ export function JoinRoomFlow({
               {openSeats.map((seat) => (
                 <TokenButton
                   key={seat.seatId}
-                  label={`Seat ${seat.seatId.replace("seat-", "")}`}
+                  label={say("seat", { number: seat.seatId.replace("seat-", "") })}
                   tone="open"
                   selected={preferredSeatId === seat.seatId}
                   onClick={() => onChangePreferredSeatId(seat.seatId)}
@@ -150,8 +157,8 @@ export function JoinRoomFlow({
         >
         <SetupStepPanel
           eyebrow="Now"
-          title="Enter room"
-          meta="Name the seat and enter"
+          title="Join the room"
+          meta="Type a name and join"
           actions={
             <SetupActions>
               <Button onClick={() => onChangeStep(1)}>Back</Button>

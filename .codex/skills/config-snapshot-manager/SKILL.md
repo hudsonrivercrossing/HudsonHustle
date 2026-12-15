@@ -22,8 +22,7 @@ Use this skill when the task touches Hudson Hustle config snapshots under `confi
 ## Standard Commands
 - Refresh the generated registry:
   - `pnpm config:registry`
-- Export the current runtime map/rules/tickets/visuals into the working draft and refresh the registry:
-  - `pnpm config:export`
+- `pnpm config:export` is broken (its script reads a build path that does not exist). Do not use it.
 - Switch the active config pointer to an existing draft or release and refresh the registry first:
   - `pnpm config:switch <config-id>`
 - Inspect available draft/release ids:
@@ -42,19 +41,11 @@ Use this skill when the task touches Hudson Hustle config snapshots under `confi
 3. Run `pnpm build`.
 4. If the user is actively inspecting the board, also run `pnpm dev`.
 
-## Export Workflow
-1. Make sure the current runtime state in `packages/game-data/src/index.ts` is the version you want to preserve.
-2. Run `pnpm config:export`.
-3. Review:
-  - `drafts/current-working/meta.json`
-  - `drafts/current-working/map.json`
-  - `drafts/current-working/tickets.json`
-  - `drafts/current-working/rules.json`
-  - `drafts/current-working/visuals.json`
-4. Update `notes.md` if the exported snapshot meaning changed.
+## Adding A Map
+The maps added since November 2026 did not go through a draft. Each has a source script, `scripts/config/<id>-map-source.mjs`, that writes its release folder directly. Follow the checklist in `configs/hudson-hustle/README.md`.
 
 ## Release Workflow
-1. Export the latest working state with `pnpm config:export`.
+1. Start from a draft folder under `configs/hudson-hustle/drafts/`.
 2. Copy the working draft into a new release folder under `configs/hudson-hustle/releases/`.
 3. Update the new release `meta.json`:
   - stable `id`

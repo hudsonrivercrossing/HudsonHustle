@@ -340,7 +340,7 @@ describe("hard bot", () => {
   it("finishes more of its tickets and wins more games than the standard bot, which beats the easy bot", () => {
     const tally = (strong: BotDifficulty, weak: BotDifficulty, config: MapConfig) => {
       const stats = { strongWins: 0, weakWins: 0, done: { [strong]: 0, [weak]: 0 }, held: { [strong]: 0, [weak]: 0 } };
-      for (let seed = 1; seed <= 12; seed += 1) {
+      for (let seed = 1; seed <= 30; seed += 1) {
         const tiers = seed % 2 === 0 ? [strong, weak] : [weak, strong];
         const players = playToEnd(config, tiers, seed).players;
         players.forEach((player, index) => {

@@ -1,9 +1,11 @@
 import { useLanguage } from "../../../app/language";
 import type { ReactNode } from "react";
-import type { StatusBannerTone } from "./StatusBanner";
+
+/** How a state is weighted: a plain fact, something happening, something awaited, a caution, a failure. */
+export type StateSurfaceTone = "neutral" | "active" | "waiting" | "warning" | "danger";
 
 interface StateSurfaceProps {
-  tone?: StatusBannerTone;
+  tone?: StateSurfaceTone;
   eyebrow: string;
   headline: string;
   copy?: string | null;

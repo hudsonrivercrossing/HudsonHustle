@@ -1,6 +1,7 @@
 import Fastify from "fastify";
 import cors from "@fastify/cors";
 import { Server as SocketIOServer } from "socket.io";
+import { PROTOCOL_VERSION } from "@hudson-hustle/game-core";
 import type {
   ChatMessage,
   ClientToServerEvents,
@@ -66,6 +67,8 @@ function escapeRegexForPattern(input: string) {
 const MAX_REQUEST_BYTES = 16 * 1024;
 const ROOM_IDLE_MS = 60 * 60 * 1000;
 const ROOM_SWEEP_INTERVAL_MS = 10 * 60 * 1000;
+/** A room nobody has touched for this long is deleted from storage. */
+const ROOM_KEPT_MS = 30 * 24 * 60 * 60 * 1000;
 
 /**
  * Allows `limit` events per `windowMs` for each key, in memory.
@@ -94,6 +97,17 @@ export function createRateLimiter(limit: number, windowMs: number) {
       }
     }
   };
+}
+
+/**
+ * The address a request came from, for the per-address limits. The host's edge proxy names the
+ * client in `X-Real-IP`; that is used when it is a plain address. `X-Forwarded-For` is a list any
+ * client can start, so its first entry is not trusted on its own; without `X-Real-IP` (local runs,
+ * tests) the framework's own reading stands.
+ */
+export function clientAddress(request: { ip: string; headers: Record<string, string | string[] | undefined> }): string {
+  const named = request.headers["x-real-ip"];
+  return typeof named === "string" && /^[0-9a-fA-F:.]{3,45}$/.test(named.trim()) ? named.trim() : request.ip;
 }
 
 export async function createServerApp() {
@@ -191,22 +205,45 @@ export async function createServerApp() {
       for (const { seatId, snapshot } of seats) {
         io?.to(`${roomCode}:${seatId}`).emit("game:started", snapshot);
       }
+    },
+    (roomCode, seatId) => {
+      // The connections that held the seat are told why and stop receiving the room.
+      const seatChannel = `${roomCode}:${seatId}`;
+      io?.to(seatChannel).emit("game:error", { message: "The host freed your seat.", code: "seat_removed" });
+      io?.in(seatChannel).socketsLeave([roomCode, seatChannel]);
     }
   );
 
+  /** What a client is told about a failure: the room's own refusals as written, anything else logged and kept private. */
+  function clientError(error: unknown, fallback: string): { message: string; code?: string } {
+    if (error instanceof RoomServiceError) {
+      return { message: error.message, code: error.code };
+    }
+    app.log.error({ err: error }, fallback);
+    return { message: fallback };
+  }
+
   const roomCreationLimiter = createRateLimiter(env.roomCreateLimitPerMinute, 60_000);
+  const roomRequestLimiter = createRateLimiter(env.roomRequestLimitPerMinute, 60_000);
+
+  app.addHook("onRequest", async (request) => {
+    if (request.url.startsWith("/rooms/") && !roomRequestLimiter.allow(clientAddress(request))) {
+      throw new RoomServiceError("Too many requests from this address. Try again in a minute.", 429, "rate_limited");
+    }
+  });
   const socketEventLimiter = createRateLimiter(40, 10_000);
 
 
   app.get("/health", async () => ({
     ok: true,
+    persistence: env.databaseUrl ? "postgres" : "memory",
     releasedConfigs: roomService.listReleasedConfigs().map((config) => config.configId)
   }));
 
   app.get("/released-configs", async () => roomService.listReleasedConfigs());
 
   app.post<{ Body: CreateRoomRequest }>("/rooms", async (request) => {
-    if (!roomCreationLimiter.allow(request.ip)) {
+    if (!roomCreationLimiter.allow(clientAddress(request))) {
       throw new RoomServiceError("Too many rooms created from this address. Try again in a minute.", 429, "rate_limited");
     }
     return roomService.createRoom(request.body);
@@ -216,13 +253,26 @@ export async function createServerApp() {
     return roomService.joinRoom(request.params.roomCode, request.body);
   });
 
+  /** Only the two fields a client is issued. The service also accepts a stored hash, which must never come from outside. */
+  function seatCredentials(body: unknown): { seatId: string; playerSecret: string } {
+    const { seatId, playerSecret } = (body ?? {}) as { seatId?: unknown; playerSecret?: unknown };
+    if (typeof seatId !== "string" || typeof playerSecret !== "string" || !seatId || !playerSecret) {
+      throw new RoomServiceError("Room credentials are missing.", 400, "missing_credentials");
+    }
+    return { seatId, playerSecret };
+  }
+
   app.post<{ Params: { roomCode: string }; Body: RejoinRoomRequest }>("/rooms/:roomCode/rejoin", async (request) => {
-    return roomService.rejoinRoom(request.params.roomCode, request.body);
+    return roomService.rejoinRoom(request.params.roomCode, seatCredentials(request.body));
   });
 
-  app.post<{ Params: { roomCode: string }; Body: { seatId: string; playerSecret: string } }>("/rooms/:roomCode/leave", async (request) => {
-    await roomService.leaveRoom(request.params.roomCode, request.body);
+  app.post<{ Params: { roomCode: string } }>("/rooms/:roomCode/leave", async (request) => {
+    await roomService.leaveRoom(request.params.roomCode, seatCredentials(request.body));
     return { ok: true };
+  });
+
+  app.post<{ Params: { roomCode: string; seatId: string }; Body: { playerSecret: string } }>("/rooms/:roomCode/seats/:seatId/remove", async (request) => {
+    return roomService.removeSeat(request.params.roomCode, { playerSecret: request.body?.playerSecret, seatId: request.params.seatId });
   });
 
   app.post<{ Params: { roomCode: string }; Body: StartRoomRequest }>("/rooms/:roomCode/start", async (request) => {
@@ -238,12 +288,8 @@ export async function createServerApp() {
   });
 
   // A seat's own view. Credentials travel in the body: query strings end up in access logs.
-  app.post<{ Params: { roomCode: string }; Body: { seatId?: string; playerSecret?: string } }>("/rooms/:roomCode/snapshot", async (request) => {
-    const { seatId, playerSecret } = request.body ?? {};
-    if (!seatId || !playerSecret) {
-      throw new RoomServiceError("A seat snapshot requires room credentials.", 400, "missing_credentials");
-    }
-    return roomService.getSnapshot(request.params.roomCode, { seatId, playerSecret });
+  app.post<{ Params: { roomCode: string } }>("/rooms/:roomCode/snapshot", async (request) => {
+    return roomService.getSnapshot(request.params.roomCode, seatCredentials(request.body));
   });
 
   await app.ready();
@@ -272,6 +318,7 @@ export async function createServerApp() {
   });
 
   io.on("connection", (socket) => {
+    socket.emit("server:hello", { protocol: PROTOCOL_VERSION });
     let authKey: string | null = null;
     /** Set once `room:subscribe` has verified this connection's credentials. */
     let seat: { roomCode: string; session: SeatSession } | null = null;
@@ -312,28 +359,35 @@ export async function createServerApp() {
 
     socket.on("room:subscribe", async (payload) => {
       try {
-        const session = await roomService.openSeatSession(payload.roomCode, {
-          seatId: payload.seatId,
-          playerSecret: payload.playerSecret
+        const session = await roomService.openSeatSession(payload?.roomCode, {
+          seatId: payload?.seatId,
+          playerSecret: payload?.playerSecret
         });
-        const snapshot = await roomService.connectSeat(payload.roomCode, session);
+        if (socket.disconnected) {
+          return;
+        }
 
         // A socket holds one seat at a time. Subscribing again must not count it twice,
-        // or the seat would stay "connected" after the socket is gone.
+        // or the seat would stay "connected" after the socket is gone. The count is taken before
+        // the next wait, so a socket that drops during it is still let go by its disconnect.
         const nextAuthKey = `${payload.roomCode}:${payload.seatId}`;
         if (authKey !== nextAuthKey) {
           if (authKey) {
             const previousAuthKey = authKey;
             releaseSeat();
-            await socket.leave(previousAuthKey);
-            await socket.leave(previousAuthKey.split(":")[0]);
+            void socket.leave(previousAuthKey);
+            void socket.leave(previousAuthKey.split(":")[0]);
           }
           authKey = nextAuthKey;
           seatConnectionCounts.set(authKey, (seatConnectionCounts.get(authKey) ?? 0) + 1);
         }
         seat = { roomCode: payload.roomCode, session };
-        socket.join(payload.roomCode);
-        socket.join(authKey);
+        const snapshot = await roomService.connectSeat(payload.roomCode, session);
+        if (socket.disconnected) {
+          return;
+        }
+        void socket.join(payload.roomCode);
+        void socket.join(authKey);
         socket.emit("game:reconnected", snapshot);
         socket.emit("room:update", snapshot.room);
         if (snapshot.game) {
@@ -350,9 +404,7 @@ export async function createServerApp() {
         });
         socket.emit("chat:update", roomChatMessages.get(payload.roomCode) ?? []);
       } catch (error) {
-        socket.emit("game:error", {
-          message: error instanceof Error ? error.message : "Could not subscribe to the room."
-        });
+        socket.emit("game:error", clientError(error, "Could not subscribe to the room."));
       }
     });
 
@@ -362,9 +414,7 @@ export async function createServerApp() {
         const snapshot = await roomService.setReady(roomCode, session, payload?.ready === true);
         io.to(roomCode).emit("room:update", snapshot.room);
       } catch (error) {
-        socket.emit("game:error", {
-          message: error instanceof Error ? error.message : "Could not update ready state."
-        });
+        socket.emit("game:error", clientError(error, "Could not update ready state."));
       }
     });
 
@@ -373,9 +423,7 @@ export async function createServerApp() {
         const { roomCode, session } = requireSeat();
         await roomService.applyAction(roomCode, session, payload);
       } catch (error) {
-        socket.emit("game:error", {
-          message: error instanceof Error ? error.message : "Could not apply that action."
-        });
+        socket.emit("game:error", clientError(error, "Could not apply that action."));
       }
     });
 
@@ -402,9 +450,7 @@ export async function createServerApp() {
         roomChatMessages.set(roomCode, nextMessages);
         io.to(roomCode).emit("chat:update", nextMessages);
       } catch (error) {
-        socket.emit("game:error", {
-          message: error instanceof Error ? error.message : "Could not send chat message."
-        });
+        socket.emit("game:error", clientError(error, "Could not send chat message."));
       }
     });
 
@@ -421,7 +467,16 @@ export async function createServerApp() {
       roomDeadlines.delete(roomCode);
     }
     roomCreationLimiter.sweep();
+    roomRequestLimiter.sweep();
     socketEventLimiter.sweep();
+    void roomService
+      .deleteAbandonedRooms(ROOM_KEPT_MS)
+      .then((deleted) => {
+        if (deleted > 0) {
+          app.log.info({ deleted }, "Deleted rooms nobody has used for a month");
+        }
+      })
+      .catch((error: unknown) => app.log.error({ err: error }, "Could not delete abandoned rooms"));
   }, ROOM_SWEEP_INTERVAL_MS);
   sweep.unref();
 

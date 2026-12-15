@@ -112,8 +112,10 @@ Action rows */
   min-height: 100svh;
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  padding: clamp(22px, 3vw, 36px);
+  overflow: clip;
+  /* The page draws under the status bar and the notch when installed or turned sideways; keep clear of both. */
+  --shell-pad: clamp(22px, 3vw, 36px);
+  padding: max(var(--shell-pad), env(safe-area-inset-top)) max(var(--shell-pad), env(safe-area-inset-right)) max(var(--shell-pad), env(safe-area-inset-bottom)) max(var(--shell-pad), env(safe-area-inset-left));
   color: var(--ink);
 }
 
@@ -359,7 +361,8 @@ Action rows */
 .station-plate,
 .setup-step-panel {
   position: relative;
-  overflow: hidden;
+  /* `clip`, not `hidden`: the panel must not become a scroll container, or its action bar could not stick to the screen on a phone. */
+  overflow: clip;
   display: grid;
   gap: 18px;
   padding: 18px;
@@ -1098,6 +1101,14 @@ Action rows */
     transform: translateY(-2px);
     border-color: oklch(83.23% 0.0894 82.33 / 0.34);
   }
+
+  /* As on the table's cards: a strip under the lifted tile keeps a cursor on its bottom edge from flickering. */
+  .setup-entry-artifact:hover::before {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--space-stack-xs);
+  }
 }
 
 .setup-entry-artifact:disabled {
@@ -1232,7 +1243,7 @@ Action rows */
 
 @media (max-width: 820px) {
   .setup-board-shell {
-    padding: 16px;
+    --shell-pad: 16px;
   }
 
   .setup-board,
@@ -1305,6 +1316,34 @@ Action rows */
 @media (max-width: 820px) {
   .setup-actions {
     width: 100%;
+  }
+
+  /* On a phone the form is two screens long, so the buttons that finish it stay in reach at the bottom.
+     The primary one, last in the markup, takes the last row to itself; with only two buttons they share one row. */
+  .setup-step-panel:not(.lobby-seat-panel) > .setup-step-panel__actions {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--z-raised);
+    padding-bottom: calc(var(--space-stack-md) + env(safe-area-inset-bottom));
+  }
+
+  /* The bar's own ground, wider than the bar so it reaches the panel's edges; the panel clips the rest. */
+  .setup-step-panel:not(.lobby-seat-panel) > .setup-step-panel__actions::before {
+    content: "";
+    position: absolute;
+    inset: 0 -50%;
+    z-index: var(--z-behind);
+    /* The enamel is slightly see-through; the solid colour under it keeps the form from showing through. */
+    background: linear-gradient(var(--setup-station-enamel), var(--setup-station-enamel)), var(--color-setup-departure-cell);
+  }
+
+  .setup-step-panel:not(.lobby-seat-panel) .setup-actions--station .system-button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .setup-step-panel:not(.lobby-seat-panel) .setup-actions--station:has(.system-button:nth-child(3)) .primary-button {
+    flex-basis: 100%;
   }
 
   .setup-field-grid--launch {
@@ -1442,4 +1481,10 @@ Ticket dock: extra bottom padding so last ticket doesn't clip
 /* A form that only exists so Enter submits: it adds no box of its own to the layout. */
 .setup-form {
   display: contents;
+}
+
+/* The tap highlight is off (base.css), so a pressed control has to answer the finger itself. */
+.setup-entry-artifact:active,
+.setup-mode-selector__button:active {
+  transform: scale(0.97);
 }

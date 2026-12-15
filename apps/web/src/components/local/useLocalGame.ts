@@ -12,6 +12,7 @@ import {
   saveSession,
   showHand,
   startSession,
+  timeOutTurn,
   type LocalSession
 } from "./localSession";
 
@@ -45,15 +46,25 @@ export function useLocalGame({ onProblem }: UseLocalGameOptions) {
     }
   }, [session]);
 
-  // The clock restarts whenever the turn passes to someone else.
+  // The clock restarts whenever the turn passes to someone else, and only runs for a person who can
+  // see their hand: not for a bot, not while the screen is changing hands, not after the game.
   const activePlayerIndex = session?.game.activePlayerIndex;
   const phase = session?.game.phase;
+  const clockRuns = Boolean(session && session.visibility === "visible" && phase !== "gameOver" && !isBotTurn(session));
   useEffect(() => {
     setTurnStartedAt(Date.now());
     setNow(Date.now());
-  }, [activePlayerIndex, phase]);
+  }, [activePlayerIndex, phase, clockRuns]);
 
   const timeLimit = session?.turnTimeLimitSeconds ?? 0;
+  const secondsRemaining = timeLimit > 0 ? (clockRuns ? Math.max(0, Math.ceil(timeLimit - (now - turnStartedAt) / 1000)) : timeLimit) : null;
+  // The same clock the online table keeps: when it runs out the turn is played and passed on.
+  useEffect(() => {
+    if (session && clockRuns && secondsRemaining === 0 && now - turnStartedAt >= timeLimit * 1000) {
+      onProblem("Time is up. The turn was finished for you.");
+      setSession(timeOutTurn(session));
+    }
+  }, [clockRuns, now, onProblem, secondsRemaining, session, timeLimit, turnStartedAt]);
   useEffect(() => {
     if (timeLimit <= 0) {
       return;
@@ -62,29 +73,30 @@ export function useLocalGame({ onProblem }: UseLocalGameOptions) {
     return () => window.clearInterval(interval);
   }, [timeLimit]);
 
-  // Bots play after a short pause, so the table can follow what happened.
+  // Bots play after a short pause, so the table can follow what happened. A bot that cannot move is
+  // reported once and left alone: trying the same position again would only fail the same way.
+  const [stuckGame, setStuckGame] = useState<LocalSession["game"] | null>(null);
   useEffect(() => {
-    if (!session || !isBotTurn(session)) {
+    if (!session || !isBotTurn(session) || session.game === stuckGame) {
       return;
     }
     const timeout = window.setTimeout(() => {
       try {
         setSession(playBotTurns(session));
-          } catch (caught) {
-        const message = caught instanceof Error ? caught.message : "Local bot could not complete its turn.";
-        onProblem(message);
-        setSession(showHand(session));
+      } catch {
+        onProblem("A bot could not finish its turn. Leave this game from the menu and start a new one.");
+        setStuckGame(session.game);
       }
     }, BOT_TURN_DELAY_MS);
     return () => window.clearTimeout(timeout);
-  }, [onProblem, session]);
+  }, [onProblem, session, stuckGame]);
 
   return {
     session,
     /** Changes with every new game, so per-game screen state can reset. */
     gameNumber,
     hasSavedGame,
-    secondsRemaining: timeLimit > 0 ? Math.max(0, Math.ceil(timeLimit - (now - turnStartedAt) / 1000)) : null,
+    secondsRemaining,
     start: (setup: LocalStartSetup) => begin(startSession(setup)),
     resume: () => {
       const saved = readSavedSession();
@@ -103,14 +115,14 @@ export function useLocalGame({ onProblem }: UseLocalGameOptions) {
       clearSavedSession();
       setHasSavedGame(false);
       setSession(null);
-      },
+    },
     act: (action: GameAction) => {
       if (!session) {
         return;
       }
       try {
         setSession(actInSession(session, action));
-          } catch (caught) {
+      } catch (caught) {
         const message = caught instanceof Error ? caught.message : "Something went wrong.";
         onProblem(message);
       }

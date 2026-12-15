@@ -159,9 +159,7 @@ export function drawBlindOrLastResort(context: BotDecisionContext): GameAction {
     };
   }
 
-  const firstLegalMarketIndex = context.game.market.findIndex((card) => {
-    return !(context.game.turn.drawsTaken === 1 && card.color === "locomotive");
-  });
+  const firstLegalMarketIndex = context.game.market.findIndex((card) => canTakeMarketCard(context.game.turn, card));
 
   if (firstLegalMarketIndex >= 0) {
     return {

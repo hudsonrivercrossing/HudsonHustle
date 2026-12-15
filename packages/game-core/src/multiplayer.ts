@@ -189,11 +189,21 @@ export interface ClientToServerEvents {
   "chat:message": (payload: ChatMessagePayload) => void;
 }
 
+/**
+ * The version of the conversation between a room's server and its clients. Raise it when a change
+ * means a page loaded before the change can no longer play correctly; the server says its number to
+ * every connection, and an older page asks its player to reload instead of misbehaving.
+ */
+export const PROTOCOL_VERSION = 1;
+
 export interface ServerToClientEvents {
+  /** Sent once, as soon as a connection opens. */
+  "server:hello": (payload: { protocol: number }) => void;
   "room:update": (room: RoomSummary) => void;
   "game:update:public": (game: PublicGameState) => void;
   "game:update:private": (state: SeatPrivateState | null) => void;
-  "game:error": (payload: { message: string }) => void;
+  /** `code` is set when the refusal has a name a client can act on, e.g. `room_not_found` or `seat_removed`. */
+  "game:error": (payload: { message: string; code?: string }) => void;
   "game:timer": (payload: TimerUpdate) => void;
   "game:reconnected": (snapshot: RoomSnapshot) => void;
   /** A finished room has dealt its next game, perhaps on another map: this seat's whole snapshot at once. */

@@ -223,3 +223,14 @@
     box-shadow: 0 -8px 12px var(--hud-wood);
   }
 }
+
+/* The tap highlight is off (base.css), so a pressed control has to answer the finger itself. */
+.ticket-stub:active {
+  transform: scale(0.97);
+}
+
+/* No font here has an italic of its own, so the browser slants the upright one. Slanted Latin passes;
+   slanted Chinese characters do not, so a story read in Chinese stands upright. */
+:root[lang|="zh"] .table-tickets__story {
+  font-style: normal;
+}

@@ -312,3 +312,9 @@ Route fact chips: printed manifest labels — bordered, uppercase, tight */
   border-top: 1px dashed oklch(70.15% 0.0832 84.6 / 0.24);
   padding-top: 10px;
 }
+
+/* No font here has an italic of its own, so the browser slants the upright one. Slanted Latin passes;
+   slanted Chinese characters do not, so a story read in Chinese stands upright. */
+:root[lang|="zh"] .detail-card__story {
+  font-style: normal;
+}

@@ -37,6 +37,23 @@ describe("the words of a map", () => {
     expect(words.reword("This route needs 4 trains and you have 3 left.")).toBe("This route needs 4 骆驼 and you have 3 left.");
   });
 
+  it("says a sentence with blanks in the map's words, as it always has", () => {
+    const words = mapWords({ train: "骆驼", ticket: "过所", station: "邸店", locomotive: "萨保", cards: { crimson: "胡锦" } });
+    expect(words.say("notEnoughOfColor", { count: 2, color: "crimson", locomotives: 1 })).toBe("Not enough cards yet. You hold 2 胡锦 and 1 萨保.");
+    expect(words.say("needsTrains", { needed: 4, left: 3 })).toBe("This route needs 4 骆驼 and you have 3 left.");
+    expect(words.say("routeCost", { length: 2, color: "amber", locomotives: 0 })).toBe("Costs 2 amber cards. 萨保 count as any color.");
+    expect(words.say("routeCost", { length: 2, color: "crimson", locomotives: 1 })).toBe("Costs 2 胡锦 cards, at least 1 萨保 among them.");
+    expect(words.say("builtStation", { player: "Ada", city: "Samarkand" })).toBe("Ada built a 邸店 in Samarkand.");
+    expect(words.say("cityOnBoard", { city: "Samarkand", built: true })).toBe("Samarkand 邸店, 邸店 built");
+    expect(words.say("keepTickets", { count: 1 })).toBe("Keep 1 过所");
+    expect(words.say("replayTookFaceUp", { player: "Ada", card: "locomotive" })).toBe("Ada took a face-up 萨保.");
+    expect(words.say("claimWith", { card: "crimson" })).toBe("Claim 胡锦");
+    expect(words.say("claimWith", { card: "amber" })).toBe("Claim Amber");
+    expect(words.say("tunnelRule", {})).toBe("Three cards are turned over when you claim. Each one in your color, and each 萨保 card, costs one more card.");
+    // A name is a name: a player called after a piece is not renamed with it.
+    expect(words.say("turnOf", { player: "Train Station" })).toBe("Train Station's turn");
+  });
+
   it("renames the station a player builds, not the two stations a ticket joins", () => {
     const words = mapWords({ ticket: "过所", station: "邸店" });
     expect(words.reword("Connect a ticket's two stations to score it.")).toBe("Connect a 过所's two stations to score it.");

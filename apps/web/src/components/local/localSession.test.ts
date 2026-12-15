@@ -15,6 +15,8 @@ import {
   showHand,
   soloPlayerId,
   startSession,
+  timeOutTurn,
+  turnEndingMove,
   type LocalSession
 } from "./localSession";
 
@@ -70,7 +72,10 @@ describe("a local session", () => {
     const passed = passLaptop(turn);
     expect(passed.visibility).toBe("handoff");
     expect(getCurrentPlayer(passed.game).name).not.toBe(mover);
-    expect(passed.previousTurnSummary).toBe(turn.game.turn.summary);
+    // The handover is told the move that ended the turn, not a sentence about it.
+    expect(turnEndingMove(playing.game)).toBeNull();
+    expect(turnEndingMove(turn.game)).toMatchObject({ type: "card_drawn", playerId: getCurrentPlayer(turn.game).id });
+    expect(passed.previousTurn).toEqual({ kind: "move", move: turnEndingMove(turn.game) });
   });
 
   it("throws on a move the rules refuse and leaves the session as it was", () => {
@@ -87,7 +92,7 @@ describe("a local session", () => {
     const after = playBotTurns(withBot);
     expect(isBotTurn(after)).toBe(false);
     expect(after.visibility).toBe("handoff");
-    expect(after.previousTurnSummary).toBe("Bot 1 (bot) played.");
+    expect(after.previousTurn).toEqual({ kind: "botPlayed", playerId: "player-3" });
   });
 
   it("never covers the screen when one person plays against bots", () => {
@@ -165,5 +170,29 @@ describe("saving a local session", () => {
     window.localStorage.setItem(LOCAL_SAVE_KEY, stored);
     expect(readSavedSession()).toBeNull();
     expect(window.localStorage.getItem(LOCAL_SAVE_KEY)).toBeNull();
+  });
+});
+
+describe("the turn clock running out", () => {
+  const twoPeople = setup({ turnTimeLimitSeconds: 30 });
+
+  it("keeps the fewest starting tickets and hands the screen on", () => {
+    const started = startSession(twoPeople);
+    const after = timeOutTurn(started);
+    expect(after.game.players[0].tickets).toHaveLength(2);
+    expect(after.game.players[0].pendingTickets).toEqual([]);
+    expect(after.game.activePlayerIndex).toBe(1);
+    expect(after.visibility).toBe("handoff");
+  });
+
+  it("draws blind for a player who did nothing, and ends their turn", () => {
+    let session = timeOutTurn(startSession(twoPeople));
+    session = timeOutTurn(showHand(session));
+    expect(session.game.phase).toBe("main");
+    const before = session.game.players[0].hand.length;
+    session = timeOutTurn(showHand(session));
+    expect(session.game.players[0].hand).toHaveLength(before + 2);
+    expect(session.game.activePlayerIndex).toBe(1);
+    expect(session.game.turn.stage).toBe("idle");
   });
 });

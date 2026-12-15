@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ROUTE_POINTS } from "@hudson-hustle/game-core";
-import { hudsonHustleMap } from "@hudson-hustle/game-data";
+import { FINAL_ROUND_TRAINS, ROUTE_POINTS, TUNNEL_REVEAL_COUNT, TWIN_ROUTES_SHARED_UP_TO_PLAYERS, minimumTicketsToKeep } from "@hudson-hustle/game-core";
+import { getHudsonHustleMapByConfigId, hudsonHustleMap, hudsonHustleReleasedConfigs } from "@hudson-hustle/game-data";
 import { guideContent, type GuideNumbers } from "./guideContent";
 
 const numbers: GuideNumbers = {
@@ -38,5 +38,19 @@ describe("the rulebook", () => {
     expect(text).toContain("scores 12 more");
     const table = english.sections.find((section) => section.table)!.table!;
     expect(table.rows).toEqual(Object.entries(ROUTE_POINTS).map(([length, points]) => [length, String(points)]));
+  });
+
+  // Some rules are written out as words in the rulebook, the score guide and the table's hints
+  // ("two trains or fewer", "Three cards are turned over", "+4 each"). If a rule changes, this
+  // fails so the sentences are changed with it.
+  it("spells out the same numbers the rules use", () => {
+    expect(FINAL_ROUND_TRAINS).toBe(2);
+    expect(TUNNEL_REVEAL_COUNT).toBe(3);
+    expect(TWIN_ROUTES_SHARED_UP_TO_PLAYERS).toBe(3);
+    expect([minimumTicketsToKeep("initialTickets"), minimumTicketsToKeep("ticketChoice")]).toEqual([2, 1]);
+    for (const { configId } of hudsonHustleReleasedConfigs) {
+      const { stationValue, longestRouteBonus } = getHudsonHustleMapByConfigId(configId).settings;
+      expect([configId, stationValue, longestRouteBonus]).toEqual([configId, 4, 10]);
+    }
   });
 });

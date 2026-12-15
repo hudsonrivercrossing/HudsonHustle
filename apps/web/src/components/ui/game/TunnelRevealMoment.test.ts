@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TunnelMomentPhrases } from "@hudson-hustle/game-core";
+import { mapWords } from "./mapWords";
 import { fillTunnelPhrase, tunnelVerdict } from "./TunnelRevealMoment";
 
 const phrases: TunnelMomentPhrases = {
@@ -21,9 +22,10 @@ describe("fillTunnelPhrase", () => {
 
 describe("tunnelVerdict", () => {
   it("keeps the usual words for a map that gives none", () => {
-    expect(tunnelVerdict({ claimed: true, extraCost: 0 })).toBe("Clear. No extra cost.");
-    expect(tunnelVerdict({ claimed: true, extraCost: 1 })).toBe("1 extra card, paid.");
-    expect(tunnelVerdict({ claimed: false, extraCost: 2 })).toBe("2 extra cards needed. The claim fails.");
+    const english = mapWords(undefined);
+    expect(english.show(tunnelVerdict({ claimed: true, extraCost: 0 }))).toBe("Clear. No extra cost.");
+    expect(english.show(tunnelVerdict({ claimed: true, extraCost: 1 }))).toBe("1 extra card, paid.");
+    expect(english.show(tunnelVerdict({ claimed: false, extraCost: 2 }))).toBe("2 extra cards needed. The claim fails.");
   });
 
   it("says each outcome in the map's words", () => {
