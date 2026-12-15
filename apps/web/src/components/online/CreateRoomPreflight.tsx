@@ -23,7 +23,7 @@ export function CreateRoomPreflight({
   const { t, say } = useLanguage();
   return (
     <div className="setup-preflight-card">
-      <span className="setup-preflight-card__eyebrow">{t("Table preflight")}</span>
+      <span className="setup-preflight-card__eyebrow">{t("This table")}</span>
       <MapThumbnail configId={selectedConfig?.configId ?? configId} mapName={selectedConfig?.mapName ?? "Hudson Hustle"} version={selectedConfig?.version} />
       <div className="setup-summary-stack">
         <SetupSummaryRow label="Host" value={hostName.trim() || "Host"} />

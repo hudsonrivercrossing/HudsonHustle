@@ -118,7 +118,7 @@ export function SetupScreen({
     <SetupShell
       eyebrow="Local table"
       title="Pass-and-play"
-      lead="Seat the rivals, pass the screen, and keep every private hand off-screen."
+      lead="Choose the seats and pass the screen. Each hand stays hidden from the others."
       backgroundImageUrl={setupHeroImageUrl}
       backAction={onBack ? <SetupBackButton onClick={onBack}>Back</SetupBackButton> : undefined}
       preflight={localPreflight}

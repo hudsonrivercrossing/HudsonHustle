@@ -180,13 +180,13 @@ export function OnlineSetupScreen({
   const title = showInvitation ? "You have a seat" : stage === "gateway" ? "Online" : stage === "create" ? "Host a room" : "Join room";
   const subtitle =
     showInvitation ? "A friend is holding a place for you at their table." :
-    stage === "gateway" ? "Host a room or board by code." :
+    stage === "gateway" ? "Open a room, or join one with its code." :
     stage === "create" ? "Seat the table, pick the map, and send the invite link." :
-    "Punch in the code, claim a seat, and board before departure.";
+    "Enter the code, pick a seat, and join before the game starts.";
 
   return (
     <SetupShell
-      eyebrow={showInvitation ? "Hudson Hustle" : "Station counter"}
+      eyebrow={showInvitation ? "Hudson Hustle" : "Rooms"}
       title={title}
       lead={subtitle}
       backgroundImageUrl={setupHeroImageUrl}

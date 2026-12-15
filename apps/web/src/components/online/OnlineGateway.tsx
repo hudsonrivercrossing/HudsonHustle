@@ -12,19 +12,19 @@ export function OnlineGateway({ onStartGame, onJoinRoom }: OnlineGatewayProps): 
         onClick={onStartGame}
         testId="online-start-game"
         ariaLabel="Start an online room"
-        kicker="Host flow"
+        kicker="I am hosting"
         code="START_"
         copy="Seat the table, pick the map, then send the invite link."
-        status="Room board"
+        status="Room details"
       />
       <DepartureBoardTile
         onClick={onJoinRoom}
         testId="online-join-room"
         ariaLabel="Join an online room"
-        kicker="Guest flow"
+        kicker="I have a room code"
         code="JOIN__"
-        copy="Preview the table, claim a seat, and board."
-        status="Code ticket"
+        copy="See who is there, then pick a seat."
+        status="Room code"
       />
     </div>
   );

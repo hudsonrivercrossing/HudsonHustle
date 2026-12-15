@@ -110,7 +110,7 @@ async function joinRoom(
   await joinPanel.getByRole("button", { name: "Preview" }).click();
   await expect(page.getByRole("button", { name: `Seat ${seatId.replace("seat-", "")}` })).toBeVisible();
   await page.getByRole("button", { name: `Seat ${seatId.replace("seat-", "")}` }).click();
-  await joinPanel.getByRole("button", { name: "Enter table" }).click();
+  await joinPanel.getByRole("button", { name: "Take a seat" }).click();
   await joinPanel.getByLabel("Your name").fill(playerName);
   await joinPanel.getByRole("button", { name: "Join room" }).click();
   await expect(page.getByTestId("lobby-status-banner")).toBeVisible({ timeout: 10000 });
@@ -249,7 +249,7 @@ test("join flow clears stale seat selections when previewing a different room", 
   await guestPage.getByTestId("join-room-panel").getByRole("button", { name: "Preview" }).click();
 
   await expect(guestPage.getByText("1 open").first()).toBeVisible();
-  await expect(guestPage.getByTestId("join-room-panel").getByRole("button", { name: "Enter table" })).toBeDisabled();
+  await expect(guestPage.getByTestId("join-room-panel").getByRole("button", { name: "Take a seat" })).toBeDisabled();
   await expect(guestPage.getByRole("button", { name: "Seat 2" })).toBeVisible();
 
   await hostOneContext.close();
@@ -441,7 +441,7 @@ test("normal setup can create a mixed room with multiple bot seats and only leav
   await expect(guestPage.getByRole("button", { name: "Seat 2" })).toHaveCount(0);
   await expect(guestPage.getByRole("button", { name: "Seat 3" })).toHaveCount(0);
   await guestPage.getByRole("button", { name: "Seat 4" }).click();
-  await joinPanel.getByRole("button", { name: "Enter table" }).click();
+  await joinPanel.getByRole("button", { name: "Take a seat" }).click();
   await joinPanel.getByLabel("Your name").fill("Guest");
   await joinPanel.getByRole("button", { name: "Join room" }).click();
 

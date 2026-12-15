@@ -27,7 +27,7 @@ export function JoinRoomPreflight({
   const { t, say } = useLanguage();
   return (
     <div className="setup-preflight-card">
-      <span className="setup-preflight-card__eyebrow">{t(roomPreview ? "Room board" : "Room ticket")}</span>
+      <span className="setup-preflight-card__eyebrow">{t(roomPreview ? "Room details" : "Room code")}</span>
       {previewConfig ? (
         <MapThumbnail configId={previewConfig.configId} mapName={previewConfig.mapName} version={previewConfig.version} />
       ) : (

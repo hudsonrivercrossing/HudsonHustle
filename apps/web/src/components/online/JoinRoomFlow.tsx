@@ -123,7 +123,7 @@ export function JoinRoomFlow({
                 disabled={!roomPreview || !preferredSeatId || !openSeats.some((s) => s.seatId === preferredSeatId)}
                 onClick={() => onChangeStep(2)}
               >
-                Enter table
+                Take a seat
               </Button>
             </SetupActions>
           }
@@ -157,8 +157,8 @@ export function JoinRoomFlow({
         >
         <SetupStepPanel
           eyebrow="Now"
-          title="Enter room"
-          meta="Name the seat and enter"
+          title="Join the room"
+          meta="Type a name and join"
           actions={
             <SetupActions>
               <Button onClick={() => onChangeStep(1)}>Back</Button>

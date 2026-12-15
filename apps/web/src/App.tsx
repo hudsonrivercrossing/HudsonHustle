@@ -17,7 +17,7 @@ import { Button } from "./components/ui/primitives/Button";
 const realtimeMessages = {
   // The first handshake takes a moment on every entry; the buttons wait for it, and nothing is said unless it fails.
   connecting: null,
-  failed: "Realtime connection failed. Seat presence and ready/start controls are disabled until the live room link recovers.",
+  failed: "The live connection failed. You cannot see who is here, mark ready or start until it is back.",
   idle: null,
   subscribed: null
 } as const;

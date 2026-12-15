@@ -113,7 +113,7 @@ export function LobbyScreen({
   const leaving = confirming?.kind === "leave";
   const lobbyPreflight = (
     <div className="setup-preflight-card">
-      <span className="setup-preflight-card__eyebrow">{t("Room board")}</span>
+      <span className="setup-preflight-card__eyebrow">{t("Room details")}</span>
       <MapThumbnail configId={room.configId} mapName={mapName} version={room.configVersion} />
       <div className="setup-summary-stack">
         <SetupSummaryRow label="Room" value={room.roomCode} />
@@ -135,8 +135,8 @@ export function LobbyScreen({
   return (
     <SetupShell
       eyebrow="Room lobby"
-      title="Boarding"
-      lead="Seats, readiness, and departure stay here until the host starts the table."
+      title="Waiting for players"
+      lead="Seats and who is ready show here until the host starts the game."
       backgroundImageUrl={setupHeroImageUrl}
       backAction={<SetupBackButton onClick={() => setConfirming({ kind: "leave" })}>Leave room</SetupBackButton>}
       preflight={lobbyPreflight}
@@ -220,7 +220,7 @@ export function LobbyScreen({
             );
           })}
         </div>
-        {timer?.deadlineAt ? <p className="muted-copy">{t("Timer will activate when the next live turn begins.")}</p> : null}
+        {timer?.deadlineAt ? <p className="muted-copy">{t("The timer starts when the next turn begins.")}</p> : null}
       </SetupStepPanel>
       {confirming ? (
         <ModalShell width="md" align="center" aria-label={t(leaving ? "Leave this room?" : "Free this seat?")} onDismiss={() => setConfirming(null)}>

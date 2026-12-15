@@ -178,7 +178,7 @@ interface ModeSwitchProps<T extends string> {
   label?: string;
 }
 
-export function ModeSwitch<T extends string>({ options, value, onChange, label = "Setup mode" }: ModeSwitchProps<T>): JSX.Element {
+export function ModeSwitch<T extends string>({ options, value, onChange, label = "Host or join" }: ModeSwitchProps<T>): JSX.Element {
   const { t } = useLanguage();
   return (
     <div className="setup-mode-selector" role="group" aria-label={t(label)}>
