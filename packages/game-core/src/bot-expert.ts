@@ -11,6 +11,7 @@ import {
   choosePaymentColor,
   choosePlannedStep,
   chooseSpareClaim,
+  chooseStationColor,
   chooseTicketDraw,
   chooseTickets,
   hardTuning,
@@ -24,6 +25,11 @@ import {
   type Plan
 } from "./bot-hard.js";
 import { readRivals, ticketDetour, unseenCards, type RivalRead } from "./bot-opponents.js";
+import { chooseBySearch, ticketKeepOptions } from "./bot-search.js";
+import { chooseBotActionForActivePlayer, playAction } from "./projection.js";
+import { getCurrentPlayer } from "./game.js";
+import { routePoints } from "./rules.js";
+import type { GameState } from "./types.js";
 
 export interface ExpertTuning extends HardTuning {
   /** Points added to a planned claim per unit of (rival demand × extra trains my detour would cost). 0 turns contention off. */
@@ -46,6 +52,18 @@ export interface ExpertTuning extends HardTuning {
   denyBlindDemand: number;
   /** 1: a tunnel's spare cards follow the colours still unseen. 0: the hard bot's one spare card. */
   tunnelCushionByUnseen: number;
+  /** Hidden worlds each candidate move is played out in. 0 turns look-ahead off. */
+  searchWorlds: number;
+  /** Most claims besides the planned move that look-ahead weighs on one turn. */
+  searchClaims: number;
+  /** A play-out stops after this many actions and is scored as it stands. */
+  searchPlayoutActions: number;
+  /** 1: new tickets are a candidate on every turn. 0: only when the heuristic picks them. */
+  searchTicketDraws: number;
+  /** 1: look-ahead also chooses which tickets to keep. 0: the heuristic does. */
+  searchTicketChoice: number;
+  /** Standard errors by which another move must beat the heuristic's, world by world, to replace it. */
+  searchConfidence: number;
 }
 
 export const expertTuning: ExpertTuning = {
@@ -61,13 +79,113 @@ export const expertTuning: ExpertTuning = {
   trailToStall: Number.POSITIVE_INFINITY,
   denyMargin: 0,
   denyBlindDemand: 2,
-  tunnelCushionByUnseen: 0
+  tunnelCushionByUnseen: 0,
+  searchWorlds: 0,
+  searchClaims: 5,
+  searchPlayoutActions: 400,
+  searchTicketDraws: 0,
+  searchTicketChoice: 0,
+  searchConfidence: 2
 };
 
 /** A detour longer than this many trains counts as this many: past it the ticket is lost either way. */
 const DETOUR_CAP = 10;
 
 export function chooseExpertAction(context: BotDecisionContext, tuning: ExpertTuning = expertTuning): GameAction | null {
+  const heuristic = chooseHeuristicAction(context, tuning);
+  if (!heuristic || tuning.searchWorlds <= 0 || !context.privateState.playerId) {
+    return heuristic;
+  }
+  const { game } = context;
+  const choosingTickets = game.phase === "initialTickets" || game.phase === "ticketChoice";
+  const deciding = (choosingTickets && tuning.searchTicketChoice > 0) || (game.phase === "main" && game.turn.stage === "idle");
+  if (!deciding) {
+    return heuristic;
+  }
+  const candidates = searchCandidates(context, tuning, heuristic);
+  if (candidates.length <= 1) {
+    return heuristic;
+  }
+  const rivals = readRivals(context);
+  const { config } = context;
+  return chooseBySearch(
+    context,
+    rivals,
+    candidates,
+    { worlds: tuning.searchWorlds, playoutTier: "hard", maxPlayoutActions: tuning.searchPlayoutActions, confidence: tuning.searchConfidence },
+    (state, playerId, action) => playAction(state, playerId, action, config),
+    (state, tier) => playAction(state, getCurrentPlayer(state).id, chooseBotActionForActivePlayer(state, config, tier), config),
+    (state) => projectedScores(state, config)
+  );
+}
+
+/** Final scores at game over; before it, each score with that seat's tickets as they stand. */
+function projectedScores(state: GameState, config: BotDecisionContext["config"]): number[] {
+  if (state.phase === "gameOver") {
+    return state.players.map((player) => player.score);
+  }
+  return state.players.map((player) => player.score + scoreTickets(config, state.routeClaims, state.stations, player.id, player.tickets).total);
+}
+
+/** The moves look-ahead weighs: the heuristic's own, the best claims, new tickets, a draw and a planned station. */
+function searchCandidates(context: BotDecisionContext, tuning: ExpertTuning, heuristic: GameAction): GameAction[] {
+  const { game, privateState } = context;
+  const seen = new Set<string>();
+  const out: GameAction[] = [];
+  const add = (action: GameAction | null) => {
+    const key = action ? JSON.stringify(action) : "";
+    if (action && !seen.has(key)) {
+      seen.add(key);
+      out.push(action);
+    }
+  };
+  add(heuristic);
+  if (game.phase === "initialTickets") {
+    ticketKeepOptions(privateState.pendingTickets, 2).forEach((keptTicketIds) => add({ type: "select_initial_tickets", keptTicketIds }));
+    return out;
+  }
+  if (game.phase === "ticketChoice") {
+    ticketKeepOptions(privateState.pendingTickets, 1).forEach((keptTicketIds) => add({ type: "keep_drawn_tickets", keptTicketIds }));
+    return out;
+  }
+  const board = readBoard(context, tuning);
+  if (!board) {
+    return out;
+  }
+  const plan = planTickets(board, privateState.tickets, board.me.trainsLeft - 1);
+  const planned = new Set(plan.claims.map((route) => route.id));
+  board.openRoutes
+    .map((route) => ({ route, color: choosePaymentColor(board, route, plan.claims, route.length) }))
+    .filter((option) => option.color !== null)
+    .sort(
+      (left, right) =>
+        Number(planned.has(right.route.id)) - Number(planned.has(left.route.id)) ||
+        routePoints(right.route.length) - routePoints(left.route.length) ||
+        left.route.id.localeCompare(right.route.id)
+    )
+    .slice(0, tuning.searchClaims)
+    .forEach((option) => add({ type: "claim_route", routeId: option.route.id, color: option.color! }));
+  // New tickets are weighed only when the heuristic asks for them: a one-move look-ahead, whose
+  // play-outs assume a careful future self, otherwise keeps asking for more than it can build.
+  if (tuning.searchTicketDraws > 0 && game.regularTicketsCount > 0) {
+    add({ type: "draw_tickets" });
+  }
+  if (canDrawCard(game)) {
+    add(chooseExpertDraw(board, plan, readRivals(context), tuning));
+    if (game.trainDeckCount + game.discardCount > 0) {
+      add({ type: "draw_card", source: "deck" });
+    }
+  }
+  const station = plan.stations[0];
+  const stationColor = station ? chooseStationColor(board) : null;
+  if (station && stationColor) {
+    add({ type: "build_station", cityId: station.cityId, color: stationColor });
+  }
+  return out;
+}
+
+/** The expert's move without look-ahead: the hard bot's steps, read through its rivals. */
+function chooseHeuristicAction(context: BotDecisionContext, tuning: ExpertTuning): GameAction | null {
   const read = readBoard(context, tuning);
   if (!read) {
     return null;
