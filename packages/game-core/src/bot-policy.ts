@@ -14,7 +14,7 @@ import {
   type SeatTicket
 } from "./bot-shared.js";
 
-export { botDifficulties, type BotDecisionContext, type BotDifficulty } from "./bot-shared.js";
+export { botDifficulties, botTiers, type BotDecisionContext, type BotDifficulty, type BotTier } from "./bot-shared.js";
 
 interface TicketPlan {
   ticket: SeatTicket;
@@ -56,7 +56,7 @@ export function chooseBotAction(context: BotDecisionContext): GameAction {
     return chooseEasyAction(context);
   }
   // The hard bot plans from its own seat; without one it has nothing to plan and plays standard.
-  return (difficulty === "hard" ? chooseHardAction(context) : null) ?? chooseStandardAction(context);
+  return (difficulty === "hard" || difficulty === "expert" ? chooseHardAction(context) : null) ?? chooseStandardAction(context);
 }
 
 /**

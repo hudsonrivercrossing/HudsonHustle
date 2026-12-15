@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { botDifficulties, chooseBotAction, type BotDifficulty } from "../src/bot-policy";
+import { botDifficulties, botTiers, chooseBotAction, type BotDifficulty, type BotTier } from "../src/bot-policy";
 import { reduceGame, startGame } from "../src/game";
 import { chooseBotActionForActivePlayer, runBotTurns, toPrivateState, toPublicGameState } from "../src/projection";
 import { trainCardColors, type GameAction, type GameState, type MapConfig, type RouteDef, type TicketDef, type TrainCard } from "../src/types";
@@ -12,7 +12,7 @@ const maps: Array<[string, MapConfig]> = [
 ];
 
 /** One bot action for the active player, with the hand-off that ends a turn. */
-function step(state: GameState, config: MapConfig, difficulty: BotDifficulty): { state: GameState; action: GameAction } {
+function step(state: GameState, config: MapConfig, difficulty: BotTier): { state: GameState; action: GameAction } {
   const action = chooseBotActionForActivePlayer(state, config, difficulty);
   let next = reduceGame(state, action, config);
   if (next.turn.stage === "awaitingHandoff") {
@@ -22,7 +22,7 @@ function step(state: GameState, config: MapConfig, difficulty: BotDifficulty): {
 }
 
 /** Plays a whole game. `reduceGame` throws on an illegal action, so finishing means every action was legal. */
-function playToEnd(config: MapConfig, tiers: BotDifficulty[], seed: number, onStep?: (before: GameState, action: GameAction) => void): GameState {
+function playToEnd(config: MapConfig, tiers: BotTier[], seed: number, onStep?: (before: GameState, action: GameAction) => void): GameState {
   let state = startGame(config, { playerNames: tiers.map((tier, index) => `${tier} ${index + 1}`), seed });
   const tierOf = (playerId: string) => tiers[Number(playerId.split("-")[1]) - 1]!;
   for (let actions = 0; state.phase !== "gameOver"; actions += 1) {
@@ -84,6 +84,12 @@ function finalScoring(state: GameState): GameState {
 describe("bot difficulty", () => {
   it("offers easy, standard and hard", () => {
     expect(botDifficulties).toEqual(["easy", "standard", "hard"]);
+  });
+
+  it("keeps expert out of the player-facing list but lets the simulator seat it", () => {
+    expect(botDifficulties).not.toContain("expert");
+    expect(botTiers).toContain("expert");
+    expect(playToEnd(hudsonHustleMap, ["expert", "hard"], 1).phase).toBe("gameOver");
   });
 
   it("plays standard when no difficulty is given", () => {

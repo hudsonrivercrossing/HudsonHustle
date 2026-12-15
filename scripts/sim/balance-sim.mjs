@@ -3,24 +3,27 @@
 //   pnpm sim -- --config berlin --seeds 1000 --players 2,4
 //   pnpm sim -- --duel hard,standard --seeds 500 --config berlin
 //     head-to-head between bot tiers, one seat per tier named (2-4), seats rotated every seed.
+//   pnpm sim -- --duel expert,hard --seeds 1000 --seed-start 10001
+//     seeds run from --seed-start (default 1); tuning and acceptance use separate ranges.
 //     Prints to the terminal only; no report file is written.
 // It measures the map against one deterministic bot, not against people: use it to find
 // routes nobody takes and tickets nobody finishes, not to predict how a table of humans plays.
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { botDifficulties, getTicketProgress, runBotTurns, startGame } from "../../packages/game-core/dist/index.js";
+import { botTiers, chooseBotActionForActivePlayer, getCurrentPlayer, getTicketProgress, playAction, startGame } from "../../packages/game-core/dist/index.js";
 import { getHudsonHustleMapByConfigId, hudsonHustleReleasedConfigs } from "../../packages/game-data/dist/index.js";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const MAX_ACTIONS_PER_GAME = 4000;
 
 function readArgs(argv) {
-  const args = { config: null, seeds: 300, players: [2, 3, 4], out: path.join(rootDir, "docs/playtests/sim"), duel: null };
+  const args = { config: null, seeds: 300, players: [2, 3, 4], out: path.join(rootDir, "docs/playtests/sim"), duel: null, seedStart: 1 };
   for (let index = 0; index < argv.length; index += 1) {
     const value = argv[index + 1];
     if (argv[index] === "--config") args.config = value;
     if (argv[index] === "--seeds") args.seeds = Number(value);
+    if (argv[index] === "--seed-start") args.seedStart = Number(value);
     if (argv[index] === "--players") args.players = value.split(",").map(Number);
     if (argv[index] === "--out") args.out = path.resolve(value);
     if (argv[index] === "--duel") args.duel = (value ?? "").split(",");
@@ -28,15 +31,19 @@ function readArgs(argv) {
   return args;
 }
 
-function playGame(config, playerCount, seed, difficultyOf = () => "standard") {
+/** Plays one all-bot game. `onDecision(tier, ms)` hears how long each move took to choose. */
+function playGame(config, playerCount, seed, difficultyOf = () => "standard", onDecision = () => {}) {
   const playerNames = Array.from({ length: playerCount }, (_, index) => `Bot ${index + 1}`);
   let state = startGame(config, { playerNames, seed });
   let actions = 0;
   while (state.phase !== "gameOver" && actions < MAX_ACTIONS_PER_GAME) {
-    const result = runBotTurns(state, config, () => true, 200, difficultyOf);
-    if (result.actions.length === 0) break;
-    actions += result.actions.length;
-    state = result.state;
+    const playerId = getCurrentPlayer(state).id;
+    const tier = difficultyOf(playerId);
+    const started = performance.now();
+    const action = chooseBotActionForActivePlayer(state, config, tier);
+    onDecision(tier, performance.now() - started);
+    state = playAction(state, playerId, action, config);
+    actions += 1;
   }
   return { state, actions };
 }
@@ -46,7 +53,7 @@ const mean = (values) => (values.length === 0 ? 0 : values.reduce((sum, value) =
 const cityName = (config, cityId) => config.cities.find((city) => city.id === cityId)?.name ?? cityId;
 const routeLabel = (config, route) => `${cityName(config, route.from)} – ${cityName(config, route.to)}`;
 
-function simulate(config, playerCount, seedCount) {
+function simulate(config, playerCount, seedCount, seedStart) {
   const routeClaims = new Map(config.routes.map((route) => [route.id, 0]));
   const tickets = new Map(config.tickets.map((ticket) => [ticket.id, { held: 0, completed: 0 }]));
   const winsBySeat = Array(playerCount).fill(0);
@@ -58,7 +65,7 @@ function simulate(config, playerCount, seedCount) {
   let stuck = 0;
   let crashed = 0;
 
-  for (let seed = 1; seed <= seedCount; seed += 1) {
+  for (let seed = seedStart; seed < seedStart + seedCount; seed += 1) {
     let game;
     try {
       game = playGame(config, playerCount, seed);
@@ -167,20 +174,28 @@ function report(configSummary, config, runs) {
  * Plays the named tiers against each other, one seat each. The seating shifts by one every seed,
  * so over the run each tier sits in each seat equally often and the first-move edge cancels out.
  */
-function duel(config, tiers, seedCount) {
+function duel(config, tiers, seedCount, seedStart) {
   const names = [...new Set(tiers)];
-  const stats = new Map(names.map((tier) => [tier, { seats: 0, wins: 0, scores: [], ticketsHeld: 0, ticketsDone: 0, stations: 0 }]));
+  const stats = new Map(
+    names.map((tier) => [tier, { seats: 0, wins: 0, share: 0, scores: [], ticketsHeld: 0, ticketsDone: 0, stations: 0, decisions: 0, ms: 0, maxMs: 0 }])
+  );
+  const onDecision = (tier, ms) => {
+    const entry = stats.get(tier);
+    entry.decisions += 1;
+    entry.ms += ms;
+    entry.maxMs = Math.max(entry.maxMs, ms);
+  };
   let finished = 0;
   let decided = 0;
   let stuck = 0;
   let crashed = 0;
 
-  for (let seed = 1; seed <= seedCount; seed += 1) {
+  for (let seed = seedStart; seed < seedStart + seedCount; seed += 1) {
     const tierBySeat = tiers.map((_, seat) => tiers[(seat + seed) % tiers.length]);
     const tierOf = (playerId) => tierBySeat[Number(playerId.split("-")[1]) - 1];
     let game;
     try {
-      game = playGame(config, tiers.length, seed, tierOf);
+      game = playGame(config, tiers.length, seed, tierOf, onDecision);
     } catch (error) {
       crashed += 1;
       if (crashed <= 3) console.error(`  seed ${seed} (${tierBySeat.join(" vs ")}) threw: ${error.message}`);
@@ -194,6 +209,8 @@ function duel(config, tiers, seedCount) {
     const ranked = [...game.state.players].sort((left, right) => right.score - left.score);
     const outright = ranked[0].score > ranked[1].score;
     if (outright) decided += 1;
+    // A tie at the top shares the win: each of k leaders gets 1/k.
+    const leaders = ranked.filter((player) => player.score === ranked[0].score);
     for (const player of game.state.players) {
       const entry = stats.get(tierOf(player.id));
       entry.seats += 1;
@@ -202,6 +219,7 @@ function duel(config, tiers, seedCount) {
       entry.ticketsHeld += player.tickets.length;
       entry.ticketsDone += player.endgame?.completedTicketIds.length ?? 0;
       if (outright && player.id === ranked[0].id) entry.wins += 1;
+      if (leaders.includes(player)) entry.share += 1 / leaders.length;
     }
   }
   return { names, stats, finished, decided, stuck, crashed };
@@ -210,13 +228,17 @@ function duel(config, tiers, seedCount) {
 function printDuel(summary, tiers, seedCount, result) {
   console.log(`\n${summary.mapName} (${summary.configId}) — ${tiers.join(" vs ")}, ${seedCount} seeds, seats rotated`);
   console.log(`  finished ${result.finished}, decided ${result.decided}, tied ${result.finished - result.decided}, stuck ${result.stuck}, crashed ${result.crashed}`);
-  console.log("  | Tier | Seats played | Wins | Win % of decided games | Mean score | Tickets done / held | Stations built per seat |");
-  console.log("  |---|---|---|---|---|---|---|");
+  console.log("  | Tier | Seats played | Wins | Win % of decided games | Win share (ties ½, all games) | Mean score | Tickets done / held | Stations built per seat | ms per action, mean / max |");
+  console.log("  |---|---|---|---|---|---|---|---|---|");
   for (const tier of result.names) {
     const entry = result.stats.get(tier);
     const stations = entry.seats === 0 ? "—" : (entry.stations / entry.seats).toFixed(2);
+    // Each tier's share of the games, per seat it held: with one seat per game this is its win rate.
+    const seatsPerGame = entry.seats / Math.max(1, result.finished);
+    const share = result.finished === 0 ? "—" : `${((entry.share / result.finished / seatsPerGame) * 100).toFixed(1)}%`;
+    const timing = entry.decisions === 0 ? "—" : `${(entry.ms / entry.decisions).toFixed(2)} / ${entry.maxMs.toFixed(1)}`;
     console.log(
-      `  | ${tier} | ${entry.seats} | ${entry.wins} | ${result.names.length > 1 ? percent(entry.wins, result.decided) : "—"} | ${mean(entry.scores).toFixed(1)} | ${percent(entry.ticketsDone, entry.ticketsHeld)} of ${entry.ticketsHeld} | ${stations} |`
+      `  | ${tier} | ${entry.seats} | ${entry.wins} | ${result.names.length > 1 ? percent(entry.wins, result.decided) : "—"} | ${share} | ${mean(entry.scores).toFixed(1)} | ${percent(entry.ticketsDone, entry.ticketsHeld)} of ${entry.ticketsHeld} | ${stations} | ${timing} |`
     );
   }
 }
@@ -228,12 +250,12 @@ if (configs.length === 0) {
   process.exit(2);
 }
 if (args.duel) {
-  if (args.duel.length < 2 || args.duel.length > 4 || args.duel.some((tier) => !botDifficulties.includes(tier))) {
-    console.error(`--duel takes 2 to 4 tiers out of ${botDifficulties.join(", ")}, separated by commas, e.g. --duel hard,standard`);
+  if (args.duel.length < 2 || args.duel.length > 4 || args.duel.some((tier) => !botTiers.includes(tier))) {
+    console.error(`--duel takes 2 to 4 tiers out of ${botTiers.join(", ")}, separated by commas, e.g. --duel hard,standard`);
     process.exit(2);
   }
   for (const summary of configs) {
-    printDuel(summary, args.duel, args.seeds, duel(getHudsonHustleMapByConfigId(summary.configId), args.duel, args.seeds));
+    printDuel(summary, args.duel, args.seeds, duel(getHudsonHustleMapByConfigId(summary.configId), args.duel, args.seeds, args.seedStart));
   }
   process.exit(0);
 }
@@ -243,7 +265,7 @@ for (const summary of configs) {
   console.log(`${summary.configId}: ${args.seeds} seeds × players ${args.players.join(", ")}`);
   const runs = args.players.map((playerCount) => {
     const started = Date.now();
-    const run = simulate(config, playerCount, args.seeds);
+    const run = simulate(config, playerCount, args.seeds, args.seedStart);
     console.log(`  ${playerCount}p: ${run.finished} finished, ${run.stuck} stuck, ${run.crashed} crashed (${((Date.now() - started) / 1000).toFixed(1)}s)`);
     return run;
   });

@@ -14,12 +14,19 @@ import { canPay, canTakeMarketCard, isRouteOpen, stationCost } from "./rules.js"
 export const botDifficulties = ["easy", "standard", "hard"] as const;
 export type BotDifficulty = (typeof botDifficulties)[number];
 
+/**
+ * Every tier the bots can play, the player-facing ones and those still being proven in the
+ * simulator. Only `botDifficulties` is offered at the table.
+ */
+export const botTiers = [...botDifficulties, "expert"] as const;
+export type BotTier = (typeof botTiers)[number];
+
 export interface BotDecisionContext {
   config: MapConfig;
   game: PublicGameState;
   privateState: SeatPrivateState;
   /** Which tier decides. Absent means "standard". */
-  difficulty?: BotDifficulty;
+  difficulty?: BotTier;
 }
 
 export type SeatTicket = SeatPrivateState["tickets"][number];

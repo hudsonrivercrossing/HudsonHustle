@@ -1,4 +1,4 @@
-import { chooseBotAction, type BotDifficulty } from "./bot-policy.js";
+import { chooseBotAction, type BotTier } from "./bot-policy.js";
 import { getCurrentPlayer, reduceGame } from "./game.js";
 import type { PublicGameState, SeatPrivateState } from "./multiplayer.js";
 import type { GameAction, GameState, MapConfig, TicketDef, TrainCard } from "./types.js";
@@ -114,7 +114,7 @@ export function fromPlayerView(game: PublicGameState, privateState: SeatPrivateS
 }
 
 /** The bot's move for the active player, decided from that player's view only. */
-export function chooseBotActionForActivePlayer(game: GameState, config: MapConfig, difficulty: BotDifficulty = "standard"): GameAction {
+export function chooseBotActionForActivePlayer(game: GameState, config: MapConfig, difficulty: BotTier = "standard"): GameAction {
   const player = getCurrentPlayer(game);
   const privateState = toPrivateState(game, player.id, `seat-${game.activePlayerIndex + 1}`);
   if (!privateState) {
@@ -157,7 +157,7 @@ export function runBotTurns(
   config: MapConfig,
   isBot: (playerId: string) => boolean,
   maxSteps = 8,
-  difficultyOf: (playerId: string) => BotDifficulty = () => "standard"
+  difficultyOf: (playerId: string) => BotTier = () => "standard"
 ): { state: GameState; actions: GameAction[] } {
   let state = game;
   const actions: GameAction[] = [];
