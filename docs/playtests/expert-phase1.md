@@ -84,7 +84,13 @@ Each map's figure carries about ±5 points of noise; the nine-map average about 
 Findings so far:
 - **Picking the best average margin made play much worse.** The first version won 0 of 4 games. Play-out noise swamps the few points that separate moves. Search now overrules the heuristic only on a paired gain of 2 standard errors, world by world. At 1 standard error it falls to 46%.
 - **Engine speed.** Copying the state per action (it was `structuredClone`) and the path search's sort took most of the time; fixing both made decisions about 4× faster.
-- **A 24-world scaling test** (expert play-outs) was running when this was written. Its result decides between more compute behind a worker and a different search method.
+- **More worlds, much stronger.** Tuned + search with 24 worlds and expert play-outs, on the same seeds, scored an average of **64.1%** (8 worlds: 57.2%). Every map rose, and every map is at or above 59%:
+
+  | berlin | china | eighty-days | eurasia-ring | henan | japan | v0.5-river-crossings | western-regions | xiyou |
+  |---|---|---|---|---|---|---|---|---|
+  | 59.5 | 68.0 | 75.0 | 59.5 | 63.0 | 67.0 | 59.0 | 61.5 | 64.5 |
+
+  The laptop slept during this run, so its per-decision times were not usable. They were measured again separately.
 
 ## Acceptance
 
