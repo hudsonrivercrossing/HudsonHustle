@@ -1,3 +1,4 @@
+import { useQuietExit } from "../ui/primitives/useQuietExit";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useMapWords } from "../ui/game";
 import { coachHints, markMomentSeen, readSeenMoments, turnOffTips, type CoachMoment } from "./coachHints";
@@ -63,6 +64,7 @@ export function CoachHint({ moment, resetToken = 0, completed = [] }: CoachHintP
     return () => window.removeEventListener("keydown", onKey);
   }, [active]);
 
+  useQuietExit(tipRef);
   const target = hint?.target;
   useEffect(() => {
     const el = target ? document.querySelector<HTMLElement>(`[data-tour-target="${target}"]`) : null;
@@ -78,12 +80,19 @@ export function CoachHint({ moment, resetToken = 0, completed = [] }: CoachHintP
       setRing({ top: box.top - RING_PADDING, left: box.left - RING_PADDING, width: box.width + RING_PADDING * 2, height: box.height + RING_PADDING * 2 });
     }
     measure();
+    // A window being dragged wider fires many times a frame; one measurement a frame is enough.
+    let frame = 0;
+    const onResize = () => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(measure);
+    };
     const observer = new ResizeObserver(measure);
     observer.observe(el);
-    window.addEventListener("resize", measure);
+    window.addEventListener("resize", onResize);
     return () => {
       observer.disconnect();
-      window.removeEventListener("resize", measure);
+      window.removeEventListener("resize", onResize);
+      window.cancelAnimationFrame(frame);
     };
   }, [target]);
 

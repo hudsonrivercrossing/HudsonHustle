@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useDialogFocus } from "../primitives/useDialogFocus";
+import { useQuietExit } from "../primitives/useQuietExit";
 import { useMapWords } from "./mapWords";
 
 interface FloatingBuildPanelProps {
@@ -95,6 +96,7 @@ export function FloatingBuildPanel({ children, onClose, anchor = null, avoid = n
 
   // Focus goes into the panel when it opens and back to the route or station that opened it when it closes.
   useDialogFocus(ref, { onEscape: onClose });
+  useQuietExit(ref);
 
   // Dragging the sheet down follows the finger; past a third of its height, or a quick flick, lets it go.
   const drag = useRef<{ startY: number; startTime: number } | null>(null);
