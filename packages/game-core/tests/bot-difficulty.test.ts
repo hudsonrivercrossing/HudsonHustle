@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { botDifficulties, botTiers, chooseBotAction, type BotDifficulty, type BotTier } from "../src/bot-policy";
+import { botDifficulties, botTiers, chooseBotAction, type BotDifficulty } from "../src/bot-policy";
 import { reduceGame, startGame } from "../src/game";
 import { chooseBotActionForActivePlayer, runBotTurns, toPrivateState, toPublicGameState } from "../src/projection";
-import { trainCardColors, type GameAction, type GameState, type MapConfig, type RouteDef, type TicketDef, type TrainCard } from "../src/types";
+import { trainCardColors, type GameAction, type GameState, type MapConfig, type TrainCard } from "../src/types";
+import { cards, claimFor, finalScoring, playToEnd, scenario, step, ticket, wantedAndOtherRoute } from "./bot-test-helpers";
 import { getHudsonHustleMapByConfigId, hudsonHustleMap } from "../../game-data/src";
 
 const berlinMap = getHudsonHustleMapByConfigId("berlin");
@@ -11,75 +12,6 @@ const maps: Array<[string, MapConfig]> = [
   ["Berlin", berlinMap]
 ];
 
-/** One bot action for the active player, with the hand-off that ends a turn. */
-function step(state: GameState, config: MapConfig, difficulty: BotTier): { state: GameState; action: GameAction } {
-  const action = chooseBotActionForActivePlayer(state, config, difficulty);
-  let next = reduceGame(state, action, config);
-  if (next.turn.stage === "awaitingHandoff") {
-    next = reduceGame(next, { type: "advance_turn" }, config);
-  }
-  return { state: next, action };
-}
-
-/** Plays a whole game. `reduceGame` throws on an illegal action, so finishing means every action was legal. */
-function playToEnd(config: MapConfig, tiers: BotTier[], seed: number, onStep?: (before: GameState, action: GameAction) => void): GameState {
-  let state = startGame(config, { playerNames: tiers.map((tier, index) => `${tier} ${index + 1}`), seed });
-  const tierOf = (playerId: string) => tiers[Number(playerId.split("-")[1]) - 1]!;
-  for (let actions = 0; state.phase !== "gameOver"; actions += 1) {
-    if (actions > 4000) {
-      throw new Error("The game did not end.");
-    }
-    const next = step(state, config, tierOf(state.players[state.activePlayerIndex].id));
-    onStep?.(state, next.action);
-    state = next.state;
-  }
-  return state;
-}
-
-/** A two-player game in the main phase where player 1 holds exactly `tickets` and `hand`. */
-function scenario(tickets: TicketDef[], hand: TrainCard[]): GameState {
-  let state = startGame(hudsonHustleMap, { playerNames: ["A", "B"], seed: 7 });
-  while (state.phase === "initialTickets") {
-    const player = state.players[state.activePlayerIndex];
-    state = reduceGame(
-      state,
-      { type: "select_initial_tickets", keptTicketIds: player.pendingTickets.slice(0, 2).map((ticket) => ticket.id) },
-      hudsonHustleMap
-    );
-  }
-  state.players[0].tickets = tickets;
-  state.players[0].hand = hand;
-  return state;
-}
-
-function claimFor(state: GameState, playerIndex: number, route: RouteDef): void {
-  state.routeClaims.push({ routeId: route.id, playerId: state.players[playerIndex].id, colorUsed: "ivory", cardsSpent: [], tunnelExtraCost: 0 });
-}
-
-function cards(color: TrainCard["color"], count: number): TrainCard[] {
-  return Array.from({ length: count }, (_, index) => ({ id: `test-${color}-${index}`, color }));
-}
-
-function ticket(from: string, to: string, points: number): TicketDef {
-  return { id: `test-${from}-${to}`, from, to, points, bucket: "regular" };
-}
-
-/**
- * `wanted` is the only sensible way to join its two cities, so a ticket between them asks for exactly
- * that route; `other` is a route of another color that the same cards could never pay for.
- */
-function wantedAndOtherRoute(config: MapConfig): { wanted: RouteDef; other: RouteDef } {
-  const plain = (route: RouteDef) => route.type === "normal" && route.color !== "gray" && !route.locomotiveCost && !route.twinGroup;
-  const wanted = config.routes.find((route) => plain(route) && route.length === 3)!;
-  const other = config.routes.find(
-    (route) => plain(route) && route.color !== wanted.color && route.length <= 2 && ![route.from, route.to].some((city) => city === wanted.from || city === wanted.to)
-  )!;
-  return { wanted, other };
-}
-
-function finalScoring(state: GameState): GameState {
-  return reduceGame({ ...state, finalRoundRemaining: 0, turn: { ...state.turn, stage: "awaitingHandoff" } }, { type: "advance_turn" }, hudsonHustleMap);
-}
 
 describe("bot difficulty", () => {
   it("offers easy, standard and hard", () => {
