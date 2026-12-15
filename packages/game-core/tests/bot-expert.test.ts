@@ -82,7 +82,8 @@ describe("expert bot", () => {
     const { lead, last } = rivalApproach(payable);
     const state = scenario([], cards(colorFor(last), last.length));
     lead.forEach((route) => claimFor(state, 1, route));
-    expect(chooseExpertAction(contextOf(state))).toMatchObject({ type: "claim_route", routeId: last.id });
+    // The map's best link to cut is worth a gain of about 7; the bar is set below it.
+    expect(chooseExpertAction(contextOf(state), { ...expertTuning, blockMinGain: 6 })).toMatchObject({ type: "claim_route", routeId: last.id });
   });
 
   it("does not block a route whose twin stays open", () => {

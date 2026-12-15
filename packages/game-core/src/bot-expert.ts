@@ -68,8 +68,13 @@ export interface ExpertTuning extends HardTuning {
 
 export const expertTuning: ExpertTuning = {
   ...hardTuning,
+  // From self-play against hard (scripts/sim/tune-expert.mjs, seeds 1–200, two rounds); held up on
+  // the acceptance seeds at 55.3% against hard (docs/playtests/expert-phase1.md).
+  borrowCost: 10,
+  rivalNearEnd: 3,
+  ticketDrawMinTrains: 15,
   contentionWeight: 1,
-  blockMinGain: 6,
+  blockMinGain: 11,
   blockMaxLength: 3,
   rivalTicketValue: 4,
   leadToRush: 15,
