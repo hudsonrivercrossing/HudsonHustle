@@ -6,6 +6,10 @@
   "outputDirectory": "apps/web/dist",
   "headers": [
     {
+      "source": "/room/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
       "source": "/basemaps/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },

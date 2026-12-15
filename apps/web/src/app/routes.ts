@@ -65,6 +65,7 @@ export function useRoute(): [Route, (route: Route, options?: { replace?: boolean
   const { t } = useLanguage();
   const title = routeTitle(route, t);
   const isRoom = route.name === "room";
+  const path = routePath(route);
   useEffect(() => {
     document.title = title;
     // A room link is a private invitation; search engines are asked not to keep it.
@@ -77,7 +78,20 @@ export function useRoute(): [Route, (route: Route, options?: { replace?: boolean
     if (robots) {
       robots.content = isRoom ? "noindex" : "index, follow";
     }
-  }, [title, isRoom]);
+    // Every address answers with this one page, so each real page names itself as the one to keep.
+    // A room is nobody's page to keep and names none.
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (isRoom) {
+      canonical?.remove();
+    } else {
+      if (!canonical) {
+        canonical = document.createElement("link");
+        canonical.rel = "canonical";
+        document.head.append(canonical);
+      }
+      canonical.href = `${window.location.origin}${path}`;
+    }
+  }, [title, isRoom, path]);
 
   const navigate = useCallback((next: Route, options?: { replace?: boolean }) => {
     const path = routePath(next);

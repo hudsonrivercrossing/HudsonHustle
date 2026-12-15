@@ -28,7 +28,18 @@ export default defineConfig({
     react(),
     {
       name: "site-origin",
-      transformIndexHtml: (html) => html.replaceAll("%SITE_ORIGIN%", siteOrigin())
+      transformIndexHtml: (html) => html.replaceAll("%SITE_ORIGIN%", siteOrigin()),
+      // The four pages worth listing, when the build knows its public address. Rooms are never listed.
+      generateBundle() {
+        const origin = siteOrigin();
+        if (!origin) return;
+        const pages = ["/", "/local", "/online", "/guide"].map((page) => `  <url><loc>${origin}${page}</loc></url>`).join("\n");
+        this.emitFile({
+          type: "asset",
+          fileName: "sitemap.xml",
+          source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages}\n</urlset>\n`
+        });
+      }
     }
   ],
   server: {
