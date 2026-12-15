@@ -43,6 +43,7 @@
 
 .table-tip__body {
   margin: 0;
+  font-family: var(--font-reading);
   font-size: var(--type-sm);
   line-height: 1.45;
   text-wrap: pretty;
@@ -123,4 +124,9 @@
 .table-tip__dismiss:active,
 .table-tip__off:active {
   transform: scale(0.97);
+}
+
+/* WenKai's characters sit tall in their square; read in Chinese the lines need a little more air. */
+:root[lang|="zh"] .table-tip__body {
+  line-height: 1.6;
 }

@@ -40,11 +40,12 @@
 
 .section-header__title {
   margin: 0;
-  font-family: var(--font-body);
+  font-family: var(--font-heading);
   font-size: var(--type-md);
   line-height: 1.06;
   font-weight: var(--weight-bold);
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .section-header--compact .section-header__title {
@@ -139,4 +140,11 @@
   font-size: var(--hud-type-small);
   line-height: 1.26;
   color: var(--hud-paper-soft);
+}
+
+/* Read in Chinese these headings are WenKai: its characters fill their square, so the tight leading and the
+   negative tracking set for the Latin faces would make a wrapped heading's lines touch and crowd its characters. */
+:root[lang|="zh"] .section-header__title {
+  line-height: 1.2;
+  letter-spacing: 0;
 }

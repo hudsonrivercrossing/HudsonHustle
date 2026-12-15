@@ -11,6 +11,29 @@ own address instead of a third party.
 Both families are published under the SIL Open Font License 1.1, which allows bundling them with
 software. The Latin subset has no arrows; `→` falls back to the system font, as it did before.
 
+## The Chinese interface
+
+| File | Family | Weights it serves | Holds | Source |
+|---|---|---|---|---|
+| `lxgw-wenkai-ui-regular.woff2` | LXGW WenKai UI (霞鹜文楷 Regular) | 100–500 | the interface's characters | https://github.com/lxgw/LxgwWenKai v1.530 |
+| `lxgw-wenkai-ui-medium.woff2` | LXGW WenKai UI (霞鹜文楷 Medium) | 600–900 | the same characters | same |
+| `lxgw-wenkai-ui-stories.woff2` | LXGW WenKai UI (霞鹜文楷 Regular) | 100–900 | characters only stories, quotes and records use | same |
+
+The Chinese interface sets its headings in the Medium file and its reading text (the rulebook, tips,
+what a turn did, stories) in the Regular. Buttons, labels, counts and the names players type stay in
+the system's sans: WenKai's thin strokes read poorly that small, and typed text cannot be foreseen. No
+stack falls back to a system Kai or Song face; Chinese a WenKai file lacks is drawn in the system's sans.
+
+The interface files hold every Chinese character in the web app's code, the bot names, each map's name,
+words and place names in both languages (about 900). The stories file holds what is left in the maps'
+stories and records (about 1,000), so a page fetches it only once a story is on screen. The English
+interface never asks for any of the three.
+
+After changing Chinese copy, a bot name, a place name or a story, cut them again:
+`node scripts/config/ui-font-subset.mjs <LXGWWenKai-Regular.ttf> <LXGWWenKai-Medium.ttf>`, and paste the
+two ranges it prints into the three rules in `fonts.css`. `packages/game-data/tests/ui-font.test.ts`
+fails until you do.
+
 ## Chinese names on the Henan map
 
 | File | Family | Weights it serves | Source |

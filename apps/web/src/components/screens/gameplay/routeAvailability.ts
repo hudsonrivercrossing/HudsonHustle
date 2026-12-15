@@ -34,6 +34,9 @@ export function getRouteUnavailableReason({
     return tableMessage("parallelClosed", { seats: game.players.length, player: nameOf(twinClaim.playerId) });
   }
 
+  if (game.phase === "gameOver") {
+    return "The game is over.";
+  }
   if (!canAct) {
     return "Wait for your turn to claim a route.";
   }

@@ -10,6 +10,7 @@
   display: grid;
   gap: var(--space-stack-xs);
   color: color-mix(in oklch, var(--hud-paper-solid) 76%, transparent);
+  font-family: var(--font-reading);
   font-size: var(--type-sm);
   line-height: var(--lh-normal);
 }

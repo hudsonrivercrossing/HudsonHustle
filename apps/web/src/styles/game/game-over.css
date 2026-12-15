@@ -258,3 +258,19 @@
     animation: none;
   }
 }
+
+/* With the scoreboard set aside, the one way back to it, over the finished table. */
+.game-over-return {
+  position: fixed;
+  inset-inline: 0;
+  bottom: max(var(--space-stack-lg), env(safe-area-inset-bottom));
+  z-index: var(--z-popover);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.game-over-return .system-button {
+  pointer-events: auto;
+}
+

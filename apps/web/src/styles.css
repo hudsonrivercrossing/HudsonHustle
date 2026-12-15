@@ -29,6 +29,7 @@
 @import './styles/game/game-over.css';
 @import './styles/game/change-map.css';
 @import './styles/game/build-panel.css';
+@import './styles/game/place-story.css';
 @import './styles/game/board-stage.css';
 @import './styles/game/chat-panel.css';
 @import './styles/game/turn-panel.css';

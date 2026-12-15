@@ -1,14 +1,16 @@
 import { useState } from "react";
-import type { MapConfig, PlaceRecordRow, TrainCardColor } from "@hudson-hustle/game-core";
+import type { MapConfig, PlaceQuote, PlaceRecordRow, TrainCardColor } from "@hudson-hustle/game-core";
 import { ChoiceChipButton } from "../primitives/ChoiceChipButton";
 import { SurfaceCard } from "../primitives/SurfaceCard";
 import { CardSwatch } from "./CardSwatch";
 import { useMapWords } from "./mapWords";
+import { PlaceStory } from "./PlaceStory";
 
 interface CityDef {
   id: string;
   name: string;
   story?: string;
+  quote?: PlaceQuote;
   record?: PlaceRecordRow[];
 }
 
@@ -27,6 +29,10 @@ interface StationBuildPanelProps {
   cardPalette: Record<string, string>;
   disabled: boolean;
   turnStage: string;
+  /** Why nothing can be built here now, whatever the hand holds (tickets being chosen, the game over). The panel is then only read. */
+  lockedReason?: string | null;
+  /** On a phone the story starts folded to one line. */
+  foldStory?: boolean;
   onBuild: (color: TrainCardColor) => void;
   onPaymentPreviewEnter: (preview: { color: TrainCardColor; totalCost: number }) => void;
   onPaymentPreviewLeave: () => void;
@@ -44,6 +50,8 @@ export function StationBuildPanel({
   cardPalette,
   disabled,
   turnStage,
+  lockedReason = null,
+  foldStory = false,
   onBuild,
   onPaymentPreviewEnter,
   onPaymentPreviewLeave
@@ -53,7 +61,7 @@ export function StationBuildPanel({
   // A station where no rival has a route does nothing yet. The player may still want one there, so
   // it is not refused: it is explained, and takes a second press. The table gives each city its own panel.
   const [buildAnyway, setBuildAnyway] = useState(false);
-  const pointless = !cityOccupied && !rivalRouteHere && options.length > 0 && !buildAnyway;
+  const pointless = !lockedReason && !cityOccupied && !rivalRouteHere && options.length > 0 && !buildAnyway;
   return (
     <SurfaceCard variant="detail" className="detail-card" title={city.name}>
       <div className="detail-card__summary">
@@ -64,27 +72,15 @@ export function StationBuildPanel({
           <p className="detail-card__caution">
             {words.say("stationWouldNotHelp", { points: stationValue })}
           </p>
-        ) : (
+        ) : lockedReason || cityOccupied ? null : (
           <p className="detail-card__prompt">{words.reword("Choose payment color.")}</p>
         )}
-        {city.story ? <p className="detail-card__story">{city.story}</p> : null}
-        {city.record && city.record.length > 0 ? (
-          <details className="detail-card__record">
-            <summary>{recordLabel ?? words.reword("More about this place")}</summary>
-            <dl>
-              {city.record.map((row) => (
-                <div key={row.label}>
-                  <dt>{row.label}</dt>
-                  <dd>{row.text}</dd>
-                </div>
-              ))}
-            </dl>
-          </details>
-        ) : null}
       </div>
       <div className="detail-card__decision-shelf chip-row">
         {cityOccupied ? (
           <span className="muted-copy">{words.reword("A station is already built in this city.")}</span>
+        ) : lockedReason ? (
+          <span className="muted-copy">{lockedReason}</span>
         ) : pointless ? (
           <ChoiceChipButton disabled={disabled} onClick={() => setBuildAnyway(true)}>
             {words.reword("Build here anyway")}
@@ -112,6 +108,20 @@ export function StationBuildPanel({
           </span>
         )}
       </div>
+      <PlaceStory story={city.story} quote={city.quote} folded={foldStory} />
+      {city.record && city.record.length > 0 ? (
+        <details className="detail-card__record">
+          <summary>{recordLabel ?? words.reword("More about this place")}</summary>
+          <dl>
+            {city.record.map((row) => (
+              <div key={row.label}>
+                <dt>{row.label}</dt>
+                <dd>{row.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      ) : null}
     </SurfaceCard>
   );
 }

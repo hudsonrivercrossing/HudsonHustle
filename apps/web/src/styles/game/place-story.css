@@ -1,0 +1,114 @@
+/* The lower half of a route or station panel: a quote, its credit, then the story. Read, not acted on,
+   so it sits under a hairline below the facts and the buttons' reasons. */
+.place-story {
+  display: grid;
+  /* Neither the section nor its folded line may grow to the length of an unbroken line of story. */
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: var(--space-stack-sm);
+  margin-top: var(--space-stack-xs);
+  padding-top: var(--space-stack-sm);
+  border-top: 1px solid color-mix(in oklch, var(--hud-paper-solid) 14%, transparent);
+}
+
+.place-story__quote {
+  display: grid;
+  gap: var(--space-stack-xs);
+  margin: 0;
+}
+
+.place-story__quote blockquote {
+  margin: 0;
+}
+
+/* A step above the story, in the table's display face: on a Chinese map that is the map's own WenKai. */
+.place-story__quote p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--type-md);
+  line-height: 1.45;
+  color: var(--hud-paper-bright);
+  text-wrap: pretty;
+}
+
+.place-story__quote p::before {
+  content: "“";
+}
+
+.place-story__quote p::after {
+  content: "”";
+}
+
+/* Who said it and where, or the chapter a story comes from: a reference, small and quiet. */
+.place-story__credit {
+  font-family: var(--font-body);
+  font-size: var(--type-xs);
+  line-height: 1.4;
+  color: color-mix(in oklch, var(--hud-paper-solid) 62%, transparent);
+}
+
+.place-story__quote .place-story__credit {
+  text-align: end;
+}
+
+.place-story__credit--inline {
+  margin-inline-start: 0.5em;
+  white-space: nowrap;
+}
+
+.place-story__text {
+  margin: 0;
+  font-family: var(--font-reading);
+  font-size: var(--type-sm);
+  line-height: 1.55;
+  color: color-mix(in oklch, var(--hud-paper-solid) 80%, transparent);
+  text-wrap: pretty;
+}
+
+/* On a phone: one line of the story and a way to open the rest, so it never pushes the buttons off. */
+.place-story--folded summary {
+  display: flex;
+  gap: var(--space-stack-sm);
+  align-items: baseline;
+  min-height: var(--hit-target-min);
+  cursor: pointer;
+  list-style: none;
+}
+
+.place-story--folded summary:focus-visible {
+  outline: 2px solid var(--hud-brass-light-solid);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.place-story--folded summary::-webkit-details-marker {
+  display: none;
+}
+
+.place-story__peek {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: var(--type-sm);
+  color: var(--hud-paper-bright);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.place-story__toggle {
+  flex: none;
+  font-size: var(--type-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--hud-brass-light-solid);
+}
+
+.place-story--folded[open] summary {
+  display: none;
+}
+
+.place-story--folded[open] {
+  max-height: 40vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
