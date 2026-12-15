@@ -94,7 +94,16 @@ export function findShortestPath(
   distances.set(from, 0);
 
   while (queue.size > 0) {
-    const current = [...queue].sort((left, right) => (distances.get(left) ?? Number.POSITIVE_INFINITY) - (distances.get(right) ?? Number.POSITIVE_INFINITY))[0];
+    // The nearest city still queued; on a tie, the first in queue order.
+    let current: string | undefined;
+    let nearest = Number.POSITIVE_INFINITY;
+    for (const city of queue) {
+      const distance = distances.get(city) ?? Number.POSITIVE_INFINITY;
+      if (current === undefined || distance < nearest) {
+        current = city;
+        nearest = distance;
+      }
+    }
     if (!current || distances.get(current) === Number.POSITIVE_INFINITY) {
       break;
     }
