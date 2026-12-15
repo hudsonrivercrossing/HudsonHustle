@@ -55,11 +55,13 @@ export const expertTuning: ExpertTuning = {
   blockMaxLength: 3,
   rivalTicketValue: 4,
   leadToRush: 15,
-  rushLengthBonus: 1,
-  trailToStall: 20,
-  denyMargin: 1,
-  denyBlindDemand: 0.8,
-  tunnelCushionByUnseen: 1
+  // Tempo and card denial measured no better than off over 1000 seeds a map
+  // (docs/playtests/expert-phase1.md), so both start off.
+  rushLengthBonus: 0,
+  trailToStall: Number.POSITIVE_INFINITY,
+  denyMargin: 0,
+  denyBlindDemand: 2,
+  tunnelCushionByUnseen: 0
 };
 
 /** A detour longer than this many trains counts as this many: past it the ticket is lost either way. */

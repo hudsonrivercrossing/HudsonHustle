@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chooseExpertAction } from "../src/bot-expert";
+import { chooseExpertAction, expertTuning, type ExpertTuning } from "../src/bot-expert";
 import { chooseHardAction } from "../src/bot-hard";
 import { findShortestPath, type BotDecisionContext } from "../src/bot-shared";
 import { reduceGame, startGame } from "../src/game";
@@ -51,6 +51,16 @@ function colorFor(route: RouteDef): TrainCardColor {
   return route.color === "gray" ? "crimson" : route.color;
 }
 
+/** Every expert behaviour switched on, including those its default tuning leaves off. */
+const allOn: ExpertTuning = {
+  ...expertTuning,
+  rushLengthBonus: 1,
+  trailToStall: 20,
+  denyMargin: 1,
+  denyBlindDemand: 0.8,
+  tunnelCushionByUnseen: 1
+};
+
 describe("expert bot", () => {
   it("claims the planned route a rival is closing in on before its other planned routes", () => {
     const { lead, last: contested } = rivalApproach(payable);
@@ -100,7 +110,7 @@ describe("expert bot", () => {
     state.players[0].score = 100;
     expect(chooseHardAction(contextOf(state))).toEqual({ type: "draw_tickets" });
 
-    const action = chooseExpertAction(contextOf(state));
+    const action = chooseExpertAction(contextOf(state), allOn);
     expect(action).toMatchObject({ type: "claim_route" });
     const claimed = map.routes.find((route) => action?.type === "claim_route" && route.id === action.routeId)!;
     const longestPayable = Math.max(
@@ -114,7 +124,7 @@ describe("expert bot", () => {
     state.players[1].score = 100;
     state.players[1].trainsLeft = 5;
     expect(chooseHardAction(contextOf(state))).not.toEqual({ type: "draw_tickets" });
-    expect(chooseExpertAction(contextOf(state))).toEqual({ type: "draw_tickets" });
+    expect(chooseExpertAction(contextOf(state), allOn)).toEqual({ type: "draw_tickets" });
   });
 
   it("takes the face-up card a rival needs when two cards are worth the same to it", () => {
@@ -134,7 +144,7 @@ describe("expert bot", () => {
       ...cards(filler, 3).map((card, index) => ({ ...card, id: `m-f${index}` }))
     ];
     expect(chooseHardAction(contextOf(state))).toEqual({ type: "draw_card", source: "market", marketIndex: 0 });
-    expect(chooseExpertAction(contextOf(state))).toEqual({ type: "draw_card", source: "market", marketIndex: 1 });
+    expect(chooseExpertAction(contextOf(state), allOn)).toEqual({ type: "draw_card", source: "market", marketIndex: 1 });
   });
 
   it("claims a tunnel without a spare card when its colour has mostly been seen", () => {
@@ -146,7 +156,7 @@ describe("expert bot", () => {
     state.moves = Array.from({ length: seen }, () => ({ type: "card_drawn" as const, playerId: rivalId, source: "market" as const, color: tunnel.color as TrainCardColor }));
     state.market = state.market.map((card, index) => ({ ...card, color: card.color === tunnel.color ? (index % 2 ? "rose" : "amber") : card.color }));
     expect(chooseHardAction(contextOf(state))).not.toMatchObject({ type: "claim_route", routeId: tunnel.id });
-    expect(chooseExpertAction(contextOf(state))).toMatchObject({ type: "claim_route", routeId: tunnel.id });
+    expect(chooseExpertAction(contextOf(state), allOn)).toMatchObject({ type: "claim_route", routeId: tunnel.id });
   });
 
   it("stays legal over whole games at four seats", () => {
