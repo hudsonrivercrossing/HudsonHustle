@@ -31,7 +31,6 @@ Use `Fraunces` for:
 
 Keep these families distinct:
 
-- `StatusBanner` for horizontal shell status
 - `StateSurface` for larger state blocks
 - `Panel` for structural shell containers
 - `SurfaceCard` for nested object/detail surfaces

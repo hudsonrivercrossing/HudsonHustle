@@ -36,7 +36,7 @@ A rule lives in the file of the component that is doing the styling. `.table-sup
 
 | Folder | What lives here |
 |---|---|
-| `ui/primitives/` | Game-agnostic primitives: Button, Panel, Badge, FormField, ModalShell, SectionHeader, StateSurface, StatusBanner, SurfaceCard, ChoiceChipButton, TimerPicker |
+| `ui/primitives/` | Game-agnostic primitives: Button, Panel, Badge, FormField, ModalShell, SectionHeader, StateSurface, SurfaceCard, ChoiceChipButton, TimerPicker |
 | `ui/game/` | Game-domain pieces: BoardMap (with the score track), TableSeats, TableTickets, TableSupply, TableHand, TrainCardFace, TurnAnnouncement, TunnelRevealMoment, TurnPanel, the route and station build panels, EndgameGrid… |
 | `screens/` | Full screens — `screens/gameplay/` is shared by local and online play, `screens/replay/` is the move-by-move replay, `screens/guidebook/` holds the rulebook's text in both languages |
 | `local/` | Pass-and-play: the local session (`localSession.ts`, `useLocalGame.ts`), the handoff dialog and storage helpers |
