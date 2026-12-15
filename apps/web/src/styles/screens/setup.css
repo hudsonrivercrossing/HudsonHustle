@@ -253,7 +253,7 @@ Action rows */
 
 .setup-guide h1 {
   margin: 0;
-  font-family: var(--font-setup);
+  font-family: var(--font-heading);
   font-size: clamp(1.15rem, 1.8vw, 1.45rem);
   line-height: 1.02;
   letter-spacing: 0;
@@ -412,7 +412,7 @@ Action rows */
 
 .setup-step-panel__header h2 {
   margin: 0;
-  font-family: var(--font-setup);
+  font-family: var(--font-heading);
   font-size: clamp(1.28rem, 2.1vw, 1.65rem);
   line-height: 1.02;
   letter-spacing: 0;

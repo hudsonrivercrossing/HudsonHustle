@@ -20,7 +20,7 @@ There is no Storybook and no separate design file. The running app is the refere
 
 | Folder | What it styles | Component folder |
 |---|---|---|
-| `fonts.css` | The `@font-face` rules: Fraunces, IBM Plex Sans, and the cut-down Chinese and Japanese faces each map uses for its names | — |
+| `fonts.css` | The `@font-face` rules: Fraunces, IBM Plex Sans, the cut-down Chinese and Japanese faces each map uses for its names, and the Chinese interface's own cut of LXGW WenKai (headings in Medium, reading text in Regular; small labels stay in the system's sans; never a system Kai). Changing Chinese copy means cutting it again with `scripts/config/ui-font-subset.mjs`, or a test fails | — |
 | `theme.css` | All tokens — colour, space, type, radius, motion, stacking | — |
 | `base.css` | Element defaults and the reduced-motion rule | — |
 | `layout/` | App shell and the table: `tabletop.css` places the board, rails and hand, and holds the phone arrangement | `components/screens/` |

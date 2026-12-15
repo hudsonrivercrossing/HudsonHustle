@@ -69,12 +69,18 @@
   --space-panel-md: 16px;
 
   /* --- Font Families --- */
-  --font-display: "Fraunces", "LXGW WenKai", "Klee One", "Fraunces Fallback", Georgia, "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "Noto Serif CJK SC", serif;
-  --font-body: "IBM Plex Sans", "LXGW WenKai", "Klee One", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  /* Chinese that no WenKai face holds falls to the system's sans, never to a system Kai or Song. */
+  --font-cjk-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC";
+  --font-display: "Fraunces", "Fraunces Fallback", Georgia, var(--font-cjk-sans), serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, var(--font-cjk-sans), sans-serif;
+  /* Text that is read rather than scanned: the rulebook, tips, what a turn did, stories. In English it is
+     the body face; the Chinese interface sets it in WenKai Regular (below). */
+  --font-reading: var(--font-body);
+  /* Headings set in the body face, such as the setup screens' titles: WenKai Medium in Chinese (below). */
+  --font-heading: var(--font-body);
   --font-setup: var(--font-body);
-  /* Running text that may be in Chinese: the map-name faces hold only the characters of station names,
-     so a paragraph set in them would change face from one character to the next. */
-  --font-prose: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  /* Running text that may be in Chinese, such as stories: the reading face, so it is WenKai in Chinese. */
+  --font-prose: var(--font-reading);
 
   /* --- Type Scale (major-second 1.125) --- */
   --type-2xs: 0.6875rem;     /* 11px  — HUD micro-labels, badge counters, tight indicators */
@@ -215,34 +221,33 @@
   font-family: var(--font-body);
 }
 
-/* A table in Chinese sets its sentences in the system's Chinese face. The map's own subset of LXGW WenKai
-   holds only the characters of its names, and a sentence drawn half in one face and half in another reads
-   badly; names on the board and headings keep the display face, where the subset comes first. The rule is
-   on the element that carries the language, not on everything inside it, so the board can set its own. */
+/* A table in Chinese sets its labels and buttons in the system's sans, like the rest of the Chinese
+   interface. The rule is on the element that carries the language, not on everything inside it, so the
+   board can set its own. */
 [lang|="zh"] {
-  --font-body: "IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, var(--font-cjk-sans), sans-serif;
   font-family: var(--font-body);
 }
 
-/* The interface read in Chinese sets its headings in the system's Kai face. The map-name subsets hold
-   only station names, so a heading set in them changed face from one character to the next, and a
-   page that merely listed the maps fetched every map's font files. Tables on a Chinese map ask for
-   their own subset below. */
+/* The interface read in Chinese: headings in WenKai Medium, reading text in WenKai Regular, both from the
+   interface's own subset (fonts.css). Everything else keeps the body face, which is the system's sans. */
 :root[lang|="zh"] {
-  --font-display: "Fraunces", "Fraunces Fallback", Georgia, "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "Noto Serif CJK SC", serif;
+  --font-display: "Fraunces", "LXGW WenKai UI", "Fraunces Fallback", Georgia, var(--font-cjk-sans), serif;
+  --font-reading: "IBM Plex Sans", "LXGW WenKai UI", "Segoe UI", "Helvetica Neue", Arial, var(--font-cjk-sans), sans-serif;
+  --font-heading: var(--font-reading);
 }
 
 /* A table on a Chinese map names that map's own face (`--map-face`, set on the table) ahead of the shared
    family, so its names come from its own two font files and no other map's. */
 [data-map-face] {
-  --font-display: "Fraunces", var(--map-face), "Fraunces Fallback", Georgia, "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", "Noto Serif CJK SC", serif;
+  --font-display: "Fraunces", var(--map-face), "LXGW WenKai UI", "Fraunces Fallback", Georgia, var(--font-cjk-sans), serif;
 }
 
-/* Station names shown in a language the map was not drawn in are set in the system's faces. The subset
-   faces hold only the characters of each map's own names, so a translated name would be drawn half in
-   one face and half in another. Set on the table and on the board, which each carry `data-names`. */
+/* Station names shown in a language the map was not drawn in. Each map's own subset holds only its own
+   names, so a translated Chinese name comes from the interface's subset instead, which holds every map's
+   names in both languages. Set on the table and on the board, which each carry `data-names`. */
 [data-names="translated"] {
-  --font-display: "Fraunces", "Fraunces Fallback", Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
-  --font-body: "IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Fraunces", "LXGW WenKai UI", "Fraunces Fallback", Georgia, var(--font-cjk-sans), serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, var(--font-cjk-sans), sans-serif;
   font-family: var(--font-body);
 }

@@ -75,6 +75,7 @@
 }
 
 .guidebook-rule {
+  font-family: var(--font-reading);
   margin: 0;
   max-width: 42ch;
   color: var(--guidebook-ink);
@@ -95,6 +96,7 @@
   position: relative;
   padding-left: 18px;
   color: var(--guidebook-muted);
+  font-family: var(--font-reading);
   font-size: var(--type-body);
   line-height: 1.45;
 }
@@ -137,6 +139,7 @@
 .guidebook-intro {
   margin: 0;
   max-width: 60ch;
+  font-family: var(--font-reading);
   font-size: var(--type-md);
   line-height: 1.5;
   text-wrap: pretty;
@@ -243,4 +246,10 @@
   color: var(--guidebook-muted);
   font-size: var(--type-sm);
   font-weight: var(--weight-semibold);
+}
+
+/* WenKai's characters sit tall in their square; read in Chinese the lines need a little more air. */
+:root[lang|="zh"] .guidebook-copy li,
+:root[lang|="zh"] .guidebook-rule {
+  line-height: 1.6;
 }
