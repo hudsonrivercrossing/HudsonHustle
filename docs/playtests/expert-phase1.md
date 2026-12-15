@@ -40,8 +40,52 @@ What the runs show:
 
 ## Tuning
 
-(Task 7: see below.)
+`scripts/sim/tune-expert.mjs`, seeds 1–200 a map, two rounds:
+- the objective rose from 0.587 to 0.728;
+- `borrowCost` went from 5 to 10, `rivalNearEnd` from 6 to 3, `ticketDrawMinTrains` from 8 to 15, and `blockMinGain` from 6 to 11.
+
+On the acceptance seeds (1000 a map, 10001–11000), the tuned expert scored **55.3%** against hard, with nothing stuck or crashed:
+
+| berlin | china | eighty-days | eurasia-ring | henan | japan | v0.5-river-crossings | western-regions | xiyou |
+|---|---|---|---|---|---|---|---|---|
+| 56.6 | 54.4 | 59.8 | 53.0 | 57.3 | 60.3 | 50.4 | 49.1 | 56.9 |
+
+Two more rounds moved only `blockMinGain` (to 17, +1.6 on the objective, within noise). That change has not been applied yet.
+
+## Phase 2: look-ahead (exploration)
+
+How these runs were set up:
+- 2-player expert vs hard, 100 games a map on seeds 20001–20100;
+- the scratch runner was `chooseExpertAction` with tuning overrides;
+- win share counts a tie as half.
+
+Each map's figure carries about ±5 points of noise; the nine-map average about ±1.7.
+
+- `s8`: Untuned expert + search (8 worlds, hard play-outs)
+- `t0`: Tuned expert, no search
+- `t8`: Tuned + search (8 worlds, hard play-outs)
+- `px`: Tuned + search (8 worlds, expert play-outs)
+- `pxc1`: Same, confidence bar 1
+
+| Map | s8 | t0 | t8 | px | pxc1 |
+|---|---|---|---|---|---|
+| berlin | 56.0 | 56.0 | 57.5 | 59.0 | 56.0 |
+| china | 55.5 | 57.0 | 64.0 | 66.0 | 42.0 |
+| eighty-days | 57.0 | 63.0 | 55.5 | 66.0 | 48.0 |
+| eurasia-ring | 49.0 | 52.5 | 47.5 | 56.5 | 44.0 |
+| henan | 46.5 | 49.5 | 57.5 | 49.5 | 53.5 |
+| japan | 48.5 | 59.0 | 54.5 | 64.0 | 43.0 |
+| v0.5-river-crossings | 60.0 | 47.0 | 56.5 | 48.5 | 48.5 |
+| western-regions | 54.0 | 50.0 | 56.0 | 50.5 | 45.0 |
+| xiyou | 54.0 | 54.5 | 58.0 | 54.5 | 35.0 |
+| **Average** | **53.4** | **54.3** | **56.3** | **57.2** | **46.1** |
+| ms per decision, mean | 179 | 1 | 159 | 186 | 186 |
+
+Findings so far:
+- **Picking the best average margin made play much worse.** The first version won 0 of 4 games. Play-out noise swamps the few points that separate moves. Search now overrules the heuristic only on a paired gain of 2 standard errors, world by world. At 1 standard error it falls to 46%.
+- **Engine speed.** Copying the state per action (it was `structuredClone`) and the path search's sort took most of the time; fixing both made decisions about 4× faster.
+- **A 24-world scaling test** (expert play-outs) was running when this was written. Its result decides between more compute behind a worker and a different search method.
 
 ## Acceptance
 
-(Task 8: see below.)
+(Not yet run.)
