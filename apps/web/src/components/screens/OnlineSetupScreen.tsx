@@ -1,5 +1,5 @@
 import { useLanguage } from "../../app/language";
-import type { PendingRequest } from "../online/useOnlineRoom";
+import { savedRoomCode, type PendingRequest } from "../online/useOnlineRoom";
 import { storageGet, storageSet } from "../shared/safeStorage";
 import { Button } from "../ui/primitives/Button";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -235,8 +235,9 @@ export function OnlineSetupScreen({
             eyebrow={bannerEyebrow}
             headline={bannerHeadline}
             copy={bannerCopy}
-            // The saved seat is still held; loading the page again is what tries it again.
-            action={reconnectState === "reconnect-failed" ? <Button onClick={() => window.location.reload()}>Try again</Button> : undefined}
+            // Offered only while the seat is still saved: then loading the page again tries it again.
+            // When the room itself is gone there is nothing to retry.
+            action={reconnectState === "reconnect-failed" && savedRoomCode() !== null ? <Button onClick={() => window.location.reload()}>Try again</Button> : undefined}
           />
         </div>
       ) : null}
