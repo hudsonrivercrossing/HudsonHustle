@@ -69,6 +69,11 @@ h3 {
   to   { opacity: 1; }
 }
 
+/* Played by the copy that useQuietExit leaves behind when a dialog, sheet or tip is dismissed. */
+@keyframes quiet-exit {
+  to { opacity: 0; }
+}
+
 /* Read aloud, never drawn. */
 .visually-hidden {
   position: absolute;
