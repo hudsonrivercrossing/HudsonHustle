@@ -248,6 +248,13 @@
   font-weight: var(--weight-semibold);
 }
 
+/* Read in Chinese these headings are WenKai: its characters fill their square, so the tight leading and the
+   negative tracking set for the Latin faces would make a wrapped heading's lines touch and crowd its characters. */
+:root[lang|="zh"] .guidebook-copy h1 {
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
 /* WenKai's characters sit tall in their square; read in Chinese the lines need a little more air. */
 :root[lang|="zh"] .guidebook-copy li,
 :root[lang|="zh"] .guidebook-rule {

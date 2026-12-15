@@ -26,14 +26,17 @@ export function LocalPlayScreen({ onReturnToGateway, quickStart = false }: Local
   const reportProblem = useCallback((message: TableLine) => setProblem((current) => ({ message, id: (current?.id ?? 0) + 1 })), []);
   const local = useLocalGame({ onProblem: reportProblem });
   const { session } = local;
-  // Once per visit, and never over a saved game: that one is offered on the setup screen instead.
+  // Once per visit. "Play a game now" means a table at once: the saved game if there is one (it is
+  // never overwritten from here), otherwise a new game against an easy bot.
   const quickStarted = useRef(false);
   useEffect(() => {
     if (!quickStart || quickStarted.current) {
       return;
     }
     quickStarted.current = true;
-    if (!local.hasSavedGame) {
+    if (local.hasSavedGame) {
+      local.resume();
+    } else {
       local.start({
         playerNames: [readLanguage() === "zh" ? "玩家 1" : "Player 1", botName(hudsonHustleCurrentConfigId, "easy", 0)],
         botSeatIds: ["seat-2"],

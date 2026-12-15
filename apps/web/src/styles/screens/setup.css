@@ -260,6 +260,7 @@ Action rows */
   max-width: 9ch;
   color: oklch(98.4% 0.0147 80.71 / 0.98);
   text-shadow: none;
+  text-wrap: balance;
 }
 
 .setup-guide p {
@@ -417,6 +418,7 @@ Action rows */
   line-height: 1.02;
   letter-spacing: 0;
   color: oklch(98.4% 0.0147 80.71 / 0.96);
+  text-wrap: balance;
 }
 
 .setup-step-panel__header p {
@@ -1487,4 +1489,11 @@ Ticket dock: extra bottom padding so last ticket doesn't clip
 .setup-entry-artifact:active,
 .setup-mode-selector__button:active {
   transform: scale(0.97);
+}
+
+/* Read in Chinese these headings are WenKai: its characters fill their square, so the tight leading and the
+   negative tracking set for the Latin faces would make a wrapped heading's lines touch and crowd its characters. */
+:root[lang|="zh"] .setup-guide h1,
+:root[lang|="zh"] .setup-step-panel__header h2 {
+  line-height: 1.2;
 }

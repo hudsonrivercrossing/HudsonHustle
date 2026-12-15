@@ -139,3 +139,17 @@ test("a local game against a bot: draw until a route is affordable, then claim i
   await expect(page.getByTestId(`route-hitbox-${claimedRouteId}`)).toHaveAttribute("aria-label", /claimed by Player 1$/);
   await endTurnAndWaitForMine(page);
 });
+
+test("Play a game now takes a player with a saved game straight back into it", async ({ page }) => {
+  await startLocalGame(page);
+  await keepStartingTickets(page);
+  await drawTwoFromDeck(page);
+  const handBefore = handSize(await readHand(page));
+
+  await page.goto("/");
+  await page.getByRole("button", { name: /Play a game now/ }).click();
+
+  // The same game, not a new one and not the setup screen: the cards just drawn are still in hand.
+  await expect(page.getByRole("heading", { name: "Pass-and-play" })).toHaveCount(0);
+  await expect.poll(async () => handSize(await readHand(page))).toBe(handBefore);
+});

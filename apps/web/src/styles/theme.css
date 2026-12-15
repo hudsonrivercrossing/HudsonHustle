@@ -235,6 +235,9 @@
   --font-display: "Fraunces", "LXGW WenKai UI", "Fraunces Fallback", Georgia, var(--font-cjk-sans), serif;
   --font-reading: "IBM Plex Sans", "LXGW WenKai UI", "Segoe UI", "Helvetica Neue", Arial, var(--font-cjk-sans), sans-serif;
   --font-heading: var(--font-reading);
+  /* Every weight the Chinese interface asks for is a real file (WenKai Regular and Medium, the system sans),
+     so nothing may be thickened or slanted by the browser; a missing file then shows instead of hiding. */
+  font-synthesis: none;
 }
 
 /* A table on a Chinese map names that map's own face (`--map-face`, set on the table) ahead of the shared
