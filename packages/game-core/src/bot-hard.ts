@@ -545,6 +545,15 @@ export function chooseClosingAction(board: Board): GameAction | null {
 
 /** Takes the face-up card the plan is waiting for, otherwise draws blind. */
 export function chooseDraw(board: Board, plan: Plan): GameAction {
+  const wanted = scoreMarket(board, plan);
+  if (wanted[0]) {
+    return { type: "draw_card", source: "market", marketIndex: wanted[0].marketIndex };
+  }
+  return drawBlindOrLastResort(board.context);
+}
+
+/** The face-up cards worth taking for the plan, best first; cards worth nothing are left out. */
+export function scoreMarket(board: Board, plan: Plan): Array<{ marketIndex: number; score: number }> {
   const { game } = board.context;
   const targets = plan.claims.length > 0 ? plan.claims : chooseSpareTargets(board);
   const { missing, shortBy } = reserveCards(board, targets);
@@ -564,11 +573,7 @@ export function chooseDraw(board: Board, plan: Plan): GameAction {
     })
     .filter((candidate) => candidate.score > 0)
     .sort((left, right) => right.score - left.score || left.marketIndex - right.marketIndex);
-
-  if (wanted[0]) {
-    return { type: "draw_card", source: "market", marketIndex: wanted[0].marketIndex };
-  }
-  return drawBlindOrLastResort(board.context);
+  return wanted;
 }
 
 /** With no ticket left to build, collect for the open routes that score most. */

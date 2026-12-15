@@ -2,13 +2,12 @@
 // never looks at: its rivals. From what they have built and drawn in the open it works out which
 // routes they need, claims its own contested routes before they are gone, and takes a rival's
 // last link when that costs the rival far more than it costs the bot.
-import type { GameAction } from "./types.js";
-import { scoreTickets } from "./rules.js";
-import { canDrawCard, type BotDecisionContext } from "./bot-shared.js";
+import type { GameAction, MapConfig, RouteDef, TrainCardFace } from "./types.js";
+import { canTakeMarketCard, scoreTickets, TUNNEL_REVEAL_COUNT } from "./rules.js";
+import { canDrawCard, drawBlindOrLastResort, type BotDecisionContext } from "./bot-shared.js";
 import {
   chooseAnyClaim,
   chooseClosingAction,
-  chooseDraw,
   choosePaymentColor,
   choosePlannedStep,
   chooseSpareClaim,
@@ -18,12 +17,13 @@ import {
   planTickets,
   readBoard,
   reserveCards,
+  scoreMarket,
   wouldEndOwnGame,
   type Board,
   type HardTuning,
   type Plan
 } from "./bot-hard.js";
-import { readRivals, ticketDetour, type RivalRead } from "./bot-opponents.js";
+import { readRivals, ticketDetour, unseenCards, type RivalRead } from "./bot-opponents.js";
 
 export interface ExpertTuning extends HardTuning {
   /** Points added to a planned claim per unit of (rival demand × extra trains my detour would cost). 0 turns contention off. */
@@ -40,6 +40,12 @@ export interface ExpertTuning extends HardTuning {
   rushLengthBonus: number;
   /** A deficit at or above which the bot keeps drawing tickets even with a rival near the end. Infinity turns this off. */
   trailToStall: number;
+  /** How close two face-up cards' worth to the bot must be for a rival's need to break the tie. 0 turns this off. */
+  denyMargin: number;
+  /** Rival demand at or above which a face-up card that rival needs is taken instead of a blind draw. Above 1 turns this off. */
+  denyBlindDemand: number;
+  /** 1: a tunnel's spare cards follow the colours still unseen. 0: the hard bot's one spare card. */
+  tunnelCushionByUnseen: number;
 }
 
 export const expertTuning: ExpertTuning = {
@@ -50,17 +56,22 @@ export const expertTuning: ExpertTuning = {
   rivalTicketValue: 4,
   leadToRush: 15,
   rushLengthBonus: 1,
-  trailToStall: 20
+  trailToStall: 20,
+  denyMargin: 1,
+  denyBlindDemand: 0.8,
+  tunnelCushionByUnseen: 1
 };
 
 /** A detour longer than this many trains counts as this many: past it the ticket is lost either way. */
 const DETOUR_CAP = 10;
 
 export function chooseExpertAction(context: BotDecisionContext, tuning: ExpertTuning = expertTuning): GameAction | null {
-  const board = readBoard(context, tuning);
-  if (!board) {
+  const read = readBoard(context, tuning);
+  if (!read) {
     return null;
   }
+  const rivals = context.game.phase === "main" ? readRivals(context) : [];
+  const board: Board = tuning.tunnelCushionByUnseen > 0 ? { ...read, cardsWanted: tunnelCushion(unseenCards(context, rivals)) } : read;
   const { game, privateState } = context;
 
   if (game.phase === "initialTickets") {
@@ -75,7 +86,6 @@ export function chooseExpertAction(context: BotDecisionContext, tuning: ExpertTu
 
   const plan = planTickets(board, privateState.tickets, board.me.trainsLeft - 1);
   if (game.turn.stage === "idle") {
-    const rivals = readRivals(context);
     const standing = lead(board, rivals, tuning);
     const rushing = tuning.rushLengthBonus > 0 && standing >= tuning.leadToRush;
     const stalling = standing <= -tuning.trailToStall;
@@ -96,7 +106,85 @@ export function chooseExpertAction(context: BotDecisionContext, tuning: ExpertTu
       }
     }
   }
-  return chooseDraw(board, plan);
+  return chooseExpertDraw(board, plan, rivals, tuning);
+}
+
+/**
+ * Cards a claim should have in hand: a tunnel keeps back as many extra cards as the colours still
+ * unseen make likely to turn up, where the hard bot always keeps one.
+ */
+function tunnelCushion(unseen: Map<TrainCardFace, number>): (board: Board, route: RouteDef) => number {
+  const total = [...unseen.values()].reduce((sum, count) => sum + count, 0);
+  return (board, route) => {
+    const deckCanReveal = board.context.game.trainDeckCount + board.context.game.discardCount > 0;
+    const cautious = route.type === "tunnel" && deckCanReveal && !board.closing && !board.rivalNearEnd;
+    if (!cautious) {
+      return route.length;
+    }
+    if (route.color === "gray" || total === 0) {
+      return route.length + 1;
+    }
+    const matching = (unseen.get(route.color) ?? 0) + (unseen.get("locomotive") ?? 0);
+    return route.length + Math.round((TUNNEL_REVEAL_COUNT * matching) / total);
+  };
+}
+
+/** How much the rivals still need cards of `color`: demand on their routes of that colour times the cards they lack. */
+export function rivalNeedForColor(config: MapConfig, rivals: RivalRead[], color: TrainCardFace): number {
+  const routeById = new Map(config.routes.map((route) => [route.id, route]));
+  let need = 0;
+  for (const rival of rivals) {
+    for (const [routeId, demand] of rival.routeDemand) {
+      const route = routeById.get(routeId);
+      if (route && demand > 0 && route.color === color) {
+        need = Math.max(need, demand * Math.max(0, route.length - (rival.knownCards.get(color) ?? 0)));
+      }
+    }
+  }
+  return need;
+}
+
+/** The strongest demand any rival has on a route of `color` it does not yet hold the cards for. */
+function rivalWant(config: MapConfig, rivals: RivalRead[], color: TrainCardFace): number {
+  const routeById = new Map(config.routes.map((route) => [route.id, route]));
+  let want = 0;
+  for (const rival of rivals) {
+    for (const [routeId, demand] of rival.routeDemand) {
+      const route = routeById.get(routeId);
+      if (route && route.color === color && (rival.knownCards.get(color) ?? 0) < route.length) {
+        want = Math.max(want, demand);
+      }
+    }
+  }
+  return want;
+}
+
+/**
+ * The hard bot's draw, except that between face-up cards worth about the same it takes the one
+ * a rival is waiting for, and it takes a card a rival badly wants rather than draw blind.
+ */
+function chooseExpertDraw(board: Board, plan: Plan, rivals: RivalRead[], tuning: ExpertTuning): GameAction {
+  const { config, game } = board.context;
+  const wanted = scoreMarket(board, plan);
+  if (wanted[0]) {
+    let pick = wanted[0];
+    if (tuning.denyMargin > 0) {
+      const close = wanted.filter((candidate) => candidate.score >= pick.score - tuning.denyMargin);
+      const need = (candidate: { marketIndex: number }) => rivalNeedForColor(config, rivals, game.market[candidate.marketIndex]!.color);
+      pick = close.reduce((best, candidate) => (need(candidate) > need(best) ? candidate : best), pick);
+    }
+    return { type: "draw_card", source: "market", marketIndex: pick.marketIndex };
+  }
+  if (tuning.denyBlindDemand <= 1) {
+    const denial = game.market
+      .map((card, marketIndex) => ({ card, marketIndex, want: card.color === "locomotive" ? 0 : rivalWant(config, rivals, card.color) }))
+      .filter((candidate) => candidate.want >= tuning.denyBlindDemand && canTakeMarketCard(game.turn, candidate.card))
+      .sort((left, right) => right.want - left.want || left.marketIndex - right.marketIndex)[0];
+    if (denial) {
+      return { type: "draw_card", source: "market", marketIndex: denial.marketIndex };
+    }
+  }
+  return drawBlindOrLastResort(board.context);
 }
 
 /**

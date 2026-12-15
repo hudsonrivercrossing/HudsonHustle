@@ -5,8 +5,8 @@ import { findShortestPath, type BotDecisionContext } from "../src/bot-shared";
 import { reduceGame, startGame } from "../src/game";
 import { toPrivateState, toPublicGameState } from "../src/projection";
 import type { GameState, RouteDef, TicketDef, TrainCard, TrainCardColor } from "../src/types";
-import { cards, claimFor, scenario, ticket } from "./bot-test-helpers";
-import { hudsonHustleMap } from "../../game-data/src";
+import { cards, claimFor, playToEnd, scenario, ticket } from "./bot-test-helpers";
+import { getHudsonHustleMapByConfigId, hudsonHustleMap } from "../../game-data/src";
 
 const map = hudsonHustleMap;
 const plain = (route: RouteDef) => route.type === "normal" && route.color !== "gray" && !route.locomotiveCost && !route.twinGroup;
@@ -115,6 +115,46 @@ describe("expert bot", () => {
     state.players[1].trainsLeft = 5;
     expect(chooseHardAction(contextOf(state))).not.toEqual({ type: "draw_tickets" });
     expect(chooseExpertAction(contextOf(state))).toEqual({ type: "draw_tickets" });
+  });
+
+  it("takes the face-up card a rival needs when two cards are worth the same to it", () => {
+    const { lead, last } = rivalApproach((route) => payable(route) && route.color !== "gray");
+    const busy = ends([...lead, last]);
+    const free = (route: RouteDef) => plain(route) && route.length === 2 && ![route.from, route.to].some((city) => busy.has(city));
+    const mineB = map.routes.find((route) => free(route) && route.color === last.color)!;
+    const mineA = map.routes.find((route) => free(route) && route.color !== last.color && ![route.from, route.to].some((city) => [mineB.from, mineB.to].includes(city)))!;
+    const state = scenario([ticket(mineA.from, mineA.to, 5), ticket(mineB.from, mineB.to, 5)], []);
+    lead.forEach((route) => claimFor(state, 1, route));
+    const filler = (["crimson", "amber", "emerald", "cobalt", "violet", "obsidian", "ivory", "rose"] as const).find(
+      (color) => color !== mineA.color && color !== mineB.color
+    )!;
+    state.market = [
+      { id: "m-a", color: mineA.color as TrainCardColor },
+      { id: "m-b", color: mineB.color as TrainCardColor },
+      ...cards(filler, 3).map((card, index) => ({ ...card, id: `m-f${index}` }))
+    ];
+    expect(chooseHardAction(contextOf(state))).toEqual({ type: "draw_card", source: "market", marketIndex: 0 });
+    expect(chooseExpertAction(contextOf(state))).toEqual({ type: "draw_card", source: "market", marketIndex: 1 });
+  });
+
+  it("claims a tunnel without a spare card when its colour has mostly been seen", () => {
+    const tunnel = map.routes.find((route) => route.type === "tunnel" && route.color !== "gray" && !route.locomotiveCost && !route.twinGroup)!;
+    const state = scenario([ticket(tunnel.from, tunnel.to, 6)], cards(tunnel.color as TrainCardColor, tunnel.length));
+    const seen = 12 - tunnel.length;
+    const rivalId = state.players[1].id;
+    state.players[1].hand = cards(tunnel.color as TrainCardColor, seen);
+    state.moves = Array.from({ length: seen }, () => ({ type: "card_drawn" as const, playerId: rivalId, source: "market" as const, color: tunnel.color as TrainCardColor }));
+    state.market = state.market.map((card, index) => ({ ...card, color: card.color === tunnel.color ? (index % 2 ? "rose" : "amber") : card.color }));
+    expect(chooseHardAction(contextOf(state))).not.toMatchObject({ type: "claim_route", routeId: tunnel.id });
+    expect(chooseExpertAction(contextOf(state))).toMatchObject({ type: "claim_route", routeId: tunnel.id });
+  });
+
+  it("stays legal over whole games at four seats", () => {
+    for (const config of [map, getHudsonHustleMapByConfigId("berlin")]) {
+      for (let seed = 1; seed <= 5; seed += 1) {
+        expect(playToEnd(config, ["expert", "hard", "hard", "hard"], seed).phase).toBe("gameOver");
+      }
+    }
   });
 
   it("plays like hard when its rivals have shown nothing", () => {
