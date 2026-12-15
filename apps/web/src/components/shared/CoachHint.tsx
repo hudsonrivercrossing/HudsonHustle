@@ -120,15 +120,15 @@ export function CoachHint({ moment, resetToken = 0, completed = [] }: CoachHintP
 
   // The region a screen reader listens to is on the page before any tip is, and the tip's words are
   // put into it: a region that arrives already holding its message is usually not read out.
-  const spoken = active && hint ? `${words.reword("Tip")}: ${words.reword(hint.title)}. ${words.reword(hint.body)}` : "";
   if (!active || !hint) {
     return <div className="visually-hidden" role="status" aria-live="polite" />;
   }
 
   return (
     <>
+      {/* Three pieces, not one sentence, so no language's punctuation is imposed on another's words. */}
       <div className="visually-hidden" role="status" aria-live="polite">
-        {spoken}
+        <span>{words.reword("Tip")}</span> <span>{words.reword(hint.title)}</span> <span>{words.reword(hint.body)}</span>
       </div>
       {ring ? <div className="table-tip__ring" style={ring} aria-hidden="true" /> : null}
       <aside ref={tipRef} className="table-tip" data-moment={active} aria-label={words.reword("Tip")} style={phoneTop === null ? undefined : { top: phoneTop }}>
