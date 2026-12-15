@@ -11,6 +11,7 @@ import {
   routePoints,
   scoreTickets,
   stationCost,
+  trainDeckCounts,
   triggersFinalRound,
   tunnelSurcharge
 } from "./rules.js";
@@ -90,13 +91,10 @@ export function getLogEntriesSince(game: { log: string[]; logSequence: number },
 function buildTrainDeck(): TrainCard[] {
   const deck: TrainCard[] = [];
   let counter = 0;
-  for (const color of trainCardColors) {
-    for (let index = 0; index < 12; index += 1) {
+  for (const [color, count] of trainDeckCounts()) {
+    for (let index = 0; index < count; index += 1) {
       deck.push({ id: `card-${counter++}`, color });
     }
-  }
-  for (let index = 0; index < 14; index += 1) {
-    deck.push({ id: `card-${counter++}`, color: "locomotive" });
   }
   return deck;
 }

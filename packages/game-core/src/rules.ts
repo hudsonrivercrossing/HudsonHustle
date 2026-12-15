@@ -1,6 +1,14 @@
 // The rules as plain questions with plain answers. The reducer applies them, the bots plan with them,
 // and the table and the server ask them, so a rule is written once and every part of the game agrees.
-import type { GameAction, GamePhase, GameState, MapConfig, RouteDef, TicketDef, TrainCard, TrainCardColor } from "./types.js";
+import { trainCardColors, type GameAction, type GamePhase, type GameState, type MapConfig, type RouteDef, type TicketDef, type TrainCard, type TrainCardColor, type TrainCardFace } from "./types.js";
+
+// ---------------------------------------------------------------------------------------------
+// The deck
+
+/** How many of each card the train deck holds: twelve of every colour and fourteen locomotives. */
+export function trainDeckCounts(): Map<TrainCardFace, number> {
+  return new Map<TrainCardFace, number>([...trainCardColors.map((color) => [color, 12] as const), ["locomotive", 14]]);
+}
 
 // ---------------------------------------------------------------------------------------------
 // Points
