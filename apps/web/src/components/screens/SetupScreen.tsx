@@ -3,7 +3,6 @@ import { useNames } from "../../app/namesInLanguage";
 import { useMemo, useState } from "react";
 import {
   BotDifficultyField,
-  botDifficultyLabels,
   estimatedMinutes,
   mapChoices,
   MapThumbnail,
@@ -53,12 +52,12 @@ export function SetupScreen({
   releasedConfigs,
   initialConfigId
 }: SetupScreenProps): JSX.Element {
-  const { t } = useLanguage();
+  const { t, say } = useLanguage();
   const shownNames = useNames();
   // Start from the last game's choices; a group that plays again should not retype them.
   const [lastSetup] = useState(() => readLastLocalSetup(releasedConfigs.map((config) => config.configId)));
   const [playerCount, setPlayerCount] = useState<number>(lastSetup?.playerCount ?? 2);
-  const [names, setNames] = useState<string[]>(lastSetup?.names ?? [1, 2, 3, 4].map((seat) => t(`Player ${seat}`)));
+  const [names, setNames] = useState<string[]>(lastSetup?.names ?? [1, 2, 3, 4].map((seat) => say("player", { number: seat })));
   // Someone setting up their first table is most often alone, so it starts as one person against an easy bot.
   const [botSeatIds, setBotSeatIds] = useState<string[]>(lastSetup?.botSeatIds ?? ["seat-2"]);
   const [botDifficulty, setBotDifficulty] = useState<BotDifficulty>(lastSetup?.botDifficulty ?? "easy");
@@ -88,8 +87,8 @@ export function SetupScreen({
       <MapThumbnail configId={selectedConfig?.configId ?? configId} mapName={selectedConfig?.mapName ?? "Hudson Hustle"} version={selectedConfig?.version} />
       <div className="setup-summary-stack">
         <SetupSummaryRow label="Map" value={selectedConfig?.mapName ?? "Map"} />
-        <SetupSummaryRow label="Seats" value={`${plannedHumanCount} human`} detail={`${plannedBotCount} bot`} />
-        <SetupSummaryRow label="Timer" value={turnTimeLimitSeconds === 0 ? "Untimed" : `${turnTimeLimitSeconds}s`} />
+        <SetupSummaryRow label="Seats" value={say("humans", { count: plannedHumanCount })} detail={say("bots", { count: plannedBotCount })} />
+        <SetupSummaryRow label="Timer" value={turnTimeLimitSeconds === 0 ? "Untimed" : say("seconds", { seconds: turnTimeLimitSeconds })} />
         {canResume ? <SetupSummaryRow label="Saved game" value="Ready to resume" /> : null}
       </div>
     </div>
@@ -107,7 +106,7 @@ export function SetupScreen({
       turnTimeLimitSeconds
     });
     onStart({
-      playerNames: activeNames.map((name, index) => name.trim() || t(`Player ${index + 1}`)),
+      playerNames: activeNames.map((name, index) => name.trim() || say("player", { number: index + 1 })),
       botSeatIds: botSeatIds.filter((seatId) => setupSeatIds.includes(seatId)),
       botDifficulty,
       configId,
@@ -138,7 +137,7 @@ export function SetupScreen({
         <SetupStepPanel
           eyebrow="Table"
           title="Set the table"
-          meta={`${plannedHumanCount} human · ${plannedBotCount} bot · ${selectedConfig?.mapName ?? "Map"}`}
+          meta={say("seatsHumanBotMap", { humans: plannedHumanCount, bots: plannedBotCount, map: selectedConfig?.mapName ?? "Map" })}
           actions={
             <SetupActions>
               <Button onClick={onOpenGuide}>Guide</Button>
@@ -173,7 +172,7 @@ export function SetupScreen({
                 const isBotSeat = botSeatIds.includes(seatId);
                 return {
                   id: seatId,
-                  title: isBotSeat ? shownNames.player(botNames[seatId]) : `Player ${index + 1}`,
+                  title: isBotSeat ? shownNames.player(botNames[seatId]) : say("player", { number: index + 1 }),
                   meta: isBotSeat ? "Bot seat" : "Human seat",
                   isBot: isBotSeat,
                   testId: `local-seat-plan-${seatId}`,
@@ -181,7 +180,7 @@ export function SetupScreen({
                   input: !isBotSeat ? (
                     <input
                       className="setup-seat-name-input"
-                      aria-label={t(`Player ${index + 1} name`)}
+                      aria-label={say("playerNameField", { number: index + 1 })}
                       value={names[index]}
                       maxLength={24}
                       autoComplete="off"
@@ -200,14 +199,14 @@ export function SetupScreen({
                     />
                   ) : (
                     <span className="setup-seat-name-input setup-seat-name-input--bot" aria-label={`${shownNames.player(botNames[seatId])} seat`}>
-                      {t(`${botDifficultyLabels[botDifficulty]} bot`)}
+                      {say("difficultyBot", { difficulty: botDifficulty })}
                     </span>
                   ),
                   action: isFirstSeat ? (
                     <TokenButton label="Human" tone="human" className="seat-plan__toggle seat-plan__toggle--fixed setup-seat-token" />
                   ) : (
                     // Both choices are on show, so the one that is lit is who sits here.
-                    <div className="seat-plan__kind" role="group" aria-label={t(`Seat ${index + 1} is played by`)}>
+                    <div className="seat-plan__kind" role="group" aria-label={say("seatPlayedBy", { number: index + 1 })}>
                       <TokenButton
                         label="Human"
                         tone="human"
@@ -236,15 +235,15 @@ export function SetupScreen({
             title="Board"
             meta={
               selectedConfig
-                ? `${selectedConfig.cityCount} stations · ${selectedConfig.routeCount} routes · about ${estimatedMinutes(selectedConfig.routeCount)} min`
+                ? say("mapSize", { stations: selectedConfig.cityCount, routes: selectedConfig.routeCount, minutes: estimatedMinutes(selectedConfig.routeCount) })
                 : undefined
             }
           >
             <FormField label="Map">
               <select value={configId} onChange={(event) => setConfigId(event.target.value)}>
-                {mapChoices(releasedConfigs).map((choice) => (
+                {mapChoices(releasedConfigs, say).map((choice) => (
                   <option key={choice.configId} value={choice.configId}>
-                    {t(choice.label)}
+                    {choice.label}
                   </option>
                 ))}
               </select>

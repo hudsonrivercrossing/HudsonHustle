@@ -1,4 +1,5 @@
 import { useLanguage } from "../../app/language";
+import type { SiteSay } from "../../app/siteMessages";
 import { useNames } from "../../app/namesInLanguage";
 import { useState } from "react";
 import type { RoomSummary, RoomSeatSummary, TimerUpdate } from "@hudson-hustle/game-core";
@@ -55,14 +56,14 @@ function describeSeat(seat: RoomSeatSummary, isSelf: boolean): string {
 }
 
 /** One sentence on what the lobby is waiting for, and one on what to do about it. */
-function describeLobby(room: RoomSummary, localSeat: RoomSeatSummary | undefined, canStart: boolean, shownName: (name: string) => string): { headline: string; copy: string } {
+function describeLobby(room: RoomSummary, localSeat: RoomSeatSummary | undefined, canStart: boolean, shownName: (name: string) => string, say: SiteSay): { headline: string; copy: string } {
   if (canStart) {
     return { headline: "Everyone is ready.", copy: "Start the game when you like." };
   }
   const openSeats = room.seats.filter((seat) => seat.playerName === null).length;
   if (openSeats > 0) {
     return {
-      headline: openSeats === 1 ? "Waiting for one more player." : `Waiting for ${openSeats} more players.`,
+      headline: openSeats === 1 ? "Waiting for one more player." : say("waitingForMorePlayers", { count: openSeats }),
       copy: "Send the invite link. Anyone who opens it can take an open seat."
     };
   }
@@ -71,7 +72,7 @@ function describeLobby(room: RoomSummary, localSeat: RoomSeatSummary | undefined
   }
   const waitingOn = room.seats.filter((seat) => !seat.ready && seat.playerName).map((seat) => shownName(seat.playerName as string));
   if (waitingOn.length > 0) {
-    return { headline: `Waiting for ${waitingOn.join(" and ")}.`, copy: "The game can start once every seat is ready." };
+    return { headline: say("waitingForReady", { names: waitingOn }), copy: "The game can start once every seat is ready." };
   }
   return { headline: "Waiting for the host to start.", copy: "Every seat is ready." };
 }
@@ -90,7 +91,7 @@ export function LobbyScreen({
   error = null
 }: LobbyScreenProps): JSX.Element {
   const setupHeroImageUrl = "/setup/landing-bg.webp";
-  const { t } = useLanguage();
+  const { t, say } = useLanguage();
   const names = useNames();
   const mapName = names.mapName(room.configId, room.mapName);
   // Waiting for the table to fill is the one quiet minute a new player has to read the rules.
@@ -108,7 +109,7 @@ export function LobbyScreen({
     ? { headline: "Connection lost.", copy: realtimeMessage }
     : error
       ? { headline: "That did not work.", copy: error }
-      : describeLobby(room, localSeat, Boolean(canStart), names.player);
+      : describeLobby(room, localSeat, Boolean(canStart), names.player, say);
   const leaving = confirming?.kind === "leave";
   const lobbyPreflight = (
     <div className="setup-preflight-card">
@@ -119,10 +120,10 @@ export function LobbyScreen({
         <SetupSummaryRow
           label="Map"
           value={mapName}
-          detail={mapSummary ? `${mapSummary.cityCount} stops · about ${estimatedMinutes(mapSummary.routeCount)} min` : undefined}
+          detail={mapSummary ? say("stopsAndMinutes", { stops: mapSummary.cityCount, minutes: estimatedMinutes(mapSummary.routeCount) }) : undefined}
         />
-        <SetupSummaryRow label="Seats" value={`${occupiedCount}/${room.playerCount}`} detail={`${readyCount} ready`} />
-        <SetupSummaryRow label="Timer" value={room.turnTimeLimitSeconds === 0 ? "Untimed" : `${room.turnTimeLimitSeconds}s`} />
+        <SetupSummaryRow label="Seats" value={`${occupiedCount}/${room.playerCount}`} detail={say("readySeats", { count: readyCount })} />
+        <SetupSummaryRow label="Timer" value={room.turnTimeLimitSeconds === 0 ? "Untimed" : say("seconds", { seconds: room.turnTimeLimitSeconds })} />
       </div>
     </div>
   );
@@ -144,7 +145,7 @@ export function LobbyScreen({
       <div className="setup-counter__status">
         <StateSurface
           tone={lobbyTone}
-          eyebrow={t(`Room ${room.roomCode}`)}
+          eyebrow={say("room", { code: room.roomCode })}
           headline={lobbyHeadline}
           copy={lobbyCopy}
           testId="lobby-status-banner"
@@ -166,7 +167,7 @@ export function LobbyScreen({
       <SetupStepPanel
         eyebrow="Table"
         title="Seats"
-        meta={`${occupiedCount}/${room.playerCount} occupied · ${readyCount}/${room.playerCount} ready`}
+        meta={say("occupiedAndReady", { occupied: occupiedCount, ready: readyCount, seats: room.playerCount })}
         className="lobby-seat-panel"
         actions={
           <SetupActions>
@@ -224,7 +225,7 @@ export function LobbyScreen({
       {confirming ? (
         <ModalShell width="md" align="center" aria-label={t(leaving ? "Leave this room?" : "Free this seat?")} onDismiss={() => setConfirming(null)}>
           <SectionHeader
-            eyebrow={t(`Room ${room.roomCode}`)}
+            eyebrow={say("room", { code: room.roomCode })}
             title={confirming.kind === "leave" ? t("Leave this room?") : `${t("Free this seat?")} ${confirming.name}`}
             variant="ceremony"
           />

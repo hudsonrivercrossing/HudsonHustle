@@ -8,6 +8,7 @@ import {
   startGame,
   type BotDifficulty,
   type GameAction,
+  type GameEvent,
   type GameState
 } from "@hudson-hustle/game-core";
 import { getHudsonHustleMapByConfigId } from "@hudson-hustle/game-data";
@@ -29,7 +30,34 @@ export interface LocalSession {
   /** "handoff" covers private cards until the next player says they are ready. */
   visibility: VisibilityMode;
   /** What the last player did, shown to the next one at the handover. */
-  previousTurnSummary: string | null;
+  previousTurn: PreviousTurn | null;
+}
+
+/**
+ * The turn before this one, kept as what happened and not as a sentence: the screen says it in the
+ * reader's language. A person's turn is the move that ended it; a bot's is only that it played.
+ */
+export type PreviousTurn = { kind: "move"; move: GameEvent } | { kind: "botPlayed"; playerId: string };
+
+/**
+ * The move that ended the turn now waiting to be passed on, or null when no turn is. The rules
+ * record every move as an event, and the one that ends a turn is the last the active player made.
+ */
+export function turnEndingMove(game: GameState): GameEvent | null {
+  if (game.turn.stage !== "awaitingHandoff") {
+    return null;
+  }
+  const playerId = getCurrentPlayer(game).id;
+  for (let index = game.events.length - 1; index >= 0; index -= 1) {
+    const event = game.events[index];
+    if (event.type === "turn_started") {
+      return null;
+    }
+    if (event.type === "card_drawn" || event.type === "route_claimed" || event.type === "tunnel_failed" || event.type === "station_built" || event.type === "tickets_kept") {
+      return event.playerId === playerId ? event : null;
+    }
+  }
+  return null;
 }
 
 function mapFor(session: Pick<LocalSession, "configId">) {
@@ -67,7 +95,7 @@ export function startSession(setup: LocalStartSetup): LocalSession {
     botDifficulty: setup.botDifficulty,
     turnTimeLimitSeconds: setup.turnTimeLimitSeconds,
     visibility: "visible",
-    previousTurnSummary: null
+    previousTurn: null
   };
 }
 
@@ -77,7 +105,7 @@ export function rematchSession(session: LocalSession): LocalSession {
     ...session,
     game: startGame(mapFor(session), { playerNames: session.game.players.map((player) => player.name), seed: freshShuffleSeed() }),
     visibility: "visible",
-    previousTurnSummary: null
+    previousTurn: null
   };
 }
 
@@ -90,7 +118,7 @@ export function actInSession(session: LocalSession, action: GameAction): LocalSe
   // Choosing starting tickets passes straight to the next player, whose tickets are now on screen.
   // After any other action the same player stays in front of the screen and ends the turn themselves.
   if (action.type === "select_initial_tickets") {
-    return { ...session, game, visibility: visibilityAfter(session, game), previousTurnSummary: null };
+    return { ...session, game, visibility: visibilityAfter(session, game), previousTurn: null };
   }
   return { ...session, game };
 }
@@ -98,7 +126,8 @@ export function actInSession(session: LocalSession, action: GameAction): LocalSe
 /** Ends the finished turn and covers private cards for the handover. */
 export function passLaptop(session: LocalSession): LocalSession {
   const game = reduceGame(session.game, { type: "advance_turn" }, mapFor(session));
-  return { ...session, game, visibility: visibilityAfter(session, game), previousTurnSummary: session.game.turn.summary };
+  const move = turnEndingMove(session.game);
+  return { ...session, game, visibility: visibilityAfter(session, game), previousTurn: move ? { kind: "move", move } : null };
 }
 
 /**
@@ -128,7 +157,7 @@ export function playBotTurns(session: LocalSession): LocalSession {
     undefined,
     () => session.botDifficulty
   );
-  return { ...session, game, visibility: visibilityAfter(session, game), previousTurnSummary: `${getCurrentPlayer(session.game).name} (bot) played.` };
+  return { ...session, game, visibility: visibilityAfter(session, game), previousTurn: { kind: "botPlayed", playerId: getCurrentPlayer(session.game).id } };
 }
 
 export function showHand(session: LocalSession): LocalSession {
@@ -196,7 +225,7 @@ function sessionFromStored(raw: string): LocalSession | null {
     turnTimeLimitSeconds: meta?.turnTimeLimitSeconds ?? 0,
     // Whoever reopens the laptop may not be the player whose hand was last on screen.
     visibility: visibilityAfter({ game, botPlayerIds }, game),
-    previousTurnSummary: null
+    previousTurn: null
   };
 }
 

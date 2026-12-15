@@ -1,5 +1,5 @@
-import { getCityName, type GameEvent, type MapConfig, type TunnelReveal } from "@hudson-hustle/game-core";
-import type { GameplayNotification } from "../../ui/game";
+import { getCityName, type GameEvent, type MapConfig } from "@hudson-hustle/game-core";
+import { tableMessage, type GameplayNotification, type TableMessage } from "../../ui/game";
 
 export interface NotificationContext {
   players: Array<{ id: string; name: string }>;
@@ -15,34 +15,38 @@ export interface PendingDraws {
   fromDeck: number;
 }
 
-function describeDraws(draws: PendingDraws): string {
-  const parts: string[] = [];
-  if (draws.faceUp.length > 0) {
-    parts.push(`took ${draws.faceUp.join(" and ")} from the market`);
-  }
-  if (draws.fromDeck > 0) {
-    parts.push(`drew ${draws.fromDeck} card${draws.fromDeck === 1 ? "" : "s"} from the deck`);
-  }
-  return parts.join(" and ");
-}
-
 export type NotificationMessage = Pick<GameplayNotification, "message" | "tone">;
 
+/** Both ends of a route as the board writes them, or its id when the map does not have it. */
 function routeName(config: MapConfig, routeId: string): string {
   const route = config.routes.find((candidate) => candidate.id === routeId);
   return route ? `${getCityName(config, route.from)} → ${getCityName(config, route.to)}` : routeId;
 }
 
-function plural(count: number, noun: string): string {
-  return `${count} ${noun}${count === 1 ? "" : "s"}`;
-}
-
-/** What the tunnel added to a claim, as the tail of its sentence. Nothing for an ordinary route. */
-function tunnelSurcharge(tunnel: TunnelReveal | undefined): string {
-  if (!tunnel) {
-    return "";
+/**
+ * What a finished turn did, for the player who is about to pass it on and for the next one at the
+ * same screen. Said from the move the rules recorded, with the names the reader is shown. Null for
+ * an event that does not end a turn.
+ */
+export function turnSummaryMessage(move: GameEvent, context: NotificationContext): TableMessage | null {
+  if (move.type === "game_over") {
+    return null;
   }
-  return tunnel.extraCost > 0 ? `, paying ${plural(tunnel.extraCost, "extra card")} for the tunnel` : ", with no extra cost for the tunnel";
+  const player = context.players.find((candidate) => candidate.id === move.playerId)?.name ?? "A player";
+  switch (move.type) {
+    case "card_drawn":
+      return tableMessage("finishedDrawing", { player });
+    case "route_claimed":
+      return tableMessage("claimed", { player, route: routeName(context.config, move.routeId) });
+    case "tunnel_failed":
+      return tableMessage("tunnelSurchargeUnpaid", { player });
+    case "station_built":
+      return tableMessage("builtStation", { player, city: getCityName(context.config, move.cityId) });
+    case "tickets_kept":
+      return tableMessage("keptNewTickets", { player, count: move.count });
+    default:
+      return null;
+  }
 }
 
 /**
@@ -60,7 +64,7 @@ export function notificationsFromEvents(
 
   function flushDraws() {
     if (pending && pending.faceUp.length + pending.fromDeck > 0) {
-      messages.push({ message: `${nameOf(pending.playerId)} ${describeDraws(pending)}.`, tone: "neutral" });
+      messages.push({ message: tableMessage("drewCards", { player: nameOf(pending.playerId), faceUp: pending.faceUp, fromDeck: pending.fromDeck }), tone: "neutral" });
     }
     pending = null;
   }
@@ -80,27 +84,26 @@ export function notificationsFromEvents(
       case "route_claimed":
         flushDraws();
         messages.push({
-          message: `${nameOf(event.playerId)} claimed ${routeName(context.config, event.routeId)} for ${event.points} point${event.points === 1 ? "" : "s"}${tunnelSurcharge(event.tunnel)}.`,
+          // What the tunnel added is the tail of the sentence; an ordinary route has none.
+          message: tableMessage("claimedFor", { player: nameOf(event.playerId), route: routeName(context.config, event.routeId), points: event.points, tunnelExtra: event.tunnel?.extraCost }),
           tone: "neutral"
         });
         break;
       case "tunnel_failed":
         flushDraws();
         messages.push({
-          message: `${nameOf(event.playerId)} could not cover the tunnel surcharge on ${routeName(context.config, event.routeId)}${
-            event.tunnel ? ` (${plural(event.tunnel.extraCost, "extra card")} needed)` : ""
-          }.`,
+          message: tableMessage("tunnelSurchargeOn", { player: nameOf(event.playerId), route: routeName(context.config, event.routeId), needed: event.tunnel?.extraCost }),
           // The reveal itself says so over the table; this is the line that stays behind in the bar.
           tone: "neutral"
         });
         break;
       case "station_built":
         flushDraws();
-        messages.push({ message: `${nameOf(event.playerId)} built a station in ${getCityName(context.config, event.cityId)}.`, tone: "neutral" });
+        messages.push({ message: tableMessage("builtStation", { player: nameOf(event.playerId), city: getCityName(context.config, event.cityId) }), tone: "neutral" });
         break;
       case "final_round_triggered":
         flushDraws();
-        messages.push({ message: `${nameOf(event.playerId)} triggered the final round.`, tone: "warning" });
+        messages.push({ message: tableMessage("triggeredFinalRound", { player: nameOf(event.playerId) }), tone: "warning" });
         break;
       case "game_over":
         flushDraws();

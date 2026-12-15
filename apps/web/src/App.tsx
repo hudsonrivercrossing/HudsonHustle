@@ -11,7 +11,7 @@ import { LocalPlayScreen } from "./components/screens/LocalPlayScreen";
 import { OnlineGameScreen } from "./components/screens/OnlineGameScreen";
 import { OnlineSetupScreen } from "./components/screens/OnlineSetupScreen";
 import { SetupGateway } from "./components/screens/SetupGateway";
-import type { GameplayNotification } from "./components/ui/game";
+import { usualText, type GameplayNotification, type TableLine } from "./components/ui/game";
 import { Button } from "./components/ui/primitives/Button";
 
 const realtimeMessages = {
@@ -42,11 +42,11 @@ export default function App(): JSX.Element {
   // Set by the gateway's first-game button; the local screen starts a game instead of showing setup.
   const [quickStart, setQuickStart] = useState(false);
 
-  const showNotice = useCallback((message: string, tone: "warning" | "success") => {
+  const showNotice = useCallback((message: TableLine, tone: "warning" | "success") => {
     noticeIdRef.current += 1;
     const id = `notice-${noticeIdRef.current}`;
     setNotices((current) => [...current, { id, message, tone }]);
-    afterSeen(noticeLifetimeMs(message), () => setNotices((current) => current.filter((notice) => notice.id !== id)));
+    afterSeen(noticeLifetimeMs(usualText(message)), () => setNotices((current) => current.filter((notice) => notice.id !== id)));
   }, []);
 
   // A saved seat is picked up again unless the address asks for something else: local play, the

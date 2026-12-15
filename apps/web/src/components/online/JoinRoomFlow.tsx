@@ -50,7 +50,7 @@ export function JoinRoomFlow({
   codeError = null
 }: JoinRoomFlowProps): JSX.Element {
   const codeComplete = joinRoomCode.length >= ROOM_CODE_LENGTH;
-  const { t } = useLanguage();
+  const { t, say } = useLanguage();
   const names = useNames();
 
   // Each step replaces the last one on screen. Focus goes with it, to the step's first control,
@@ -103,7 +103,7 @@ export function JoinRoomFlow({
             <div className="room-preview room-preview--ticket">
               <MapThumbnail configId={roomPreview.configId} mapName={names.mapName(roomPreview.configId, roomPreview.mapName)} version={roomPreview.configVersion} />
               <p className="muted-copy">
-                {t(roomPreview.turnTimeLimitSeconds === 0 ? "Untimed" : `${roomPreview.turnTimeLimitSeconds}s`)} · {t(`${openSeats.length} open`)}
+                {roomPreview.turnTimeLimitSeconds === 0 ? t("Untimed") : say("seconds", { seconds: roomPreview.turnTimeLimitSeconds })} · {say("openSeats", { count: openSeats.length })}
               </p>
             </div>
           ) : null}
@@ -114,7 +114,7 @@ export function JoinRoomFlow({
         <SetupStepPanel
           eyebrow="Now"
           title="Seat"
-          meta={roomPreview ? `${openSeats.length} open` : "Preview a room to reveal seats."}
+          meta={roomPreview ? say("openSeats", { count: openSeats.length }) : "Preview a room to reveal seats."}
           actions={
             <SetupActions>
               <Button onClick={() => onChangeStep(0)}>Back</Button>
@@ -133,7 +133,7 @@ export function JoinRoomFlow({
               {openSeats.map((seat) => (
                 <TokenButton
                   key={seat.seatId}
-                  label={`Seat ${seat.seatId.replace("seat-", "")}`}
+                  label={say("seat", { number: seat.seatId.replace("seat-", "") })}
                   tone="open"
                   selected={preferredSeatId === seat.seatId}
                   onClick={() => onChangePreferredSeatId(seat.seatId)}

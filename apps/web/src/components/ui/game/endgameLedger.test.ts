@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { GameState, MapConfig } from "@hudson-hustle/game-core";
 import { buildEndgameLedgers, describeMargin, describeWinner, signed } from "./endgameLedger";
+import { mapWords } from "./mapWords";
+
+const english = mapWords(undefined);
+const chinese = mapWords(undefined, { lang: "zh" });
 
 const config = {
   cities: [
@@ -65,15 +69,19 @@ describe("buildEndgameLedgers", () => {
   });
 
   it("words the headline and the margin", () => {
-    expect(describeWinner(ledgers)).toBe("Cy wins");
-    expect(describeMargin(ledgers)).toBe("52 points, 22 ahead of Ada.");
+    expect(english.show(describeWinner(ledgers))).toBe("Cy wins");
+    expect(english.show(describeMargin(ledgers)!)).toBe("52 points, 22 ahead of Ada.");
+    expect(chinese.show(describeWinner(ledgers))).toBe("Cy 获胜");
+    expect(chinese.show(describeMargin(ledgers)!)).toBe("52 分，领先 Ada 22 分。");
   });
 
   it("names everyone in a tie", () => {
     const tied = buildEndgameLedgers([player({ id: "p1", name: "Ada", score: 40 }), player({ id: "p2", name: "Ben", score: 40 }), player({ id: "p3", name: "Cy", score: 12 })], config);
-    expect(describeWinner(tied)).toBe("Ada and Ben tie");
+    expect(english.show(describeWinner(tied))).toBe("Ada and Ben tie");
+    expect(chinese.show(describeWinner(tied))).toBe("Ada 和 Ben 并列");
     expect(tied.map((ledger) => ledger.rank)).toEqual([1, 1, 3]);
-    expect(describeMargin(tied)).toBe("40 points.");
+    expect(english.show(describeMargin(tied)!)).toBe("40 points.");
+    expect(describeMargin([])).toBeNull();
   });
 });
 

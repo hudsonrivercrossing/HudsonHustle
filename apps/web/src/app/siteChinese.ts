@@ -1,7 +1,8 @@
 /**
- * The interface outside the table, in Chinese: the gateway, setup, rooms and the lobby. Every
- * sentence is written once, in English, where it is used, and looked up here just before it is
- * shown. The table itself has its own file, `tableChinese.ts`, because its words change with the map.
+ * The interface outside the table, in Chinese: the gateway, setup, rooms and the lobby. A sentence
+ * with nothing to fill in is written once, in English, where it is used, and looked up here, whole,
+ * just before it is shown. One with a name or a number in it is in `siteMessages.ts`. The table
+ * itself has its own files, `tableChinese.ts` and `tableMessages.ts`, because its words change with the map.
  */
 const lines: Record<string, string> = {
   // Shared
@@ -199,51 +200,7 @@ const lines: Record<string, string> = {
   "Realtime connection failed. Seat presence and ready/start controls are disabled until the live room link recovers.": "实时连接失败。恢复之前看不到谁在线，也不能点准备和开局。"
 };
 
-type Pattern = [RegExp, (match: RegExpExecArray) => string];
-
-const difficulty: Record<string, string> = { Easy: "简单", Standard: "标准", Hard: "困难" };
-
-const patterns: Pattern[] = [
-  [/^(\d+) human · (\d+) bot · (.+)$/, (m) => `${m[1]} 位真人 · ${m[2]} 个机器人 · ${m[3]}`],
-  [/^(\d+) bot · (\d+) human open · (.+)$/, (m) => `${m[1]} 个机器人 · ${m[2]} 个空位 · ${m[3]}`],
-  [/^(\d+) stations · (\d+) routes · about (\d+) min$/, (m) => `${m[1]} 座城 · ${m[2]} 条线路 · 约 ${m[3]} 分钟`],
-  [/^(.+) · (\d+) stops · about (\d+) min( · good first map)?$/, (m) => `${m[1]} · ${m[2]} 座城 · 约 ${m[3]} 分钟${m[4] ? " · 适合第一局" : ""}`],
-  [/^(\d+) stops · about (\d+) min$/, (m) => `${m[1]} 座城 · 约 ${m[2]} 分钟`],
-  [/^(\d+) human$/, (m) => `${m[1]} 位真人`],
-  [/^(\d+) bot$/, (m) => `${m[1]} 个机器人`],
-  [/^(\d+) open$/, (m) => `${m[1]} 个空位`],
-  [/^(\d+) ready$/, (m) => `${m[1]} 人已准备`],
-  [/^(\d+)\/(\d+) occupied · (\d+)\/(\d+) ready$/, (m) => `已入座 ${m[1]}/${m[2]} · 已准备 ${m[3]}/${m[4]}`],
-  [/^(\d+)s$/, (m) => `${m[1]} 秒`],
-  [/^(\d+) seconds (less|more)$/, (m) => `${m[2] === "less" ? "减" : "加"} ${m[1]} 秒`],
-  [/^(\d+)s a turn$/, (m) => `每回合 ${m[1]} 秒`],
-  [/^(\d+) players$/, (m) => `${m[1]} 人`],
-  [/^about (\d+) min$/, (m) => `约 ${m[1]} 分钟`],
-  [/^Room (.+)$/, (m) => `房间 ${m[1]}`],
-  [/^Seat (\d+)$/, (m) => `${m[1]} 号座`],
-  [/^Seat (\d+) is played by$/, (m) => `${m[1]} 号座由谁来坐`],
-  [/^Player (\d+)$/, (m) => `玩家 ${m[1]}`],
-  [/^Player (\d+) name$/, (m) => `玩家 ${m[1]} 的名字`],
-  [/^(Easy|Standard|Hard) bot$/, (m) => `${difficulty[m[1]]}机器人`],
-  [/^(.+) · (Easy|Standard|Hard) bot$/, (m) => `${m[1]} · ${difficulty[m[2]]}机器人`],
-  [/^Waiting for (\d+) more players\.$/, (m) => `还差 ${m[1]} 位玩家。`],
-  [/^Waiting for (.+)\.$/, (m) => `等 ${m[1].split(" and ").join("、")} 准备。`],
-  [/^(.+) invited you to play$/, (m) => `${m[1]} 邀请你来玩`],
-  [/^This game has already started\. Ask (.+) for a link to the next one\.$/, (m) => `这一局已经开始了。请${m[1] === "the host" ? "房主" : ` ${m[1]} `}发下一局的链接给你。`],
-  [/^Every seat at this table is taken\. Ask (.+) to open one\.$/, (m) => `这一桌坐满了。请${m[1] === "the host" ? "房主" : ` ${m[1]} `}空出一个座位。`]
-];
-
 /** The sentence in Chinese, or null when there is no Chinese for it yet. */
 export function siteChinese(text: string): string | null {
-  const line = lines[text];
-  if (line !== undefined) {
-    return line;
-  }
-  for (const [pattern, say] of patterns) {
-    const match = pattern.exec(text);
-    if (match) {
-      return say(match);
-    }
-  }
-  return null;
+  return lines[text] ?? null;
 }

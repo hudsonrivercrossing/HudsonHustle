@@ -36,14 +36,14 @@ export function InviteLanding({
   joining,
   onUseAnotherCode
 }: InviteLandingProps): JSX.Element {
-  const { t } = useLanguage();
+  const { t, say } = useLanguage();
   const names = useNames();
   if (!room) {
     return (
       <SetupStepPanel
         eyebrow="Invitation"
         title={looking ? "Finding your table…" : "This table could not be found"}
-        meta={looking ? t(`Room ${roomCode}`) : "The game may have ended, or the link may be incomplete."}
+        meta={looking ? say("room", { code: roomCode }) : "The game may have ended, or the link may be incomplete."}
         actions={
           looking ? undefined : (
             <SetupActions>
@@ -61,9 +61,9 @@ export function InviteLanding({
   const openSeat = room.seats.find((seat) => seat.playerName === null);
   const config = releasedConfigs.find((candidate) => candidate.configId === room.configId);
   const facts = [
-    t(`${room.playerCount} players`),
-    config ? t(`about ${estimatedMinutes(config.routeCount)} min`) : null,
-    room.turnTimeLimitSeconds > 0 ? t(`${room.turnTimeLimitSeconds}s a turn`) : null
+    say("playerCount", { count: room.playerCount }),
+    config ? say("aboutMinutes", { minutes: estimatedMinutes(config.routeCount) }) : null,
+    room.turnTimeLimitSeconds > 0 ? say("secondsATurn", { seconds: room.turnTimeLimitSeconds }) : null
   ].filter(Boolean);
   const started = room.status !== "lobby";
 
@@ -80,7 +80,7 @@ export function InviteLanding({
     >
       <SetupStepPanel
         eyebrow="Invitation"
-        title={host ? `${host} invited you to play` : "You are invited to play"}
+        title={host ? say("invitedYou", { host }) : "You are invited to play"}
         meta={`${names.mapName(room.configId, room.mapName)} · ${facts.join(" · ")}`}
         actions={
           <SetupActions>
@@ -100,7 +100,7 @@ export function InviteLanding({
             )}
           </p>
           {started ? (
-            <p className="invite-landing__closed">{t(`This game has already started. Ask ${host ?? "the host"} for a link to the next one.`)}</p>
+            <p className="invite-landing__closed">{say("gameStartedAsk", { host: host ?? null })}</p>
           ) : openSeat ? (
             <FormField label="Your name">
               <input
@@ -113,7 +113,7 @@ export function InviteLanding({
               />
             </FormField>
           ) : (
-            <p className="invite-landing__closed">{t(`Every seat at this table is taken. Ask ${host ?? "the host"} to open one.`)}</p>
+            <p className="invite-landing__closed">{say("tableFullAsk", { host: host ?? null })}</p>
           )}
         </div>
       </SetupStepPanel>

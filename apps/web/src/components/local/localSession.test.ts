@@ -16,6 +16,7 @@ import {
   soloPlayerId,
   startSession,
   timeOutTurn,
+  turnEndingMove,
   type LocalSession
 } from "./localSession";
 
@@ -71,7 +72,10 @@ describe("a local session", () => {
     const passed = passLaptop(turn);
     expect(passed.visibility).toBe("handoff");
     expect(getCurrentPlayer(passed.game).name).not.toBe(mover);
-    expect(passed.previousTurnSummary).toBe(turn.game.turn.summary);
+    // The handover is told the move that ended the turn, not a sentence about it.
+    expect(turnEndingMove(playing.game)).toBeNull();
+    expect(turnEndingMove(turn.game)).toMatchObject({ type: "card_drawn", playerId: getCurrentPlayer(turn.game).id });
+    expect(passed.previousTurn).toEqual({ kind: "move", move: turnEndingMove(turn.game) });
   });
 
   it("throws on a move the rules refuse and leaves the session as it was", () => {
@@ -88,7 +92,7 @@ describe("a local session", () => {
     const after = playBotTurns(withBot);
     expect(isBotTurn(after)).toBe(false);
     expect(after.visibility).toBe("handoff");
-    expect(after.previousTurnSummary).toBe("Bot 1 (bot) played.");
+    expect(after.previousTurn).toEqual({ kind: "botPlayed", playerId: "player-3" });
   });
 
   it("never covers the screen when one person plays against bots", () => {

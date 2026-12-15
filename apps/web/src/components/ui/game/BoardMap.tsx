@@ -492,7 +492,7 @@ export const BoardMap = memo(function BoardMap({
                   `${route.length} ${words.train(route.length)}`,
                   route.color === "gray" ? words.reword("any color") : words.card(route.color).toLowerCase(),
                   route.type === "normal" ? null : (config.typeLabelOverrides?.[route.type] ?? words.reword(route.type)),
-                  words.reword(claimingPlayer ? `claimed by ${claimingPlayer.name}` : "open")
+                  claimingPlayer ? words.say("claimedBy", { player: claimingPlayer.name }) : words.reword("open")
                 ]
                   .filter(Boolean)
                   .join(", ")}
@@ -533,7 +533,7 @@ export const BoardMap = memo(function BoardMap({
                 onClick={(event) => onSelectCity(city.id, { x: event.clientX, y: event.clientY })}
                 onKeyDown={(event) => activateFromKeyboard(event, (position) => onSelectCity(city.id, position))}
                 {...navProps(`city:${city.id}`)}
-                aria-label={words.reword(`${city.name} station${station ? ", station built" : ""}`)}
+                aria-label={words.say("cityOnBoard", { city: city.name, built: Boolean(station) })}
                 aria-pressed={selected}
                 className="city-hitbox"
               />
@@ -583,7 +583,7 @@ export const BoardMap = memo(function BoardMap({
         <ul className="visually-hidden">
           {scores.map(({ playerId, score }) => (
             <li key={playerId}>
-              {words.reword(`${game.players.find((item) => item.id === playerId)?.name}: ${score} points`)}
+              {words.say("playerScore", { player: String(game.players.find((item) => item.id === playerId)?.name), points: score })}
             </li>
           ))}
         </ul>

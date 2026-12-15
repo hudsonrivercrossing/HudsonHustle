@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { reduceGame, startGame, type GameState } from "@hudson-hustle/game-core";
 import { hudsonHustleMap } from "@hudson-hustle/game-data";
+import { mapWords } from "../../ui/game";
 import { buildReplaySteps } from "./replaySteps";
 
 const config = hudsonHustleMap;
+/** A caption as an English table shows it. */
+const english = mapWords(undefined);
 const plainRoutes = config.routes.filter((route) => route.type === "normal" && route.color !== "gray" && !route.locomotiveCost && !route.twinGroup);
 
 function mainPhaseState(): GameState {
@@ -49,8 +52,8 @@ describe("buildReplaySteps", () => {
       [2, 1]
     ]);
     expect(steps.map((step) => step.playerId)).toEqual([null, "player-1", "player-2", "player-1"]);
-    expect(steps[2].caption).toBe(`Beau built a station in ${config.cities[3].name}.`);
-    expect(steps[1].caption).toMatch(/^Ava claimed .+ → .+ for \d+\.$/);
+    expect(english.show(steps[2].caption)).toBe(`Beau built a station in ${config.cities[3].name}.`);
+    expect(english.show(steps[1].caption)).toMatch(/^Ava claimed .+ → .+ for \d+\.$/);
     expect(steps.at(-1)!.routePoints).toEqual({ "player-1": state.players[0].score, "player-2": 0 });
   });
 
@@ -69,7 +72,7 @@ describe("buildReplaySteps", () => {
     state = reduceGame(state, { type: "draw_card", source: "deck" }, config);
     state = reduceGame(state, { type: "draw_card", source: "deck" }, config);
     const steps = buildReplaySteps(state, config);
-    const captions = steps.map((step) => step.caption);
+    const captions = steps.map((step) => english.show(step.caption));
 
     expect(captions.filter((caption) => /kept \d tickets? to start\.$/.test(caption))).toHaveLength(2);
     expect(captions.slice(-2)).toEqual(["Ava drew a card from the deck.", "Ava drew a card from the deck."]);

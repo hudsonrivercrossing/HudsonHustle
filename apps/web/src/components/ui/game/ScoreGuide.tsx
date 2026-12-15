@@ -9,7 +9,7 @@ interface ScoreGuideProps {
   tooltipLabel?: string;
 }
 
-const routePointRows = Object.entries(ROUTE_POINTS).map(([length, points]) => `${length} train${length === "1" ? "" : "s"} = ${points} point${points === 1 ? "" : "s"}`);
+const routePointRows = Object.entries(ROUTE_POINTS).map(([length, points]) => ({ trains: Number(length), points }));
 
 export function ScoreGuide({ className, label = "Scoring", tooltipLabel }: ScoreGuideProps): JSX.Element {
   const words = useMapWords();
@@ -58,7 +58,7 @@ export function ScoreGuide({ className, label = "Scoring", tooltipLabel }: Score
         <div className="score-guide__section">
           <strong className="score-guide__heading">{words.reword("Route points")}</strong>
           <ul className="score-guide__list">
-            {routePointRows.map((row) => words.reword(row)).map((row) => (
+            {routePointRows.map((row) => words.say("routePointsRow", row)).map((row) => (
               <li key={row}>{row}</li>
             ))}
           </ul>

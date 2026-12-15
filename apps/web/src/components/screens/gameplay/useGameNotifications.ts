@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getEventsSince, type GameState, type MapConfig } from "@hudson-hustle/game-core";
-import type { GameplayNotification } from "../../ui/game";
+import { usualText, type GameplayNotification, type TableLine } from "../../ui/game";
 import { afterSeen, noticeLifetimeMs } from "../../shared/noticeTimer";
 import { notificationsFromEvents, type PendingDraws } from "./gameNotifications";
 
@@ -15,11 +15,11 @@ export function useGameNotifications(game: GameState | null, config: MapConfig |
   const pendingDrawsRef = useRef<PendingDraws | null>(null);
   const timeoutsRef = useRef(new Set<() => void>());
 
-  const notify = useCallback((message: string, tone: GameplayNotification["tone"] = "neutral") => {
+  const notify = useCallback((message: TableLine, tone: GameplayNotification["tone"] = "neutral") => {
     nextIdRef.current += 1;
     const id = `notification-${nextIdRef.current}`;
     setNotifications((current) => [...current, { id, message, tone }]);
-    const cancel = afterSeen(noticeLifetimeMs(message), () => {
+    const cancel = afterSeen(noticeLifetimeMs(usualText(message)), () => {
       timeoutsRef.current.delete(cancel);
       setNotifications((current) => current.filter((notification) => notification.id !== id));
     });

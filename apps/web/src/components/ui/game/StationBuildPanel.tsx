@@ -62,7 +62,7 @@ export function StationBuildPanel({
         </div>
         {pointless ? (
           <p className="detail-card__caution">
-            {words.reword(`No rival route reaches this city yet, so a station here would not help you now. It uses your turn and gives up the ${stationValue} points an unbuilt station scores.`)}
+            {words.say("stationWouldNotHelp", { points: stationValue })}
           </p>
         ) : (
           <p className="detail-card__prompt">{words.reword("Choose payment color.")}</p>
@@ -103,7 +103,7 @@ export function StationBuildPanel({
               onClick={() => onBuild(color)}
             >
               <CardSwatch face={color} color={cardPalette[color]} />
-              {words.reword(`Build ${words.card(color)}`)}
+              {words.say("buildWith", { card: color })}
             </ChoiceChipButton>
           ))
         ) : (

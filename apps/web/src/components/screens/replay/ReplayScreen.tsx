@@ -94,7 +94,7 @@ export function ReplayScreen({ game, config, visuals, onClose }: ReplayScreenPro
           <span className="replay-screen__step">
             {Math.min(index, lastIndex)} / {lastIndex}
           </span>
-          {words.reword(step.caption)}
+          {words.show(step.caption)}
         </p>
         <div className="replay-screen__transport">
           <Button onClick={() => setIndex((current) => Math.max(0, current - 1))} disabled={index === 0} aria-label={words.reword("Previous move")}>
@@ -126,7 +126,7 @@ export function ReplayScreen({ game, config, visuals, onClose }: ReplayScreenPro
               <span>{player.name}</span>
               <span className="replay-screen__points">{step.routePoints[player.id] ?? 0}</span>
               <span className="replay-screen__tally">
-                {words.reword(`${step.cardsDrawn[player.id] ?? 0} cards · ${step.ticketsKept[player.id] ?? 0} tickets`)}
+                {words.say("replayTally", { cards: step.cardsDrawn[player.id] ?? 0, tickets: step.ticketsKept[player.id] ?? 0 })}
               </span>
             </li>
           ))}

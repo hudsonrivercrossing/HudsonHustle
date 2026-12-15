@@ -7,7 +7,6 @@ import { Button } from "../ui/primitives/Button";
 import { TimerPicker } from "../ui/primitives/TimerPicker";
 import {
   BotDifficultyField,
-  botDifficultyLabels,
   estimatedMinutes,
   mapChoices,
   SeatPlan,
@@ -62,7 +61,7 @@ export function CreateRoomFlow({
   onChangeBotDifficulty,
   onCreateRoom
 }: CreateRoomFlowProps): JSX.Element {
-  const { t } = useLanguage();
+  const { t, say } = useLanguage();
   const names = useNames();
   const createRoom = () =>
     onCreateRoom({
@@ -88,7 +87,7 @@ export function CreateRoomFlow({
       <SetupStepPanel
         eyebrow="Table"
         title="Set the table"
-        meta={`${plannedBotCount} bot · ${plannedHumanOpenSeats} human open · ${selectedConfig?.mapName ?? "Map"}`}
+        meta={say("seatsBotOpenMap", { bots: plannedBotCount, open: plannedHumanOpenSeats, map: selectedConfig?.mapName ?? "Map" })}
         actions={
           <SetupActions>
             <Button type="submit" variant="primary" loading={isCreatingRoom}>
@@ -119,12 +118,12 @@ export function CreateRoomFlow({
               const isBotSeat = botSeatIds.includes(seatId);
               return {
                 id: seatId,
-                title: `Seat ${index + 1}`,
+                title: say("seat", { number: index + 1 }),
                 // The same name the server will give this seat: bots are named in seat order.
                 meta: isHostSeat
                   ? "You, the host"
                   : isBotSeat
-                    ? `${names.player(botName(configId, botDifficulty, setupSeatIds.slice(0, index).filter((id) => botSeatIds.includes(id)).length))} · ${botDifficultyLabels[botDifficulty]} bot`
+                    ? say("namedDifficultyBot", { name: names.player(botName(configId, botDifficulty, setupSeatIds.slice(0, index).filter((id) => botSeatIds.includes(id)).length)), difficulty: botDifficulty })
                     : "Open for a friend to join",
                 isBot: isBotSeat,
                 testId: `seat-plan-${seatId}`,
@@ -150,15 +149,15 @@ export function CreateRoomFlow({
           title="Board"
           meta={
             selectedConfig
-              ? `${selectedConfig.cityCount} stations · ${selectedConfig.routeCount} routes · about ${estimatedMinutes(selectedConfig.routeCount)} min`
+              ? say("mapSize", { stations: selectedConfig.cityCount, routes: selectedConfig.routeCount, minutes: estimatedMinutes(selectedConfig.routeCount) })
               : undefined
           }
         >
           <FormField label="Map">
             <select value={configId} onChange={(e) => onChangeConfigId(e.target.value)}>
-              {mapChoices(releasedConfigs).map((choice) => (
+              {mapChoices(releasedConfigs, say).map((choice) => (
                 <option key={choice.configId} value={choice.configId}>
-                  {t(choice.label)}
+                  {choice.label}
                 </option>
               ))}
             </select>

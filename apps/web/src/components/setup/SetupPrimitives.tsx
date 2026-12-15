@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useLanguage } from "../../app/language";
+import type { SiteSay } from "../../app/siteMessages";
 import { LanguageSwitch } from "../shared/LanguageSwitch";
 import { Button } from "../ui/primitives/Button";
 
@@ -405,11 +406,12 @@ interface MapChoice {
 /**
  * The maps as a picker should list them: smallest first, each with its size and length, and the
  * smallest marked as the one to learn on. A name alone tells a new player nothing about which to pick.
+ * `say` words each label in the reader's language.
  */
-export function mapChoices<T extends MapChoice>(maps: ReadonlyArray<T>): Array<{ configId: string; label: string }> {
+export function mapChoices<T extends MapChoice>(maps: ReadonlyArray<T>, say: SiteSay): Array<{ configId: string; label: string }> {
   const bySize = [...maps].sort((left, right) => left.routeCount - right.routeCount || left.mapName.localeCompare(right.mapName));
   return bySize.map((map, index) => ({
     configId: map.configId,
-    label: `${map.mapName} · ${map.cityCount} stops · about ${estimatedMinutes(map.routeCount)} min${index === 0 && bySize.length > 1 ? " · good first map" : ""}`
+    label: say("mapChoice", { map: map.mapName, stops: map.cityCount, minutes: estimatedMinutes(map.routeCount), goodFirst: index === 0 && bySize.length > 1 })
   }));
 }

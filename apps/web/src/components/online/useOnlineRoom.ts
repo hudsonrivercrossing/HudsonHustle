@@ -21,6 +21,7 @@ import type {
 } from "@hudson-hustle/game-core";
 import { hudsonHustleReleasedConfigs, mapNameIn, type HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
 import { readLanguage } from "../../app/language";
+import { tableMessage, type TableLine } from "../ui/game";
 import { storageGet, storageRemove, storageSet } from "../shared/safeStorage";
 import { encodeReconnectToken, onlineSessionKey as sessionKey, readReconnectCredentials, type ReconnectCredentials } from "../../reconnect-token";
 
@@ -114,7 +115,7 @@ interface UseOnlineRoomOptions {
   /** Try to rejoin the room saved in this browser when the app opens. */
   reconnectOnMount: boolean;
   /** Called with messages the player should see even if no error surface is on screen. */
-  onNotice?: (message: string, tone: "warning" | "success") => void;
+  onNotice?: (message: TableLine, tone: "warning" | "success") => void;
 }
 
 /** One browser's seat in an online room: the saved session, the HTTP calls and the live socket. */
@@ -169,7 +170,7 @@ export function useOnlineRoom({ reconnectOnMount, onNotice }: UseOnlineRoomOptio
     setSnapshot(next);
     if (mapChanged || dealtAgain) {
       setGameNumber((current) => current + 1);
-      onNoticeRef.current?.(mapChanged ? `New game on ${mapNameIn(next.room.configId, readLanguage(), next.room.mapName)}.` : "New game started with the same room settings.", "success");
+      onNoticeRef.current?.(mapChanged ? tableMessage("newGameOn", { map: mapNameIn(next.room.configId, readLanguage(), next.room.mapName) }) : "New game started with the same room settings.", "success");
     }
   }, []);
 

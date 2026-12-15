@@ -32,7 +32,7 @@ export function TableTickets({
   const hasStories = ticketProgress.some((entry) => entry.ticket.story);
 
   return (
-    <section className="table-tickets" aria-label={words.reword(`Your tickets: ${connected} of ${ticketProgress.length} connected`)}>
+    <section className="table-tickets" aria-label={words.say("yourTickets", { connected, total: ticketProgress.length })}>
       <ul className="table-tickets__list">
         {[...open, ...done].map(({ ticket, completed }) => {
           const pinned = pinnedTicketId === ticket.id;
@@ -46,7 +46,7 @@ export function TableTickets({
                   focusedTicketId === ticket.id || pinned ? "ticket-stub--focused" : ""
                 ].filter(Boolean).join(" ")}
                 aria-pressed={pinned}
-                aria-label={words.reword(`${getCityName(config, ticket.from)} to ${getCityName(config, ticket.to)}, ${ticket.points} points, ${completed ? "connected" : "not connected yet"}. Show on the map.`)}
+                aria-label={words.say("ticketOnMap", { from: getCityName(config, ticket.from), to: getCityName(config, ticket.to), points: ticket.points, connected: completed })}
                 onMouseEnter={() => onFocusTicket?.(ticket)}
                 onMouseLeave={() => onFocusTicket?.(null)}
                 onFocus={() => onFocusTicket?.(ticket)}
@@ -99,7 +99,7 @@ export function TicketChoice({ title, tickets, config, minimumKeep, selectedIds,
       <header className="ticket-choice__header">
         <h2 className="ticket-choice__title">{title}</h2>
         <p className="ticket-choice__rule">
-          {words.reword(`Keep at least ${minimumKeep}. A ticket you keep and do not connect costs its points.`)}
+          {words.say("keepAtLeast", { count: minimumKeep })}
         </p>
         <p className="ticket-choice__rule">{words.reword("Hover or tap a ticket and its two stations light up on the map.")}</p>
       </header>
@@ -117,7 +117,7 @@ export function TicketChoice({ title, tickets, config, minimumKeep, selectedIds,
                   focusedTicketId === ticket.id ? "ticket-stub--focused" : ""
                 ].filter(Boolean).join(" ")}
                 aria-pressed={selected}
-                aria-label={words.reword(`${getCityName(config, ticket.from)} to ${getCityName(config, ticket.to)}, ${ticket.points} points. ${selected ? "Keeping" : "Returning"}.`)}
+                aria-label={words.say("ticketChoice", { from: getCityName(config, ticket.from), to: getCityName(config, ticket.to), points: ticket.points, keeping: selected })}
                 onMouseEnter={() => onFocusTicket?.(ticket)}
                 onMouseLeave={() => onFocusTicket?.(null)}
                 onFocus={() => onFocusTicket?.(ticket)}
@@ -142,7 +142,7 @@ export function TicketChoice({ title, tickets, config, minimumKeep, selectedIds,
         })}
       </ul>
       <button type="button" className="ticket-choice__confirm" disabled={kept < minimumKeep} onClick={onConfirm}>
-        {words.reword(`Keep ${kept} ${kept === 1 ? "ticket" : "tickets"}`)}
+        {words.say("keepTickets", { count: kept })}
       </button>
       {hasStories ? <p className="table-tickets__story">{story}</p> : null}
     </section>

@@ -45,7 +45,7 @@ export function TableSeats({ seats, activePlayerId, viewerPlayerId, playerPalett
                 {seat.trainsLeft} {words.train(2)} · {seat.stationsLeft} {words.station(seat.stationsLeft)} · {seat.ticketCount} {words.ticket(seat.ticketCount)}
               </span>
             </span>
-            <span className="table-seat__score" aria-label={words.reword(`${seat.score} points`)}>
+            <span className="table-seat__score" aria-label={words.say("score", { points: seat.score })}>
               {seat.score}
             </span>
           </li>

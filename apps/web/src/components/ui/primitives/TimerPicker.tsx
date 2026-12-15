@@ -8,16 +8,16 @@ interface TimerPickerProps {
 }
 
 export function TimerPicker({ value, onChange, step = 15 }: TimerPickerProps): JSX.Element {
-  const { t } = useLanguage();
+  const { t, say } = useLanguage();
   return (
     <div className="timer-picker" role="group" aria-label={t("Turn timer")}>
-      <Button aria-label={t(`${step} seconds less`)} onClick={() => onChange(Math.max(0, value - step))}>
+      <Button aria-label={say("secondsLess", { seconds: step })} onClick={() => onChange(Math.max(0, value - step))}>
         −{step}
       </Button>
       <output className="timer-picker__value" aria-live="polite">
-        {t(value === 0 ? "Untimed" : `${value}s`)}
+        {value === 0 ? t("Untimed") : say("seconds", { seconds: value })}
       </output>
-      <Button aria-label={t(`${step} seconds more`)} onClick={() => onChange(value + step)}>
+      <Button aria-label={say("secondsMore", { seconds: step })} onClick={() => onChange(value + step)}>
         +{step}
       </Button>
     </div>

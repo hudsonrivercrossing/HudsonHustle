@@ -39,7 +39,9 @@ import {
   describeWinner,
   tableWords,
   shuffleAvatars,
-  type GameplayNotification
+  type GameplayNotification,
+  type TableLine,
+  type TableMessage
 } from "../../ui/game";
 import { CoachHint } from "../../shared/CoachHint";
 import { completedMoments, pickCoachMoment, resetTips } from "../../shared/coachHints";
@@ -77,9 +79,9 @@ export interface GameplayScreenProps {
   ticketChoiceSuppressed?: boolean;
   avatarSeed: string;
   /** Whose turn it is, worded for whoever is looking at this screen. */
-  turnLabel: string;
+  turnLabel: TableLine;
   /** The turn clock, already worded, or null when untimed. */
-  timerLabel: string | null;
+  timerLabel: TableMessage | null;
   /** What sits above the market: room chat online, the turn guide in pass-and-play. */
   sidePanel: ReactNode;
   notifications: GameplayNotification[];
@@ -87,8 +89,8 @@ export interface GameplayScreenProps {
   connectionNotice?: string | null;
   onAction: (action: GameAction) => void;
   copy: {
-    initialTicketsTitle: string;
-    drawnTicketsTitle: string;
+    initialTicketsTitle: TableLine;
+    drawnTicketsTitle: TableLine;
     leaveLabel: string;
     leaveBody: string;
   };
@@ -278,7 +280,7 @@ export function GameplayScreen({
     [config.vocabulary, config.lang, config.typeLabelOverrides, language]
   );
   const routeUnavailable = currentRoute ? getRouteUnavailableReason({ game, config, routeId: currentRoute.id, canAct }) : null;
-  const routeUnavailableReason = routeUnavailable ? words.reword(routeUnavailable) : null;
+  const routeUnavailableReason = routeUnavailable ? words.show(routeUnavailable) : null;
 
   const canTakeTurnAction = canAct && game.phase === "main" && game.turn.stage === "idle";
   const currentRouteClaim = currentRoute ? game.routeClaims.find((claim) => claim.routeId === currentRoute.id) : null;
@@ -344,7 +346,7 @@ export function GameplayScreen({
   // What just happened is written in the bar and stays there until the next thing happens. Only
   // something the player must not miss (a refused move, the clock) pops up over the table.
   const latestNews = notifications.filter((notification) => notification.tone !== "warning").at(-1)?.message ?? null;
-  const [lastMove, setLastMove] = useState<string | null>(null);
+  const [lastMove, setLastMove] = useState<TableLine | null>(null);
   if (latestNews && latestNews !== lastMove && !tunnel.playing) {
     setLastMove(latestNews);
   }
@@ -383,7 +385,7 @@ export function GameplayScreen({
     <MapWordsProvider value={words}>
     <div className="app-shell app-shell--gameplay-hud tabletop" {...mapFaceProps(config)} lang={config.namesTranslated ? undefined : config.lang} data-names={config.namesTranslated ? "translated" : undefined} data-config-theme={visuals.theme} data-tray={shownTray} data-map={wholeMap || (phoneTable && choosingTickets) ? "whole" : "close"}>
       <header className="tabletop__top" {...behindSheet}>
-        <h1 className="visually-hidden">{words.reword(`${config.name} game table`)}</h1>
+        <h1 className="visually-hidden">{words.say("gameTable", { map: config.name })}</h1>
         <div className="tabletop__seats" data-tour-target="roster">
           <TableSeats
             seats={seats}
@@ -393,10 +395,10 @@ export function GameplayScreen({
             finalRound={game.finalRoundRemaining !== null && game.phase === "main"}
           />
         </div>
-        <p className="tabletop__news" title={lastMove ? words.reword(lastMove) : undefined} aria-live="polite">
-          {lastMove ? words.reword(lastMove) : null}
+        <p className="tabletop__news" title={lastMove ? words.show(lastMove) : undefined} aria-live="polite">
+          {lastMove ? words.show(lastMove) : null}
         </p>
-        <TurnIndicator label={words.reword(turnLabel)} timerLabel={timerLabel ? words.reword(timerLabel) : null} data-tour-target="turn" />
+        <TurnIndicator label={words.show(turnLabel)} timerLabel={timerLabel ? words.show(timerLabel) : null} data-tour-target="turn" />
         <div className="tabletop__menu" ref={menuRef} data-open={menuOpen}>
           {fullScreen.mode === "none" ? null : (
             <Button
@@ -448,7 +450,7 @@ export function GameplayScreen({
         <aside className="tabletop__left" data-tour-target="tickets">
           {choosingTickets ? (
             <TicketChoice
-              title={words.reword(isInitialTickets ? copy.initialTicketsTitle : copy.drawnTicketsTitle)}
+              title={words.show(isInitialTickets ? copy.initialTicketsTitle : copy.drawnTicketsTitle)}
               tickets={pendingTickets}
               config={config}
               minimumKeep={minimumKeep}
@@ -555,8 +557,8 @@ export function GameplayScreen({
 
       {game.phase === "gameOver" ? (
         <GameOverLayer
-          title={words.reword(describeWinner(endgameLedgers))}
-          subtitle={words.reword(describeMargin(endgameLedgers))}
+          title={words.show(describeWinner(endgameLedgers))}
+          subtitle={words.show(describeMargin(endgameLedgers) ?? "")}
           headlineDelayMs={(endgameTotalBeat + 1) * ENDGAME_STEP_MS}
           actions={
             <>
@@ -620,8 +622,8 @@ export function GameplayScreen({
               cardPalette={cardPalette}
               disabled={!canTakeTurnAction}
               claimedByName={currentRouteOwner?.name ?? null}
-              costSummary={words.reword(describeRouteCost(currentRoute))}
-              riskNotes={describeTunnelRisk(currentRoute, viewer.hand, routeOptions, words.cardFace("locomotive")).map((note) => words.reword(note))}
+              costSummary={words.show(describeRouteCost(currentRoute))}
+              riskNotes={describeTunnelRisk(currentRoute, viewer.hand, routeOptions).map((note) => words.show(note))}
               onClaim={(color) => act({ type: "claim_route", routeId: currentRoute.id, color })}
               onPaymentPreviewEnter={setPaymentPreview}
               onPaymentPreviewLeave={() => setPaymentPreview(null)}
