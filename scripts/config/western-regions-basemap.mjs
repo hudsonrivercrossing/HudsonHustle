@@ -21,7 +21,7 @@ const outPath = path.join(rootDir, "apps/web/public/basemaps/western-regions-732
 const geo = JSON.parse(readFileSync(path.join(rootDir, "scripts/config/western-regions-geodata.json"), "utf8"));
 const WIDTH = board.width;
 const HEIGHT = board.height;
-const SCALE = 2;
+const SCALE = 4 / 3; // rendered at 1600 x 1200, like every other drawn basemap
 
 // The mineral colours of a Dunhuang wall: plaster buff for the ground, earth red (土红), azurite (石青),
 // malachite (石绿), white and ink. No other map in the game is painted in these.
