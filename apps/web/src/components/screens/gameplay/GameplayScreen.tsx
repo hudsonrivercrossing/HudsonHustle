@@ -580,7 +580,8 @@ export function GameplayScreen({
       {/* After the tunnel has turned its cards over, not on top of it. */}
       {claimQuote.view && !tunnel.reveal ? <ClaimQuoteCard view={claimQuote.view} onDone={claimQuote.dismiss} /> : null}
 
-      {game.phase === "gameOver" && scoresAside ? (
+      {/* On a phone a route's panel is a sheet along the bottom, where this button sits; closing the panel brings it back. */}
+      {game.phase === "gameOver" && scoresAside && !(phoneTable && (currentRoute || currentCity)) ? (
         <div className="game-over-return">
           <Button variant="primary" onClick={() => setScoresAside(false)}>
             {words.reword("Back to the scores")}

@@ -167,3 +167,35 @@ test("a route can be read while tickets are chosen, without a way to claim it ye
   await expect(panel.getByText("Choose your tickets before claiming a route.")).toBeVisible();
   await expect(panel.getByRole("button", { name: /^Claim with/ })).toHaveCount(0);
 });
+
+test("after the game the scoreboard can be set aside to read the map, and brought back", async ({ page }) => {
+  await startLocalGame(page);
+  await keepStartingTickets(page);
+  // Reaching the end of a real game takes hundreds of moves; the saved game is moved to its end instead.
+  await page.evaluate(() => {
+    const key = "hudson-hustle-save-v1";
+    const saved = JSON.parse(localStorage.getItem(key) ?? "{}") as { phase?: string };
+    saved.phase = "gameOver";
+    localStorage.setItem(key, JSON.stringify(saved));
+  });
+  await page.goto("/local");
+  await page.getByRole("button", { name: "Resume saved game" }).click();
+
+  const scoreboard = page.getByRole("region", { name: "Final scoreboard" });
+  await expect(scoreboard).toBeVisible();
+  await page.getByRole("button", { name: "Look at the map" }).click();
+  await expect(scoreboard).toHaveCount(0);
+
+  const route = page.locator('[data-nav-id^="route:"]').first();
+  await route.focus();
+  await route.press("Enter");
+  const panel = page.locator(".floating-build-panel");
+  await expect(panel.getByText("The game is over.")).toBeVisible();
+  await expect(panel.getByRole("button", { name: /^Claim with/ })).toHaveCount(0);
+
+  // Close the panel first: on a phone it is a sheet over the way back.
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+  await page.getByRole("button", { name: "Back to the scores" }).click();
+  await expect(scoreboard).toBeVisible();
+});
