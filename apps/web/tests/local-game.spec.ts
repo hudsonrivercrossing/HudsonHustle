@@ -153,3 +153,17 @@ test("Play a game now takes a player with a saved game straight back into it", a
   await expect(page.getByRole("heading", { name: "Pass-and-play" })).toHaveCount(0);
   await expect.poll(async () => handSize(await readHand(page))).toBe(handBefore);
 });
+
+test("a route can be read while tickets are chosen, without a way to claim it yet", async ({ page }) => {
+  await startLocalGame(page);
+  await expect(page.getByRole("group", { name: /choose starting tickets/ })).toBeVisible();
+
+  const route = page.locator('[data-nav-id^="route:"]').first();
+  await route.focus();
+  await route.press("Enter");
+
+  const panel = page.locator(".floating-build-panel");
+  await expect(panel).toBeVisible();
+  await expect(panel.getByText("Choose your tickets before claiming a route.")).toBeVisible();
+  await expect(panel.getByRole("button", { name: /^Claim with/ })).toHaveCount(0);
+});

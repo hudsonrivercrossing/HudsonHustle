@@ -4,6 +4,7 @@ import { ChoiceChipButton } from "../primitives/ChoiceChipButton";
 import { SurfaceCard } from "../primitives/SurfaceCard";
 import { CardSwatch } from "./CardSwatch";
 import { useMapWords } from "./mapWords";
+import { PlaceStory } from "./PlaceStory";
 
 interface RouteBuildPanelProps {
   route: RouteDef;
@@ -20,6 +21,8 @@ interface RouteBuildPanelProps {
   costSummary: string;
   /** What a tunnel risks, a sentence a line; the last says how much room this hand has. Empty for other routes. */
   riskNotes?: string[];
+  /** On a phone the story starts folded to one line. */
+  foldStory?: boolean;
 }
 
 export function RouteBuildPanel({
@@ -34,7 +37,8 @@ export function RouteBuildPanel({
   onPaymentPreviewLeave,
   claimedByName,
   costSummary,
-  riskNotes = []
+  riskNotes = [],
+  foldStory = false
 }: RouteBuildPanelProps): JSX.Element {
   const words = useMapWords();
   // A map may give its tunnels and ferries a name of its own. The usual word goes beside it, because
@@ -68,7 +72,6 @@ export function RouteBuildPanel({
                 {note}
               </p>
             ))}
-        {route.story ? <p className="detail-card__story">{route.story}</p> : null}
       </div>
       <div className="detail-card__decision-shelf chip-row">
         {options.length > 0 ? (
@@ -92,6 +95,8 @@ export function RouteBuildPanel({
           <span className="muted-copy">{unavailableReason}</span>
         )}
       </div>
+      {/* Keyed by route, so each route's story starts folded on a phone. */}
+      <PlaceStory key={route.id} story={route.story} quote={route.quote} folded={foldStory} />
     </SurfaceCard>
   );
 }

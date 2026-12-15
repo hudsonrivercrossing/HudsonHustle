@@ -8,6 +8,8 @@ interface GameOverPanelProps {
   actions: ReactNode;
   /** When the headline may appear: after the last line of the count. */
   headlineDelayMs: number;
+  /** Start with the count already finished, as when the sheet comes back after the map was looked at. */
+  settled?: boolean;
   children: ReactNode;
 }
 
@@ -15,9 +17,9 @@ interface GameOverPanelProps {
  * The final count. Scores are read out a line at a time and the winner is named last;
  * a click or a key press anywhere skips straight to the result.
  */
-export function GameOverPanel({ title, subtitle, actions, headlineDelayMs, children }: GameOverPanelProps): JSX.Element {
+export function GameOverPanel({ title, subtitle, actions, headlineDelayMs, settled: settledAtStart = false, children }: GameOverPanelProps): JSX.Element {
   const words = useMapWords();
-  const [settled, setSettled] = useState(false);
+  const [settled, setSettled] = useState(settledAtStart);
   const settle = () => setSettled(true);
   const layerRef = useRef<HTMLElement>(null);
 

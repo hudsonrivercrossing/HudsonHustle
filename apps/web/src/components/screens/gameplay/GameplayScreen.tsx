@@ -262,13 +262,17 @@ export function GameplayScreen({
   const currentRoute = selectedRouteId ? config.routes.find((route) => route.id === selectedRouteId) ?? null : null;
   const currentCity = selectedCityId ? config.cities.find((city) => city.id === selectedCityId) ?? null : null;
 
+  // A route or a city can be looked at whenever the table is in view: while tickets are chosen, on the
+  // other players' turns, while the screen is passed and after the game. Only the main phase, with the
+  // hand in view, offers the cards to pay with.
+  const canPay = canAct && game.phase === "main" && !privateInfoHidden;
   const routeOptions = useMemo(
-    () => (canAct && currentRoute ? getAffordableRouteColors(game, config, currentRoute.id) : []),
-    [canAct, config, currentRoute, game]
+    () => (canPay && currentRoute ? getAffordableRouteColors(game, config, currentRoute.id) : []),
+    [canPay, config, currentRoute, game]
   );
   const stationOptions = useMemo(
-    () => (canAct && currentCity ? getAffordableStationColors(game, config) : []),
-    [canAct, config, currentCity, game]
+    () => (canPay && currentCity ? getAffordableStationColors(game, config) : []),
+    [canPay, config, currentCity, game]
   );
   // The table is read in the language the player chose, whatever language the map was drawn in.
   const { language } = useLanguage();
@@ -279,8 +283,20 @@ export function GameplayScreen({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- deliberate: only the values listed should run this again
     [config.vocabulary, config.lang, config.typeLabelOverrides, language]
   );
-  const routeUnavailable = currentRoute ? getRouteUnavailableReason({ game, config, routeId: currentRoute.id, canAct }) : null;
+  const routeUnavailable = currentRoute
+    ? privateInfoHidden && game.phase === "main"
+      ? "Pass the screen to the next player first."
+      : getRouteUnavailableReason({ game, config, routeId: currentRoute.id, canAct })
+    : null;
   const routeUnavailableReason = routeUnavailable ? words.show(routeUnavailable) : null;
+  const stationLocked: TableLine | null =
+    game.phase === "gameOver"
+      ? "The game is over."
+      : game.phase !== "main"
+        ? "Choose your tickets before building a station."
+        : privateInfoHidden
+          ? "Pass the screen to the next player first."
+          : null;
 
   const canTakeTurnAction = canAct && game.phase === "main" && game.turn.stage === "idle";
   const currentRouteClaim = currentRoute ? game.routeClaims.find((claim) => claim.routeId === currentRoute.id) : null;
@@ -353,7 +369,16 @@ export function GameplayScreen({
 
   // The final scoreboard covers the table. What is under it must not take focus or be read out.
   // React 18 passes `inert` through only as a string attribute.
-  const behindSheet: object = game.phase === "gameOver" ? { inert: "" } : {};
+  // The scoreboard can be set aside to look at the finished map, and brought back.
+  const [scoresAside, setScoresAside] = useState(false);
+  // Once set aside, the sheet comes back with the count finished: it has been read.
+  const [scoresRead, setScoresRead] = useState(false);
+  if ((scoresAside || scoresRead) && game.phase !== "gameOver") {
+    setScoresAside(false);
+    setScoresRead(false);
+  }
+  const scoresUp = game.phase === "gameOver" && !scoresAside;
+  const behindSheet: object = scoresUp ? { inert: "" } : {};
 
   // These two take over the whole screen. They come after every hook above, so the hooks run in the
   // same order whichever screen is showing.
@@ -555,16 +580,31 @@ export function GameplayScreen({
       {/* After the tunnel has turned its cards over, not on top of it. */}
       {claimQuote.view && !tunnel.reveal ? <ClaimQuoteCard view={claimQuote.view} onDone={claimQuote.dismiss} /> : null}
 
-      {game.phase === "gameOver" ? (
+      {game.phase === "gameOver" && scoresAside ? (
+        <div className="game-over-return">
+          <Button variant="primary" onClick={() => setScoresAside(false)}>
+            {words.reword("Back to the scores")}
+          </Button>
+        </div>
+      ) : null}
+
+      {scoresUp ? (
         <GameOverLayer
           title={words.show(describeWinner(endgameLedgers))}
           subtitle={words.show(describeMargin(endgameLedgers) ?? "")}
           headlineDelayMs={(endgameTotalBeat + 1) * ENDGAME_STEP_MS}
+          settled={scoresRead}
           actions={
             <>
               {onPlayAgain ? <Button variant="primary" onClick={onPlayAgain}>{words.reword("Play again")}</Button> : null}
               {onChangeMap ? <Button data-testid="change-map-open" onClick={onChangeMap}>{words.reword("Change map")}</Button> : null}
               <Button onClick={() => setReplayOpen(true)}>{words.reword("Replay")}</Button>
+              <Button
+                onClick={() => {
+                  setScoresAside(true);
+                  setScoresRead(true);
+                }}
+              >{words.reword("Look at the map")}</Button>
               <Button onClick={() => setShowLeaveConfirm(true)}>{words.reword(copy.leaveLabel)}</Button>
             </>
           }
@@ -611,7 +651,7 @@ export function GameplayScreen({
       ) : null}
 
       {/* Outside the board: on a phone the board scrolls, and Safari loses taps on a fixed panel inside a scroller. */}
-      {(currentRoute || currentCity) && game.phase === "main" && !privateInfoHidden ? (
+      {(currentRoute || currentCity) && !scoresUp ? (
         <FloatingBuildPanel anchor={buildAnchor} avoid={buildAvoid} sheet={phoneTable} onClose={clearSelection}>
           {currentRoute ? (
             <RouteBuildPanel
@@ -623,7 +663,8 @@ export function GameplayScreen({
               disabled={!canTakeTurnAction}
               claimedByName={currentRouteOwner?.name ?? null}
               costSummary={words.show(describeRouteCost(currentRoute))}
-              riskNotes={describeTunnelRisk(currentRoute, viewer.hand, routeOptions).map((note) => words.show(note))}
+              foldStory={phoneTable}
+              riskNotes={canPay ? describeTunnelRisk(currentRoute, viewer.hand, routeOptions).map((note) => words.show(note)) : []}
               onClaim={(color) => act({ type: "claim_route", routeId: currentRoute.id, color })}
               onPaymentPreviewEnter={setPaymentPreview}
               onPaymentPreviewLeave={() => setPaymentPreview(null)}
@@ -642,6 +683,8 @@ export function GameplayScreen({
               cardPalette={cardPalette}
               disabled={!canTakeTurnAction}
               turnStage={game.turn.stage}
+              lockedReason={stationLocked ? words.show(stationLocked) : null}
+              foldStory={phoneTable}
               onBuild={(color) => act({ type: "build_station", cityId: currentCity.id, color })}
               onPaymentPreviewEnter={setPaymentPreview}
               onPaymentPreviewLeave={() => setPaymentPreview(null)}

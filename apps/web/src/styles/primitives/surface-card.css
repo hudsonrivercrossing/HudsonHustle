@@ -1,9 +1,3 @@
-.detail-card p {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
 .surface-card {
   display: grid;
   gap: 14px;
@@ -135,17 +129,6 @@
   font-size: var(--type-body);
   line-height: 1.35;
   font-weight: var(--weight-semibold);
-}
-
-/* A line of background about the place: quieter than the prompt, never in the way of the decision. */
-.detail-card__story {
-  margin: 0;
-  font-family: var(--font-prose);
-  color: var(--ink-soft);
-  font-size: var(--type-sm);
-  font-style: italic;
-  line-height: 1.4;
-  text-wrap: pretty;
 }
 
 /* The fuller record on a place, folded away until asked for: a row to a question. */
@@ -313,8 +296,3 @@ Route fact chips: printed manifest labels — bordered, uppercase, tight */
   padding-top: 10px;
 }
 
-/* No font here has an italic of its own, so the browser slants the upright one. Slanted Latin passes;
-   slanted Chinese characters do not, so a story read in Chinese stands upright. */
-:root[lang|="zh"] .detail-card__story {
-  font-style: normal;
-}
