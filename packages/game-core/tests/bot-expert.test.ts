@@ -94,6 +94,29 @@ describe("expert bot", () => {
     expect(chooseExpertAction(contextOf(state))).toMatchObject({ type: "claim_route", routeId: own.id });
   });
 
+  it("stops drawing tickets and builds long when far ahead", () => {
+    const color = "cobalt";
+    const state = scenario([], cards(color, 6));
+    state.players[0].score = 100;
+    expect(chooseHardAction(contextOf(state))).toEqual({ type: "draw_tickets" });
+
+    const action = chooseExpertAction(contextOf(state));
+    expect(action).toMatchObject({ type: "claim_route" });
+    const claimed = map.routes.find((route) => action?.type === "claim_route" && route.id === action.routeId)!;
+    const longestPayable = Math.max(
+      ...map.routes.filter((route) => (route.color === color || route.color === "gray") && route.type === "normal" && !route.locomotiveCost).map((route) => route.length)
+    );
+    expect(claimed.length).toBe(Math.min(6, longestPayable));
+  });
+
+  it("keeps drawing tickets when far behind even with a rival near the end", () => {
+    const state = scenario([], []);
+    state.players[1].score = 100;
+    state.players[1].trainsLeft = 5;
+    expect(chooseHardAction(contextOf(state))).not.toEqual({ type: "draw_tickets" });
+    expect(chooseExpertAction(contextOf(state))).toEqual({ type: "draw_tickets" });
+  });
+
   it("plays like hard when its rivals have shown nothing", () => {
     let state = startGame(map, { playerNames: ["A", "B"], seed: 21 });
     while (state.phase === "initialTickets") {

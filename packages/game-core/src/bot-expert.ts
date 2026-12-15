@@ -3,6 +3,7 @@
 // routes they need, claims its own contested routes before they are gone, and takes a rival's
 // last link when that costs the rival far more than it costs the bot.
 import type { GameAction } from "./types.js";
+import { scoreTickets } from "./rules.js";
 import { canDrawCard, type BotDecisionContext } from "./bot-shared.js";
 import {
   chooseAnyClaim,
@@ -31,13 +32,25 @@ export interface ExpertTuning extends HardTuning {
   blockMinGain: number;
   /** Longest route worth spending trains on only to block. */
   blockMaxLength: number;
+  /** Points assumed for each ticket a rival holds when judging who leads. */
+  rivalTicketValue: number;
+  /** A lead in points at or above which the bot hurries the end. */
+  leadToRush: number;
+  /** Points per train added to a spare claim's value while hurrying. 0 turns hurrying off. */
+  rushLengthBonus: number;
+  /** A deficit at or above which the bot keeps drawing tickets even with a rival near the end. Infinity turns this off. */
+  trailToStall: number;
 }
 
 export const expertTuning: ExpertTuning = {
   ...hardTuning,
   contentionWeight: 1,
   blockMinGain: 6,
-  blockMaxLength: 3
+  blockMaxLength: 3,
+  rivalTicketValue: 4,
+  leadToRush: 15,
+  rushLengthBonus: 1,
+  trailToStall: 20
 };
 
 /** A detour longer than this many trains counts as this many: past it the ticket is lost either way. */
@@ -63,12 +76,16 @@ export function chooseExpertAction(context: BotDecisionContext, tuning: ExpertTu
   const plan = planTickets(board, privateState.tickets, board.me.trainsLeft - 1);
   if (game.turn.stage === "idle") {
     const rivals = readRivals(context);
+    const standing = lead(board, rivals, tuning);
+    const rushing = tuning.rushLengthBonus > 0 && standing >= tuning.leadToRush;
+    const stalling = standing <= -tuning.trailToStall;
+    const pace: Board = rushing ? { ...board, spareBonus: (route) => tuning.rushLengthBonus * route.length } : board;
     const action =
       (board.closing ? chooseClosingAction(board) : null) ??
       choosePlannedStep(board, contestedFirst(board, plan, rivals, tuning)) ??
       chooseBlock(board, plan, rivals, tuning) ??
-      chooseTicketDraw(board, plan) ??
-      chooseSpareClaim(board, plan);
+      (rushing ? null : chooseTicketDraw(stalling ? { ...board, rivalNearEnd: false } : board, plan)) ??
+      chooseSpareClaim(pace, plan);
     if (action) {
       return action;
     }
@@ -80,6 +97,22 @@ export function chooseExpertAction(context: BotDecisionContext, tuning: ExpertTu
     }
   }
   return chooseDraw(board, plan);
+}
+
+/**
+ * How far ahead the bot is: its score with its tickets as they stand (unfinished ones count
+ * against it), less the best rival's score with a guess for the tickets that rival holds.
+ */
+function lead(board: Board, rivals: RivalRead[], tuning: ExpertTuning): number {
+  const { config, game, privateState } = board.context;
+  const mine = board.me.score + scoreTickets(config, game.routeClaims, game.stations, board.me.id, privateState.tickets).total;
+  const best = Math.max(
+    ...rivals.map((rival) => {
+      const player = game.players.find((candidate) => candidate.id === rival.playerId)!;
+      return player.score + player.ticketCount * tuning.rivalTicketValue;
+    })
+  );
+  return mine - best;
 }
 
 function maxDemand(rivals: RivalRead[], routeId: string): number {

@@ -59,6 +59,8 @@ export interface Board {
   tuning: HardTuning;
   /** Cards a claim should have in hand before trying it. Absent means the hard bot's rule. */
   cardsWanted?: (board: Board, route: RouteDef) => number;
+  /** Points added to a route outside the plan. Absent means none, as the hard bot plays. */
+  spareBonus?: (route: RouteDef) => number;
   me: PublicPlayerState;
   counts: CardCounts;
   ownRoutes: RouteDef[];
@@ -417,7 +419,7 @@ export function longestPathWith(board: Board, route: RouteDef): number {
 
 /** What a route outside the plan is worth: its points, plus its reach toward the longest-path bonus. */
 export function spareValue(board: Board, route: RouteDef): number {
-  const points = routePoints(route.length);
+  const points = routePoints(route.length) + (board.spareBonus?.(route) ?? 0);
   if (board.rivalLongestPath - board.longestPath > board.tuning.longestPathReach) {
     return points;
   }
