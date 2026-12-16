@@ -125,4 +125,25 @@ At the default, pressing changed 100 of 8,911 expert decisions (1.1%). Most of t
 
 ## Acceptance
 
-(Not yet run.)
+Expert with look-ahead (up to 48 worlds, at least 6, a budget of 6000 simulated actions a move,
+expert playouts) against hard, two players, 300 games a map on seeds 10001–10300, which no tuning
+or exploration run touched. Win share counts a tie as half. Times are per expert move, measured
+with nine maps running at once on one Mac, so a player's machine running one game is faster.
+
+| Map | Win share | Mean margin | Mean ms | Max ms |
+|---|---|---|---|---|
+| Berlin | 65.2 | 8.4 | 325 | 2358 |
+| China | 66.0 | 10.8 | 583 | 3658 |
+| Eighty Days | 60.2 | 7.6 | 351 | 2588 |
+| Eurasia Ring | 60.7 | 6.8 | 658 | 3860 |
+| Henan | 64.8 | 9.6 | 382 | 2434 |
+| Japan | 69.2 | 10.2 | 494 | 2848 |
+| River Crossings | 63.3 | 10.1 | 287 | 2252 |
+| Western Regions | 60.5 | 4.5 | 594 | 3159 |
+| Xiyou | 61.5 | 8.6 | 434 | 2449 |
+| **All** | **63.5** | | **456** | **3860** |
+
+The design's gate was 65% on average with no map under 55%. Every map clears 55%, the lowest is
+60.2%, and the average is 63.5%. The owner judged 60% and up good enough to ship
+("60% 以上都挺好的", 2026-12-15). The slowest moves under that load passed 3 s only on the two
+largest maps; with three processes, China's slowest was 1.7 s.
