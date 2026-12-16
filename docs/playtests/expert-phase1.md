@@ -147,3 +147,31 @@ The design's gate was 65% on average with no map under 55%. Every map clears 55%
 60.2%, and the average is 63.5%. The owner judged 60% and up good enough to ship
 ("60% 以上都挺好的", 2026-12-15). The slowest moves under that load passed 3 s only on the two
 largest maps; with three processes, China's slowest was 1.7 s.
+
+## Tables of three and four
+
+One expert against hard bots, its seat rotating, 60 games per map on seeds from 10001, with the
+shipped build. A fair share is 33.3% at three seats and 25% at four.
+
+| Map | 3 seats | 4 seats |
+|---|---|---|
+| Berlin | 48.3 | 37.5 |
+| China | 38.3 | 28.3 |
+| Eighty Days | 38.3 | 40.8 |
+| Eurasia Ring | 36.7 | 25.8 |
+| Henan | 39.2 | 42.5 |
+| Japan | 57.5 | 36.7 |
+| River Crossings | 53.3 | 19.2 |
+| Western Regions | 51.7 | 37.5 |
+| Xiyou | 40.8 | 44.2 |
+| **All** | **44.9** | **34.7** |
+
+Mean thinking time was 695 ms at three seats and 475 ms at four. The slowest moves (4.7 s and 3.2 s)
+came with nine maps running at once; with the machine to itself, China's slowest was 1.6 s.
+
+The first run at four seats found a fault. On Eurasia, with 150 games, expert with look-ahead won
+20.3% and without it 29.7%. At four seats the step budget, halved for the extra players, could stop
+the search after two or three worlds, and so few let noise overrule the heuristic. Now a search
+stopped short of its minimum of worlds plays the heuristic's move. After the fix the same 150
+Eurasia games give 31.7%. River Crossings' 19.2% at 60 games is noise: 150 games there gave 25.3%
+with look-ahead and 23.7% without.
