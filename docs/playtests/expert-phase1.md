@@ -121,7 +121,7 @@ The table here is one hard bot, standing in for a person, against three experts.
 | 15 (default) | 18.2% | 18.1% | 17.9% |
 | pressing off | 18.0% | | |
 
-At the default, pressing changed 100 of 8,911 expert decisions (1.1%). Most of those (64) were "take a route" turning into "draw a card", from the rule against starting the final round. Pressing earlier, with a lower margin, makes the bots weaker: a turn spent blocking costs the blocker more than it costs the leader. Pressing as built does not help the bots.
+At the default, pressing changed 100 of 8,911 expert decisions (1.1%). Most of those (64) were "take a route" turning into "draw a card", from the rule against starting the final round. Pressing earlier, with a lower margin, makes the bots weaker: a turn spent blocking costs the blocker more than it costs the leader. Pressing as built does not help the bots. On the user's decision it is switched off (`leaderPressure: 0`), and expert's description does not mention it.
 
 ## Acceptance
 

@@ -112,7 +112,9 @@ export const expertTuning: ExpertTuning = {
   searchTicketChoice: 0,
   searchConfidence: 2,
   searchPlayoutExpert: 0,
-  leaderPressure: 1,
+  // Off: measured no gain over 300 games a map, and pressing early weakened the bots
+  // (docs/playtests/expert-phase1.md). The code stays so it can be tried with look-ahead.
+  leaderPressure: 0,
   leaderMargin: 15,
   threatWeightLeader: 2,
   threatWeightOthers: 0.25
