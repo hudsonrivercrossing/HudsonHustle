@@ -110,6 +110,19 @@ Findings so far:
 
 - **Where the bots think.** Locally the bots think on a Web Worker; on the server, a tier that looks ahead thinks on a worker thread. Neither the page nor another room waits for them.
 
+## Pressing the leader (tables of three or more)
+
+The table here is one hard bot, standing in for a person, against three experts. The experts run without look-ahead, so only the pressing differs. Each figure is 300 games a map on seeds 10001–10300, across all nine maps. Lower means the bots did better.
+
+| "Clearly ahead" margin | leader weight ×2 | ×4 | ×8 |
+|---|---|---|---|
+| 5 | 21.2% | 21.8% | 21.4% |
+| 10 | 19.4% | 19.4% | 19.7% |
+| 15 (default) | 18.2% | 18.1% | 17.9% |
+| pressing off | 18.0% | | |
+
+At the default, pressing changed 100 of 8,911 expert decisions (1.1%). Most of those (64) were "take a route" turning into "draw a card", from the rule against starting the final round. Pressing earlier, with a lower margin, makes the bots weaker: a turn spent blocking costs the blocker more than it costs the leader. Pressing as built does not help the bots.
+
 ## Acceptance
 
 (Not yet run.)
