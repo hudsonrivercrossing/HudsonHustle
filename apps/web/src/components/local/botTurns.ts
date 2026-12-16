@@ -1,5 +1,5 @@
 // Bot turns played on a worker, so a bot that thinks for a second never freezes the page.
-import type { GameState } from "@hudson-hustle/game-core";
+import { botThinksAhead, type GameState } from "@hudson-hustle/game-core";
 import { botTurnInput, finishBotTurns, playBotTurns, type LocalSession } from "./localSession";
 import type { BotTurnAnswer, BotTurnRequest } from "./botTurnRunner";
 
@@ -18,6 +18,8 @@ interface Waiting {
 }
 
 const waitingByWorker = new WeakMap<BotTurnWorker, Map<number, Waiting>>();
+/** Workers that failed. Nothing is sent to one again: it would never answer. */
+const stoppedWorkers = new WeakSet<BotTurnWorker>();
 let nextRequestId = 1;
 
 function waitingFor(worker: BotTurnWorker): Map<number, Waiting> {
@@ -36,6 +38,7 @@ function waitingFor(worker: BotTurnWorker): Map<number, Waiting> {
       }
     };
     worker.onerror = () => {
+      stoppedWorkers.add(worker);
       created.forEach((entry) => entry.reject(new Error("The bot worker stopped.")));
       created.clear();
     };
@@ -58,22 +61,33 @@ function browserWorker(): BotTurnWorker | null {
   return sharedWorker;
 }
 
+function playHere(session: LocalSession): Promise<LocalSession> {
+  try {
+    return Promise.resolve(playBotTurns(session));
+  } catch (error) {
+    return Promise.reject(error);
+  }
+}
+
 /**
- * Plays every bot turn that is due on a worker and resolves with the session that follows.
- * Without a worker the turns are played here, as before.
+ * Plays every bot turn that is due and resolves with the session that follows. Bots that think
+ * ahead play on a worker; the others answer at once and play here. Without a working worker,
+ * every bot plays here.
  */
 export function playBotTurnsInBackground(session: LocalSession, startWorker: () => BotTurnWorker | null = browserWorker): Promise<LocalSession> {
+  if (!botThinksAhead(session.botDifficulty)) {
+    return playHere(session);
+  }
   const worker = startWorker();
-  if (!worker) {
-    try {
-      return Promise.resolve(playBotTurns(session));
-    } catch (error) {
-      return Promise.reject(error);
-    }
+  if (!worker || stoppedWorkers.has(worker)) {
+    return playHere(session);
   }
   const id = nextRequestId++;
   return new Promise<GameState>((resolve, reject) => {
     waitingFor(worker).set(id, { resolve, reject });
     worker.postMessage({ id, ...botTurnInput(session) });
-  }).then((game) => finishBotTurns(session, game));
+  }).then(
+    (game) => finishBotTurns(session, game),
+    (error: unknown) => (stoppedWorkers.has(worker) ? playHere(session) : Promise.reject(error))
+  );
 }

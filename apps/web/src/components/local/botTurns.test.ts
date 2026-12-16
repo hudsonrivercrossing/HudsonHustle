@@ -4,11 +4,11 @@ import { hudsonHustleCurrentConfigId } from "@hudson-hustle/game-data";
 import { answerBotTurnRequest, playBotTurnsInBackground, type BotTurnWorker } from "./botTurns";
 import { actInSession, isBotTurn, playBotTurns, startSession, type LocalSession } from "./localSession";
 
-function tableWithBot(): LocalSession {
+function tableWithBot(botDifficulty: LocalSession["botDifficulty"] = "expert"): LocalSession {
   const session = startSession({
     playerNames: ["Ada", "Bot 1"],
     botSeatIds: ["seat-2"],
-    botDifficulty: "hard",
+    botDifficulty,
     configId: hudsonHustleCurrentConfigId,
     turnTimeLimitSeconds: 0
   });
@@ -37,6 +37,29 @@ describe("bot turns played off the page", () => {
     const background = await playBotTurnsInBackground(session, () => worker);
     expect(worker.posted).toBe(1);
     expect(background).toEqual(playBotTurns(session));
+  });
+
+  it("are played on the page, with no worker, for bots that answer at once", async () => {
+    const session = tableWithBot("hard");
+    const worker = fakeWorker();
+    expect(await playBotTurnsInBackground(session, () => worker)).toEqual(playBotTurns(session));
+    expect(worker.posted).toBe(0);
+  });
+
+  it("fall back to the page when the worker fails, and never wait on that worker again", async () => {
+    const session = tableWithBot();
+    const failing: BotTurnWorker & { posted: number } = {
+      posted: 0,
+      onmessage: null,
+      onerror: null,
+      postMessage() {
+        failing.posted += 1;
+        setTimeout(() => failing.onerror?.(new Event("error")), 0);
+      }
+    };
+    expect(await playBotTurnsInBackground(session, () => failing)).toEqual(playBotTurns(session));
+    expect(await playBotTurnsInBackground(session, () => failing)).toEqual(playBotTurns(session));
+    expect(failing.posted).toBe(1);
   });
 
   it("are played on the page where the browser has no workers", async () => {

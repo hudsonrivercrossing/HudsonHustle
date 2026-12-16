@@ -200,7 +200,7 @@ describe("expert bot", () => {
     expect(checked).toBe(25);
   });
 
-  it("thinks within its budget, but never with fewer worlds than its minimum", () => {
+  it("thinks within its budget, which outranks its minimum of worlds down to the two any comparison needs", () => {
     const state = startGame(map, { playerNames: ["A", "B"], seed: 41 });
     let game = state;
     while (game.phase !== "main") {
@@ -221,7 +221,18 @@ describe("expert bot", () => {
     // It stops when one more world would not fit, so it never overshoots by more than one world.
     expect(tight.steps).toBeLessThanOrEqual(perWorld * 10 + perWorld * 1.5);
 
-    expect(thinking(1).worlds).toBe(4);
+    expect(thinking(1).worlds).toBe(2);
+  });
+
+  it("halves its budget at four seats, where each simulated step costs about twice as much", () => {
+    let game = startGame(map, { playerNames: ["A", "B", "C", "D"], seed: 41 });
+    while (game.phase !== "main") {
+      game = playAction(game, game.players[game.activePlayerIndex]!.id, chooseHardAction(contextOf(game))!, map);
+    }
+    const report = { worlds: 0, steps: 0 };
+    chooseExpertAction(contextOf(game), { ...expertTuning, searchWorlds: 48, searchMinWorlds: 6, searchStepBudget: 6000 }, report);
+    expect(report.worlds).toBeGreaterThanOrEqual(2);
+    expect(report.steps).toBeLessThan(4500);
   });
 
   it("plays out its look-ahead with bots that do not themselves look ahead, so a move ends within its budget", () => {

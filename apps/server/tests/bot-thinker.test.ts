@@ -36,4 +36,29 @@ describe("a bot thinking on its own thread", () => {
     await expect(thinker.choose({ ...context, game: { ...context.game, phase: "gameOver" } })).rejects.toThrow();
     expect(await thinker.choose(context)).toEqual(chooseBotAction(context));
   });
+
+  it("thinks for several rooms at once, each on a thread of its own", async () => {
+    const pool = new ThreadBotThinker({ threads: 2 });
+    try {
+      const contexts = [8, 9].map(contextAfterOpening);
+      const answers = await Promise.all(contexts.map((context) => pool.choose(context)));
+      expect(answers).toEqual(contexts.map((context) => chooseBotAction(context)));
+      expect(pool.runningThreads).toBe(2);
+    } finally {
+      pool.close();
+    }
+  });
+
+  it("stops a thread that takes too long, and answers the next question on a fresh one", async () => {
+    const impatient = new ThreadBotThinker({ threads: 1, timeoutMs: 1 });
+    try {
+      const context = contextAfterOpening(10);
+      await expect(impatient.choose(context)).rejects.toThrow(/too long/);
+      expect(impatient.runningThreads).toBe(0);
+      impatient.timeoutMs = 60_000;
+      expect(await impatient.choose(context)).toEqual(chooseBotAction(context));
+    } finally {
+      impatient.close();
+    }
+  });
 });

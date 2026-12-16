@@ -191,6 +191,9 @@ export interface SearchReport {
   steps: number;
 }
 
+/** A paired comparison needs a spread, and one world has none. */
+const MIN_COMPARABLE_WORLDS = 2;
+
 export function chooseBySearch(
   context: BotDecisionContext,
   rivals: RivalRead[],
@@ -216,8 +219,10 @@ export function chooseBySearch(
   let lastWorldSteps = 0;
   let worlds = 0;
   while (worlds < settings.maxWorlds) {
-    // Another world only while one more, at the cost of the last, still fits the budget.
-    if (worlds >= settings.minWorlds && steps + lastWorldSteps > settings.stepBudget) {
+    // Another world only while one more, at the cost of the last, still fits the budget. The
+    // budget outranks the minimum: at four seats each world costs about twice as much, and the
+    // minimum alone would double the wait. Two worlds are the fewest a comparison can use.
+    if (worlds >= Math.min(settings.minWorlds, MIN_COMPARABLE_WORLDS) && steps + lastWorldSteps > settings.stepBudget) {
       break;
     }
     if (worlds >= settings.minWorlds && active.every((isActive, index) => index === 0 || !isActive)) {

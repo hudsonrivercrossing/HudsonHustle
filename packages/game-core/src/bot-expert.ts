@@ -148,7 +148,9 @@ export function chooseExpertAction(context: BotDecisionContext, tuning: ExpertTu
     {
       minWorlds: Math.min(tuning.searchMinWorlds, tuning.searchWorlds),
       maxWorlds: tuning.searchWorlds,
-      stepBudget: tuning.searchStepBudget,
+      // The budget is set for two seats. Each simulated step reads every rival, so at more seats a
+      // step costs more, about in proportion to the seats: 4 seats get half the steps.
+      stepBudget: (tuning.searchStepBudget * 2) / context.game.players.length,
       playoutTier: tuning.searchPlayoutExpert > 0 ? "expert" : "hard",
       maxPlayoutActions: tuning.searchPlayoutActions,
       confidence: tuning.searchConfidence
