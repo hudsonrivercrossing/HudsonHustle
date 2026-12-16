@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { botDifficulties, botTiers, chooseBotAction, type BotDifficulty } from "../src/bot-policy";
+import { botDifficulties, botThinksAhead, botTiers, chooseBotAction, type BotDifficulty } from "../src/bot-policy";
 import { reduceGame, startGame } from "../src/game";
 import { chooseBotActionForActivePlayer, runBotTurns, toPrivateState, toPublicGameState } from "../src/projection";
 import { trainCardColors, type GameAction, type GameState, type MapConfig, type TrainCard } from "../src/types";
@@ -16,6 +16,12 @@ const maps: Array<[string, MapConfig]> = [
 describe("bot difficulty", () => {
   it("offers easy, standard and hard", () => {
     expect(botDifficulties).toEqual(["easy", "standard", "hard"]);
+  });
+
+  it("says which tiers think ahead and should not run where waiting blocks others", () => {
+    expect(botDifficulties.filter(botThinksAhead)).toEqual([]);
+    expect(botThinksAhead("expert")).toBe(true);
+    expect(botThinksAhead(undefined)).toBe(false);
   });
 
   it("keeps expert out of the player-facing list but lets the simulator seat it", () => {

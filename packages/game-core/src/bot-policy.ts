@@ -12,6 +12,7 @@ import {
   getAvailableRoutes,
   plainRouteCost,
   type BotDecisionContext,
+  type BotTier,
   type SeatTicket
 } from "./bot-shared.js";
 
@@ -51,6 +52,11 @@ const standardTuning = {
   drawnTicketPointWeight: 12,
   ticketTrainWeight: 3
 };
+
+/** Whether a tier looks ahead, and so may think for a few seconds: run it where waiting blocks nothing. */
+export function botThinksAhead(difficulty: BotTier | undefined): boolean {
+  return difficulty === "expert";
+}
 
 export function chooseBotAction(context: BotDecisionContext): GameAction {
   const difficulty = context.difficulty ?? "standard";
