@@ -3,7 +3,7 @@
 // routes they need, claims its own contested routes before they are gone, and takes a rival's
 // last link when that costs the rival far more than it costs the bot.
 import type { GameAction, MapConfig, RouteDef, TrainCardFace } from "./types.js";
-import { canTakeMarketCard, scoreTickets, TUNNEL_REVEAL_COUNT } from "./rules.js";
+import { canTakeMarketCard, longestTrail, scoreTickets, TUNNEL_REVEAL_COUNT } from "./rules.js";
 import { canDrawCard, drawBlindOrLastResort, type BotDecisionContext } from "./bot-shared.js";
 import {
   chooseAnyClaim,
@@ -70,6 +70,18 @@ export interface ExpertTuning extends HardTuning {
   searchConfidence: number;
   /** 1: play-outs use the expert's own moves (without look-ahead) for every seat. 0: the hard bot's. */
   searchPlayoutExpert: number;
+  /**
+   * 1: at a table of three or more, the bot presses whoever is clearly ahead: blocks and contests
+   * against the leader count for more, those against everyone else for less, and it does not hurry
+   * the end while someone else leads. Every bot decides this alone, from public play.
+   */
+  leaderPressure: number;
+  /** How far ahead, in estimated points, the leader must be of the next player to be pressed. */
+  leaderMargin: number;
+  /** What a block or contest against the leader counts for, against 1 without pressure. */
+  threatWeightLeader: number;
+  /** What a block or contest against anyone else counts for while a leader is pressed. */
+  threatWeightOthers: number;
 }
 
 export const expertTuning: ExpertTuning = {
@@ -99,7 +111,11 @@ export const expertTuning: ExpertTuning = {
   searchTicketDraws: 0,
   searchTicketChoice: 0,
   searchConfidence: 2,
-  searchPlayoutExpert: 0
+  searchPlayoutExpert: 0,
+  leaderPressure: 1,
+  leaderMargin: 15,
+  threatWeightLeader: 2,
+  threatWeightOthers: 0.25
 };
 
 /** A detour longer than this many trains counts as this many: past it the ticket is lost either way. */
@@ -212,9 +228,11 @@ function chooseHeuristicAction(context: BotDecisionContext, tuning: ExpertTuning
   if (!read) {
     return null;
   }
-  const rivals = context.game.phase === "main" ? readRivals(context) : [];
-  const board: Board = tuning.tunnelCushionByUnseen > 0 ? { ...read, cardsWanted: tunnelCushion(unseenCards(context, rivals)) } : read;
+  const seen = context.game.phase === "main" ? readRivals(context) : [];
+  const board: Board = tuning.tunnelCushionByUnseen > 0 ? { ...read, cardsWanted: tunnelCushion(unseenCards(context, seen)) } : read;
   const { game, privateState } = context;
+  const pressed = pressedLeader(board, seen, tuning);
+  const rivals = pressed ? weighThreats(seen, pressed, tuning) : seen;
 
   if (game.phase === "initialTickets") {
     return { type: "select_initial_tickets", keptTicketIds: chooseTickets(board, 2) };
@@ -237,7 +255,7 @@ function chooseHeuristicAction(context: BotDecisionContext, tuning: ExpertTuning
       choosePlannedStep(board, contestedFirst(board, plan, rivals, tuning)) ??
       chooseBlock(board, plan, rivals, tuning) ??
       (rushing ? null : chooseTicketDraw(stalling ? { ...board, rivalNearEnd: false } : board, plan)) ??
-      chooseSpareClaim(pace, plan);
+      dontHurryTheLeader(board, pressed, chooseSpareClaim(pace, plan));
     if (action) {
       return action;
     }
@@ -343,6 +361,58 @@ function lead(board: Board, rivals: RivalRead[], tuning: ExpertTuning): number {
     })
   );
   return mine - best;
+}
+
+/**
+ * The rival to press, or null: one clearly ahead of every other player, the bot included, at a
+ * table of three or more. A player's standing is their score, the tickets they look to be building
+ * and the longest-route bonus if they hold the longest path.
+ */
+function pressedLeader(board: Board, rivals: RivalRead[], tuning: ExpertTuning): string | null {
+  const { config, game, privateState } = board.context;
+  if (tuning.leaderPressure <= 0 || game.players.length < 3 || rivals.length === 0) {
+    return null;
+  }
+  const routeById = new Map(config.routes.map((route) => [route.id, route]));
+  const longest = new Map(
+    game.players.map((player) => [
+      player.id,
+      longestTrail(game.routeClaims.filter((claim) => claim.playerId === player.id).map((claim) => routeById.get(claim.routeId)!).filter(Boolean))
+    ])
+  );
+  const top = Math.max(...longest.values());
+  const longestBonus = (playerId: string) => (top > 0 && longest.get(playerId) === top ? config.settings.longestRouteBonus : 0);
+  const standing = new Map<string, number>();
+  standing.set(board.me.id, board.me.score + scoreTickets(config, game.routeClaims, game.stations, board.me.id, privateState.tickets).total + longestBonus(board.me.id));
+  for (const rival of rivals) {
+    const player = game.players.find((candidate) => candidate.id === rival.playerId)!;
+    // The tickets it looks to be building, best guesses first, as many as it holds.
+    const tickets = rival.likelyTickets.slice(0, player.ticketCount).reduce((total, entry) => total + entry.weight * entry.ticket.points, 0);
+    standing.set(rival.playerId, player.score + tickets + longestBonus(rival.playerId));
+  }
+  const ranked = [...standing.entries()].sort((left, right) => right[1] - left[1] || left[0].localeCompare(right[0]));
+  const [leader, next] = ranked;
+  if (!leader || !next || leader[0] === board.me.id || leader[1] - next[1] < tuning.leaderMargin) {
+    return null;
+  }
+  return leader[0];
+}
+
+/** Each rival's wants scaled by how much of a threat it is: the pressed leader's count for more. */
+function weighThreats(rivals: RivalRead[], leaderId: string, tuning: ExpertTuning): RivalRead[] {
+  return rivals.map((rival) => {
+    const weight = rival.playerId === leaderId ? tuning.threatWeightLeader : tuning.threatWeightOthers;
+    return { ...rival, routeDemand: new Map([...rival.routeDemand].map(([routeId, demand]) => [routeId, demand * weight])) };
+  });
+}
+
+/** While another player leads, a claim that would start the final round only helps them finish. */
+function dontHurryTheLeader(board: Board, leaderId: string | null, action: GameAction | null): GameAction | null {
+  if (!leaderId || board.closing || action?.type !== "claim_route") {
+    return action;
+  }
+  const route = board.context.config.routes.find((candidate) => candidate.id === action.routeId)!;
+  return wouldEndOwnGame(board, route) ? null : action;
 }
 
 function maxDemand(rivals: RivalRead[], routeId: string): number {
