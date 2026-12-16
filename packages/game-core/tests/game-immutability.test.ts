@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getCurrentPlayer, startGame } from "../src/game";
-import { chooseBotActionForActivePlayer, playAction } from "../src/projection";
+import { playAction } from "../src/projection";
+import { botAction } from "./bot-test-helpers";
 import type { BotTier } from "../src/bot-policy";
 import type { GameState } from "../src/types";
 import { getHudsonHustleMapByConfigId, hudsonHustleMap } from "../../game-data/src";
@@ -26,7 +27,7 @@ describe("the reducer", () => {
       for (let actions = 0; state.phase !== "gameOver"; actions += 1) {
         expect(actions).toBeLessThan(4000);
         const tier = tiers[state.activePlayerIndex]!;
-        const action = chooseBotActionForActivePlayer(state, config, tier);
+        const action = botAction(state, config, tier);
         state = deepFreeze(playAction(state, getCurrentPlayer(state).id, action, config));
       }
     }

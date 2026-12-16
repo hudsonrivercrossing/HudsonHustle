@@ -1345,6 +1345,19 @@ describe("bot seat names", () => {
     expect(created.snapshot.room.seats.map((seat) => seat.playerName)).toEqual(["Ava", "老子", "岳飞"]);
   });
 
+  it("gives expert bots the top rung of the map's names", async () => {
+    const service = new RoomService(new MemoryRoomRepository(), hudsonHustleReleasedConfigs);
+    const created = await service.createRoom({
+      hostName: "Ava",
+      playerCount: 3,
+      configId: "henan",
+      turnTimeLimitSeconds: 0,
+      botSeatIds: ["seat-2", "seat-3"],
+      botDifficulty: "expert"
+    });
+    expect(created.snapshot.room.seats.map((seat) => seat.playerName)).toEqual(["Ava", "鬼谷子", "张衡"]);
+  });
+
   describe("changing the map between games", () => {
     /** A room on New York whose first game has just finished. `bots` fills the seats after the guest's. */
     async function finishedRoom(options: { playerCount?: 2 | 3 | 4; botSeatIds?: string[]; onGameStarted?: (roomCode: string, seats: { seatId: string }[]) => void } = {}) {

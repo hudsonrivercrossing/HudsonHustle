@@ -4,7 +4,7 @@
 // last link when that costs the rival far more than it costs the bot.
 import type { GameAction, MapConfig, RouteDef, TrainCardFace } from "./types.js";
 import { canTakeMarketCard, longestTrail, scoreTickets, TUNNEL_REVEAL_COUNT } from "./rules.js";
-import { canDrawCard, drawBlindOrLastResort, type BotDecisionContext } from "./bot-shared.js";
+import { canDrawCard, drawBlindOrLastResort, type BotDecisionContext, type BotTier } from "./bot-shared.js";
 import {
   chooseAnyClaim,
   chooseClosingAction,
@@ -26,7 +26,7 @@ import {
 } from "./bot-hard.js";
 import { readRivals, ticketDetour, unseenCards, type RivalRead } from "./bot-opponents.js";
 import { chooseBySearch, ticketKeepOptions, type SearchReport } from "./bot-search.js";
-import { chooseBotActionForActivePlayer, playAction } from "./projection.js";
+import { chooseBotActionForActivePlayer, playAction, toPrivateState, toPublicGameState } from "./projection.js";
 import { getCurrentPlayer } from "./game.js";
 import { routePoints } from "./rules.js";
 import type { GameState } from "./types.js";
@@ -103,15 +103,16 @@ export const expertTuning: ExpertTuning = {
   denyMargin: 0,
   denyBlindDemand: 2,
   tunnelCushionByUnseen: 0,
-  searchWorlds: 0,
-  searchMinWorlds: 8,
-  searchStepBudget: Number.POSITIVE_INFINITY,
+  // Look-ahead: about 0.5 s a move on average (docs/playtests/expert-phase1.md).
+  searchWorlds: 48,
+  searchMinWorlds: 6,
+  searchStepBudget: 6000,
   searchClaims: 5,
   searchPlayoutActions: 400,
   searchTicketDraws: 0,
   searchTicketChoice: 0,
   searchConfidence: 2,
-  searchPlayoutExpert: 0,
+  searchPlayoutExpert: 1,
   // Off: measured no gain over 300 games a map, and pressing early weakened the bots
   // (docs/playtests/expert-phase1.md). The code stays so it can be tried with look-ahead.
   leaderPressure: 0,
@@ -153,10 +154,23 @@ export function chooseExpertAction(context: BotDecisionContext, tuning: ExpertTu
       confidence: tuning.searchConfidence
     },
     (state, playerId, action) => playAction(state, playerId, action, config),
-    (state, tier) => playAction(state, getCurrentPlayer(state).id, chooseBotActionForActivePlayer(state, config, tier), config),
+    (state, tier) => playAction(state, getCurrentPlayer(state).id, playoutAction(state, config, tier, tuning), config),
     (state) => projectedScores(state, config),
     report
   );
+}
+
+/**
+ * A move in a played-out game. Expert there plays as tuned but without look-ahead of its own:
+ * look-ahead inside look-ahead would multiply the work at every level and never finish in time.
+ */
+function playoutAction(state: GameState, config: MapConfig, tier: BotTier, tuning: ExpertTuning): GameAction {
+  if (tier !== "expert") {
+    return chooseBotActionForActivePlayer(state, config, tier);
+  }
+  const privateState = toPrivateState(state, getCurrentPlayer(state).id, `seat-${state.activePlayerIndex + 1}`)!;
+  const context = { config, game: toPublicGameState(state), privateState, difficulty: tier };
+  return chooseExpertAction(context, { ...tuning, searchWorlds: 0 }) ?? chooseBotActionForActivePlayer(state, config, "standard");
 }
 
 /** Final scores at game over; before it, each score with that seat's tickets as they stand. */

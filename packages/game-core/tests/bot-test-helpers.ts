@@ -1,14 +1,31 @@
 import { reduceGame, startGame } from "../src/game";
-import { chooseBotActionForActivePlayer } from "../src/projection";
-import type { BotTier } from "../src/bot-policy";
+import { chooseBotActionForActivePlayer, toPrivateState, toPublicGameState } from "../src/projection";
+import { getCurrentPlayer } from "../src/game";
+import { chooseExpertAction, expertTuning, type BotTier } from "../src/bot-policy";
 import type { GameAction, GameState, MapConfig, RouteDef, TicketDef, TrainCard } from "../src/types";
 import { hudsonHustleMap } from "../../game-data/src";
 
 // Helpers the bot tests share: whole games, hand-built scenarios and the cards and tickets they hold.
 
+/** Expert without look-ahead: the same choices up to the search, fast enough to play many whole games. */
+export const quickExpertTuning = { ...expertTuning, searchWorlds: 0 };
+
+/**
+ * The active player's bot action. Whole-game tests play expert without look-ahead, which would
+ * take minutes a game; the look-ahead has its own tests in bot-expert.test.ts.
+ */
+export function botAction(state: GameState, config: MapConfig, difficulty: BotTier): GameAction {
+  if (difficulty !== "expert") {
+    return chooseBotActionForActivePlayer(state, config, difficulty);
+  }
+  const player = getCurrentPlayer(state);
+  const privateState = toPrivateState(state, player.id, `seat-${state.activePlayerIndex + 1}`)!;
+  return chooseExpertAction({ config, game: toPublicGameState(state), privateState, difficulty }, quickExpertTuning)!;
+}
+
 /** One bot action for the active player, with the hand-off that ends a turn. */
 export function step(state: GameState, config: MapConfig, difficulty: BotTier): { state: GameState; action: GameAction } {
-  const action = chooseBotActionForActivePlayer(state, config, difficulty);
+  const action = botAction(state, config, difficulty);
   let next = reduceGame(state, action, config);
   if (next.turn.stage === "awaitingHandoff") {
     next = reduceGame(next, { type: "advance_turn" }, config);

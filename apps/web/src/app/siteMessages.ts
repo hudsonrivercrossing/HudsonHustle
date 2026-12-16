@@ -7,7 +7,7 @@
  * Sentences with nothing to fill in are written where they are used and looked up whole (siteChinese.ts).
  */
 
-type Difficulty = "easy" | "standard" | "hard";
+type Difficulty = "easy" | "standard" | "hard" | "expert";
 
 /** What goes into each sentence. A name is passed as the reader is shown it elsewhere. */
 export interface SiteMessageParams {
@@ -54,8 +54,8 @@ export type SiteMessages = { [Id in SiteMessageId]: (params: SiteMessageParams[I
 /** `say` as the interface is handed it: a sentence by its id, in the chosen language. */
 export type SiteSay = <Id extends SiteMessageId>(id: Id, params: SiteMessageParams[Id]) => string;
 
-const difficultyEnglish: Record<Difficulty, string> = { easy: "Easy", standard: "Standard", hard: "Hard" };
-const difficultyChinese: Record<Difficulty, string> = { easy: "简单", standard: "标准", hard: "困难" };
+const difficultyEnglish: Record<Difficulty, string> = { easy: "Easy", standard: "Standard", hard: "Hard", expert: "Expert" };
+const difficultyChinese: Record<Difficulty, string> = { easy: "简单", standard: "标准", hard: "困难", expert: "专家" };
 
 export const english: SiteMessages = {
   seatsHumanBotMap: ({ humans, bots, map }) => `${humans} human · ${bots} bot · ${map}`,

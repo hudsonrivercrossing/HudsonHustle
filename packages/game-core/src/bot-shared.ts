@@ -11,15 +11,12 @@ import {
 import type { PublicGameState, SeatPrivateState } from "./multiplayer.js";
 import { canPay, canTakeMarketCard, isRouteOpen, stationCost } from "./rules.js";
 
-export const botDifficulties = ["easy", "standard", "hard"] as const;
+export const botDifficulties = ["easy", "standard", "hard", "expert"] as const;
 export type BotDifficulty = (typeof botDifficulties)[number];
 
-/**
- * Every tier the bots can play, the player-facing ones and those still being proven in the
- * simulator. Only `botDifficulties` is offered at the table.
- */
-export const botTiers = [...botDifficulties, "expert"] as const;
-export type BotTier = (typeof botTiers)[number];
+/** Every tier the bots can play. All are offered at the table; a tier being proven would join here first. */
+export const botTiers = botDifficulties;
+export type BotTier = BotDifficulty;
 
 export interface BotDecisionContext {
   config: MapConfig;

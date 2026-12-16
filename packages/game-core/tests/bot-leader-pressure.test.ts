@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { chooseExpertAction, expertTuning, type ExpertTuning } from "../src/bot-expert";
+import { chooseExpertAction, type ExpertTuning } from "../src/bot-expert";
 import { findShortestPath, type BotDecisionContext } from "../src/bot-shared";
 import { toPrivateState, toPublicGameState } from "../src/projection";
 import type { GameState, RouteDef, TrainCardColor } from "../src/types";
-import { cards, claimFor, scenario } from "./bot-test-helpers";
+import { cards, claimFor, quickExpertTuning as expertTuning, scenario } from "./bot-test-helpers";
 import { hudsonHustleMap } from "../../game-data/src";
 
 // A table of bots each presses whoever is clearly ahead, independently and from public play only.

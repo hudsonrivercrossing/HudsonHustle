@@ -3,7 +3,7 @@ import { botDifficulties, botThinksAhead, botTiers, chooseBotAction, type BotDif
 import { reduceGame, startGame } from "../src/game";
 import { chooseBotActionForActivePlayer, runBotTurns, toPrivateState, toPublicGameState } from "../src/projection";
 import { trainCardColors, type GameAction, type GameState, type MapConfig, type TrainCard } from "../src/types";
-import { cards, claimFor, finalScoring, playToEnd, scenario, step, ticket, wantedAndOtherRoute } from "./bot-test-helpers";
+import { botAction, cards, claimFor, finalScoring, playToEnd, scenario, step, ticket, wantedAndOtherRoute } from "./bot-test-helpers";
 import { getHudsonHustleMapByConfigId, hudsonHustleMap } from "../../game-data/src";
 
 const berlinMap = getHudsonHustleMapByConfigId("berlin");
@@ -14,20 +14,13 @@ const maps: Array<[string, MapConfig]> = [
 
 
 describe("bot difficulty", () => {
-  it("offers easy, standard and hard", () => {
-    expect(botDifficulties).toEqual(["easy", "standard", "hard"]);
-  });
-
   it("says which tiers think ahead and should not run where waiting blocks others", () => {
-    expect(botDifficulties.filter(botThinksAhead)).toEqual([]);
-    expect(botThinksAhead("expert")).toBe(true);
+    expect(botDifficulties.filter(botThinksAhead)).toEqual(["expert"]);
     expect(botThinksAhead(undefined)).toBe(false);
   });
 
-  it("keeps expert out of the player-facing list but lets the simulator seat it", () => {
-    expect(botDifficulties).not.toContain("expert");
-    expect(botTiers).toContain("expert");
-    expect(playToEnd(hudsonHustleMap, ["expert", "hard"], 1).phase).toBe("gameOver");
+  it("offers expert at the table, as the hardest tier", () => {
+    expect(botDifficulties).toEqual(["easy", "standard", "hard", "expert"]);
   });
 
   it("plays standard when no difficulty is given", () => {
@@ -76,7 +69,7 @@ describe.each(botTiers)("%s bot", (tier) => {
 
   it("decides the same way every time, and only from what its seat can see", () => {
     playToEnd(hudsonHustleMap, [tier, tier, tier], 13, (before, action) => {
-      expect(chooseBotActionForActivePlayer(before, hudsonHustleMap, tier)).toEqual(action);
+      expect(botAction(before, hudsonHustleMap, tier)).toEqual(action);
 
       // Rearranging everything the active seat cannot see must not change its decision.
       const hidden = structuredClone(before);
@@ -88,7 +81,7 @@ describe.each(botTiers)("%s bot", (tier) => {
           player.tickets = [...player.tickets].reverse();
         }
       });
-      expect(chooseBotActionForActivePlayer(hidden, hudsonHustleMap, tier)).toEqual(action);
+      expect(botAction(hidden, hudsonHustleMap, tier)).toEqual(action);
     });
   });
 });

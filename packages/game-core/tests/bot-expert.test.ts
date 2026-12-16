@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { chooseExpertAction, expertTuning, type ExpertTuning } from "../src/bot-expert";
+import { chooseExpertAction, expertTuning as shippedTuning, type ExpertTuning } from "../src/bot-expert";
 import { chooseHardAction } from "../src/bot-hard";
 import { findShortestPath, type BotDecisionContext } from "../src/bot-shared";
 import { reduceGame, startGame } from "../src/game";
 import { playAction, toPrivateState, toPublicGameState } from "../src/projection";
 import type { GameState, RouteDef, TicketDef, TrainCard, TrainCardColor } from "../src/types";
-import { cards, claimFor, playToEnd, scenario, ticket } from "./bot-test-helpers";
+import { cards, claimFor, playToEnd, quickExpertTuning as expertTuning, scenario, ticket } from "./bot-test-helpers";
 import { getHudsonHustleMapByConfigId, hudsonHustleMap } from "../../game-data/src";
 
 const map = hudsonHustleMap;
@@ -75,7 +75,7 @@ describe("expert bot", () => {
 
     const hard = chooseHardAction(contextOf(state));
     expect(hard).toMatchObject({ type: "claim_route", routeId: other.id });
-    expect(chooseExpertAction(contextOf(state))).toMatchObject({ type: "claim_route", routeId: contested.id });
+    expect(chooseExpertAction(contextOf(state), expertTuning)).toMatchObject({ type: "claim_route", routeId: contested.id });
   });
 
   it("blocks the last open link a rival's network is heading for", () => {
@@ -91,7 +91,7 @@ describe("expert bot", () => {
     // At four seats both routes of a twin pair can be claimed, so taking one shuts nobody out.
     const state = scenario([], cards(colorFor(last), last.length), 4);
     lead.forEach((route) => claimFor(state, 1, route));
-    const action = chooseExpertAction(contextOf(state));
+    const action = chooseExpertAction(contextOf(state), expertTuning);
     expect(action).not.toMatchObject({ type: "claim_route", routeId: last.id });
   });
 
@@ -102,7 +102,7 @@ describe("expert bot", () => {
     const state = scenario([ticket(own.from, own.to, 10)], cards(colorFor(last), last.length).concat(cards(colorFor(own), own.length)));
     lead.forEach((route) => claimFor(state, 1, route));
     state.finalRoundRemaining = 1;
-    expect(chooseExpertAction(contextOf(state))).toMatchObject({ type: "claim_route", routeId: own.id });
+    expect(chooseExpertAction(contextOf(state), expertTuning)).toMatchObject({ type: "claim_route", routeId: own.id });
   });
 
   it("stops drawing tickets and builds long when far ahead", () => {
@@ -174,7 +174,7 @@ describe("expert bot", () => {
       const action = chooseHardAction(contextOf(state))!;
       state = reduceGame(state, action, map);
     }
-    expect(chooseExpertAction(contextOf(state))).toEqual(chooseHardAction(contextOf(state)));
+    expect(chooseExpertAction(contextOf(state), expertTuning)).toEqual(chooseHardAction(contextOf(state)));
   });
 
   it("looks ahead the same way every time, and only from what its seat can see", () => {
@@ -224,6 +224,16 @@ describe("expert bot", () => {
     expect(thinking(1).worlds).toBe(4);
   });
 
+  it("plays out its look-ahead with bots that do not themselves look ahead, so a move ends within its budget", () => {
+    let game = startGame(map, { playerNames: ["A", "B"], seed: 41 });
+    while (game.phase !== "main") {
+      game = playAction(game, game.players[game.activePlayerIndex]!.id, chooseHardAction(contextOf(game))!, map);
+    }
+    const report = { worlds: 0, steps: 0 };
+    expect(chooseExpertAction(contextOf(game), shippedTuning, report)).not.toBeNull();
+    expect(report.worlds).toBeGreaterThanOrEqual(shippedTuning.searchMinWorlds);
+  });
+
   it("stops playing out moves that are clearly worse than its own, to think harder about the close ones", () => {
     let game = startGame(map, { playerNames: ["A", "B"], seed: 41 });
     while (game.phase !== "main") {
@@ -231,7 +241,7 @@ describe("expert bot", () => {
     }
     const cost = (searchConfidence: number) => {
       const report = { worlds: 0, steps: 0 };
-      chooseExpertAction(contextOf(game), { ...expertTuning, searchWorlds: 40, searchMinWorlds: 4, searchConfidence }, report);
+      chooseExpertAction(contextOf(game), { ...expertTuning, searchWorlds: 40, searchMinWorlds: 4, searchStepBudget: Number.POSITIVE_INFINITY, searchConfidence }, report);
       return report;
     };
     // With an impossible bar nothing is ever judged clearly worse, so every move is played in every world.
