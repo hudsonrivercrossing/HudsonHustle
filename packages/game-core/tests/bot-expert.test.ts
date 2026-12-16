@@ -223,5 +223,21 @@ describe("expert bot", () => {
 
     expect(thinking(1).worlds).toBe(4);
   });
+
+  it("stops playing out moves that are clearly worse than its own, to think harder about the close ones", () => {
+    let game = startGame(map, { playerNames: ["A", "B"], seed: 41 });
+    while (game.phase !== "main") {
+      game = playAction(game, game.players[game.activePlayerIndex]!.id, chooseHardAction(contextOf(game))!, map);
+    }
+    const cost = (searchConfidence: number) => {
+      const report = { worlds: 0, steps: 0 };
+      chooseExpertAction(contextOf(game), { ...expertTuning, searchWorlds: 40, searchMinWorlds: 4, searchConfidence }, report);
+      return report;
+    };
+    // With an impossible bar nothing is ever judged clearly worse, so every move is played in every world.
+    const neverDrops = cost(Number.POSITIVE_INFINITY);
+    const drops = cost(2);
+    expect(drops.steps).toBeLessThan(neverDrops.steps);
+  });
 });
 

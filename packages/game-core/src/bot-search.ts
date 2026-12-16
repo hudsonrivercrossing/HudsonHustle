@@ -177,6 +177,14 @@ export function dealWorld(context: BotDecisionContext, rivals: RivalRead[], rng:
  * The candidate whose play-outs end with the best average margin over the strongest rival.
  * Candidates that a world rejects as illegal score as badly as possible there.
  */
+/** How much `candidate` beats `baseline` world by world, over the worlds both were played in. */
+function pairedGain(candidate: number[], baseline: number[]): { mean: number; standardError: number } {
+  const gains = candidate.map((margin, world) => margin - baseline[world]!);
+  const mean = gains.reduce((sum, gain) => sum + gain, 0) / gains.length;
+  const variance = gains.reduce((sum, gain) => sum + (gain - mean) ** 2, 0) / Math.max(1, gains.length - 1);
+  return { mean, standardError: Math.sqrt(variance / gains.length) };
+}
+
 /** What one decision cost: worlds dealt and simulated actions spent. */
 export interface SearchReport {
   worlds: number;
@@ -200,16 +208,28 @@ export function chooseBySearch(
   const myIndex = context.game.players.findIndex((player) => player.id === me);
   const rng: Rng = { state: toRngState(positionSeed(context)) };
   const margins: number[][] = candidates.map(() => []);
+  // Candidates still being played out. The first (the heuristic's move) always is: every other is
+  // judged against it, and one that is clearly worse after the minimum worlds is dropped, so the
+  // budget goes to the moves that are still close.
+  const active = candidates.map(() => true);
   let steps = 0;
+  let lastWorldSteps = 0;
   let worlds = 0;
   while (worlds < settings.maxWorlds) {
-    // Another world only while one more, at the cost of those so far, still fits the budget.
-    if (worlds >= settings.minWorlds && steps + steps / worlds > settings.stepBudget) {
+    // Another world only while one more, at the cost of the last, still fits the budget.
+    if (worlds >= settings.minWorlds && steps + lastWorldSteps > settings.stepBudget) {
+      break;
+    }
+    if (worlds >= settings.minWorlds && active.every((isActive, index) => index === 0 || !isActive)) {
       break;
     }
     const world = dealWorld(context, rivals, rng);
     worlds += 1;
+    const stepsBefore = steps;
     candidates.forEach((action, index) => {
+      if (!active[index]) {
+        return;
+      }
       let state: GameState;
       steps += 1;
       try {
@@ -226,6 +246,15 @@ export function chooseBySearch(
       const best = Math.max(...scores.filter((_, seat) => seat !== myIndex));
       margins[index]!.push(scores[myIndex]! - best);
     });
+    lastWorldSteps = steps - stepsBefore;
+    if (worlds >= settings.minWorlds) {
+      for (let index = 1; index < candidates.length; index += 1) {
+        const { mean, standardError } = pairedGain(margins[index]!, margins[0]!);
+        if (active[index] && mean + settings.confidence * standardError < 0) {
+          active[index] = false;
+        }
+      }
+    }
   }
   if (report) {
     report.worlds = worlds;
@@ -236,10 +265,7 @@ export function chooseBySearch(
   let bestIndex = 0;
   let bestGain = 0;
   for (let index = 1; index < candidates.length; index += 1) {
-    const gains = margins[index]!.map((margin, world) => margin - margins[0]![world]!);
-    const mean = gains.reduce((sum, gain) => sum + gain, 0) / gains.length;
-    const variance = gains.reduce((sum, gain) => sum + (gain - mean) ** 2, 0) / Math.max(1, gains.length - 1);
-    const standardError = Math.sqrt(variance / gains.length);
+    const { mean, standardError } = pairedGain(margins[index]!, margins[0]!);
     if (mean > settings.confidence * standardError && mean > bestGain) {
       bestIndex = index;
       bestGain = mean;
