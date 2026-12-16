@@ -25,7 +25,7 @@ import {
   type Plan
 } from "./bot-hard.js";
 import { readRivals, ticketDetour, unseenCards, type RivalRead } from "./bot-opponents.js";
-import { chooseBySearch, ticketKeepOptions } from "./bot-search.js";
+import { chooseBySearch, ticketKeepOptions, type SearchReport } from "./bot-search.js";
 import { chooseBotActionForActivePlayer, playAction } from "./projection.js";
 import { getCurrentPlayer } from "./game.js";
 import { routePoints } from "./rules.js";
@@ -52,8 +52,12 @@ export interface ExpertTuning extends HardTuning {
   denyBlindDemand: number;
   /** 1: a tunnel's spare cards follow the colours still unseen. 0: the hard bot's one spare card. */
   tunnelCushionByUnseen: number;
-  /** Hidden worlds each candidate move is played out in. 0 turns look-ahead off. */
+  /** Most hidden worlds each candidate move is played out in. 0 turns look-ahead off. */
   searchWorlds: number;
+  /** Fewest worlds, whatever the budget. */
+  searchMinWorlds: number;
+  /** Simulated actions one decision may spend: the bot's thinking time, counted rather than timed. */
+  searchStepBudget: number;
   /** Most claims besides the planned move that look-ahead weighs on one turn. */
   searchClaims: number;
   /** A play-out stops after this many actions and is scored as it stands. */
@@ -88,6 +92,8 @@ export const expertTuning: ExpertTuning = {
   denyBlindDemand: 2,
   tunnelCushionByUnseen: 0,
   searchWorlds: 0,
+  searchMinWorlds: 8,
+  searchStepBudget: Number.POSITIVE_INFINITY,
   searchClaims: 5,
   searchPlayoutActions: 400,
   searchTicketDraws: 0,
@@ -99,7 +105,7 @@ export const expertTuning: ExpertTuning = {
 /** A detour longer than this many trains counts as this many: past it the ticket is lost either way. */
 const DETOUR_CAP = 10;
 
-export function chooseExpertAction(context: BotDecisionContext, tuning: ExpertTuning = expertTuning): GameAction | null {
+export function chooseExpertAction(context: BotDecisionContext, tuning: ExpertTuning = expertTuning, report?: SearchReport): GameAction | null {
   const heuristic = chooseHeuristicAction(context, tuning);
   if (!heuristic || tuning.searchWorlds <= 0 || !context.privateState.playerId) {
     return heuristic;
@@ -120,10 +126,18 @@ export function chooseExpertAction(context: BotDecisionContext, tuning: ExpertTu
     context,
     rivals,
     candidates,
-    { worlds: tuning.searchWorlds, playoutTier: tuning.searchPlayoutExpert > 0 ? "expert" : "hard", maxPlayoutActions: tuning.searchPlayoutActions, confidence: tuning.searchConfidence },
+    {
+      minWorlds: Math.min(tuning.searchMinWorlds, tuning.searchWorlds),
+      maxWorlds: tuning.searchWorlds,
+      stepBudget: tuning.searchStepBudget,
+      playoutTier: tuning.searchPlayoutExpert > 0 ? "expert" : "hard",
+      maxPlayoutActions: tuning.searchPlayoutActions,
+      confidence: tuning.searchConfidence
+    },
     (state, playerId, action) => playAction(state, playerId, action, config),
     (state, tier) => playAction(state, getCurrentPlayer(state).id, chooseBotActionForActivePlayer(state, config, tier), config),
-    (state) => projectedScores(state, config)
+    (state) => projectedScores(state, config),
+    report
   );
 }
 

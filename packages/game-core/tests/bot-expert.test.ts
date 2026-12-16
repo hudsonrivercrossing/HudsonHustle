@@ -199,5 +199,29 @@ describe("expert bot", () => {
     }
     expect(checked).toBe(25);
   });
+
+  it("thinks within its budget, but never with fewer worlds than its minimum", () => {
+    const state = startGame(map, { playerNames: ["A", "B"], seed: 41 });
+    let game = state;
+    while (game.phase !== "main") {
+      game = playAction(game, game.players[game.activePlayerIndex]!.id, chooseHardAction(contextOf(game))!, map);
+    }
+    const thinking = (stepBudget: number) => {
+      const report = { worlds: 0, steps: 0 };
+      chooseExpertAction(contextOf(game), { ...expertTuning, searchWorlds: 40, searchMinWorlds: 4, searchStepBudget: stepBudget }, report);
+      return report;
+    };
+    const generous = thinking(Number.POSITIVE_INFINITY);
+    expect(generous.worlds).toBe(40);
+    const perWorld = generous.steps / generous.worlds;
+
+    const tight = thinking(perWorld * 10);
+    expect(tight.worlds).toBeGreaterThanOrEqual(4);
+    expect(tight.worlds).toBeLessThan(40);
+    // It stops when one more world would not fit, so it never overshoots by more than one world.
+    expect(tight.steps).toBeLessThanOrEqual(perWorld * 10 + perWorld * 1.5);
+
+    expect(thinking(1).worlds).toBe(4);
+  });
 });
 

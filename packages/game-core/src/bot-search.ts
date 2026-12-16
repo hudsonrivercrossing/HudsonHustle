@@ -11,8 +11,16 @@ import { trainDeckCounts } from "./rules.js";
 import { combinations } from "./bot-shared.js";
 
 export interface SearchSettings {
-  /** Hidden worlds each candidate is played out in. */
-  worlds: number;
+  /** Fewest hidden worlds each candidate is played out in, whatever the budget. */
+  minWorlds: number;
+  /** Most hidden worlds each candidate is played out in. */
+  maxWorlds: number;
+  /**
+   * Simulated actions one decision may spend, across every world and candidate. It stands in for
+   * thinking time: counted, not timed, so the same position always gets the same amount of thought.
+   * Worlds keep being dealt while the next one is expected to fit.
+   */
+  stepBudget: number;
   /** The bot that plays every seat during a play-out. */
   playoutTier: BotTier;
   /** A play-out stops after this many actions and is scored where it stands. */
@@ -169,6 +177,12 @@ export function dealWorld(context: BotDecisionContext, rivals: RivalRead[], rng:
  * The candidate whose play-outs end with the best average margin over the strongest rival.
  * Candidates that a world rejects as illegal score as badly as possible there.
  */
+/** What one decision cost: worlds dealt and simulated actions spent. */
+export interface SearchReport {
+  worlds: number;
+  steps: number;
+}
+
 export function chooseBySearch(
   context: BotDecisionContext,
   rivals: RivalRead[],
@@ -176,7 +190,8 @@ export function chooseBySearch(
   settings: SearchSettings,
   apply: (state: GameState, playerId: string, action: GameAction) => GameState,
   step: PlayoutStep,
-  finalScores: Scorer
+  finalScores: Scorer,
+  report?: SearchReport
 ): GameAction {
   if (candidates.length <= 1) {
     return candidates[0]!;
@@ -184,12 +199,19 @@ export function chooseBySearch(
   const me = context.privateState.playerId!;
   const myIndex = context.game.players.findIndex((player) => player.id === me);
   const rng: Rng = { state: toRngState(positionSeed(context)) };
-  const worlds = Array.from({ length: settings.worlds }, () => dealWorld(context, rivals, rng));
   const margins: number[][] = candidates.map(() => []);
-
-  worlds.forEach((world) => {
+  let steps = 0;
+  let worlds = 0;
+  while (worlds < settings.maxWorlds) {
+    // Another world only while one more, at the cost of those so far, still fits the budget.
+    if (worlds >= settings.minWorlds && steps + steps / worlds > settings.stepBudget) {
+      break;
+    }
+    const world = dealWorld(context, rivals, rng);
+    worlds += 1;
     candidates.forEach((action, index) => {
       let state: GameState;
+      steps += 1;
       try {
         state = apply(world, me, action);
       } catch {
@@ -198,12 +220,17 @@ export function chooseBySearch(
       }
       for (let count = 0; state.phase !== "gameOver" && count < settings.maxPlayoutActions; count += 1) {
         state = step(state, settings.playoutTier);
+        steps += 1;
       }
       const scores = finalScores(state);
       const best = Math.max(...scores.filter((_, seat) => seat !== myIndex));
       margins[index]!.push(scores[myIndex]! - best);
     });
-  });
+  }
+  if (report) {
+    report.worlds = worlds;
+    report.steps = steps;
+  }
 
   // Each candidate against the first, world by world: the same deal makes the comparison fair.
   let bestIndex = 0;
