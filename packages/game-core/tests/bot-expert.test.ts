@@ -224,6 +224,21 @@ describe("expert bot", () => {
     expect(thinking(1).worlds).toBe(2);
   });
 
+  it("plays its heuristic's move when the budget leaves fewer worlds than its minimum: too few to trust", () => {
+    let game = startGame(map, { playerNames: ["A", "B"], seed: 43 });
+    let checked = 0;
+    while (game.phase !== "gameOver" && checked < 30) {
+      const player = game.players[game.activePlayerIndex]!;
+      if (game.phase === "main" && player.id === "player-1") {
+        const hurried = chooseExpertAction(contextOf(game), { ...expertTuning, searchWorlds: 48, searchMinWorlds: 6, searchStepBudget: 1 });
+        expect(hurried).toEqual(chooseExpertAction(contextOf(game), expertTuning));
+        checked += 1;
+      }
+      game = playAction(game, player.id, chooseHardAction(contextOf(game))!, map);
+    }
+    expect(checked).toBe(30);
+  });
+
   it("halves its budget at four seats, where each simulated step costs about twice as much", () => {
     let game = startGame(map, { playerNames: ["A", "B", "C", "D"], seed: 41 });
     while (game.phase !== "main") {

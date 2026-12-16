@@ -220,8 +220,8 @@ export function chooseBySearch(
   let worlds = 0;
   while (worlds < settings.maxWorlds) {
     // Another world only while one more, at the cost of the last, still fits the budget. The
-    // budget outranks the minimum: at four seats each world costs about twice as much, and the
-    // minimum alone would double the wait. Two worlds are the fewest a comparison can use.
+    // budget outranks the minimum, so a move keeps to its time at any table; a move cut short
+    // before the minimum keeps the heuristic's choice (below).
     if (worlds >= Math.min(settings.minWorlds, MIN_COMPARABLE_WORLDS) && steps + lastWorldSteps > settings.stepBudget) {
       break;
     }
@@ -264,6 +264,12 @@ export function chooseBySearch(
   if (report) {
     report.worlds = worlds;
     report.steps = steps;
+  }
+
+  // Fewer worlds than the minimum, because the budget ran out first, are too few to trust a gain:
+  // with two or three the spread is a guess, and noise would overrule the heuristic.
+  if (worlds < settings.minWorlds) {
+    return candidates[0]!;
   }
 
   // Each candidate against the first, world by world: the same deal makes the comparison fair.
