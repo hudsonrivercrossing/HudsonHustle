@@ -1,6 +1,5 @@
 // Bot moves chosen off the event loop. A bot that looks ahead thinks for up to a few seconds; on a
 // worker thread that time is its room's alone.
-import { availableParallelism } from "node:os";
 import { Worker } from "node:worker_threads";
 import type { BotDecisionContext, GameAction } from "@hudson-hustle/game-core";
 
@@ -19,11 +18,14 @@ interface Waiting {
 interface Thread {
   worker: Worker;
   waiting: Map<number, Waiting>;
+  idle: ReturnType<typeof setTimeout> | null;
 }
 
 export interface ThreadBotThinkerOptions {
-  /** How many rooms can think at once. Defaults to the cores the machine has to spare, at least one. */
+  /** How many rooms can think at once. Each thread holds its own copy of the rules, so two by default. */
   threads?: number;
+  /** A thread with nothing to do for this long is closed, giving its memory back. Five minutes by default. */
+  idleMs?: number;
   /** A move that takes longer stops its thread, and the room plays the absent player's move instead. */
   timeoutMs?: number;
 }
@@ -35,10 +37,12 @@ export interface ThreadBotThinkerOptions {
 export class ThreadBotThinker implements BotThinker {
   timeoutMs: number;
   private readonly slots: Array<Thread | null>;
+  private readonly idleMs: number;
   private nextId = 1;
 
   constructor(options: ThreadBotThinkerOptions = {}) {
-    this.slots = Array.from({ length: Math.max(1, options.threads ?? availableParallelism() - 1) }, () => null);
+    this.slots = Array.from({ length: Math.max(1, options.threads ?? 2) }, () => null);
+    this.idleMs = options.idleMs ?? 5 * 60_000;
     this.timeoutMs = options.timeoutMs ?? 10_000;
   }
 
@@ -49,6 +53,10 @@ export class ThreadBotThinker implements BotThinker {
 
   choose(context: BotDecisionContext): Promise<GameAction> {
     const thread = this.leastBusy();
+    if (thread.idle) {
+      clearTimeout(thread.idle);
+      thread.idle = null;
+    }
     const id = this.nextId++;
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => this.stop(thread, new Error(`The bot took too long to choose a move (over ${this.timeoutMs} ms).`)), this.timeoutMs);
@@ -81,6 +89,9 @@ export class ThreadBotThinker implements BotThinker {
     if (index >= 0) {
       this.slots[index] = null;
     }
+    if (thread.idle) {
+      clearTimeout(thread.idle);
+    }
     thread.waiting.forEach((entry) => {
       clearTimeout(entry.timer);
       entry.reject(error);
@@ -97,7 +108,7 @@ export class ThreadBotThinker implements BotThinker {
     });
     // A thread waiting for work must not keep the process alive.
     worker.unref();
-    const thread: Thread = { worker, waiting: new Map() };
+    const thread: Thread = { worker, waiting: new Map(), idle: null };
     worker.on("message", (answer: Answer) => {
       const entry = thread.waiting.get(answer.id);
       thread.waiting.delete(answer.id);
@@ -105,6 +116,10 @@ export class ThreadBotThinker implements BotThinker {
         return;
       }
       clearTimeout(entry.timer);
+      if (thread.waiting.size === 0) {
+        thread.idle = setTimeout(() => this.stop(thread, new Error("The bot thread was idle.")), this.idleMs);
+        thread.idle.unref();
+      }
       if ("error" in answer) {
         entry.reject(new Error(answer.error));
       } else {

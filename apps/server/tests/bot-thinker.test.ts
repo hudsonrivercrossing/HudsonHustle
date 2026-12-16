@@ -49,6 +49,32 @@ describe("a bot thinking on its own thread", () => {
     }
   });
 
+  it("thinks on at most two threads unless told otherwise, however many rooms ask at once", async () => {
+    const pool = new ThreadBotThinker();
+    try {
+      const contexts = [11, 12, 13].map(contextAfterOpening);
+      const answers = await Promise.all(contexts.map((context) => pool.choose(context)));
+      expect(answers).toEqual(contexts.map((context) => chooseBotAction(context)));
+      expect(pool.runningThreads).toBe(2);
+    } finally {
+      pool.close();
+    }
+  });
+
+  it("closes a thread left idle, and starts a fresh one for the next question", async () => {
+    const pool = new ThreadBotThinker({ threads: 1, idleMs: 50 });
+    try {
+      const context = contextAfterOpening(14);
+      expect(await pool.choose(context)).toEqual(chooseBotAction(context));
+      expect(pool.runningThreads).toBe(1);
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      expect(pool.runningThreads).toBe(0);
+      expect(await pool.choose(context)).toEqual(chooseBotAction(context));
+    } finally {
+      pool.close();
+    }
+  });
+
   it("stops a thread that takes too long, and answers the next question on a fresh one", async () => {
     const impatient = new ThreadBotThinker({ threads: 1, timeoutMs: 1 });
     try {
