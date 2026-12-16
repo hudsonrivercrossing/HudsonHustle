@@ -4,7 +4,6 @@ import {
   getCurrentPlayer,
   reduceGame,
   restoreGameState,
-  runBotTurns,
   startGame,
   type BotDifficulty,
   type GameAction,
@@ -15,6 +14,7 @@ import { getHudsonHustleMapByConfigId } from "@hudson-hustle/game-data";
 import { storageGet, storageRemove, storageSet } from "../shared/safeStorage";
 import { botPlayerIdsFromSavedGame, botPlayerIdsFromSeatIds, configIdForSavedMap, LOCAL_SAVE_KEY, type LocalStartSetup, type VisibilityMode } from "./localGame.utils";
 import { readLocalSaveMeta, saveLocalSaveMeta } from "./localSetupStorage";
+import { runBotTurnInput, type BotTurnInput } from "./botTurnRunner";
 
 /**
  * One pass-and-play game and everything that goes with it: which map, which seats are bots, the turn
@@ -148,16 +148,18 @@ export function timeOutTurn(session: LocalSession): LocalSession {
   return next;
 }
 
-/** Plays every bot turn that is due, stopping at the next human or the end of the game. */
-export function playBotTurns(session: LocalSession): LocalSession {
-  const { state: game } = runBotTurns(
-    session.game,
-    mapFor(session),
-    (playerId) => session.botPlayerIds.includes(playerId),
-    undefined,
-    () => session.botDifficulty
-  );
+export function botTurnInput(session: LocalSession): BotTurnInput {
+  return { game: session.game, config: mapFor(session), botPlayerIds: session.botPlayerIds, difficulty: session.botDifficulty };
+}
+
+/** The session once the bots have played their way to `game`. */
+export function finishBotTurns(session: LocalSession, game: GameState): LocalSession {
   return { ...session, game, visibility: visibilityAfter(session, game), previousTurn: { kind: "botPlayed", playerId: getCurrentPlayer(session.game).id } };
+}
+
+/** Plays every bot turn that is due, here and now. */
+export function playBotTurns(session: LocalSession): LocalSession {
+  return finishBotTurns(session, runBotTurnInput(botTurnInput(session)));
 }
 
 export function showHand(session: LocalSession): LocalSession {

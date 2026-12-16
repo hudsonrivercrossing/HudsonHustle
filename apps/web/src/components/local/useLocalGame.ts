@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import type { GameAction } from "@hudson-hustle/game-core";
 import type { LocalStartSetup } from "./localGame.utils";
+import { playBotTurnsInBackground } from "./botTurns";
 import {
   actInSession,
   clearSavedSession,
   isBotTurn,
   passLaptop,
-  playBotTurns,
   readSavedSession,
   rematchSession,
   saveSession,
@@ -80,15 +80,24 @@ export function useLocalGame({ onProblem }: UseLocalGameOptions) {
     if (!session || !isBotTurn(session) || session.game === stuckGame) {
       return;
     }
+    // The bots think on a worker; an answer that arrives after the table has moved on is dropped.
+    let current = true;
     const timeout = window.setTimeout(() => {
-      try {
-        setSession(playBotTurns(session));
-      } catch {
-        onProblem("A bot could not finish its turn. Leave this game from the menu and start a new one.");
-        setStuckGame(session.game);
-      }
+      playBotTurnsInBackground(session).then(
+        (next) => {
+          if (current) setSession(next);
+        },
+        () => {
+          if (!current) return;
+          onProblem("A bot could not finish its turn. Leave this game from the menu and start a new one.");
+          setStuckGame(session.game);
+        }
+      );
     }, BOT_TURN_DELAY_MS);
-    return () => window.clearTimeout(timeout);
+    return () => {
+      current = false;
+      window.clearTimeout(timeout);
+    };
   }, [onProblem, session, stuckGame]);
 
   return {
