@@ -92,6 +92,24 @@ Findings so far:
 
   The laptop slept during this run, so its per-decision times were not usable. They were measured again separately.
 
+- **Thinking within a budget.** Each decision now spends at most 6,000 simulated actions, with at least 6 and at most 48 worlds. Moves clearly worse than the heuristic's are dropped after the minimum worlds, so the budget goes to close calls.
+
+  Timing, measured with three games running at once on this Mac:
+
+  | Map | Mean per decision | Slowest |
+  |---|---|---|
+  | berlin | 0.37 s | 0.76 s |
+  | japan | 0.74 s | 1.11 s |
+  | china | 1.01 s | 1.66 s |
+
+  Strength over 100 games a map on seeds 20001–20100 was **63.8%**, and no map was below 56%:
+
+  | berlin | china | eighty-days | eurasia-ring | henan | japan | v0.5-river-crossings | western-regions | xiyou |
+  |---|---|---|---|---|---|---|---|---|
+  | 60.5 | 71.5 | 69.5 | 65.0 | 62.0 | 70.5 | 56.0 | 59.0 | 60.0 |
+
+- **Where the bots think.** Locally the bots think on a Web Worker; on the server, a tier that looks ahead thinks on a worker thread. Neither the page nor another room waits for them.
+
 ## Acceptance
 
 (Not yet run.)
