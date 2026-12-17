@@ -6,6 +6,8 @@ export interface ServerEnv {
   roomCreateLimitPerMinute: number;
   /** Requests one address may make about rooms per minute. A table of four uses a few dozen; the end-to-end suite uses far more. */
   roomRequestLimitPerMinute: number;
+  /** Threads expert bots think on in online rooms. Each holds its own copy of the rules in memory. */
+  botThreads: number;
 }
 
 function positiveInt(raw: string | undefined, fallback: number): number {
@@ -23,7 +25,8 @@ export function readServerEnv(): ServerEnv {
     // exports them for another project, and this server migrates whatever database it is pointed at.
     databaseUrl: process.env.DATABASE_URL?.trim() || null,
     roomCreateLimitPerMinute: positiveInt(process.env.ROOM_CREATE_LIMIT_PER_MINUTE, 10),
-    roomRequestLimitPerMinute: positiveInt(process.env.ROOM_REQUEST_LIMIT_PER_MINUTE, 300)
+    roomRequestLimitPerMinute: positiveInt(process.env.ROOM_REQUEST_LIMIT_PER_MINUTE, 300),
+    botThreads: positiveInt(process.env.BOT_THREADS, 2)
   };
 }
 

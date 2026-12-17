@@ -50,9 +50,11 @@ const lines: Record<string, string> = {
   Easy: "简单",
   Standard: "标准",
   Hard: "困难",
+  Expert: "专家",
   "Plays a simple game and stays out of your way.": "下得简单，不会来挡你的路。",
   "Builds toward its tickets at a steady pace.": "稳稳地朝自己的车票修过去。",
   "Finishes long tickets and uses stations to get through.": "能连通长车票，路被堵了会用车站借道。",
+  "Reads what its rivals are after and thinks a few turns ahead. Takes a moment each turn.": "看得出对手想修哪里，每步都往后推演几回合。每回合要想一会儿。",
   // Gateway
   "Collect cards, claim routes, connect the cities on your tickets": "收集牌，占线路，连起车票上的两座城",
   "Pass-and-play": "同屏轮流",

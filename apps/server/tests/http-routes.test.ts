@@ -17,6 +17,15 @@ describe("where rooms are kept", () => {
     expect(readServerEnv().databaseUrl).toBe("postgres://hh:pw@127.0.0.1:5432/hudson");
   });
 
+  it("thinks for expert bots on two threads unless BOT_THREADS says otherwise", () => {
+    delete process.env.BOT_THREADS;
+    expect(readServerEnv().botThreads).toBe(2);
+    process.env.BOT_THREADS = "4";
+    expect(readServerEnv().botThreads).toBe(4);
+    process.env.BOT_THREADS = "none";
+    expect(readServerEnv().botThreads).toBe(2);
+  });
+
   it("is named in the boot log without the password", () => {
     expect(describeDatabase("postgres://hh:topsecret@db.internal:5432/hudson")).toBe("db.internal:5432/hudson");
     expect(describeDatabase("not a url")).not.toContain("not a url");

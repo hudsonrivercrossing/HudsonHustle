@@ -96,9 +96,9 @@ describe("bot difficulty", () => {
     await expect(service.createRoom({ ...base, botDifficulty: "impossible" as never })).rejects.toMatchObject({ statusCode: 400 });
   });
 
-  it("lets a room of hard bots play the opening without the host waiting on anyone", async () => {
+  it.each(["hard", "expert"] as const)("lets a room of %s bots play the opening without the host waiting on anyone", async (botDifficulty) => {
     const service = new RoomService(new MemoryRoomRepository(), hudsonHustleReleasedConfigs);
-    const created = await service.createRoom({ hostName: "Ava", playerCount: 2, configId: CONFIG_ID, turnTimeLimitSeconds: 0, botSeatIds: ["seat-2"], botDifficulty: "hard" });
+    const created = await service.createRoom({ hostName: "Ava", playerCount: 2, configId: CONFIG_ID, turnTimeLimitSeconds: 0, botSeatIds: ["seat-2"], botDifficulty });
     const host = { seatId: created.seatId, playerSecret: created.playerSecret };
     await service.setReady(created.roomCode, host, true);
     const started = await service.startRoom(created.roomCode, { playerSecret: created.playerSecret });
@@ -109,5 +109,6 @@ describe("bot difficulty", () => {
     await service.applyAction(created.roomCode, host, { action: { type: "draw_card", source: "deck" } });
     const afterTurn = await service.applyAction(created.roomCode, host, { action: { type: "draw_card", source: "deck" } });
     expect(afterTurn.game?.players[afterTurn.game.activePlayerIndex].id).toBe("player-1");
-  });
+    // Expert thinks each move on a thread of its own, which takes a moment to start.
+  }, 30_000);
 });

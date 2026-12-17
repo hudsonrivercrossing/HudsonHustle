@@ -14,6 +14,7 @@ import type {
 } from "@hudson-hustle/game-core";
 import { hudsonHustleReleasedConfigs } from "@hudson-hustle/game-data";
 import { readServerEnv } from "./env.js";
+import { ThreadBotThinker } from "./bot-thinker.js";
 import { MemoryRoomRepository } from "./persistence/memory-room-repository.js";
 import { PostgresRoomRepository } from "./persistence/postgres-room-repository.js";
 import type { RoomRepository } from "./persistence/types.js";
@@ -211,7 +212,8 @@ export async function createServerApp() {
       const seatChannel = `${roomCode}:${seatId}`;
       io?.to(seatChannel).emit("game:error", { message: "The host freed your seat.", code: "seat_removed" });
       io?.in(seatChannel).socketsLeave([roomCode, seatChannel]);
-    }
+    },
+    new ThreadBotThinker({ threads: env.botThreads })
   );
 
   /** What a client is told about a failure: the room's own refusals as written, anything else logged and kept private. */

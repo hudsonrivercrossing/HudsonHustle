@@ -1,5 +1,6 @@
 import { trainCardColors, type GameAction, type MapConfig, type RouteDef, type TrainCard, type TrainCardColor } from "./types.js";
 import { chooseHardAction } from "./bot-hard.js";
+import { chooseExpertAction } from "./bot-expert.js";
 import { canTakeMarketCard, scoreTickets } from "./rules.js";
 import {
   canAffordRoute,
@@ -11,10 +12,12 @@ import {
   getAvailableRoutes,
   plainRouteCost,
   type BotDecisionContext,
+  type BotTier,
   type SeatTicket
 } from "./bot-shared.js";
 
-export { botDifficulties, type BotDecisionContext, type BotDifficulty } from "./bot-shared.js";
+export { botDifficulties, botTiers, type BotDecisionContext, type BotDifficulty, type BotTier } from "./bot-shared.js";
+export { chooseExpertAction, expertTuning, type ExpertTuning } from "./bot-expert.js";
 
 interface TicketPlan {
   ticket: SeatTicket;
@@ -50,13 +53,19 @@ const standardTuning = {
   ticketTrainWeight: 3
 };
 
+/** Whether a tier looks ahead, and so may think for a few seconds: run it where waiting blocks nothing. */
+export function botThinksAhead(difficulty: BotTier | undefined): boolean {
+  return difficulty === "expert";
+}
+
 export function chooseBotAction(context: BotDecisionContext): GameAction {
   const difficulty = context.difficulty ?? "standard";
   if (difficulty === "easy") {
     return chooseEasyAction(context);
   }
-  // The hard bot plans from its own seat; without one it has nothing to plan and plays standard.
-  return (difficulty === "hard" ? chooseHardAction(context) : null) ?? chooseStandardAction(context);
+  // The hard and expert bots plan from their own seat; without one they have nothing to plan and play standard.
+  const planned = difficulty === "expert" ? chooseExpertAction(context) : difficulty === "hard" ? chooseHardAction(context) : null;
+  return planned ?? chooseStandardAction(context);
 }
 
 /**

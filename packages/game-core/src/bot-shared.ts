@@ -11,15 +11,19 @@ import {
 import type { PublicGameState, SeatPrivateState } from "./multiplayer.js";
 import { canPay, canTakeMarketCard, isRouteOpen, stationCost } from "./rules.js";
 
-export const botDifficulties = ["easy", "standard", "hard"] as const;
+export const botDifficulties = ["easy", "standard", "hard", "expert"] as const;
 export type BotDifficulty = (typeof botDifficulties)[number];
+
+/** Every tier the bots can play. All are offered at the table; a tier being proven would join here first. */
+export const botTiers = botDifficulties;
+export type BotTier = BotDifficulty;
 
 export interface BotDecisionContext {
   config: MapConfig;
   game: PublicGameState;
   privateState: SeatPrivateState;
   /** Which tier decides. Absent means "standard". */
-  difficulty?: BotDifficulty;
+  difficulty?: BotTier;
 }
 
 export type SeatTicket = SeatPrivateState["tickets"][number];
@@ -87,7 +91,16 @@ export function findShortestPath(
   distances.set(from, 0);
 
   while (queue.size > 0) {
-    const current = [...queue].sort((left, right) => (distances.get(left) ?? Number.POSITIVE_INFINITY) - (distances.get(right) ?? Number.POSITIVE_INFINITY))[0];
+    // The nearest city still queued; on a tie, the first in queue order.
+    let current: string | undefined;
+    let nearest = Number.POSITIVE_INFINITY;
+    for (const city of queue) {
+      const distance = distances.get(city) ?? Number.POSITIVE_INFINITY;
+      if (current === undefined || distance < nearest) {
+        current = city;
+        nearest = distance;
+      }
+    }
     if (!current || distances.get(current) === Number.POSITIVE_INFINITY) {
       break;
     }

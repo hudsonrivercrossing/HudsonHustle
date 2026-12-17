@@ -1,6 +1,7 @@
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import {
   botDifficulties,
+  botThinksAhead,
   chooseBotAction,
   gameFitsMap,
   timeoutAction,
@@ -43,6 +44,7 @@ import type {
 } from "./persistence/types.js";
 
 import { SystemTurnClock, type TurnClock } from "./turn-clock.js";
+import { ThreadBotThinker, type BotThinker } from "./bot-thinker.js";
 
 type RoomTimerCallback = (roomCode: string, deadlineAt: number | null) => void;
 
@@ -295,7 +297,9 @@ export class RoomService {
      */
     private readonly onGameStarted?: GameStartedCallback,
     /** Called when the host frees a seat, so the connections that held it can be told and let go. */
-    private readonly onSeatRemoved?: (roomCode: string, seatId: string) => void
+    private readonly onSeatRemoved?: (roomCode: string, seatId: string) => void,
+    /** Where bots that think for a while choose their moves: a worker thread unless a test says otherwise. */
+    private readonly botThinker: BotThinker = new ThreadBotThinker()
   ) {}
 
   /** The tail of each room's work queue. A room's requests run strictly one after another. */
@@ -1060,17 +1064,15 @@ export class RoomService {
     return room.seats.find((seat) => seat.playerId === activePlayer.id) ?? null;
   }
 
-  private getNextServerControlledAction(room: ServerRoom, seat: StoredSeatRecord): GameAction {
+  private async getNextServerControlledAction(room: ServerRoom, seat: StoredSeatRecord): Promise<GameAction> {
     invariant(room.game, "Missing game state.");
     const privateState = buildPrivateState(room, seat);
     invariant(privateState, "Server-controlled seat is missing private state.", 500, "invalid_room_state");
 
-    return chooseBotAction({
-      config: getHudsonHustleMapByConfigId(room.configId),
-      game: toPublicGameState(room.game),
-      privateState,
-      difficulty: seat.controllerState.ownership === "server" ? seat.controllerState.difficulty : undefined
-    });
+    const difficulty = seat.controllerState.ownership === "server" ? seat.controllerState.difficulty : undefined;
+    const context = { config: getHudsonHustleMapByConfigId(room.configId), game: toPublicGameState(room.game), privateState, difficulty };
+    // The expert looks ahead for up to a few seconds, so it thinks on a thread; the others decide at once.
+    return botThinksAhead(difficulty) ? this.botThinker.choose(context) : chooseBotAction(context);
   }
 
   private async runServerControlledTurns(room: ServerRoom): Promise<void> {
@@ -1084,8 +1086,14 @@ export class RoomService {
         return;
       }
 
+      const asked = room.game;
       try {
-        this.applySeatAction(room, activeSeat, this.getNextServerControlledAction(room, activeSeat));
+        const action = await this.getNextServerControlledAction(room, activeSeat);
+        if (room.game !== asked) {
+          // The table moved on while the bot was thinking; ask again about the table as it is now.
+          continue;
+        }
+        this.applySeatAction(room, activeSeat, action);
       } catch (error) {
         // A bot's mistake is not the fault of the player who just moved. Play the bot's turn the way an
         // absent player's is played, and leave the trace in the log.

@@ -11,6 +11,7 @@ import {
   routePoints,
   scoreTickets,
   stationCost,
+  trainDeckCounts,
   triggersFinalRound,
   tunnelSurcharge
 } from "./rules.js";
@@ -90,13 +91,10 @@ export function getLogEntriesSince(game: { log: string[]; logSequence: number },
 function buildTrainDeck(): TrainCard[] {
   const deck: TrainCard[] = [];
   let counter = 0;
-  for (const color of trainCardColors) {
-    for (let index = 0; index < 12; index += 1) {
+  for (const [color, count] of trainDeckCounts()) {
+    for (let index = 0; index < count; index += 1) {
       deck.push({ id: `card-${counter++}`, color });
     }
-  }
-  for (let index = 0; index < 14; index += 1) {
-    deck.push({ id: `card-${counter++}`, color: "locomotive" });
   }
   return deck;
 }
@@ -240,8 +238,43 @@ export function getTicketProgress(state: GameState, config: MapConfig, playerId:
   return player.tickets.map((ticket) => ({ ticket, completed: completed.has(ticket.id) }));
 }
 
+/**
+ * A copy of the state a reducer may change freely. Every list and every object a reducer changes
+ * is copied; cards, tickets and recorded events are never changed in place, so they are shared.
+ * This runs on every action, and bots look ahead by playing whole games, so it must stay cheap.
+ */
+function cloneGameState(state: GameState): GameState {
+  return {
+    ...state,
+    players: state.players.map((player) => ({
+      ...player,
+      hand: [...player.hand],
+      tickets: [...player.tickets],
+      pendingTickets: [...player.pendingTickets],
+      endgame: player.endgame && {
+        ...player.endgame,
+        completedTicketIds: [...player.endgame.completedTicketIds],
+        failedTicketIds: [...player.endgame.failedTicketIds]
+      }
+    })),
+    routeClaims: state.routeClaims.map((claim) => ({ ...claim, cardsSpent: [...claim.cardsSpent] })),
+    stations: state.stations.map((station) => ({ ...station })),
+    trainDeck: [...state.trainDeck],
+    discardPile: [...state.discardPile],
+    market: [...state.market],
+    regularTickets: [...state.regularTickets],
+    longTickets: [...state.longTickets],
+    discardedTickets: [...state.discardedTickets],
+    turn: { ...state.turn, latestTunnelReveal: [...state.turn.latestTunnelReveal] },
+    rngState: typeof state.rngState === "number" ? state.rngState : [...state.rngState],
+    log: [...state.log],
+    events: [...state.events],
+    moves: state.moves && [...state.moves]
+  };
+}
+
 function finishGame(state: GameState, config: MapConfig): GameState {
-  const nextState = structuredClone(state) as GameState;
+  const nextState = cloneGameState(state);
   nextState.phase = "gameOver";
   nextState.turn.stage = "idle";
   nextState.turn.summary = "Game over.";
@@ -358,7 +391,7 @@ export function startGame(config: MapConfig, setup: GameSetup): GameState {
 
 export function reduceGame(state: GameState, untrustedAction: GameAction, config: MapConfig): GameState {
   const action = parseGameAction(untrustedAction);
-  const nextState = structuredClone(state) as GameState;
+  const nextState = cloneGameState(state);
   const player = getPlayer(nextState);
 
   switch (action.type) {

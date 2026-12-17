@@ -18,7 +18,20 @@ import {
 import { longestTrail, paymentSpend, routePoints, scoreTickets, stationCost as ruleStationCost, triggersFinalRound } from "./rules.js";
 
 
-const tuning = {
+/** The numbers the hard bot plays by. The expert bot plays the same steps by its own. */
+export interface HardTuning {
+  borrowCost: number;
+  openingTrainBudget: number;
+  ticketTrainPrice: number;
+  rivalNearEnd: number;
+  ticketDrawMinTrains: number;
+  ticketDrawMaxHeld: number;
+  spareClaimMinLength: number;
+  longestPathTrainValue: number;
+  longestPathReach: number;
+}
+
+export const hardTuning: HardTuning = {
   /** Path cost of borrowing a rival's route through a station, in train-lengths. */
   borrowCost: 5,
   /** Trains the opening ticket choice may commit to. The rest is slack for detours. */
@@ -41,8 +54,13 @@ const tuning = {
 
 type CardCounts = Map<TrainCardFace, number>;
 
-interface Board {
+export interface Board {
   context: BotDecisionContext;
+  tuning: HardTuning;
+  /** Cards a claim should have in hand before trying it. Absent means the hard bot's rule. */
+  cardsWanted?: (board: Board, route: RouteDef) => number;
+  /** Points added to a route outside the plan. Absent means none, as the hard bot plays. */
+  spareBonus?: (route: RouteDef) => number;
   me: PublicPlayerState;
   counts: CardCounts;
   ownRoutes: RouteDef[];
@@ -60,12 +78,12 @@ interface Board {
   rivalLongestPath: number;
 }
 
-interface StationStep {
+export interface StationStep {
   cityId: string;
   ticketId: string;
 }
 
-interface Plan {
+export interface Plan {
   /** Open routes still to claim, most important first. */
   claims: RouteDef[];
   /** Stations still to build so that a planned borrow counts. */
@@ -74,6 +92,8 @@ interface Plan {
   deadTickets: SeatTicket[];
   /** Tickets with claims still to make, by ticket id. */
   openClaimsByTicket: Map<string, number>;
+  /** The points of every ticket that needs each planned claim, by route id. */
+  claimWeight: Map<string, number>;
   trains: number;
 }
 
@@ -115,7 +135,7 @@ export function chooseHardAction(context: BotDecisionContext): GameAction | null
   return chooseDraw(board, plan);
 }
 
-function readBoard(context: BotDecisionContext): Board | null {
+export function readBoard(context: BotDecisionContext, tuning: HardTuning = hardTuning): Board | null {
   const { config, game, privateState } = context;
   const me = game.players.find((player) => player.id === privateState.playerId);
   if (!me) {
@@ -142,6 +162,7 @@ function readBoard(context: BotDecisionContext): Board | null {
   );
   return {
     context,
+    tuning,
     me,
     counts: countHand(privateState.hand),
     ownRoutes,
@@ -164,7 +185,7 @@ function readBoard(context: BotDecisionContext): Board | null {
  * Routes each unfinished ticket, dearest first, over owned routes (free), routes already planned
  * (free), open routes (their length) and rival routes a station could borrow (a flat price).
  */
-function planTickets(board: Board, tickets: SeatTicket[], trainBudget: number): Plan {
+export function planTickets(board: Board, tickets: SeatTicket[], trainBudget: number): Plan {
   const { config, game } = board.context;
   const { completedIds } = scoreTickets(config, game.routeClaims, game.stations, board.me.id, tickets);
   const unfinished = tickets
@@ -175,7 +196,7 @@ function planTickets(board: Board, tickets: SeatTicket[], trainBudget: number): 
   const plannedClaims = new Map<string, { route: RouteDef; weight: number }>();
   const plannedBorrowIds = new Set<string>();
   const stationCitiesInUse = new Set<string>();
-  const plan: Plan = { claims: [], stations: [], deadTickets: [], openClaimsByTicket: new Map(), trains: 0 };
+  const plan: Plan = { claims: [], stations: [], deadTickets: [], openClaimsByTicket: new Map(), claimWeight: new Map(), trains: 0 };
 
   const stationCityFor = (route: RouteDef, taken: Set<string>): string | null => {
     const ends = [route.from, route.to];
@@ -191,7 +212,7 @@ function planTickets(board: Board, tickets: SeatTicket[], trainBudget: number): 
       return 0;
     }
     if (board.rivalIds.has(route.id)) {
-      return tuning.borrowCost;
+      return board.tuning.borrowCost;
     }
     return route.length + (route.type === "tunnel" ? 1 : 0) + (route.locomotiveCost ?? 0) * 0.5;
   };
@@ -251,6 +272,7 @@ function planTickets(board: Board, tickets: SeatTicket[], trainBudget: number): 
     }
   }
 
+  plannedClaims.forEach((entry, routeId) => plan.claimWeight.set(routeId, entry.weight));
   plan.claims = [...plannedClaims.values()]
     .sort((left, right) => right.weight - left.weight || right.route.length - left.route.length || left.route.id.localeCompare(right.route.id))
     .map((entry) => entry.route);
@@ -258,12 +280,12 @@ function planTickets(board: Board, tickets: SeatTicket[], trainBudget: number): 
 }
 
 /** Keeps the ticket set worth most after paying for the trains and stations its plan needs. */
-function chooseTickets(board: Board, minimumKept: number): string[] {
+export function chooseTickets(board: Board, minimumKept: number): string[] {
   const { privateState, game } = board.context;
   const offered = privateState.pendingTickets;
   const opening = game.phase === "initialTickets";
-  const trainBudget = Math.min(board.me.trainsLeft - 1, opening ? tuning.openingTrainBudget : board.me.trainsLeft - 1);
-  const ticketPrice = board.rivalNearEnd ? tuning.ticketTrainPrice * 3 : tuning.ticketTrainPrice;
+  const trainBudget = Math.min(board.me.trainsLeft - 1, opening ? board.tuning.openingTrainBudget : board.me.trainsLeft - 1);
+  const ticketPrice = board.rivalNearEnd ? board.tuning.ticketTrainPrice * 3 : board.tuning.ticketTrainPrice;
 
   let best: { ids: string[]; value: number } | null = null;
   for (let size = Math.min(minimumKept, offered.length); size <= offered.length; size += 1) {
@@ -290,7 +312,10 @@ function canPay(counts: CardCounts, color: TrainCardColor, total: number, minimu
 }
 
 /** Cards a claim should have in hand before trying: a tunnel may ask for more than its length. */
-function cardsWanted(board: Board, route: RouteDef): number {
+export function cardsWanted(board: Board, route: RouteDef): number {
+  if (board.cardsWanted) {
+    return board.cardsWanted(board, route);
+  }
   const deckCanReveal = board.context.game.trainDeckCount + board.context.game.discardCount > 0;
   const cautious = route.type === "tunnel" && deckCanReveal && !board.closing && !board.rivalNearEnd;
   return route.length + (cautious ? 1 : 0);
@@ -300,7 +325,7 @@ function cardsWanted(board: Board, route: RouteDef): number {
  * Sets cards aside for `routes` in order and reports what is left over and what is still missing.
  * Colored routes are served first so a gray route does not eat the cards a colored one needs.
  */
-function reserveCards(board: Board, routes: RouteDef[]): { spare: CardCounts; missing: Map<TrainCardFace, number>; shortBy: Map<string, number> } {
+export function reserveCards(board: Board, routes: RouteDef[]): { spare: CardCounts; missing: Map<TrainCardFace, number>; shortBy: Map<string, number> } {
   const spare: CardCounts = new Map(board.counts);
   const missing = new Map<TrainCardFace, number>();
   const shortBy = new Map<string, number>();
@@ -337,7 +362,7 @@ function largestPile(counts: CardCounts): TrainCardColor {
  * The color to pay for `route` with, or null when it cannot be paid. Prefers cards no other
  * planned route is waiting for, then fewer locomotives, then the smallest pile that is enough.
  */
-function choosePaymentColor(board: Board, route: RouteDef, otherPlanned: RouteDef[], cards: number): TrainCardColor | null {
+export function choosePaymentColor(board: Board, route: RouteDef, otherPlanned: RouteDef[], cards: number): TrainCardColor | null {
   if (board.me.trainsLeft < route.length) {
     return null;
   }
@@ -364,11 +389,11 @@ function choosePaymentColor(board: Board, route: RouteDef, otherPlanned: RouteDe
   return options[0]?.color ?? null;
 }
 
-function stationCost(board: Board): number {
+export function stationCost(board: Board): number {
   return ruleStationCost(board.context.config.settings.stationsPerPlayer, board.me.stationsLeft);
 }
 
-function chooseStationColor(board: Board, counts: CardCounts = board.counts): TrainCardColor | null {
+export function chooseStationColor(board: Board, counts: CardCounts = board.counts): TrainCardColor | null {
   if (board.me.stationsLeft <= 0) {
     return null;
   }
@@ -387,26 +412,26 @@ function chooseStationColor(board: Board, counts: CardCounts = board.counts): Tr
 // Turn choices
 
 /** The bot's longest path once `route` is added to its network. */
-function longestPathWith(board: Board, route: RouteDef): number {
+export function longestPathWith(board: Board, route: RouteDef): number {
   const touchesNetwork = board.ownRoutes.some((own) => [own.from, own.to].some((city) => city === route.from || city === route.to));
   return touchesNetwork ? longestTrail([...board.ownRoutes, route]) : Math.max(board.longestPath, route.length);
 }
 
 /** What a route outside the plan is worth: its points, plus its reach toward the longest-path bonus. */
-function spareValue(board: Board, route: RouteDef): number {
-  const points = routePoints(route.length);
-  if (board.rivalLongestPath - board.longestPath > tuning.longestPathReach) {
+export function spareValue(board: Board, route: RouteDef): number {
+  const points = routePoints(route.length) + (board.spareBonus?.(route) ?? 0);
+  if (board.rivalLongestPath - board.longestPath > board.tuning.longestPathReach) {
     return points;
   }
-  return points + (longestPathWith(board, route) - board.longestPath) * tuning.longestPathTrainValue;
+  return points + (longestPathWith(board, route) - board.longestPath) * board.tuning.longestPathTrainValue;
 }
 
-function wouldEndOwnGame(board: Board, route: RouteDef): boolean {
+export function wouldEndOwnGame(board: Board, route: RouteDef): boolean {
   return triggersFinalRound(board.me.trainsLeft - route.length);
 }
 
 /** Claims the most important planned route it can pay for, or builds a planned station. */
-function choosePlannedStep(board: Board, plan: Plan): GameAction | null {
+export function choosePlannedStep(board: Board, plan: Plan): GameAction | null {
   for (const route of plan.claims) {
     const color = choosePaymentColor(board, route, plan.claims, cardsWanted(board, route));
     if (!color) {
@@ -431,18 +456,18 @@ function choosePlannedStep(board: Board, plan: Plan): GameAction | null {
 }
 
 /** With every ticket settled and trains to spare, more tickets are the best source of points. */
-function chooseTicketDraw(board: Board, plan: Plan): GameAction | null {
+export function chooseTicketDraw(board: Board, plan: Plan): GameAction | null {
   const { game, privateState } = board.context;
   const settled = plan.claims.length === 0 && plan.stations.length === 0;
-  const roomToBuild = board.me.trainsLeft >= tuning.ticketDrawMinTrains && !board.rivalNearEnd && !board.closing;
-  if (settled && roomToBuild && game.regularTicketsCount > 0 && privateState.tickets.length < tuning.ticketDrawMaxHeld) {
+  const roomToBuild = board.me.trainsLeft >= board.tuning.ticketDrawMinTrains && !board.rivalNearEnd && !board.closing;
+  if (settled && roomToBuild && game.regularTicketsCount > 0 && privateState.tickets.length < board.tuning.ticketDrawMaxHeld) {
     return { type: "draw_tickets" };
   }
   return null;
 }
 
 /** A route outside the plan, paid for with cards and trains the plan does not need. */
-function chooseSpareClaim(board: Board, plan: Plan): GameAction | null {
+export function chooseSpareClaim(board: Board, plan: Plan): GameAction | null {
   const settled = plan.claims.length === 0 && plan.stations.length === 0;
   const planned = new Set(plan.claims.map((route) => route.id));
   const { spare } = reserveCards(board, plan.claims);
@@ -450,7 +475,7 @@ function chooseSpareClaim(board: Board, plan: Plan): GameAction | null {
 
   const options = board.openRoutes
     .filter((route) => !planned.has(route.id))
-    .filter((route) => settled || (route.length >= tuning.spareClaimMinLength && board.me.trainsLeft - plan.trains - route.length >= 1 && !wouldEndOwnGame(board, route)))
+    .filter((route) => settled || (route.length >= board.tuning.spareClaimMinLength && board.me.trainsLeft - plan.trains - route.length >= 1 && !wouldEndOwnGame(board, route)))
     .map((route) => ({ route, color: choosePaymentColor(spareBoard, route, [], cardsWanted(board, route)) }))
     .filter((option): option is { route: RouteDef; color: TrainCardColor } => option.color !== null)
     .map((option) => ({ ...option, value: spareValue(board, option.route) }))
@@ -458,7 +483,7 @@ function chooseSpareClaim(board: Board, plan: Plan): GameAction | null {
   return options[0] ? { type: "claim_route", routeId: options[0].route.id, color: options[0].color } : null;
 }
 
-function chooseAnyClaim(board: Board): GameAction | null {
+export function chooseAnyClaim(board: Board): GameAction | null {
   for (const route of [...board.openRoutes].sort((left, right) => right.length - left.length || left.id.localeCompare(right.id))) {
     const color = choosePaymentColor(board, route, [], route.length);
     if (color) {
@@ -472,7 +497,7 @@ function chooseAnyClaim(board: Board): GameAction | null {
  * The last turn: tries every claim and every station the hand can pay for and takes the one
  * that adds most to the final score. Returns null when nothing adds anything.
  */
-function chooseClosingAction(board: Board): GameAction | null {
+export function chooseClosingAction(board: Board): GameAction | null {
   const { config, game, privateState } = board.context;
   const ticketTotal = (claims = game.routeClaims, stations = game.stations): number =>
     scoreTickets(config, claims, stations, board.me.id, privateState.tickets).total;
@@ -519,7 +544,16 @@ function chooseClosingAction(board: Board): GameAction | null {
 }
 
 /** Takes the face-up card the plan is waiting for, otherwise draws blind. */
-function chooseDraw(board: Board, plan: Plan): GameAction {
+export function chooseDraw(board: Board, plan: Plan): GameAction {
+  const wanted = scoreMarket(board, plan);
+  if (wanted[0]) {
+    return { type: "draw_card", source: "market", marketIndex: wanted[0].marketIndex };
+  }
+  return drawBlindOrLastResort(board.context);
+}
+
+/** The face-up cards worth taking for the plan, best first; cards worth nothing are left out. */
+export function scoreMarket(board: Board, plan: Plan): Array<{ marketIndex: number; score: number }> {
   const { game } = board.context;
   const targets = plan.claims.length > 0 ? plan.claims : chooseSpareTargets(board);
   const { missing, shortBy } = reserveCards(board, targets);
@@ -539,15 +573,11 @@ function chooseDraw(board: Board, plan: Plan): GameAction {
     })
     .filter((candidate) => candidate.score > 0)
     .sort((left, right) => right.score - left.score || left.marketIndex - right.marketIndex);
-
-  if (wanted[0]) {
-    return { type: "draw_card", source: "market", marketIndex: wanted[0].marketIndex };
-  }
-  return drawBlindOrLastResort(board.context);
+  return wanted;
 }
 
 /** With no ticket left to build, collect for the open routes that score most. */
-function chooseSpareTargets(board: Board): RouteDef[] {
+export function chooseSpareTargets(board: Board): RouteDef[] {
   return board.openRoutes
     .filter((route) => route.length <= board.me.trainsLeft)
     .map((route) => ({ route, value: spareValue(board, route) }))

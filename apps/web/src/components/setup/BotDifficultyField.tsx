@@ -5,10 +5,11 @@ import { FormField } from "../ui/primitives/FormField";
 const descriptions: Record<BotDifficulty, string> = {
   easy: "Plays a simple game and stays out of your way.",
   standard: "Builds toward its tickets at a steady pace.",
-  hard: "Finishes long tickets and uses stations to get through."
+  hard: "Finishes long tickets and uses stations to get through.",
+  expert: "Reads what its rivals are after and thinks a few turns ahead. Takes a moment each turn."
 };
 
-export const botDifficultyLabels: Record<BotDifficulty, string> = { easy: "Easy", standard: "Standard", hard: "Hard" };
+export const botDifficultyLabels: Record<BotDifficulty, string> = { easy: "Easy", standard: "Standard", hard: "Hard", expert: "Expert" };
 
 interface BotDifficultyFieldProps {
   value: BotDifficulty;
