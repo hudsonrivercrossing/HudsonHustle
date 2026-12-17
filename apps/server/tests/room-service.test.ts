@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { botName, getHudsonHustleMapByConfigId, hudsonHustleReleasedConfigs } from "@hudson-hustle/game-data";
 import { MemoryRoomRepository } from "../src/persistence/memory-room-repository";
-import { RoomService } from "../src/room-service";
+import { chooseBotAction, type BotDecisionContext, type GameAction } from "@hudson-hustle/game-core";
+import { RoomService, type RoomUpdate } from "../src/room-service";
 
 describe("RoomService", () => {
 
@@ -1507,5 +1508,66 @@ describe("bot seat names", () => {
         expect(snapshot.privateState.seatId).toBe(seatId);
       }
     });
+  });
+});
+
+describe("what the table sees while a bot thinks", () => {
+  it("sends a player's move to the table before an expert bot has finished thinking", async () => {
+    // A thinker that answers at once, until `hold` is set; then each question waits to be let go.
+    const held: Array<() => void> = [];
+    let hold = false;
+    const thinker = {
+      choose: (context: BotDecisionContext) =>
+        new Promise<GameAction>((resolve) => {
+          const answer = () => resolve(chooseBotAction(context));
+          if (hold) {
+            held.push(answer);
+          } else {
+            answer();
+          }
+        })
+    };
+    const updates: RoomUpdate[] = [];
+    const service = new RoomService(
+      new MemoryRoomRepository(),
+      hudsonHustleReleasedConfigs,
+      (_roomCode, update) => updates.push(update),
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      thinker
+    );
+    const created = await service.createRoom({
+      hostName: "Ava",
+      playerCount: 2,
+      configId: "v0.5-river-crossings",
+      turnTimeLimitSeconds: 0,
+      botSeatIds: ["seat-2"],
+      botDifficulty: "expert"
+    });
+    const host = { seatId: created.seatId, playerSecret: created.playerSecret };
+    const send = (action: GameAction) => service.applyAction(created.roomCode, host, { roomCode: created.roomCode, ...host, action });
+    await service.setReady(created.roomCode, host, true);
+    const started = await service.startRoom(created.roomCode, { playerSecret: created.playerSecret });
+    await send({ type: "select_initial_tickets", keptTicketIds: started.snapshot.privateState?.pendingTickets.slice(0, 2).map((ticket) => ticket.id) ?? [] });
+    const handBefore = (await service.getSnapshot(created.roomCode, host)).game?.players[0]?.handCount ?? 0;
+
+    await send({ type: "draw_card", source: "deck" });
+    hold = true;
+    const secondDraw = send({ type: "draw_card", source: "deck" });
+    await vi.waitFor(() => expect(held.length).toBe(1));
+
+    // The bot is still thinking, and the table already shows the second card in Ava's hand and the bot to move.
+    const latest = updates.at(-1);
+    expect(latest?.room.activeSeatId).toBe("seat-2");
+    expect(latest?.game?.players[0]?.handCount).toBe(handBefore + 2);
+    expect(latest?.privateStates.find((state) => state.seatId === host.seatId)?.hand).toBeDefined();
+
+    hold = false;
+    held.forEach((answer) => answer());
+    await secondDraw;
+    expect(updates.at(-1)?.room.activeSeatId).toBe(host.seatId);
   });
 });
