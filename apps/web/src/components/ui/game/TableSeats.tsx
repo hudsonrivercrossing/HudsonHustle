@@ -26,6 +26,7 @@ export function TableSeats({ seats, activePlayerId, viewerPlayerId, playerPalett
     <ul className="table-seats" aria-label={words.reword("Players")}>
       {seats.map((seat) => {
         const active = seat.id === activePlayerId;
+        const counts = `${seat.trainsLeft} ${words.train(2)} · ${seat.stationsLeft} ${words.station(seat.stationsLeft)} · ${seat.ticketCount} ${words.ticket(seat.ticketCount)}`;
         return (
           <li
             key={seat.id}
@@ -41,8 +42,8 @@ export function TableSeats({ seats, activePlayerId, viewerPlayerId, playerPalett
                 {seat.name}
                 {seat.id === viewerPlayerId ? <span className="table-seat__you">{words.reword(" (you)")}</span> : null}
               </strong>
-              <span className="table-seat__counts">
-                {seat.trainsLeft} {words.train(2)} · {seat.stationsLeft} {words.station(seat.stationsLeft)} · {seat.ticketCount} {words.ticket(seat.ticketCount)}
+              <span className="table-seat__counts" title={counts}>
+                {counts}
               </span>
             </span>
             <span className="table-seat__score" aria-label={words.say("score", { points: seat.score })}>

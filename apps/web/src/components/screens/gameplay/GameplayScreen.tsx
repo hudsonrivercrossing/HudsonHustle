@@ -55,7 +55,7 @@ import { canDrawCards, describeRouteCost, describeTunnelRisk, getRouteUnavailabl
 import { useCardFlight } from "./useCardFlight";
 import { useDrawnCardHighlight } from "./useDrawnCardHighlight";
 import { useFullScreen, useScreenAwake } from "./useImmersive";
-import { buzzFor, useBoardFollow, usePanHint, usePhoneTable } from "./phoneTable";
+import { buzzFor, foldsTableMenu, NARROW_DESK, useBoardFollow, useMediaMatch, usePanHint, usePhoneTable } from "./phoneTable";
 import { useClaimQuote } from "./claimQuote";
 import { useTunnelReveal } from "./useTunnelReveal";
 
@@ -142,6 +142,7 @@ export function GameplayScreen({
   const fullScreen = useFullScreen();
   const [wholeMap, setWholeMap] = useState(false);
   const phoneTable = usePhoneTable();
+  const narrowDesk = useMediaMatch(NARROW_DESK);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const boardRef = useRef<HTMLDivElement | null>(null);
@@ -424,7 +425,7 @@ export function GameplayScreen({
           {lastMove ? words.show(lastMove) : null}
         </p>
         <TurnIndicator label={words.show(turnLabel)} timerLabel={timerLabel ? words.show(timerLabel) : null} data-tour-target="turn" />
-        <div className="tabletop__menu" ref={menuRef} data-open={menuOpen}>
+        <div className="tabletop__menu" ref={menuRef} data-open={menuOpen} data-fold={foldsTableMenu({ phone: phoneTable, narrowDesk, seatCount: seats.length })}>
           {fullScreen.mode === "none" ? null : (
             <Button
               className="tabletop__menu-button tabletop__menu-button--icon"

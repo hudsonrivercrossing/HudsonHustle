@@ -73,7 +73,7 @@
   transition: color var(--duration-fast) var(--easing-standard), background-color var(--duration-fast) var(--easing-standard);
 }
 
-/* On a wide screen the menu is three words in a row; the button that folds them away is for phones. */
+/* On a wide screen the menu is a row of words; the button that folds them away shows only when they fold (below). */
 .tabletop .tabletop__menu-toggle.system-button,
 .tabletop__map-tools {
   display: none;
@@ -81,6 +81,43 @@
 
 .tabletop__menu-items {
   display: contents;
+}
+
+/* The menu's words fold into one Menu button when the screen says so (data-fold): on a phone, and at a
+   table of three or four on a narrower desk, where they would leave the seats no room for their names. */
+.tabletop .tabletop__menu[data-fold="true"] .tabletop__menu-toggle.system-button {
+  display: inline-flex;
+}
+
+.tabletop__menu[data-fold="true"] .tabletop__menu-items {
+  position: absolute;
+  top: calc(100% + var(--space-stack-xs));
+  right: 0;
+  z-index: var(--z-dropdown);
+  display: none;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 176px;
+  padding: var(--space-stack-xs);
+  border-radius: var(--radius-card);
+  background: var(--hud-wood-light);
+  box-shadow: 0 12px 28px var(--hud-shadow);
+}
+
+.tabletop__menu[data-fold="true"][data-open="true"] .tabletop__menu-items {
+  display: flex;
+  animation: table-menu-in var(--duration-fast) var(--easing-enter) both;
+}
+
+.tabletop .tabletop__menu[data-fold="true"] .tabletop__menu-items .tabletop__menu-button.system-button,
+.tabletop .tabletop__menu[data-fold="true"] .tabletop__menu-items .score-guide__trigger.system-button {
+  justify-content: flex-start;
+  width: 100%;
+  padding: 0 var(--space-stack-md);
+}
+
+.tabletop__menu[data-fold="true"] .tabletop__menu-items .score-guide {
+  width: 100%;
 }
 
 /* A menu item that is only a mark: square, the size of a fingertip. */
@@ -370,41 +407,6 @@
     background: var(--hud-paper);
     color: var(--hud-ink);
   }
-  /* Three words do not fit beside the turn on a phone: they fold into one. */
-  .tabletop .tabletop__menu-toggle.system-button {
-    display: inline-flex;
-  }
-
-  .tabletop__menu-items {
-    position: absolute;
-    top: calc(100% + var(--space-stack-xs));
-    right: 0;
-    z-index: var(--z-dropdown);
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    min-width: 176px;
-    padding: var(--space-stack-xs);
-    border-radius: var(--radius-card);
-    background: var(--hud-wood-light);
-    box-shadow: 0 12px 28px var(--hud-shadow);
-  }
-
-  .tabletop__menu[data-open="true"] .tabletop__menu-items {
-    display: flex;
-    animation: table-menu-in var(--duration-fast) var(--easing-enter) both;
-  }
-
-  .tabletop .tabletop__menu-items .tabletop__menu-button.system-button,
-  .tabletop .tabletop__menu-items .score-guide__trigger.system-button {
-    justify-content: flex-start;
-    width: 100%;
-    padding: 0 var(--space-stack-md);
-  }
-
-  .tabletop__menu-items .score-guide {
-    width: 100%;
-  }
 
   /* The tip card and the cards themselves already say what a turn is. */
   .turn-panel__note--idle {
@@ -482,7 +484,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tabletop__menu[data-open="true"] .tabletop__menu-items,
+  .tabletop__menu[data-fold="true"][data-open="true"] .tabletop__menu-items,
   .tabletop__pan-hint {
     animation: none;
   }
