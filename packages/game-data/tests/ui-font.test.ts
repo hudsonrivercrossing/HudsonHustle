@@ -21,7 +21,7 @@ function interfaceFaces(): Face[] {
   return [...fontsCss.matchAll(/@font-face\s*\{([^}]*)\}/g)]
     .filter((rule) => rule[1].includes('font-family: "LXGW WenKai UI"'))
     .map((rule) => ({
-      file: /url\("([^"]+)"\)/.exec(rule[1])![1],
+      file: /url\("([^"?]+)(?:\?[^"]*)?"\)/.exec(rule[1])![1],
       weight: /font-weight:\s*([^;]+);/.exec(rule[1])![1],
       ranges: /unicode-range:\s*([^;]+);/
         .exec(rule[1])![1]

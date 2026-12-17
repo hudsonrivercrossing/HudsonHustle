@@ -1,5 +1,10 @@
 # Fonts
 
+Every address of a file here carries its version (`/fonts/x.woff2?v=…`, the first 10 hex of its sha256):
+browsers keep a font for days under its address, so a file cut again under the same name must get a new
+address. After changing any file here, run `node scripts/config/font-versions.mjs`;
+`apps/web/src/styles/fonts.test.ts` fails until you do.
+
 Both files are the Latin subset as served by Google Fonts, kept here so the app loads them from its
 own address instead of a third party.
 
