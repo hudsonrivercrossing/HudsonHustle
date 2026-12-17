@@ -160,29 +160,19 @@ export async function createServerApp() {
   const roomService = new RoomService(
     repository,
     hudsonHustleReleasedConfigs,
-    (roomCode) => {
+    (roomCode, update) => {
       if (!io) {
         return;
       }
-      const reportBroadcastFailure = (error: unknown) => app.log.error({ err: error, roomCode }, "Could not broadcast room update");
-      void roomService
-        .getSnapshot(roomCode)
-        .then((snapshot) => {
-          io.to(roomCode).emit("room:update", snapshot.room);
-          if (snapshot.game) {
-            io.to(roomCode).emit("game:update:public", snapshot.game);
-          }
-        })
-        .catch(reportBroadcastFailure);
+      // Sent as soon as the change is saved: a player's move shows while the bots after them think.
+      io.to(roomCode).emit("room:update", update.room);
+      if (update.game) {
+        io.to(roomCode).emit("game:update:public", update.game);
+      }
       // Each seat's sockets share a private channel; only they receive that seat's hand and tickets.
-      void roomService
-        .getPrivateStates(roomCode)
-        .then((privateStates) => {
-          privateStates.forEach((privateState) => {
-            io.to(`${roomCode}:${privateState.seatId}`).emit("game:update:private", privateState);
-          });
-        })
-        .catch(reportBroadcastFailure);
+      update.privateStates.forEach((privateState) => {
+        io.to(`${roomCode}:${privateState.seatId}`).emit("game:update:private", privateState);
+      });
     },
     (roomCode, deadlineAt) => {
       roomDeadlines.set(roomCode, deadlineAt);

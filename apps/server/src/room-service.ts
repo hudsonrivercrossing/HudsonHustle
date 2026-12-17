@@ -280,13 +280,24 @@ function fromStoredRecord(record: StoredRoomRecord): ServerRoom {
   };
 }
 
+/**
+ * What every client of a room is sent after a change: the room, the public game, and each seat's own
+ * hand for its private channel. Built from the room as it was just saved, so it is sent at once and
+ * never waits behind the room's queue, where a bot may still be thinking.
+ */
+export interface RoomUpdate {
+  room: RoomSnapshot["room"];
+  game: RoomSnapshot["game"];
+  privateStates: SeatPrivateState[];
+}
+
 export class RoomService {
   private readonly rooms = new Map<string, ServerRoom>();
 
   constructor(
     private readonly repository: RoomRepository,
     private readonly releasedConfigs: HudsonHustleReleasedConfigSummary[],
-    private readonly onRoomChanged?: (roomCode: string) => void,
+    private readonly onRoomChanged?: (roomCode: string, update: RoomUpdate) => void,
     private readonly onTimerChanged?: RoomTimerCallback,
     private readonly onError?: (context: string, error: unknown) => void,
     private readonly clock: TurnClock = new SystemTurnClock(),
@@ -943,7 +954,11 @@ export class RoomService {
       this.clock.cancel(room.roomCode);
       throw error;
     }
-    this.onRoomChanged?.(room.roomCode);
+    this.onRoomChanged?.(room.roomCode, {
+      room: buildRoomSummary(room),
+      game: room.game ? toPublicGameState(room.game) : null,
+      privateStates: room.seats.flatMap((seat) => buildPrivateState(room, seat) ?? [])
+    });
   }
 
   /**
