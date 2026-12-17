@@ -23,7 +23,7 @@ interface FontFace {
 /** Every @font-face rule in fonts.css that names a file and a unicode-range. */
 function fontFaces(css: string): FontFace[] {
   return [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)].flatMap((rule) => {
-    const file = /url\("([^"]+)"\)/.exec(rule[1])?.[1];
+    const file = /url\("([^"?]+)(?:\?[^"]*)?"\)/.exec(rule[1])?.[1];
     const list = /unicode-range:\s*([^;]+);/.exec(rule[1])?.[1];
     if (!file || !list) {
       return [];
@@ -122,7 +122,7 @@ describe.each(hudsonHustleReleasedConfigs.map((config) => config.configId).filte
       const family = `Map Names ${hudsonHustleConfigRegistry[configId].map.mapId}`;
       const files = [...fontsCss.matchAll(/@font-face\s*\{([^}]*)\}/g)]
         .filter((rule) => rule[1].includes(`font-family: "${family}"`))
-        .map((rule) => /url\("([^"]+)"\)/.exec(rule[1])?.[1] ?? "");
+        .map((rule) => /url\("([^"?]+)(?:\?[^"]*)?"\)/.exec(rule[1])?.[1] ?? "");
       expect(files, `fonts.css has no @font-face for "${family}"`).toHaveLength(2);
       for (const file of files) {
         expect(file).toContain(`-${configId}-`);

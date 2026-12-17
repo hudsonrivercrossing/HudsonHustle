@@ -4,6 +4,7 @@
 //   node scripts/config/ui-font-subset.mjs <LXGWWenKai-Regular.ttf> <LXGWWenKai-Medium.ttf>
 //   node scripts/config/ui-font-subset.mjs --range        only print the ranges, to check fonts.css
 // Run it after changing Chinese copy, bot names, place names or stories; a test fails until you do.
+// Then run scripts/config/font-versions.mjs, so browsers that kept the old files fetch the new ones.
 // Needs `pyftsubset` (pip install fonttools brotli); set PYFTSUBSET to its path if it is not on PATH.
 // The full fonts are at https://github.com/lxgw/LxgwWenKai/releases (SIL Open Font License 1.1).
 import { execFileSync } from "node:child_process";
