@@ -6,14 +6,14 @@ import { gameInLanguage } from "./namesInLanguage";
 const newYork = getHudsonHustleMapByConfigId("v0.5-river-crossings");
 
 describe("gameInLanguage", () => {
-  const game = startGame(newYork, { playerNames: ["Ada", "Rip Van Winkle"], seed: 3 });
+  const game = startGame(newYork, { playerNames: ["Ada", "Van Winkle"], seed: 3 });
 
   it("renames bots for the reader and leaves people, and the game itself, as they were", () => {
     const shown = gameInLanguage(game, newYork, "zh");
-    expect(shown.players.map((player) => player.name)).toEqual(["Ada", "瑞普·凡·温克尔"]);
+    expect(shown.players.map((player) => player.name)).toEqual(["Ada", "瑞普"]);
     expect(shown.players[1].hand).toBe(game.players[1].hand);
     expect(shown.routeClaims).toBe(game.routeClaims);
-    expect(game.players[1].name).toBe("Rip Van Winkle");
+    expect(game.players[1].name).toBe("Van Winkle");
   });
 
   it("returns the same game when there is nothing to rename", () => {

@@ -1342,7 +1342,7 @@ describe("bot seat names", () => {
       botSeatIds: ["seat-2", "seat-3"],
       botDifficulty: "hard"
     });
-    expect(created.snapshot.room.seats.map((seat) => seat.playerName)).toEqual(["Ava", "老子", "岳飞"]);
+    expect(created.snapshot.room.seats.map((seat) => seat.playerName)).toEqual(["Ava", "岳飞", "包青天"]);
   });
 
   it("gives expert bots the top rung of the map's names", async () => {
@@ -1355,7 +1355,7 @@ describe("bot seat names", () => {
       botSeatIds: ["seat-2", "seat-3"],
       botDifficulty: "expert"
     });
-    expect(created.snapshot.room.seats.map((seat) => seat.playerName)).toEqual(["Ava", "鬼谷子", "张衡"]);
+    expect(created.snapshot.room.seats.map((seat) => seat.playerName)).toEqual(["Ava", "老子", "庄子"]);
   });
 
   describe("changing the map between games", () => {
