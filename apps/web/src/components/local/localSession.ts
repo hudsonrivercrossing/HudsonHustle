@@ -157,7 +157,7 @@ export function finishBotTurns(session: LocalSession, game: GameState): LocalSes
   return { ...session, game, visibility: visibilityAfter(session, game), previousTurn: { kind: "botPlayed", playerId: getCurrentPlayer(session.game).id } };
 }
 
-/** Plays every bot turn that is due, here and now. */
+/** Plays the turn of the bot that is to move, here and now. */
 export function playBotTurns(session: LocalSession): LocalSession {
   return finishBotTurns(session, runBotTurnInput(botTurnInput(session)));
 }
