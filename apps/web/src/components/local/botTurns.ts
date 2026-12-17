@@ -70,7 +70,7 @@ function playHere(session: LocalSession): Promise<LocalSession> {
 }
 
 /**
- * Plays every bot turn that is due and resolves with the session that follows. Bots that think
+ * Plays the turn of the bot that is to move and resolves with the session that follows; the page asks again for the next bot. Bots that think
  * ahead play on a worker; the others answer at once and play here. Without a working worker,
  * every bot plays here.
  */

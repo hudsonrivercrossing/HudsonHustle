@@ -95,6 +95,25 @@ describe("a local session", () => {
     expect(after.previousTurn).toEqual({ kind: "botPlayed", playerId: "player-3" });
   });
 
+  it("plays one bot's turn at a time, so the table shows each bot's move before the next bot thinks", () => {
+    const first = startSession(setup({ playerNames: ["Ada", "Bot 1", "Bot 2", "Bot 3"], botSeatIds: ["seat-2", "seat-3", "seat-4"] }));
+    const keep = getCurrentPlayer(first.game).pendingTickets.slice(0, 2).map((ticket) => ticket.id);
+    let session = actInSession(first, { type: "select_initial_tickets", keptTicketIds: keep });
+
+    const movers: string[] = [];
+    while (isBotTurn(session)) {
+      const mover = getCurrentPlayer(session.game).id;
+      session = playBotTurns(session);
+      movers.push(mover);
+      expect(session.previousTurn).toEqual({ kind: "botPlayed", playerId: mover });
+      // Only the bot that was to move has moved: the turn has passed on from it.
+      expect(getCurrentPlayer(session.game).id).not.toBe(mover);
+    }
+    expect(new Set(movers).size).toBe(movers.length);
+    expect(movers.length).toBeGreaterThan(1);
+    expect(getCurrentPlayer(session.game).name).toBe("Ada");
+  });
+
   it("never covers the screen when one person plays against bots", () => {
     const first = startSession(setup({ playerNames: ["Ada", "Bot 1"], botSeatIds: ["seat-2"] }));
     expect(soloPlayerId(first)).toBe("player-1");
