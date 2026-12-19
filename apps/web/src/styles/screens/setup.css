@@ -762,6 +762,10 @@ Action rows */
   background: linear-gradient(135deg, color-mix(in oklch, var(--color-setup-token-brass) 26%, var(--color-canvas-base)), var(--color-canvas-deep));
 }
 
+.map-thumbnail--sanguo {
+  background: linear-gradient(160deg, color-mix(in oklch, var(--color-setup-token-blue) 34%, var(--color-canvas-base)) 0 52%, color-mix(in oklch, var(--color-danger) 24%, var(--color-canvas-base)) 52%);
+}
+
 .map-thumbnail--japan {
   background: linear-gradient(135deg, color-mix(in oklch, var(--color-setup-departure-letter) 26%, var(--color-canvas-deep)), var(--color-canvas-deep));
 }
@@ -800,6 +804,10 @@ Action rows */
 
 .map-thumbnail--xiyou .map-thumbnail__water {
   fill: color-mix(in oklch, var(--color-setup-token-blue) 40%, transparent);
+}
+
+.map-thumbnail--sanguo .map-thumbnail__water {
+  fill: color-mix(in oklch, var(--color-canvas-base) 80%, transparent);
 }
 
 .map-thumbnail--japan .map-thumbnail__water {

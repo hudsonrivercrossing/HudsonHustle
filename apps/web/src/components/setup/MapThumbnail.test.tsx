@@ -16,6 +16,7 @@ const shown: Record<string, { className: string; label: string }> = {
   china: { className: "map-thumbnail--china", label: "中国" },
   japan: { className: "map-thumbnail--japan", label: "日本" },
   xiyou: { className: "map-thumbnail--xiyou", label: "西游记" },
+  sanguo: { className: "map-thumbnail--sanguo", label: "三国" },
   "eighty-days": { className: "map-thumbnail--eighty-days", label: "80 Days" },
   "western-regions": { className: "map-thumbnail--western-regions", label: "西域" },
   "eurasia-ring": { className: "map-thumbnail--eurasia-ring", label: "丝路" }

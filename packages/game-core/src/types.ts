@@ -37,6 +37,8 @@ export interface PlaceQuote {
  */
 export interface StoryTranslation {
   story?: string;
+  /** Whose ticket it is, as this language writes the name. */
+  person?: string;
   quote?: PlaceQuote;
   record?: PlaceRecordRow[];
 }
@@ -115,6 +117,8 @@ export interface TicketDef {
   story?: string;
   /** The story for a reader of another language. */
   storyTranslations?: Partial<Record<NameLanguage, StoryTranslation>>;
+  /** Whose ticket this is in the map's story, as the map writes the name: printed on the ticket. It changes no rule. */
+  person?: string;
 }
 
 /** A map's own names for the pieces. Each is used for one and for many; any left out keeps its usual name. */

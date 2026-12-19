@@ -30,4 +30,14 @@ describe("gameInLanguage", () => {
     expect(shown.story).not.toMatch(/[\u4e00-\u9fff]/);
     expect(gameInLanguage(game, map, "zh").players[0].pendingTickets[0].story).toBe(dealt.story);
   });
+
+  it("shows whose ticket it is under the name the reader's language writes", () => {
+    const map = getHudsonHustleMapByConfigId("sanguo");
+    const game = startGame(map, { playerNames: ["Ada", "Ben"], seed: 3 });
+    const dealt = game.players[0].pendingTickets[0];
+    const shown = gameInLanguage(game, map, "en").players[0].pendingTickets[0];
+    expect(dealt.person).toMatch(/[\u4e00-\u9fff]/);
+    expect(shown.person).toMatch(/^[A-Za-zü ]+$/);
+    expect(gameInLanguage(game, map, "zh").players[0].pendingTickets[0].person).toBe(dealt.person);
+  });
 });

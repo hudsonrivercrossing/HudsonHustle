@@ -112,3 +112,14 @@ route type names, its own words for the pieces and the names written on its base
 station, a route or a ticket are not in the subset and are drawn in the system's Chinese font. After adding
 a station or a basemap name, cut them again with `scripts/config/xiyou-font-subset.mjs` and paste the range
 it prints into both rules in `src/styles/fonts.css`.
+
+## The name seals on the Three Kingdoms tickets
+
+| File | Family | Weights it serves | Source |
+|---|---|---|---|
+| `ma-shan-zheng-people.woff2` | Ma Shan Zheng (马善政毛笔楷书) Regular | 100–900 | https://github.com/google/fonts/tree/main/ofl/mashanzheng v2.003 |
+
+This holds only the characters of the names cut in the red seals on the Three Kingdoms tickets (about 12 KB).
+After naming a new person on a ticket, cut it again with `scripts/config/people-font-subset.mjs` and paste the
+range it prints into its rule in `src/styles/fonts.css`. Ma Shan Zheng is under the SIL Open Font License 1.1
+(`ma-shan-zheng-OFL.txt`).

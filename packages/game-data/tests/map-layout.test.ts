@@ -923,9 +923,10 @@ describe.each(hudsonHustleReleasedConfigs.map((config) => config.configId))("rel
     it("changes nothing but names, where they sit, and the stories told", () => {
       const placement = (config: MapConfig) => config.cities.map((city) => ({ id: city.id, x: city.x, y: city.y }));
       expect(placement(shown)).toEqual(placement(map));
-      // Everything a rule or the drawing reads: what is left once the stories are set aside.
-      const played = <T extends { story?: unknown; quote?: unknown; record?: unknown }>(items: T[]) =>
-        items.map(({ story: _story, quote: _quote, record: _record, ...rest }) => rest);
+      // Everything a rule or the drawing reads: what is left once the stories, and the name of whose
+      // ticket it is, are set aside.
+      const played = <T extends { story?: unknown; quote?: unknown; record?: unknown; person?: unknown }>(items: T[]) =>
+        items.map(({ story: _story, quote: _quote, record: _record, person: _person, ...rest }) => rest);
       expect(played(shown.routes)).toEqual(played(map.routes));
       expect(played(shown.tickets)).toEqual(played(map.tickets));
       expect(shown.id).toBe(map.id);

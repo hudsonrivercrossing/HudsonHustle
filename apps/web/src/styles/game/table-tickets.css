@@ -58,6 +58,45 @@
   font-family: var(--font-body);
 }
 
+/* Whose ticket it is, at the head of the ticket: a name seal. */
+.ticket-stub--person {
+  grid-template-columns: auto minmax(0, 1fr) 64px;
+}
+
+.ticket-stub--person.ticket-stub--choice {
+  grid-template-columns: auto minmax(0, 1fr) 80px;
+}
+
+.ticket-stub--person .ticket-stub__route {
+  padding-left: var(--space-stack-sm);
+}
+
+.ticket-person {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding-left: var(--space-stack-sm);
+}
+
+/* The seal: the name cut in a block of cinnabar, read down the block as a seal is. */
+.ticket-person__seal {
+  padding: var(--space-stack-xs) 3px;
+  border-radius: var(--radius-map-tile);
+  background: color-mix(in oklch, var(--color-danger) 82%, var(--hud-ink));
+  color: var(--hud-ticket-paper-solid);
+  font-family: "Ma Shan Zheng", var(--font-display);
+  font-size: var(--type-body);
+  line-height: 1.1;
+  writing-mode: vertical-rl;
+}
+
+/* A name in Latin letters runs down the seal on its side and is set smaller, so the ticket stays its height. */
+.ticket-person__seal--latin {
+  font-family: var(--font-display);
+  font-size: var(--type-2xs);
+  font-weight: var(--weight-bold);
+}
+
 /* The tear-off end: the points, and under them the stamp that says what happens to this ticket. */
 .ticket-stub__end {
   display: grid;

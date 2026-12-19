@@ -194,6 +194,8 @@ export interface SnapshotTicket {
   notes?: string[];
   /** Shown to the player beside the station, route or ticket. `notes` are for whoever edits the map. */
   story?: string;
+  /** Whose ticket this is in the map's story: printed on the ticket. */
+  person?: string;
 }
 
 export interface SnapshotTickets {

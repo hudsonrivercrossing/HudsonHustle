@@ -53,7 +53,7 @@ The highest score wins.
 - **Online.** Create a room, send the invite link, and everyone plays from their own screen.
 - **Against bots.** Fill any seat with an easy, standard or hard bot, on one laptop or online.
 
-There are nine maps:
+There are ten maps:
 
 - New York Harbor, the New York and New Jersey map the game is named for
 - Berlin 1961
@@ -61,6 +61,7 @@ There are nine maps:
 - China · Rivers and Mountains
 - Japan 1988
 - Journey to the West
+- Romance of the Three Kingdoms
 - The Western Regions · 732
 - The Silk Road · Land and Sea
 - Eighty Days · 1872

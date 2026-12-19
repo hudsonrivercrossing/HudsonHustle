@@ -1,5 +1,6 @@
 import { getCityName, type MapConfig, type TicketDef, type TicketProgress } from "@hudson-hustle/game-core";
 import { useMapWords } from "./mapWords";
+import { TicketPerson } from "./TicketPerson";
 
 interface TableTicketsProps {
   ticketProgress: TicketProgress[];
@@ -42,6 +43,7 @@ export function TableTickets({
                 type="button"
                 className={[
                   "ticket-stub",
+                  ticket.person ? "ticket-stub--person" : "",
                   completed ? "ticket-stub--connected" : "",
                   focusedTicketId === ticket.id || pinned ? "ticket-stub--focused" : ""
                 ].filter(Boolean).join(" ")}
@@ -53,6 +55,7 @@ export function TableTickets({
                 onBlur={() => onFocusTicket?.(null)}
                 onClick={() => onTogglePinnedTicket?.(ticket)}
               >
+                {ticket.person ? <TicketPerson name={ticket.person} /> : null}
                 <span className="ticket-stub__route">
                   <span className="ticket-stub__city">{getCityName(config, ticket.from)}</span>
                   <span className="ticket-stub__city">{getCityName(config, ticket.to)}</span>
@@ -112,6 +115,7 @@ export function TicketChoice({ title, tickets, config, minimumKeep, selectedIds,
                 type="button"
                 className={[
                   "ticket-stub",
+                  ticket.person ? "ticket-stub--person" : "",
                   "ticket-stub--choice",
                   selected ? "ticket-stub--kept" : "ticket-stub--returned",
                   focusedTicketId === ticket.id ? "ticket-stub--focused" : ""
@@ -128,6 +132,7 @@ export function TicketChoice({ title, tickets, config, minimumKeep, selectedIds,
                   onToggle(ticket.id);
                 }}
               >
+                {ticket.person ? <TicketPerson name={ticket.person} /> : null}
                 <span className="ticket-stub__route">
                   <span className="ticket-stub__city">{getCityName(config, ticket.from)}</span>
                   <span className="ticket-stub__city">{getCityName(config, ticket.to)}</span>
