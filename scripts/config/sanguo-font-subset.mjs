@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 import { cutWenKaiSubset } from "./lib/font-subset.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { names, realmMarks, sealText, sheetSubtitle, sheetTitle } from "./sanguo-basemap.mjs";
+import { names, realmMarks, sheetSubtitle, sheetTitle } from "./sanguo-basemap.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const configDir = path.join(rootDir, "configs/hudson-hustle/releases/sanguo");
@@ -23,7 +23,6 @@ const text = [
   ...map.stations.flatMap((station) => [station.name, station.label ?? ""]),
   ...names.map((name) => name.text),
   ...realmMarks.flatMap((mark) => [mark.text, mark.sub]),
-  sealText,
   sheetTitle,
   sheetSubtitle
 ].join("");

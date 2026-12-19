@@ -1,6 +1,7 @@
 // Draws the Three Kingdoms basemap as a three-colour woodblock print: flat blocks of colour for Wei
 // (blue), Shu (green) and Wu (red) pressed on paper, the rivers left as bare paper between them, and
-// every picture cut in one dark ink line. It is meant to look unlike the other sheets, which are all
+// the cities, passes, camps and hills drawn the way the maps of strategy games draw them, each city's
+// roofs and flags in the colour of the kingdom that holds it. It is meant to look unlike the other sheets, which are all
 // warm paper with painted hills.
 //   pnpm --filter @hudson-hustle/game-data build
 //   node scripts/config/sanguo-basemap.mjs                   writes apps/web/public/basemaps/sanguo-v1.webp
@@ -77,23 +78,34 @@ const rivers = [
 
 // Hills, cut as plain triangles in two pressings. A line of them is scattered around each `line`.
 const ranges = [
-  { realm: "shu", spread: 12, count: 34, line: [[40, 336], [150, 340], [260, 334], [360, 330], [450, 338]] }, // 秦岭
-  { realm: "shu", spread: 20, count: 26, line: [[60, 470], [110, 520], [70, 580], [70, 660]] }, // 蜀道西侧
-  { realm: "shu", spread: 16, count: 18, line: [[250, 560], [300, 600], [300, 660]] }, // 巴山
-  { realm: "shu", spread: 14, count: 16, line: [[420, 560], [432, 620], [440, 680]] }, // 巫山
-  { realm: "wei", spread: 16, count: 20, line: [[650, 60], [640, 110], [650, 160]] }, // 太行
-  { realm: "wei", spread: 14, count: 14, line: [[830, 470], [870, 500]] }, // 大别山北麓
-  { realm: "outside", spread: 18, count: 16, line: [[1060, 40], [1150, 56], [1180, 130]] }, // 白狼山
-  { realm: "outside", spread: 16, count: 14, line: [[30, 40], [60, 150], [160, 40]] }, // 祁连
-  { realm: "outside", spread: 14, count: 20, line: [[30, 880], [200, 884], [520, 890], [760, 888]] }, // 南荒
-  { realm: "wu", spread: 16, count: 16, line: [[880, 850], [1000, 860], [1120, 820], [1170, 730]] } // 江南丘陵
+  { realm: "shu", spread: 9, count: 20, size: 15, line: [[40, 338], [150, 342], [260, 336], [360, 332], [452, 340]] }, // 秦岭
+  { realm: "shu", spread: 14, count: 11, size: 15, line: [[50, 480], [84, 540], [62, 600], [58, 670]] }, // 蜀道西侧
+  { realm: "shu", spread: 12, count: 7, size: 14, line: [[258, 590], [300, 626], [296, 668]] }, // 巴山
+  { realm: "shu", spread: 10, count: 7, size: 14, line: [[412, 540], [428, 600], [436, 664]] }, // 巫山
+  { realm: "wei", spread: 12, count: 6, size: 14, line: [[694, 50], [684, 96], [676, 140]] }, // 太行
+  { realm: "wei", spread: 10, count: 5, size: 13, line: [[880, 498], [920, 514]] }, // 大别山
+  { realm: "outside", spread: 14, count: 8, size: 17, line: [[1050, 44], [1150, 52], [1184, 128]] }, // 白狼山
+  { realm: "outside", spread: 14, count: 8, size: 17, line: [[36, 40], [70, 96], [176, 40]] }, // 祁连
+  { realm: "outside", spread: 8, count: 9, size: 12, line: [[300, 888], [520, 890], [770, 888]] }, // 南荒
+  { realm: "wu", spread: 12, count: 9, size: 13, line: [[870, 860], [1000, 866], [1150, 800], [1176, 726]] } // 江南丘陵
+];
+
+// Woods, each a patch of trees: the Sichuan basin, the south bank, the plain.
+const forests = [
+  { realm: "shu", at: [330, 500], rx: 46, ry: 22, count: 16 },
+  { realm: "shu", at: [84, 800], rx: 40, ry: 12, count: 9 },
+  { realm: "shu", at: [200, 630], rx: 26, ry: 16, count: 8 },
+  { realm: "wu", at: [1040, 690], rx: 34, ry: 18, count: 10 },
+  { realm: "wu", at: [900, 700], rx: 22, ry: 14, count: 6 },
+  { realm: "wei", at: [1160, 300], rx: 20, ry: 14, count: 6 },
+  { realm: "wei", at: [1000, 180], rx: 30, ry: 12, count: 7 },
+  { realm: "wei", at: [1150, 470], rx: 22, ry: 14, count: 6 },
+  { realm: "outside", at: [150, 150], rx: 24, ry: 12, count: 5 }
 ];
 
 // Names written on the sheet. Kept clear of routes and station names; `--preview` shows any that are not.
 export const sheetTitle = "三国演义";
 export const sheetSubtitle = "三分天下";
-/** The two characters cut in the seal beside the title. */
-export const sealText = "鼎立";
 /** The kingdom names, each printed large in its own colour. */
 export const realmMarks = [
   { text: "魏", realm: "wei", x: 936, y: 374, size: 132, sub: "曹氏 · 据中原" },
@@ -103,7 +115,7 @@ export const realmMarks = [
 export const names = [
   { text: "荆 州", x: 612, y: 566, size: 30, rotate: 0, tone: "jing" },
   { text: "三家必争", x: 616, y: 586, size: 12, rotate: 0, tone: "jing" },
-  { text: "西 凉", x: 28, y: 60, size: 17, rotate: 0, tone: "outside" },
+  { text: "西 凉", x: 24, y: 180, size: 17, rotate: 0, tone: "outside" },
   { text: "乌 桓", x: 1132, y: 168, size: 17, rotate: 0, tone: "outside" },
   { text: "南 蛮", x: 176, y: 872, size: 17, rotate: 0, tone: "outside" },
   { text: "黄 河", x: 486, y: 186, size: 14, rotate: 2, tone: "water" },
@@ -144,25 +156,57 @@ function pointOnLine(line, t) {
   return line.at(-1);
 }
 
-/** Hills as a woodcut has them: a triangle of the block's darker colour, its lit side left paler. */
+// What a hill's shaded side is printed in, by the block it stands on, and the bare rock of its lit side.
+const ROCK = "#efe6cf";
+const shade = { wei: "#4f7396", shu: "#4a7a50", wu: "#a9523c", outside: "#756e60" };
+
+/**
+ * One peak of a range, as the maps of strategy games draw them: a jagged ridge with a lit face of bare
+ * rock, a shaded face in the block's dark colour, and a few strokes down the lit side. The tall ones
+ * carry snow.
+ */
+function peak(x, y, size, realm) {
+  const s = size;
+  const lean = (random() - 0.5) * s * 0.3;
+  const top = [x + lean, y - s];
+  const n = (value) => value.toFixed(1);
+  const outline = `M${n(x - s)},${n(y)} L${n(x - s * 0.5)},${n(y - s * 0.42)} L${n(x - s * 0.3)},${n(y - s * 0.36)} L${n(top[0])},${n(top[1])} L${n(x + s * 0.36)},${n(y - s * 0.5)} L${n(x + s * 0.55)},${n(y - s * 0.56)} L${n(x + s)},${n(y)}`;
+  const dark = `M${n(top[0])},${n(top[1])} L${n(x + s * 0.36)},${n(y - s * 0.5)} L${n(x + s * 0.55)},${n(y - s * 0.56)} L${n(x + s)},${n(y)} L${n(x + s * 0.2)},${n(y)} L${n(x + s * 0.02 + lean * 0.5)},${n(y - s * 0.46)} Z`;
+  const strokes = [0.28, 0.52].map((t) => `M${n(top[0] - s * t)},${n(top[1] + s * (t + 0.16))} l${n(-s * 0.1)},${n(s * 0.26)}`).join(" ");
+  const snow = size > 17 ? `<path d="M${n(top[0] - s * 0.17)},${n(top[1] + s * 0.2)} L${n(top[0])},${n(top[1])} L${n(top[0] + s * 0.14)},${n(top[1] + s * 0.2)} L${n(top[0])},${n(top[1] + s * 0.3)} Z" fill="#fbf8ef"/>` : "";
+  return `<path d="${outline} Z" fill="${ROCK}"/><path d="${dark}" fill="${shade[realm]}"/>${snow}<path d="${strokes}" fill="none" stroke="${INK}" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/><path d="${outline}" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+}
+
+/** The ranges: peaks spread along each line, the nearer ones drawn over the farther. */
 function peaks() {
   const all = [];
   for (const range of ranges) {
     for (let i = 0; i < range.count; i += 1) {
-      const [x, y] = pointOnLine(range.line, random());
+      const [x, y] = pointOnLine(range.line, (i + random()) / range.count);
       const offset = (random() + random() - 1) * range.spread;
-      all.push({ x: x + offset * 0.8, y: y + offset, size: 7 + random() * 7, realm: range.realm });
+      all.push({ x: x + offset * 0.6, y: y + offset, size: (range.size ?? 13) * (0.75 + random() * 0.6), realm: range.realm });
     }
   }
   return all
     .sort((a, b) => a.y - b.y)
-    .map(({ x, y, size, realm }) => {
-      const top = `${x.toFixed(1)},${(y - size).toFixed(1)}`;
-      const left = `${(x - size * 0.9).toFixed(1)},${(y + size * 0.5).toFixed(1)}`;
-      const right = `${(x + size * 0.9).toFixed(1)},${(y + size * 0.5).toFixed(1)}`;
-      const foot = `${(x + size * 0.15).toFixed(1)},${(y + size * 0.5).toFixed(1)}`;
-      return `<path d="M${left} L${top} L${right} Z" fill="${blocks[realm].deep}" opacity="0.5"/><path d="M${left} L${top} L${foot} Z" fill="${PAPER}" opacity="0.45"/>`;
-    })
+    .map(({ x, y, size, realm }) => peak(x, y, size, realm))
+    .join("");
+}
+
+/** The woods: round-headed trees in the block's dark colour, the nearer ones over the farther. */
+function woods() {
+  const all = [];
+  for (const wood of forests) {
+    for (let i = 0; i < wood.count; i += 1) {
+      const angle = random() * Math.PI * 2;
+      const reach = Math.sqrt(random());
+      all.push({ x: wood.at[0] + Math.cos(angle) * reach * wood.rx, y: wood.at[1] + Math.sin(angle) * reach * wood.ry, r: 3.6 + random() * 2.2, realm: wood.realm });
+    }
+  }
+  const n = (value) => value.toFixed(1);
+  return all
+    .sort((a, b) => a.y - b.y)
+    .map(({ x, y, r, realm }) => `<path d="M${n(x)},${n(y + r * 1.5)} V${n(y + r * 0.4)}" stroke="${INK}" stroke-width="1"/><ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(r)}" ry="${n(r * 1.15)}" fill="${shade[realm]}" stroke="${INK}" stroke-width="0.8"/><path d="M${n(x - r * 0.4)},${n(y - r * 0.3)} q${n(r * 0.3)},${n(-r * 0.5)} ${n(r * 0.7)},${n(-r * 0.3)}" fill="none" stroke="${PAPER}" stroke-width="0.8" opacity="0.7"/>`)
     .join("");
 }
 
@@ -170,29 +214,54 @@ function peaks() {
 // line, paper inside, and at most one spot of colour.
 const RED = "#c2452f";
 
-/** A hall with a hipped roof on a wall of the given width. */
+const STONE = "#e8dfc6";
+const STONE_SIDE = "#b9ad8d";
+
+/** A hall under a tiled roof with upturned eaves, on a wall of the given width. */
 function hall(width, roof = INK) {
   const w = width / 2;
-  return shape(`M${-w + 3},0 H${w - 3} V-8 H${-w + 3} Z`) + shape(`M${-w - 3},-8 L${-w + 4},-16 H${w - 4} L${w + 3},-8 Z`, roof);
+  return shape(`M${-w + 3},0 H${w - 3} V-8 H${-w + 3} Z`) + shape(`M${-w - 4},-8 Q${-w},-9.5 ${-w + 5},-16 H${w - 5} Q${w},-9.5 ${w + 4},-8 Z`, roof) + ink(`M${-w + 5},-16 H${w - 5}`, 1.6);
 }
 
-/** A walled city seen from outside: battlements, a gate, one or two gate towers, and a banner. */
-function city(towers = 1, banner = null) {
-  let out = shape("M-22,0 V-9 H-18 V-12 H-14 V-9 H-10 V-12 H-6 V-9 H6 V-12 H10 V-9 H14 V-12 H18 V-9 H22 V0 Z");
-  out += shape("M-4,0 V-5 Q0,-9 4,-5 V0 Z", INK, 0.8);
-  out += at(0, -11, 0.62, hall(26));
-  if (towers > 1) out += at(0, -21, 0.44, hall(22));
-  if (banner) out += ink("M17,-12 V-28", 1) + shape("M17,-28 H27 L24,-24 L27,-20 H17 Z", banner, 0.8);
+/** A flag on a pole, flying to the right. */
+const flag = (x, y, colour, height = 16) => ink(`M${x},${y} V${y - height}`, 1) + shape(`M${x},${y - height} h11 l-3.4,3.6 l3.4,3.6 h-11 Z`, colour, 0.8);
+
+/**
+ * A walled city as the maps of strategy games draw one: seen from above its south gate, so that the
+ * ground inside and the east wall show, with a gate tower over the gate and a tower at each corner.
+ * `rank` 1 is a town, 2 a great city (a hall inside), 3 a capital (a palace of two storeys). The roofs
+ * and the flags are in the colour of whoever holds it.
+ */
+function city(rank = 1, colour = INK) {
+  const w = 18 + rank * 4;
+  const d = 7 + rank;
+  let out = "";
+  out += shape(`M${-w + d},${-12 - d} H${w + d} V${-d} H${-w + d} Z`, STONE_SIDE, 1);
+  out += shape(`M${-w},-12 L${-w + d},${-12 - d} H${w + d} L${w},-12 Z`, "#f1ead6", 1);
+  if (rank >= 2) out += at(d / 2 + 1, -13 - d / 2, rank === 3 ? 0.95 : 0.8, hall(22, colour) + (rank === 3 ? at(0, -16, 0.72, hall(20, colour)) : ""));
+  out += shape(`M${w},0 L${w + d},${-d} V${-12 - d} L${w},-12 Z`, STONE_SIDE, 1);
+  let teeth = `M${-w},0 V-12`;
+  for (let x = -w; x < w - 0.1; x += 4) teeth += " v-3 h2 v3 h2";
+  out += shape(`${teeth} V0 Z`, STONE);
+  out += ink(`M${-w},-6.5 H${w}`, 0.6, 'opacity="0.45"');
+  out += shape("M-4,0 V-6 Q0,-10.5 4,-6 V0 Z", INK, 0.8);
+  out += at(0, -14, 0.56, hall(26, colour));
+  for (const x of [-w, w]) out += shape(`M${x - 3},0 V-16 H${x + 3} V0 Z`, STONE) + shape(`M${x - 4.5},-16 L${x},-22 L${x + 4.5},-16 Z`, colour, 0.9);
+  out += flag(w + d - 1, -12 - d, colour, 13);
+  if (rank === 3) out += flag(-w + d + 2, -12 - d, colour, 13);
   return out;
 }
 
-/** A pass: a gate tower shut between two cliffs. */
-const pass = () =>
-  shape("M-26,0 L-20,-26 L-12,-14 L-9,0 Z", PAPER) +
-  shape("M26,0 L21,-30 L13,-16 L9,0 Z", PAPER) +
-  shape("M-10,0 V-11 H10 V0 Z") +
-  shape("M-3,0 V-5 Q0,-8 3,-5 V0 Z", INK, 0.8) +
-  at(0, -11, 0.5, hall(26));
+/** A pass: a wall and a gate tower shut between two crags. */
+const pass = (colour = INK) =>
+  shape("M-30,0 L-25,-16 L-21,-13 L-16,-30 L-11,-17 L-9,0 Z", ROCK) +
+  `<path d="M-16,-30 L-11,-17 L-9,0 H-15 L-15.5,-16 Z" fill="${INK}" opacity="0.55"/>` +
+  shape("M30,0 L25,-20 L21,-16 L15,-34 L11,-18 L9,0 Z", ROCK) +
+  `<path d="M15,-34 L21,-16 L25,-20 L30,0 H22 L19,-17 Z" fill="${INK}" opacity="0.55"/>` +
+  shape("M-10,0 V-12 h2 v-2.5 h2.4 v2.5 h2.4 v-2.5 h2.4 v2.5 h2.4 v-2.5 h2.4 v2.5 h2.4 v-2.5 h2.4 v2.5 H10 V0 Z", STONE) +
+  shape("M-3,0 V-5 Q0,-8.5 3,-5 V0 Z", INK, 0.8) +
+  at(0, -14, 0.5, hall(26, colour)) +
+  flag(7, -14, colour, 12);
 
 /** Tongues of fire. */
 function flames(count, spread, height) {
@@ -206,10 +275,20 @@ function flames(count, spread, height) {
 }
 
 /** A soldier's tent. */
-const tent = (x = 0, y = 0) => shape(`M${x - 8},${y} L${x},${y - 12} L${x + 8},${y} Z`) + ink(`M${x},${y - 12} V${y - 16} M${x},${y} V${y - 5}`, 0.9);
+const tent = (x = 0, y = 0) => shape(`M${x - 9},${y} Q${x - 4},${y - 5} ${x},${y - 13} Q${x + 4},${y - 5} ${x + 9},${y} Z`) + shape(`M${x - 2.2},${y} L${x},${y - 6} L${x + 2.2},${y} Z`, INK, 0.6) + ink(`M${x},${y - 13} V${y - 17}`, 0.9);
+
+/** A camp: tents behind a palisade, under a flag. */
+const camp = (colour = INK, tents = 3) =>
+  Array.from({ length: tents }, (_, i) => tent((i - (tents - 1) / 2) * 15, i % 2 ? -4 : 0)).join("") +
+  ink(Array.from({ length: tents * 4 + 1 }, (_, i) => `M${(i - tents * 2) * 4},5 v-5`).join(" "), 1) +
+  ink(`M${-tents * 8},3 H${tents * 8}`, 0.8) +
+  flag(tents * 7.5 + 2, 2, colour, 22);
 
 /** A hill in outline, of the given half-width and height. */
-const hill = (w, h) => shape(`M${-w},0 Q${-w * 0.4},${-h * 0.4} 0,${-h} Q${w * 0.5},${-h * 0.4} ${w},0 Z`) + ink(`M0,${-h} Q${w * 0.2},${-h * 0.5} ${w * 0.1},0`, 0.8);
+const hill = (w, h) =>
+  shape(`M${-w},0 L${-w * 0.5},${-h * 0.45} L${-w * 0.3},${-h * 0.38} L0,${-h} L${w * 0.36},${-h * 0.52} L${w * 0.55},${-h * 0.58} L${w},0 Z`, ROCK) +
+  `<path d="M0,${-h} L${w * 0.36},${-h * 0.52} L${w * 0.55},${-h * 0.58} L${w},0 H${w * 0.2} L${w * 0.04},${-h * 0.46} Z" fill="${INK}" opacity="0.5"/>` +
+  ink(`M${-w * 0.3},${-h * 0.62} l${-w * 0.1},${h * 0.26} M${-w * 0.52},${-h * 0.3} l${-w * 0.08},${h * 0.2}`, 0.8);
 
 /** A cave mouth in a rock face. */
 const cave = () => shape("M-16,0 Q-17,-16 -6,-22 Q4,-27 13,-19 Q19,-11 16,0 Z") + shape("M-6,0 Q-7,-11 0,-13 Q7,-11 6,0 Z", INK, 0.8);
@@ -236,19 +315,19 @@ const hut = (x = 0, y = 0) => shape(`M${x - 8},${y} V${y - 7} H${x + 8} V${y} Z`
 function scenes() {
   const out = [];
   // 西凉：毡帐和战马的旗
-  out.push(at(160, 84, 1, tent(-10, 0) + tent(8, 3) + ink("M22,3 V-22", 1) + shape("M22,-22 H33 L30,-18 L33,-14 H22 Z", blocks.outside.deep, 0.8)));
+  out.push(at(170, 92, 1, camp(blocks.outside.deep, 2)));
   // 白狼山：风沙里的山
   out.push(at(1150, 62, 0.8, hill(18, 24) + at(16, 0, 0.7, hill(16, 22)) + ink("M-30,-18 q6,-4 12,0 M-34,-10 q6,-4 12,0", 0.9)));
   // 银坑洞：蛮王的洞
   out.push(at(58, 828, 1.05, cave()));
   // 长安：两重城楼
-  out.push(at(362, 304, 0.9, city(2)));
+  out.push(at(366, 310, 1, city(2, blocks.wei.deep)));
   // 潼关：两山夹一关
-  out.push(at(512, 166, 0.85, pass()));
+  out.push(at(482, 296, 0.9, pass(blocks.wei.deep)));
   // 洛阳：帝都
-  out.push(at(650, 312, 0.9, city(2, blocks.wei.deep)));
+  out.push(at(646, 322, 1.05, city(3, blocks.wei.deep)));
   // 虎牢关：关前一杆戟
-  out.push(at(770, 314, 0.8, pass() + ink("M34,2 V-34 M34,-30 q8,-2 6,-10 M34,-28 q-6,-2 -5,-9", 1.3)));
+  out.push(at(770, 314, 0.85, pass(blocks.wei.deep) + ink("M34,2 V-34 M34,-30 q8,-2 6,-10 M34,-28 q-6,-2 -5,-9", 1.3)));
   // 官渡：乌巢的粮囤起火
   out.push(at(900, 214, 0.95, [-10, 4].map((x) => shape(`M${x - 6},0 V-8 H${x + 6} V0 Z`, PAPER, 1) + shape(`M${x - 7},-8 Q${x},-17 ${x + 7},-8 Z`, "#c9ac6a", 1)).join("") + at(-3, -15, 0.75, flames(3, 8, 15))));
   // 铜雀台：高台上的殿，台顶一只铜雀
@@ -256,45 +335,45 @@ function scenes() {
   // 桃园：花开正盛
   out.push(at(878, 70, 1, blossom(-12) + blossom(8)));
   // 徐州
-  out.push(at(1084, 244, 0.9, city(1)));
+  out.push(at(1092, 246, 0.95, city(2, blocks.wei.deep)));
   // 白门楼：城楼下是水
   out.push(at(1158, 350, 0.9, shape("M-14,0 V-12 H14 V0 Z") + shape("M-4,0 V-6 Q0,-10 4,-6 V0 Z", INK, 0.8) + at(0, -12, 0.6, hall(30)) + at(0, 7, 0.9, waves(2, 16))));
   // 许昌：天子的旗
-  out.push(at(726, 438, 0.95, city(1, "#d2a53a")));
+  out.push(at(812, 468, 0.95, city(2, "#d2a53a")));
   // 逍遥津：断桥
   out.push(at(1024, 488, 1, bridge(true) + at(0, 9, 0.8, waves(1, 20))));
   // 街亭：营扎在山上
-  out.push(at(52, 244, 1, hill(22, 24) + tent(0, -24)));
+  out.push(at(52, 246, 1, hill(24, 26) + tent(0, -26) + flag(8, -26, blocks.shu.deep, 14)));
   // 祁山：山下的连营
-  out.push(at(30, 458, 0.8, hill(16, 20) + tent(22, 2) + tent(36, 4)));
+  out.push(at(150, 432, 0.8, camp(blocks.shu.deep, 3)));
   // 五丈原：高原上落下一颗星
   out.push(at(190, 396, 0.9, shape("M-22,0 L-16,-12 H16 L22,0 Z") + `<path d="M26,-34 l2.2,5 5.4,0.5 -4,3.6 1.2,5.3 -4.8,-2.8 -4.8,2.8 1.2,-5.3 -4,-3.6 5.4,-0.5 Z" fill="#e3b53a" stroke="${INK}" stroke-width="0.8"/>` + ink("M22,-38 l-10,-10 M28,-40 l-7,-11", 0.8)));
   // 定军山：山顶一面旗
   out.push(at(118, 534, 0.9, hill(22, 28) + ink("M0,-28 V-44", 1) + shape("M0,-44 H11 L8,-40 L11,-36 H0 Z", blocks.shu.deep, 0.8)));
   // 剑阁：两崖之间的关
-  out.push(at(64, 624, 0.9, pass()));
+  out.push(at(62, 628, 0.95, pass(blocks.shu.deep)));
   // 落凤坡：山坡上射下来的箭
   out.push(at(44, 704, 0.85, shape("M-24,0 L20,-24 L24,0 Z") + [[-6, -30], [4, -34], [14, -38]].map(([x, y]) => ink(`M${x},${y} l-9,14 M${x - 9},${y + 14} l0.5,-4.5 M${x - 9},${y + 14} l4.2,-1.6`, 1)).join("")));
   // 成都：两重城楼
-  out.push(at(176, 782, 0.9, city(2, blocks.shu.deep)));
+  out.push(at(172, 786, 1, city(3, blocks.shu.deep)));
   // 白帝城：山上的城，下临江水
-  out.push(at(440, 600, 0.85, hill(24, 16) + at(0, -15, 0.62, city(1))));
+  out.push(at(440, 576, 0.9, hill(26, 18) + at(0, -17, 0.6, city(1, blocks.shu.deep))));
   // 泸水：有毒的水
   out.push(at(384, 812, 1, waves(2, 16) + ink("M-10,-8 q-4,-6 0,-11 M0,-8 q-4,-6 0,-11 M10,-8 q-4,-6 0,-11", 0.8)));
   // 新野：小城起火
-  out.push(at(660, 456, 0.8, city(1) + at(0, -20, 0.7, flames(3, 9, 15))));
+  out.push(at(664, 462, 0.85, city(1, INK) + at(2, -24, 0.7, flames(3, 9, 15))));
   // 隆中：松下的草庐
   out.push(at(482, 494, 1, hut(0, 0) + at(18, 0, 0.9, pine())));
   // 长坂坡：一座桥
   out.push(at(566, 600, 0.95, bridge()));
   // 麦城：孤城
-  out.push(at(706, 600, 0.72, city(1)));
+  out.push(at(712, 604, 0.75, city(1, INK)));
   // 荆州城：城上的旗
-  out.push(at(672, 714, 0.85, city(1, RED)));
+  out.push(at(676, 716, 0.9, city(2, RED)));
   // 华容道：芦苇里的小路
   out.push(at(756, 704, 0.9, [-12, -4, 4, 12].map((x, i) => ink(`M${x},0 Q${x + 2},-10 ${x - 2 + i},-20 M${x - 2 + i},-20 q-4,2 -5,7 M${x - 1 + i},-14 q4,1 5,6`, 1)).join("")));
   // 夷陵：连营起火
-  out.push(at(404, 800, 0.9, tent(-16, 0) + tent(0, 0) + tent(16, 0) + at(0, -15, 0.7, flames(4, 10, 15))));
+  out.push(at(404, 802, 0.85, camp(blocks.shu.deep, 3) + at(-2, -16, 0.7, flames(4, 10, 15))));
   // 赤壁：火船
   out.push(at(812, 806, 1, junk(RED) + at(-4, -22, 0.7, flames(3, 8, 15)) + at(0, 9, 0.8, waves(1, 18))));
   // 柴桑：江上的船
@@ -302,7 +381,7 @@ function scenes() {
   // 濡须口：偃月形的坞
   out.push(at(1046, 556, 0.9, shape("M-18,0 Q-18,-20 0,-20 Q18,-20 18,0 H12 Q12,-13 0,-13 Q-12,-13 -12,0 Z") + at(0, 6, 0.8, waves(1, 18))));
   // 建业：石头城
-  out.push(at(1162, 676, 0.9, shape("M-24,0 L-18,-10 H18 L24,0 Z", "#cfc8b8") + at(0, -10, 0.78, city(2, blocks.wu.deep))));
+  out.push(at(1146, 692, 0.85, shape("M-30,0 L-24,-9 H30 L36,0 Z", "#cfc8b8") + at(0, -9, 0.85, city(3, blocks.wu.deep))));
   return out.join("");
 }
 
@@ -324,6 +403,32 @@ function realmNames() {
       return `<text x="${mark.x}" y="${mark.y}" font-size="${mark.size}" text-anchor="middle" fill="${deep}" opacity="0.42">${mark.text}</text><text x="${mark.x}" y="${mark.y + 22}" font-size="14" letter-spacing="2" text-anchor="middle" fill="${deep}" opacity="0.9">${mark.sub}</text>`;
     })
     .join("");
+}
+
+/**
+ * The title, with no frame round it: a bronze ding on its three legs, one leg in each kingdom's colour
+ * (鼎足三分 is the novel's own figure for the three kingdoms), the name written large beside it, and
+ * the four characters of the subtitle cut in a red seal.
+ */
+function titleMark() {
+  const bronze = "#7d8f78";
+  const ding =
+    // the two ears, the bowl with its band, and the three legs
+    shape("M-19,-34 V-46 H-11 V-34 M-17,-36 V-43 H-13 V-36 Z", bronze, 1.3) +
+    shape("M11,-34 V-46 H19 V-34 M13,-36 V-43 H17 V-36 Z", bronze, 1.3) +
+    shape("M-28,-34 H28 Q30,-12 14,-4 H-14 Q-30,-12 -28,-34 Z", bronze, 1.5) +
+    shape("M-31,-37 H31 V-32 H-31 Z", "#93a58c", 1.3) +
+    ink("M-25,-25 H25 M-23,-18 H23", 0.9) +
+    ink("M-18,-25 v7 h6 v-4 h-3 M-3,-25 v7 h6 v-4 h-3 M12,-25 v7 h6 v-4 h-3", 0.9) +
+    shape("M-19,-7 H-11 L-13,20 H-20 Z", blocks.wei.deep, 1.3) +
+    shape("M-4,-4 H4 L3,24 H-3 Z", blocks.shu.deep, 1.3) +
+    shape("M11,-7 H19 L20,20 H13 Z", blocks.wu.deep, 1.3);
+  return `<g transform="translate(408 112)">
+    ${at(0, 0, 1.15, ding)}
+    <text x="44" y="-4" font-size="40" letter-spacing="3" fill="${INK}">${sheetTitle}</text>
+    <path d="M46,8 H212" stroke="${INK}" stroke-width="2.2"/><path d="M46,12.5 H212" stroke="${INK}" stroke-width="0.7"/>
+    <g transform="translate(222 -46)"><rect width="24" height="76" fill="${RED}"/>${[...sheetSubtitle].map((character, index) => `<text x="12" y="${17 + index * 18}" font-size="15" text-anchor="middle" fill="${PAPER}">${character}</text>`).join("")}</g>
+  </g>`;
 }
 
 export function basemapSvg() {
@@ -352,21 +457,13 @@ export function basemapSvg() {
     ${gaps}
     <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#grain)"/>
     ${peaks()}
+    ${woods()}
     ${realmNames()}
   </g>
   ${riverMarks}
   ${scenes()}
   ${nameMarks()}
-  <g transform="translate(452 42)">
-    <rect width="168" height="74" fill="${PAPER}"/>
-    <rect x="1" y="1" width="166" height="72" fill="none" stroke="${INK}" stroke-width="2"/>
-    <rect x="5" y="5" width="158" height="64" fill="none" stroke="${INK}" stroke-width="0.7"/>
-    <text x="14" y="40" font-size="26" letter-spacing="2" fill="${INK}">${sheetTitle}</text>
-    <text x="15" y="60" font-size="13" letter-spacing="5" fill="${INK}" opacity="0.75">${sheetSubtitle}</text>
-    <rect x="126" y="14" width="30" height="46" fill="${RED}"/>
-    <text x="141" y="34" font-size="15" text-anchor="middle" fill="${PAPER}">${sealText[0]}</text>
-    <text x="141" y="53" font-size="15" text-anchor="middle" fill="${PAPER}">${sealText[1]}</text>
-  </g>
+  ${titleMark()}
   <path fill-rule="evenodd" d="M0,0 H${WIDTH} V${HEIGHT} H0 Z M14,14 V${HEIGHT - 14} H${WIDTH - 14} V14 Z" fill="${PAPER}"/>
   <rect x="14" y="14" width="${WIDTH - 28}" height="${HEIGHT - 28}" fill="none" stroke="${INK}" stroke-width="3"/>
   <rect x="20" y="20" width="${WIDTH - 40}" height="${HEIGHT - 40}" fill="none" stroke="${INK}" stroke-width="0.8"/>
