@@ -124,20 +124,20 @@
 /* The same family for the Three Kingdoms map. The list is printed by scripts/config/sanguo-font-subset.mjs. */
 @font-face {
   font-family: "LXGW WenKai";
-  src: url("/fonts/lxgw-wenkai-sanguo-regular.woff2?v=92b1056e07") format("woff2");
+  src: url("/fonts/lxgw-wenkai-sanguo-regular.woff2?v=8d1f9ea18e") format("woff2");
   font-weight: 100 500;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+B7, U+4E08, U+4E09, U+4E0B, U+4E1A, U+4E1C, U+4E2D, U+4E49, U+4E4C, U+4E89, U+4E94, U+4EAD, U+4EE4, U+4F0F, U+5154, U+5173, U+5175, U+5188, U+519B, U+51C9, U+51E4, U+5206, U+5218, U+5251, U+5348, U+534E, U+5357, U+535A, U+5367, U+539F, U+53E3, U+53F0, U+5434, U+56CA, U+56ED, U+56FD, U+5742, U+5751, U+5761, U+57CB, U+57CE, U+58C1, U+5929, U+5934, U+5937, U+5B50, U+5B59, U+5B89, U+5B98, U+5B9A, U+5BB6, U+5BB9, U+5BE8, U+5C71, U+5CAD, U+5CE1, U+5DDD, U+5DDE, U+5DE2, U+5DEB, U+5E1D, U+5E73, U+5EFA, U+5F90, U+5FC5, U+6210, U+6247, U+636E, U+65B0, U+660C, U+66F9, U+671B, U+67F4, U+6843, U+6851, U+6853, U+6885, U+697C, U+6C0F, U+6C34, U+6C49, U+6C5F, U+6CB3, U+6CF8, U+6D1B, U+6D1E, U+6D25, U+6E21, U+6E2D, U+6F14, U+6F7C, U+6FE1, U+7262, U+72B6, U+72FC, U+767D, U+77DB, U+77F3, U+7941, U+79E6, U+7B26, U+7FBD, U+82B1, U+8346, U+8425, U+843D, U+864E, U+86C7, U+86EE, U+8700, U+8857, U+888D, U+897F, U+8BB8, U+8C37, U+8D64, U+900D, U+9053, U+9065, U+90FD, U+91CE, U+91ED, U+94DC, U+94F6, U+9526, U+957F, U+95E8, U+9601, U+9633, U+9634, U+9669, U+9675, U+9686, U+96C0, U+9752, U+987B, U+9A6C, U+9B4F, U+9EA6, U+9EC4, U+9F99;
+  unicode-range: U+B7, U+4E08, U+4E09, U+4E0B, U+4E1A, U+4E1C, U+4E2D, U+4E49, U+4E4C, U+4E89, U+4E91, U+4E94, U+4EAD, U+4EAE, U+4EE4, U+4F0F, U+5154, U+5173, U+5175, U+5188, U+519B, U+51C9, U+51E4, U+5206, U+5218, U+5251, U+5348, U+534E, U+5357, U+535A, U+5367, U+539F, U+53E3, U+53F0, U+53F8, U+5415, U+5434, U+5468, U+5609, U+56CA, U+56ED, U+56FD, U+5742, U+5751, U+5761, U+57CB, U+57CE, U+58C1, U+5907, U+5929, U+5934, U+5937, U+59DC, U+5B50, U+5B59, U+5B5F, U+5B89, U+5B98, U+5B9A, U+5BB6, U+5BB9, U+5BE8, U+5C71, U+5CAD, U+5CE1, U+5DDD, U+5DDE, U+5DE2, U+5DEB, U+5E03, U+5E1D, U+5E73, U+5E9E, U+5EF6, U+5EFA, U+5F20, U+5F90, U+5FC5, U+5FE0, U+6210, U+6247, U+636E, U+64CD, U+6597, U+65B0, U+660C, U+66F9, U+671B, U+67F4, U+6843, U+6851, U+6853, U+6885, U+697C, U+6C0F, U+6C34, U+6C49, U+6C5F, U+6CB3, U+6CF8, U+6D1B, U+6D1E, U+6D25, U+6E21, U+6E2D, U+6F14, U+6F7C, U+6FE1, U+708E, U+7262, U+72B6, U+72FC, U+745C, U+767D, U+77DB, U+77F3, U+7941, U+79E6, U+7B26, U+7ECD, U+7EDF, U+7EF4, U+7FBD, U+817E, U+829D, U+82B1, U+8346, U+83B7, U+8425, U+843D, U+845B, U+8499, U+864E, U+86C7, U+86EE, U+8700, U+8857, U+8881, U+888D, U+897F, U+8BB8, U+8BF8, U+8C21, U+8C37, U+8D64, U+8D75, U+8D85, U+8FBD, U+900D, U+9053, U+9065, U+9093, U+90ED, U+90FD, U+91CE, U+91ED, U+94DC, U+94F6, U+9526, U+957F, U+95E8, U+9601, U+9633, U+9634, U+963F, U+9669, U+9675, U+9686, U+96C0, U+9752, U+987B, U+98DE, U+9A6C, U+9B4F, U+9EA6, U+9EC4, U+9F99;
 }
 
 @font-face {
   font-family: "LXGW WenKai";
-  src: url("/fonts/lxgw-wenkai-sanguo-medium.woff2?v=796c2f56b9") format("woff2");
+  src: url("/fonts/lxgw-wenkai-sanguo-medium.woff2?v=518fe632d5") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+B7, U+4E08, U+4E09, U+4E0B, U+4E1A, U+4E1C, U+4E2D, U+4E49, U+4E4C, U+4E89, U+4E94, U+4EAD, U+4EE4, U+4F0F, U+5154, U+5173, U+5175, U+5188, U+519B, U+51C9, U+51E4, U+5206, U+5218, U+5251, U+5348, U+534E, U+5357, U+535A, U+5367, U+539F, U+53E3, U+53F0, U+5434, U+56CA, U+56ED, U+56FD, U+5742, U+5751, U+5761, U+57CB, U+57CE, U+58C1, U+5929, U+5934, U+5937, U+5B50, U+5B59, U+5B89, U+5B98, U+5B9A, U+5BB6, U+5BB9, U+5BE8, U+5C71, U+5CAD, U+5CE1, U+5DDD, U+5DDE, U+5DE2, U+5DEB, U+5E1D, U+5E73, U+5EFA, U+5F90, U+5FC5, U+6210, U+6247, U+636E, U+65B0, U+660C, U+66F9, U+671B, U+67F4, U+6843, U+6851, U+6853, U+6885, U+697C, U+6C0F, U+6C34, U+6C49, U+6C5F, U+6CB3, U+6CF8, U+6D1B, U+6D1E, U+6D25, U+6E21, U+6E2D, U+6F14, U+6F7C, U+6FE1, U+7262, U+72B6, U+72FC, U+767D, U+77DB, U+77F3, U+7941, U+79E6, U+7B26, U+7FBD, U+82B1, U+8346, U+8425, U+843D, U+864E, U+86C7, U+86EE, U+8700, U+8857, U+888D, U+897F, U+8BB8, U+8C37, U+8D64, U+900D, U+9053, U+9065, U+90FD, U+91CE, U+91ED, U+94DC, U+94F6, U+9526, U+957F, U+95E8, U+9601, U+9633, U+9634, U+9669, U+9675, U+9686, U+96C0, U+9752, U+987B, U+9A6C, U+9B4F, U+9EA6, U+9EC4, U+9F99;
+  unicode-range: U+B7, U+4E08, U+4E09, U+4E0B, U+4E1A, U+4E1C, U+4E2D, U+4E49, U+4E4C, U+4E89, U+4E91, U+4E94, U+4EAD, U+4EAE, U+4EE4, U+4F0F, U+5154, U+5173, U+5175, U+5188, U+519B, U+51C9, U+51E4, U+5206, U+5218, U+5251, U+5348, U+534E, U+5357, U+535A, U+5367, U+539F, U+53E3, U+53F0, U+53F8, U+5415, U+5434, U+5468, U+5609, U+56CA, U+56ED, U+56FD, U+5742, U+5751, U+5761, U+57CB, U+57CE, U+58C1, U+5907, U+5929, U+5934, U+5937, U+59DC, U+5B50, U+5B59, U+5B5F, U+5B89, U+5B98, U+5B9A, U+5BB6, U+5BB9, U+5BE8, U+5C71, U+5CAD, U+5CE1, U+5DDD, U+5DDE, U+5DE2, U+5DEB, U+5E03, U+5E1D, U+5E73, U+5E9E, U+5EF6, U+5EFA, U+5F20, U+5F90, U+5FC5, U+5FE0, U+6210, U+6247, U+636E, U+64CD, U+6597, U+65B0, U+660C, U+66F9, U+671B, U+67F4, U+6843, U+6851, U+6853, U+6885, U+697C, U+6C0F, U+6C34, U+6C49, U+6C5F, U+6CB3, U+6CF8, U+6D1B, U+6D1E, U+6D25, U+6E21, U+6E2D, U+6F14, U+6F7C, U+6FE1, U+708E, U+7262, U+72B6, U+72FC, U+745C, U+767D, U+77DB, U+77F3, U+7941, U+79E6, U+7B26, U+7ECD, U+7EDF, U+7EF4, U+7FBD, U+817E, U+829D, U+82B1, U+8346, U+83B7, U+8425, U+843D, U+845B, U+8499, U+864E, U+86C7, U+86EE, U+8700, U+8857, U+8881, U+888D, U+897F, U+8BB8, U+8BF8, U+8C21, U+8C37, U+8D64, U+8D75, U+8D85, U+8FBD, U+900D, U+9053, U+9065, U+9093, U+90ED, U+90FD, U+91CE, U+91ED, U+94DC, U+94F6, U+9526, U+957F, U+95E8, U+9601, U+9633, U+9634, U+963F, U+9669, U+9675, U+9686, U+96C0, U+9752, U+987B, U+98DE, U+9A6C, U+9B4F, U+9EA6, U+9EC4, U+9F99;
 }
 
 /* Each Chinese map's pair again, under a family name of its own ("Map Names" and the map's id). A table
@@ -226,7 +226,7 @@
 
 @font-face {
   font-family: "Map Names sanguo-v1";
-  src: url("/fonts/lxgw-wenkai-sanguo-regular.woff2?v=92b1056e07") format("woff2");
+  src: url("/fonts/lxgw-wenkai-sanguo-regular.woff2?v=8d1f9ea18e") format("woff2");
   font-weight: 100 500;
   font-style: normal;
   font-display: swap;
@@ -234,10 +234,21 @@
 
 @font-face {
   font-family: "Map Names sanguo-v1";
-  src: url("/fonts/lxgw-wenkai-sanguo-medium.woff2?v=796c2f56b9") format("woff2");
+  src: url("/fonts/lxgw-wenkai-sanguo-medium.woff2?v=518fe632d5") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
+}
+
+/* The names cut in the seals on the Three Kingdoms tickets, in a brush regular script. The file holds
+   exactly the characters listed; the list is printed by scripts/config/people-font-subset.mjs. */
+@font-face {
+  font-family: "Ma Shan Zheng";
+  src: url("/fonts/ma-shan-zheng-people.woff2?v=d1b79d8d01") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+4E91, U+4EAE, U+5173, U+5218, U+53F8, U+5415, U+5468, U+5609, U+5907, U+59DC, U+5B5F, U+5E03, U+5E9E, U+5EF6, U+5F20, U+5FE0, U+64CD, U+6597, U+66F9, U+708E, U+745C, U+7ECD, U+7EDF, U+7EF4, U+7FBD, U+817E, U+829D, U+83B7, U+845B, U+8499, U+8881, U+8BF8, U+8C21, U+8D75, U+8D85, U+8FBD, U+9093, U+90ED, U+963F, U+98DE, U+9A6C, U+9B4F, U+9EC4;
 }
 
 /* The Chinese interface itself, in LXGW WenKai: headings in the Medium weight, reading text (the rulebook,

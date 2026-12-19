@@ -87,6 +87,7 @@ function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfi
         points: ticket.points,
         bucket: "long" as const,
         ...(ticket.story ? { story: ticket.story } : {}),
+        ...(ticket.person ? { person: ticket.person } : {}),
         ...(stories.tickets?.[ticket.id] ? { storyTranslations: stories.tickets[ticket.id] } : {})
       })),
       ...bundle.tickets.regular.map((ticket) => ({
@@ -96,6 +97,7 @@ function buildHudsonHustleMap(bundle: typeof activeHudsonHustleConfig): MapConfi
         points: ticket.points,
         bucket: "regular" as const,
         ...(ticket.story ? { story: ticket.story } : {}),
+        ...(ticket.person ? { person: ticket.person } : {}),
         ...(stories.tickets?.[ticket.id] ? { storyTranslations: stories.tickets[ticket.id] } : {})
       }))
     ]

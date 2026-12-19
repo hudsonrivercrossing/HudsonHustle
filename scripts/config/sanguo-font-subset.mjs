@@ -15,12 +15,15 @@ import { names, realmMarks, sheetSubtitle, sheetTitle } from "./sanguo-basemap.m
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const configDir = path.join(rootDir, "configs/hudson-hustle/releases/sanguo");
 const map = JSON.parse(readFileSync(path.join(configDir, "map.json"), "utf8"));
+const tickets = JSON.parse(readFileSync(path.join(configDir, "tickets.json"), "utf8"));
 const text = [
   map.name,
   ...Object.values(map.typeLabelOverrides ?? {}),
   // The pieces and the cards; the sentences of the tunnel moment are set in the system's font, like the stories.
   ...Object.entries(map.vocabulary ?? {}).flatMap(([key, word]) => (key === "tunnelMoment" ? [] : typeof word === "string" ? [word] : Object.values(word))),
   ...map.stations.flatMap((station) => [station.name, station.label ?? ""]),
+  // Whose ticket each is: the name seal on a ticket.
+  ...[...tickets.long, ...tickets.regular].map((ticket) => ticket.person ?? ""),
   ...names.map((name) => name.text),
   ...realmMarks.flatMap((mark) => [mark.text, mark.sub]),
   sheetTitle,

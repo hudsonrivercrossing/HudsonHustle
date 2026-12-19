@@ -781,237 +781,284 @@
   "tickets": {
     "t-taoyuan-baidicheng": {
       "en": {
-        "story": "Liu Bei: from the oath in the Peach Garden to entrusting his heir at Baidi City. (ch. 1, 85)"
+        "story": "Liu Bei: from the oath in the Peach Garden to entrusting his heir at Baidi City. (ch. 1, 85)",
+        "person": "Liu Bei"
       }
     },
     "t-taoyuan-maicheng": {
       "en": {
-        "story": "Guan Yu: the second of the brothers in the Peach Garden, and his last road led out of Maicheng. (ch. 1, 77)"
+        "story": "Guan Yu: the second of the brothers in the Peach Garden, and his last road led out of Maicheng. (ch. 1, 77)",
+        "person": "Guan Yu"
       }
     },
     "t-xuzhou-chengdu": {
       "en": {
-        "story": "Three times Tao Qian offered Xuzhou and each time Liu Bei refused it; twenty years later he took Chengdu from his own kinsman Liu Zhang, and that he accepted. (ch. 12, 65)"
+        "story": "Three times Tao Qian offered Xuzhou and each time Liu Bei refused it; twenty years later he took Chengdu from his own kinsman Liu Zhang, and that he accepted. (ch. 12, 65)",
+        "person": "Liu Bei"
       }
     },
     "t-bailangshan-yinkengdong": {
       "en": {
-        "story": "Cao Cao’s northern campaign against the Wuhuan reached White Wolf Mountain, and Zhuge Liang’s southern campaign against Meng Huo reached Silver Pit Cave: one the far north, the other the far south. (ch. 33, 90)"
+        "story": "Cao Cao’s northern campaign against the Wuhuan reached White Wolf Mountain, and Zhuge Liang’s southern campaign against Meng Huo reached Silver Pit Cave: one the far north, the other the far south. (ch. 33, 90)",
+        "person": "Meng Huo"
       }
     },
     "t-bailangshan-luofengpo": {
       "en": {
-        "story": "Two advisers who died young: Guo Jia fell ill on the northern campaign and was left behind at Yizhou, and was dead by the time Cao Cao’s army turned back; Pang Tong died of an arrow at Fallen Phoenix Slope. (ch. 33, 63)"
+        "story": "Two advisers who died young: Guo Jia fell ill on the northern campaign and was left behind at Yizhou, and was dead by the time Cao Cao’s army turned back; Pang Tong died of an arrow at Fallen Phoenix Slope. (ch. 33, 63)",
+        "person": "Guo Jia"
       }
     },
     "t-xiliang-jianye": {
       "en": {
-        "story": "From Xiliang to the lands east of the river. Cao Cao had to guard both ends: Ma Chao in the west, Sun Quan in the east. (ch. 57–58)"
+        "story": "From Xiliang to the lands east of the river. Cao Cao had to guard both ends: Ma Chao in the west, Sun Quan in the east. (ch. 57–58)",
+        "person": "Cao Cao"
       }
     },
     "t-taoyuan-chengdu": {
       "en": {
-        "story": "The man who sold straw sandals in Zhuo County took the emperor’s throne in Chengdu more than thirty years later. (ch. 1, 80)"
+        "story": "The man who sold straw sandals in Zhuo County took the emperor’s throne in Chengdu more than thirty years later. (ch. 1, 80)",
+        "person": "Liu Bei"
       }
     },
     "t-yiling-taoyuan": {
       "en": {
-        "story": "In the Peach Garden they had sworn to die on the same day of the same month of the same year. With Guan Yu and Zhang Fei both gone, Liu Bei would hear no advice and raised the whole strength of the state against Wu. (ch. 1, 81)"
+        "story": "In the Peach Garden they had sworn to die on the same day of the same month of the same year. With Guan Yu and Zhang Fei both gone, Liu Bei would hear no advice and raised the whole strength of the state against Wu. (ch. 1, 81)",
+        "person": "Liu Bei"
       }
     },
     "t-taoyuan-changbanpo": {
       "en": {
-        "story": "Zhang Fei: the Peach Garden was the garden behind his own farm; on Changban Bridge he drove back Cao Cao’s great army alone with a shout. (ch. 1, 42)"
+        "story": "Zhang Fei: the Peach Garden was the garden behind his own farm; on Changban Bridge he drove back Cao Cao’s great army alone with a shout. (ch. 1, 42)",
+        "person": "Zhang Fei"
       }
     },
     "t-longzhong-wuzhangyuan": {
       "en": {
-        "story": "Zhuge Liang: he left the thatched cottage at twenty-seven, and at fifty-four his star fell at Wuzhang Plains. (ch. 38, 104)"
+        "story": "Zhuge Liang: he left the thatched cottage at twenty-seven, and at fifty-four his star fell at Wuzhang Plains. (ch. 38, 104)",
+        "person": "Zhuge Liang"
       }
     },
     "t-guandu-chibi": {
       "en": {
-        "story": "Cao Cao: at Guandu the few beat the many, and at Red Cliffs the many lost to the few. (ch. 30, 49)"
+        "story": "Cao Cao: at Guandu the few beat the many, and at Red Cliffs the many lost to the few. (ch. 30, 49)",
+        "person": "Cao Cao"
       }
     },
     "t-changan-baimenlou": {
       "en": {
-        "story": "Lü Bu: in Chang'an he killed his adoptive father Dong Zhuo with one thrust of his halberd, and at White Gate Tower he was strangled with a length of rope. (ch. 9, 19)"
+        "story": "Lü Bu: in Chang'an he killed his adoptive father Dong Zhuo with one thrust of his halberd, and at White Gate Tower he was strangled with a length of rope. (ch. 9, 19)",
+        "person": "Lü Bu"
       }
     },
     "t-xiliang-chengdu": {
       "en": {
-        "story": "Ma Chao: he raised Xiliang to avenge his father, was beaten and drifted until he joined Liu Bei, and the moment he showed himself below the walls of Chengdu, Liu Zhang surrendered. (ch. 58, 65)"
+        "story": "Ma Chao: he raised Xiliang to avenge his father, was beaten and drifted until he joined Liu Bei, and the moment he showed himself below the walls of Chengdu, Liu Zhang surrendered. (ch. 58, 65)",
+        "person": "Ma Chao"
       }
     },
     "t-changbanpo-chengdu": {
       "en": {
-        "story": "Adou: the child asleep in Zhao Yun’s arms at Changban Slope later reigned as emperor in Chengdu for forty-one years. (ch. 41, 118)"
+        "story": "Adou: the child asleep in Zhao Yun’s arms at Changban Slope later reigned as emperor in Chengdu for forty-one years. (ch. 41, 118)",
+        "person": "Adou"
       }
     },
     "t-changbanpo-dingjunshan": {
       "en": {
-        "story": "Zhao Yun: at Changban Slope he cut his way through the encircling army with Adou in his arms; by the River Han he threw the camp gates wide open and stood outside them, one man with one spear, and Liu Bei said his whole body was courage. (ch. 41, 71)"
+        "story": "Zhao Yun: at Changban Slope he cut his way through the encircling army with Adou in his arms; by the River Han he threw the camp gates wide open and stood outside them, one man with one spear, and Liu Bei said his whole body was courage. (ch. 41, 71)",
+        "person": "Zhao Yun"
       }
     },
     "t-luofengpo-longzhong": {
       "en": {
-        "story": "Sleeping Dragon and Young Phoenix: win either one and you can settle the realm. Liu Bei won both, and lost one at Fallen Phoenix Slope. (ch. 35, 63)"
+        "story": "Sleeping Dragon and Young Phoenix: win either one and you can settle the realm. Liu Bei won both, and lost one at Fallen Phoenix Slope. (ch. 35, 63)",
+        "person": "Pang Tong"
       }
     },
     "t-jiange-luoyang": {
       "en": {
-        "story": "Jiang Wei held Sword Gate but could not hold Shu-Han; the Second Ruler was sent to Luoyang, where he said: “I am happy here, and do not think of Shu.” (ch. 116, 119)"
+        "story": "Jiang Wei held Sword Gate but could not hold Shu-Han; the Second Ruler was sent to Luoyang, where he said: “I am happy here, and do not think of Shu.” (ch. 116, 119)",
+        "person": "Jiang Wei"
       }
     },
     "t-jieting-baidicheng": {
       "en": {
-        "story": "Ma Su: dying at Baidi City, Liu Bei had said that this man’s words outran his ability and he must not be given great tasks. Zhuge Liang did not listen. (ch. 85, 96)"
+        "story": "Ma Su: dying at Baidi City, Liu Bei had said that this man’s words outran his ability and he must not be given great tasks. Zhuge Liang did not listen. (ch. 85, 96)",
+        "person": "Ma Su"
       }
     },
     "t-luoyang-jianye": {
       "en": {
-        "story": "More than two hundred thousand Jin troops attacked Wu by land and water, Wang Jun’s towered ships came down the river, and the flag of surrender went up on the Stone City: the three parts became one. (ch. 120)"
+        "story": "More than two hundred thousand Jin troops attacked Wu by land and water, Wang Jun’s towered ships came down the river, and the flag of surrender went up on the Stone City: the three parts became one. (ch. 120)",
+        "person": "Sima Yan"
       }
     },
     "t-yinkengdong-wuzhangyuan": {
       "en": {
-        "story": "Zhuge Liang marched south first and captured Meng Huo seven times; only when the rear was secure did he go out to Mount Qi six times. (ch. 87–104)"
+        "story": "Zhuge Liang marched south first and captured Meng Huo seven times; only when the rear was secure did he go out to Mount Qi six times. (ch. 87–104)",
+        "person": "Zhuge Liang"
       }
     },
     "t-bailangshan-chibi": {
       "en": {
-        "story": "With the north conquered, Cao Cao turned round and went south of the river: he thought what was left would not be hard. (ch. 33, 48)"
+        "story": "With the north conquered, Cao Cao turned round and went south of the river: he thought what was left would not be hard. (ch. 33, 48)",
+        "person": "Cao Cao"
       }
     },
     "t-xinye-chibi": {
       "en": {
-        "story": "Zhuge Liang fresh from the thatched cottage: after the two fires at Bowang and Xinye came the great fire at Red Cliffs. (ch. 39–49)"
+        "story": "Zhuge Liang fresh from the thatched cottage: after the two fires at Bowang and Xinye came the great fire at Red Cliffs. (ch. 39–49)",
+        "person": "Zhuge Liang"
       }
     },
     "t-longzhong-chaisang": {
       "en": {
-        "story": "Zhuge Liang crossed the river alone and argued it out with Zhang Zhao and the others in the hall of Wu. (ch. 43)"
+        "story": "Zhuge Liang crossed the river alone and argued it out with Zhang Zhao and the others in the hall of Wu. (ch. 43)",
+        "person": "Zhuge Liang"
       }
     },
     "t-tongquetai-chibi": {
       "en": {
-        "story": "Zhuge Liang recited the Rhapsody on Bronze Sparrow Terrace to Zhou Yu: “I will gather the two Qiaos from the southeast, and delight in them morning and evening.” Zhou Yu flew into a rage on the spot. (ch. 44)"
+        "story": "Zhuge Liang recited the Rhapsody on Bronze Sparrow Terrace to Zhou Yu: “I will gather the two Qiaos from the southeast, and delight in them morning and evening.” Zhou Yu flew into a rage on the spot. (ch. 44)",
+        "person": "Zhou Yu"
       }
     },
     "t-xuchang-huarongdao": {
       "en": {
-        "story": "In Xuchang Lord Guan had been treated generously by Cao Cao, and he hung up his seal, sealed up the gold and left; that debt was paid on Huarong Trail. (ch. 25–27, 50)"
+        "story": "In Xuchang Lord Guan had been treated generously by Cao Cao, and he hung up his seal, sealed up the gold and left; that debt was paid on Huarong Trail. (ch. 25–27, 50)",
+        "person": "Guan Yu"
       }
     },
     "t-tongguan-huarongdao": {
       "en": {
-        "story": "Twice Cao Cao nearly lost his life: at Tong Pass he cut off his beard and threw away his robe, and on Huarong Trail he begged Lord Guan for mercy. (ch. 50, 58)"
+        "story": "Twice Cao Cao nearly lost his life: at Tong Pass he cut off his beard and threw away his robe, and on Huarong Trail he begged Lord Guan for mercy. (ch. 50, 58)",
+        "person": "Cao Cao"
       }
     },
     "t-changbanpo-chaisang": {
       "en": {
-        "story": "After the defeat at Changban Slope, Liu Bei fell back to Jiangxia and sent Zhuge Liang to Chaisang to ask Sun Quan for help. (ch. 42–43)"
+        "story": "After the defeat at Changban Slope, Liu Bei fell back to Jiangxia and sent Zhuge Liang to Chaisang to ask Sun Quan for help. (ch. 42–43)",
+        "person": "Zhuge Liang"
       }
     },
     "t-jingzhou-jianye": {
       "en": {
-        "story": "Liu Bei crossed the river to be married and fled back to Jingzhou with Lady Sun; Zhou Yu lost the lady and lost his soldiers too. (ch. 54–55)"
+        "story": "Liu Bei crossed the river to be married and fled back to Jingzhou with Lady Sun; Zhou Yu lost the lady and lost his soldiers too. (ch. 54–55)",
+        "person": "Liu Bei"
       }
     },
     "t-xuchang-jianye": {
       "en": {
-        "story": "Having taken Jingzhou, Cao Cao wrote to Sun Quan: “I now command a million fine troops and a thousand generals, and wish to join you, General, for a hunt at Jiangxia.” (ch. 43)"
+        "story": "Having taken Jingzhou, Cao Cao wrote to Sun Quan: “I now command a million fine troops and a thousand generals, and wish to join you, General, for a hunt at Jiangxia.” (ch. 43)",
+        "person": "Cao Cao"
       }
     },
     "t-maicheng-jianye": {
       "en": {
-        "story": "Lü Meng crossed the river in white robes and took Jingzhou. Lord Guan’s head was brought before Sun Quan, and Sun Quan sent it on to Cao Cao. (ch. 75–77)"
+        "story": "Lü Meng crossed the river in white robes and took Jingzhou. Lord Guan’s head was brought before Sun Quan, and Sun Quan sent it on to Cao Cao. (ch. 75–77)",
+        "person": "Lü Meng"
       }
     },
     "t-maicheng-luoyang": {
       "en": {
-        "story": "In Luoyang Cao Cao opened the wooden box, saw Lord Guan’s face looking as it did in life, and asked with a laugh: “Have you been well since we parted, Lord Yunchang?” The head opened its mouth and moved its eyes, and its hair and beard stood on end. (ch. 77)"
+        "story": "In Luoyang Cao Cao opened the wooden box, saw Lord Guan’s face looking as it did in life, and asked with a laugh: “Have you been well since we parted, Lord Yunchang?” The head opened its mouth and moved its eyes, and its hair and beard stood on end. (ch. 77)",
+        "person": "Guan Yu"
       }
     },
     "t-maicheng-chengdu": {
       "en": {
-        "story": "When news of Lord Guan’s death reached Chengdu, Liu Bei fell to the ground weeping and took neither water nor rice for three days. (ch. 77–78)"
+        "story": "When news of Lord Guan’s death reached Chengdu, Liu Bei fell to the ground weeping and took neither water nor rice for three days. (ch. 77–78)",
+        "person": "Guan Yu"
       }
     },
     "t-baidicheng-jianye": {
       "en": {
-        "story": "After Liu Bei died, Deng Zhi went as envoy to Wu, showed no fear at the sight of the cauldron of oil, and persuaded Sun Quan to ally with Shu again. (ch. 86)"
+        "story": "After Liu Bei died, Deng Zhi went as envoy to Wu, showed no fear at the sight of the cauldron of oil, and persuaded Sun Quan to ally with Shu again. (ch. 86)",
+        "person": "Deng Zhi"
       }
     },
     "t-xuzhou-xinye": {
       "en": {
-        "story": "Liu Bei lost Xuzhou, joined Yuan Shao, fled to Runan, joined Liu Biao, and at last came to rest in Xinye. (ch. 24–34)"
+        "story": "Liu Bei lost Xuzhou, joined Yuan Shao, fled to Runan, joined Liu Biao, and at last came to rest in Xinye. (ch. 24–34)",
+        "person": "Liu Bei"
       }
     },
     "t-longzhong-chengdu": {
       "en": {
-        "story": "As the Longzhong Plan says: first take Jingzhou as a home, then take the Western Rivers to found the state. This pledge is that speech. (ch. 38)"
+        "story": "As the Longzhong Plan says: first take Jingzhou as a home, then take the Western Rivers to found the state. This pledge is that speech. (ch. 38)",
+        "person": "Zhuge Liang"
       }
     },
     "t-luofengpo-jingzhou": {
       "en": {
-        "story": "Once Pang Tong was dead, Zhuge Liang had to leave Jingzhou for Sichuan and handed Jingzhou to Lord Guan: everything that followed began here. (ch. 63)"
+        "story": "Once Pang Tong was dead, Zhuge Liang had to leave Jingzhou for Sichuan and handed Jingzhou to Lord Guan: everything that followed began here. (ch. 63)",
+        "person": "Pang Tong"
       }
     },
     "t-taoyuan-hulaoguan": {
       "en": {
-        "story": "The first time the three brothers made their name across the realm was before Hulao Pass. (ch. 5)"
+        "story": "The first time the three brothers made their name across the realm was before Hulao Pass. (ch. 5)",
+        "person": "Zhang Fei"
       }
     },
     "t-guandu-bailangshan": {
       "en": {
-        "story": "Yuan Shao was beaten at Guandu, and his two sons fled north all the way to the Wuhuan and Liaodong. (ch. 30–33)"
+        "story": "Yuan Shao was beaten at Guandu, and his two sons fled north all the way to the Wuhuan and Liaodong. (ch. 30–33)",
+        "person": "Yuan Shao"
       }
     },
     "t-xiliang-xuchang": {
       "en": {
-        "story": "Ma Teng came to Xuchang on the emperor’s summons, meaning to get rid of Cao Cao. The plot came out, and the father and his two sons were all killed. (ch. 57)"
+        "story": "Ma Teng came to Xuchang on the emperor’s summons, meaning to get rid of Cao Cao. The plot came out, and the father and his two sons were all killed. (ch. 57)",
+        "person": "Ma Teng"
       }
     },
     "t-xiliang-tongguan": {
       "en": {
-        "story": "Ma Chao brought the Xiliang troops to Tong Pass to avenge his father. (ch. 58)"
+        "story": "Ma Chao brought the Xiliang troops to Tong Pass to avenge his father. (ch. 58)",
+        "person": "Ma Chao"
       }
     },
     "t-dingjunshan-xiaoyaojin": {
       "en": {
-        "story": "While Cao Cao took Hanzhong in the west, Sun Quan attacked Hefei in the east; later Xiahou Yuan died at Mount Dingjun, and Zhang Liao made his name at Xiaoyao Ford. (ch. 67, 71)"
+        "story": "While Cao Cao took Hanzhong in the west, Sun Quan attacked Hefei in the east; later Xiahou Yuan died at Mount Dingjun, and Zhang Liao made his name at Xiaoyao Ford. (ch. 67, 71)",
+        "person": "Zhang Liao"
       }
     },
     "t-qishan-luoyang": {
       "en": {
-        "story": "As the Memorial on Sending Out the Army says: restore the house of Han and return to the old capital. The old capital was Luoyang, and Zhuge Liang got only as far as Mount Qi. (ch. 91–92)"
+        "story": "As the Memorial on Sending Out the Army says: restore the house of Han and return to the old capital. The old capital was Luoyang, and Zhuge Liang got only as far as Mount Qi. (ch. 91–92)",
+        "person": "Zhuge Liang"
       }
     },
     "t-chengdu-changan": {
       "en": {
-        "story": "Wei Yan offered a plan: give him five thousand picked troops, and by way of Ziwu Valley he could reach Chang'an in ten days. Zhuge Liang did not use it. (ch. 92)"
+        "story": "Wei Yan offered a plan: give him five thousand picked troops, and by way of Ziwu Valley he could reach Chang'an in ten days. Zhuge Liang did not use it. (ch. 92)",
+        "person": "Wei Yan"
       }
     },
     "t-qishan-chengdu": {
       "en": {
-        "story": "Zhuge Liang had the upper hand out at Mount Qi when the Second Ruler in Chengdu heard rumours and sent an edict calling him back; the next time a forged letter from Li Yan tricked him into returning. (ch. 100–101)"
+        "story": "Zhuge Liang had the upper hand out at Mount Qi when the Second Ruler in Chengdu heard rumours and sent an edict calling him back; the next time a forged letter from Li Yan tricked him into returning. (ch. 100–101)",
+        "person": "Zhuge Liang"
       }
     },
     "t-yinkengdong-baidicheng": {
       "en": {
-        "story": "As soon as Liu Bei died at Baidi City, the far south rose in revolt. Zhuge Liang first made peace with Wu, then went to bring Meng Huo to heel. (ch. 85–87)"
+        "story": "As soon as Liu Bei died at Baidi City, the far south rose in revolt. Zhuge Liang first made peace with Wu, then went to bring Meng Huo to heel. (ch. 85–87)",
+        "person": "Meng Huo"
       }
     },
     "t-dingjunshan-baidicheng": {
       "en": {
-        "story": "With the battle of Mount Dingjun Liu Bei won Hanzhong and rose to King of Hanzhong; within a few years he died of illness at Baidi City. (ch. 71–73, 85)"
+        "story": "With the battle of Mount Dingjun Liu Bei won Hanzhong and rose to King of Hanzhong; within a few years he died of illness at Baidi City. (ch. 71–73, 85)",
+        "person": "Huang Zhong"
       }
     },
     "t-lushui-qishan": {
       "en": {
-        "story": "Crossing the River Lu was to leave no worry at his back; going out to Mount Qi was what Zhuge Liang really wanted to do. (ch. 88, 92)"
+        "story": "Crossing the River Lu was to leave no worry at his back; going out to Mount Qi was what Zhuge Liang really wanted to do. (ch. 88, 92)",
+        "person": "Zhuge Liang"
       }
     }
   }

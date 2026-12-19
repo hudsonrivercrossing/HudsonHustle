@@ -7,56 +7,64 @@
       "from": "taoyuan",
       "to": "baidicheng",
       "points": 18,
-      "story": "刘备：从桃园里的一拜，到白帝城的托孤。（第 1、85 回）"
+      "story": "刘备：从桃园里的一拜，到白帝城的托孤。（第 1、85 回）",
+      "person": "刘备"
     },
     {
       "id": "t-taoyuan-maicheng",
       "from": "taoyuan",
       "to": "maicheng",
       "points": 16,
-      "story": "关羽：桃园里排行第二的那一个，最后走的是麦城。（第 1、77 回）"
+      "story": "关羽：桃园里排行第二的那一个，最后走的是麦城。（第 1、77 回）",
+      "person": "关羽"
     },
     {
       "id": "t-xuzhou-chengdu",
       "from": "xuzhou",
       "to": "chengdu",
       "points": 19,
-      "story": "陶谦三次让徐州，刘备都不肯受；二十年后取同宗刘璋的成都，他受了。（第 12、65 回）"
+      "story": "陶谦三次让徐州，刘备都不肯受；二十年后取同宗刘璋的成都，他受了。（第 12、65 回）",
+      "person": "刘备"
     },
     {
       "id": "t-bailangshan-yinkengdong",
       "from": "bailangshan",
       "to": "yinkengdong",
       "points": 24,
-      "story": "曹操北征乌桓到白狼山，孔明南征孟获到银坑洞：一个极北，一个极南。（第 33、90 回）"
+      "story": "曹操北征乌桓到白狼山，孔明南征孟获到银坑洞：一个极北，一个极南。（第 33、90 回）",
+      "person": "孟获"
     },
     {
       "id": "t-bailangshan-luofengpo",
       "from": "bailangshan",
       "to": "luofengpo",
       "points": 20,
-      "story": "两个早死的谋士：郭嘉北征路上病倒，留在易州，曹操回军时他已死了；庞统中箭死在落凤坡。（第 33、63 回）"
+      "story": "两个早死的谋士：郭嘉北征路上病倒，留在易州，曹操回军时他已死了；庞统中箭死在落凤坡。（第 33、63 回）",
+      "person": "郭嘉"
     },
     {
       "id": "t-xiliang-jianye",
       "from": "xiliang",
       "to": "jianye",
       "points": 19,
-      "story": "从西凉到江东。曹操两头都要防：马超在西，孙权在东。（第 57–58 回）"
+      "story": "从西凉到江东。曹操两头都要防：马超在西，孙权在东。（第 57–58 回）",
+      "person": "曹操"
     },
     {
       "id": "t-taoyuan-chengdu",
       "from": "taoyuan",
       "to": "chengdu",
       "points": 18,
-      "story": "涿郡卖草鞋的人，三十多年后在成都即了皇帝位。（第 1、80 回）"
+      "story": "涿郡卖草鞋的人，三十多年后在成都即了皇帝位。（第 1、80 回）",
+      "person": "刘备"
     },
     {
       "id": "t-yiling-taoyuan",
       "from": "yiling",
       "to": "taoyuan",
       "points": 16,
-      "story": "桃园里说过同年同月同日死。关、张都不在了，刘备不听劝，起倾国之兵伐吴。（第 1、81 回）"
+      "story": "桃园里说过同年同月同日死。关、张都不在了，刘备不听劝，起倾国之兵伐吴。（第 1、81 回）",
+      "person": "刘备"
     }
   ],
   "regular": [
@@ -65,273 +73,312 @@
       "from": "taoyuan",
       "to": "changbanpo",
       "points": 12,
-      "story": "张飞：桃园原是他庄后的园子；长坂桥上他一个人喝退了曹操的大军。（第 1、42 回）"
+      "story": "张飞：桃园原是他庄后的园子；长坂桥上他一个人喝退了曹操的大军。（第 1、42 回）",
+      "person": "张飞"
     },
     {
       "id": "t-longzhong-wuzhangyuan",
       "from": "longzhong",
       "to": "wuzhangyuan",
       "points": 10,
-      "story": "诸葛亮：二十七岁出草庐，五十四岁星落五丈原。（第 38、104 回）"
+      "story": "诸葛亮：二十七岁出草庐，五十四岁星落五丈原。（第 38、104 回）",
+      "person": "诸葛亮"
     },
     {
       "id": "t-guandu-chibi",
       "from": "guandu",
       "to": "chibi",
       "points": 10,
-      "story": "曹操：官渡以少胜多，赤壁以多败于少。（第 30、49 回）"
+      "story": "曹操：官渡以少胜多，赤壁以多败于少。（第 30、49 回）",
+      "person": "曹操"
     },
     {
       "id": "t-changan-baimenlou",
       "from": "changan",
       "to": "baimenlou",
       "points": 13,
-      "story": "吕布：在长安一戟刺死了义父董卓，在白门楼被一条绳子缢死。（第 9、19 回）"
+      "story": "吕布：在长安一戟刺死了义父董卓，在白门楼被一条绳子缢死。（第 9、19 回）",
+      "person": "吕布"
     },
     {
       "id": "t-xiliang-chengdu",
       "from": "xiliang",
       "to": "chengdu",
       "points": 10,
-      "story": "马超：西凉起兵报父仇，兵败后辗转投了刘备，成都城下一露面，刘璋就降了。（第 58、65 回）"
+      "story": "马超：西凉起兵报父仇，兵败后辗转投了刘备，成都城下一露面，刘璋就降了。（第 58、65 回）",
+      "person": "马超"
     },
     {
       "id": "t-changbanpo-chengdu",
       "from": "changbanpo",
       "to": "chengdu",
       "points": 8,
-      "story": "阿斗：长坂坡上赵云怀里睡着的孩子，后来在成都做了四十一年皇帝。（第 41、118 回）"
+      "story": "阿斗：长坂坡上赵云怀里睡着的孩子，后来在成都做了四十一年皇帝。（第 41、118 回）",
+      "person": "阿斗"
     },
     {
       "id": "t-changbanpo-dingjunshan",
       "from": "changbanpo",
       "to": "dingjunshan",
       "points": 12,
-      "story": "赵云：长坂坡怀抱阿斗杀透重围；汉水边大开营门，一人一枪立在门外，刘备说他一身都是胆。（第 41、71 回）"
+      "story": "赵云：长坂坡怀抱阿斗杀透重围；汉水边大开营门，一人一枪立在门外，刘备说他一身都是胆。（第 41、71 回）",
+      "person": "赵云"
     },
     {
       "id": "t-luofengpo-longzhong",
       "from": "luofengpo",
       "to": "longzhong",
       "points": 12,
-      "story": "伏龙、凤雏，两人得一，可安天下。刘备两个都得了，一个折在落凤坡。（第 35、63 回）"
+      "story": "伏龙、凤雏，两人得一，可安天下。刘备两个都得了，一个折在落凤坡。（第 35、63 回）",
+      "person": "庞统"
     },
     {
       "id": "t-jiange-luoyang",
       "from": "jiange",
       "to": "luoyang",
       "points": 10,
-      "story": "姜维守住了剑阁，没守住蜀汉；后主被送到洛阳，说此间乐，不思蜀。（第 116、119 回）"
+      "story": "姜维守住了剑阁，没守住蜀汉；后主被送到洛阳，说此间乐，不思蜀。（第 116、119 回）",
+      "person": "姜维"
     },
     {
       "id": "t-jieting-baidicheng",
       "from": "jieting",
       "to": "baidicheng",
       "points": 10,
-      "story": "马谡：刘备在白帝城临终时说过，此人言过其实，不可大用。孔明没有听。（第 85、96 回）"
+      "story": "马谡：刘备在白帝城临终时说过，此人言过其实，不可大用。孔明没有听。（第 85、96 回）",
+      "person": "马谡"
     },
     {
       "id": "t-luoyang-jianye",
       "from": "luoyang",
       "to": "jianye",
       "points": 11,
-      "story": "晋兵水陆二十余万伐吴，王濬的楼船顺江而下，石头城上竖起降旗：三分归一统。（第 120 回）"
+      "story": "晋兵水陆二十余万伐吴，王濬的楼船顺江而下，石头城上竖起降旗：三分归一统。（第 120 回）",
+      "person": "司马炎"
     },
     {
       "id": "t-yinkengdong-wuzhangyuan",
       "from": "yinkengdong",
       "to": "wuzhangyuan",
       "points": 11,
-      "story": "孔明先南征，七擒孟获，后方安了，才六出祁山。（第 87–104 回）"
+      "story": "孔明先南征，七擒孟获，后方安了，才六出祁山。（第 87–104 回）",
+      "person": "诸葛亮"
     },
     {
       "id": "t-bailangshan-chibi",
       "from": "bailangshan",
       "to": "chibi",
       "points": 15,
-      "story": "曹操平了北方，回头便下江南：他以为剩下的事不难了。（第 33、48 回）"
+      "story": "曹操平了北方，回头便下江南：他以为剩下的事不难了。（第 33、48 回）",
+      "person": "曹操"
     },
     {
       "id": "t-xinye-chibi",
       "from": "xinye",
       "to": "chibi",
       "points": 10,
-      "story": "孔明初出茅庐：博望、新野两把火之后，是赤壁的一场大火。（第 39–49 回）"
+      "story": "孔明初出茅庐：博望、新野两把火之后，是赤壁的一场大火。（第 39–49 回）",
+      "person": "诸葛亮"
     },
     {
       "id": "t-longzhong-chaisang",
       "from": "longzhong",
       "to": "chaisang",
       "points": 10,
-      "story": "孔明只身过江，在东吴的堂上与张昭等人辩了一场。（第 43 回）"
+      "story": "孔明只身过江，在东吴的堂上与张昭等人辩了一场。（第 43 回）",
+      "person": "诸葛亮"
     },
     {
       "id": "t-tongquetai-chibi",
       "from": "tongquetai",
       "to": "chibi",
       "points": 12,
-      "story": "孔明把《铜雀台赋》念给周瑜听：揽二乔于东南兮，乐朝夕之与共。周瑜当场大怒。（第 44 回）"
+      "story": "孔明把《铜雀台赋》念给周瑜听：揽二乔于东南兮，乐朝夕之与共。周瑜当场大怒。（第 44 回）",
+      "person": "周瑜"
     },
     {
       "id": "t-xuchang-huarongdao",
       "from": "xuchang",
       "to": "huarongdao",
       "points": 10,
-      "story": "关公在许都受过曹操的厚待，挂印封金而去；这笔账，在华容道还了。（第 25–27、50 回）"
+      "story": "关公在许都受过曹操的厚待，挂印封金而去；这笔账，在华容道还了。（第 25–27、50 回）",
+      "person": "关羽"
     },
     {
       "id": "t-tongguan-huarongdao",
       "from": "tongguan",
       "to": "huarongdao",
       "points": 12,
-      "story": "曹操两次险些丢了性命：潼关割须弃袍，华容道上向关公求情。（第 50、58 回）"
+      "story": "曹操两次险些丢了性命：潼关割须弃袍，华容道上向关公求情。（第 50、58 回）",
+      "person": "曹操"
     },
     {
       "id": "t-changbanpo-chaisang",
       "from": "changbanpo",
       "to": "chaisang",
       "points": 8,
-      "story": "长坂坡败后，刘备退到江夏，派孔明去柴桑求孙权。（第 42–43 回）"
+      "story": "长坂坡败后，刘备退到江夏，派孔明去柴桑求孙权。（第 42–43 回）",
+      "person": "诸葛亮"
     },
     {
       "id": "t-jingzhou-jianye",
       "from": "jingzhou",
       "to": "jianye",
       "points": 9,
-      "story": "刘备过江招亲，带着孙夫人逃回荆州；周瑜赔了夫人又折兵。（第 54–55 回）"
+      "story": "刘备过江招亲，带着孙夫人逃回荆州；周瑜赔了夫人又折兵。（第 54–55 回）",
+      "person": "刘备"
     },
     {
       "id": "t-xuchang-jianye",
       "from": "xuchang",
       "to": "jianye",
       "points": 7,
-      "story": "曹操得了荆州，写信给孙权：今统雄兵百万，上将千员，欲与将军会猎于江夏。（第 43 回）"
+      "story": "曹操得了荆州，写信给孙权：今统雄兵百万，上将千员，欲与将军会猎于江夏。（第 43 回）",
+      "person": "曹操"
     },
     {
       "id": "t-maicheng-jianye",
       "from": "maicheng",
       "to": "jianye",
       "points": 11,
-      "story": "吕蒙白衣渡江取了荆州。关公的首级送到孙权面前，孙权又转送给了曹操。（第 75–77 回）"
+      "story": "吕蒙白衣渡江取了荆州。关公的首级送到孙权面前，孙权又转送给了曹操。（第 75–77 回）",
+      "person": "吕蒙"
     },
     {
       "id": "t-maicheng-luoyang",
       "from": "maicheng",
       "to": "luoyang",
       "points": 10,
-      "story": "曹操在洛阳打开木匣，见关公面如平日，笑问：云长公别来无恙？那颗头口开目动，须发皆张。（第 77 回）"
+      "story": "曹操在洛阳打开木匣，见关公面如平日，笑问：云长公别来无恙？那颗头口开目动，须发皆张。（第 77 回）",
+      "person": "关羽"
     },
     {
       "id": "t-maicheng-chengdu",
       "from": "maicheng",
       "to": "chengdu",
       "points": 8,
-      "story": "关公的死讯传到成都，刘备哭倒在地，三天水米不进。（第 77–78 回）"
+      "story": "关公的死讯传到成都，刘备哭倒在地，三天水米不进。（第 77–78 回）",
+      "person": "关羽"
     },
     {
       "id": "t-baidicheng-jianye",
       "from": "baidicheng",
       "to": "jianye",
       "points": 13,
-      "story": "刘备死后，邓芝出使东吴，见了油鼎也不怕，说动孙权重新联蜀。（第 86 回）"
+      "story": "刘备死后，邓芝出使东吴，见了油鼎也不怕，说动孙权重新联蜀。（第 86 回）",
+      "person": "邓芝"
     },
     {
       "id": "t-xuzhou-xinye",
       "from": "xuzhou",
       "to": "xinye",
       "points": 7,
-      "story": "刘备失了徐州，投袁绍，奔汝南，投刘表，最后落脚在新野。（第 24–34 回）"
+      "story": "刘备失了徐州，投袁绍，奔汝南，投刘表，最后落脚在新野。（第 24–34 回）",
+      "person": "刘备"
     },
     {
       "id": "t-longzhong-chengdu",
       "from": "longzhong",
       "to": "chengdu",
       "points": 10,
-      "story": "隆中对里说的：先取荆州为家，后取西川建基业。这张军令状就是那篇话。（第 38 回）"
+      "story": "隆中对里说的：先取荆州为家，后取西川建基业。这张军令状就是那篇话。（第 38 回）",
+      "person": "诸葛亮"
     },
     {
       "id": "t-luofengpo-jingzhou",
       "from": "luofengpo",
       "to": "jingzhou",
       "points": 8,
-      "story": "庞统一死，孔明只得离开荆州入川，把荆州交给了关公：后来的事从这里起。（第 63 回）"
+      "story": "庞统一死，孔明只得离开荆州入川，把荆州交给了关公：后来的事从这里起。（第 63 回）",
+      "person": "庞统"
     },
     {
       "id": "t-taoyuan-hulaoguan",
       "from": "taoyuan",
       "to": "hulaoguan",
       "points": 7,
-      "story": "三兄弟头一回扬名天下，是在虎牢关前。（第 5 回）"
+      "story": "三兄弟头一回扬名天下，是在虎牢关前。（第 5 回）",
+      "person": "张飞"
     },
     {
       "id": "t-guandu-bailangshan",
       "from": "guandu",
       "to": "bailangshan",
       "points": 7,
-      "story": "袁绍官渡兵败，两个儿子一路往北逃，直逃到乌桓、辽东。（第 30–33 回）"
+      "story": "袁绍官渡兵败，两个儿子一路往北逃，直逃到乌桓、辽东。（第 30–33 回）",
+      "person": "袁绍"
     },
     {
       "id": "t-xiliang-xuchang",
       "from": "xiliang",
       "to": "xuchang",
       "points": 12,
-      "story": "马腾奉诏入许昌，想除掉曹操，事情败露，父子三人都被杀了。（第 57 回）"
+      "story": "马腾奉诏入许昌，想除掉曹操，事情败露，父子三人都被杀了。（第 57 回）",
+      "person": "马腾"
     },
     {
       "id": "t-xiliang-tongguan",
       "from": "xiliang",
       "to": "tongguan",
       "points": 6,
-      "story": "马超带西凉兵杀到潼关，要为父亲报仇。（第 58 回）"
+      "story": "马超带西凉兵杀到潼关，要为父亲报仇。（第 58 回）",
+      "person": "马超"
     },
     {
       "id": "t-dingjunshan-xiaoyaojin",
       "from": "dingjunshan",
       "to": "xiaoyaojin",
       "points": 15,
-      "story": "曹操在西边取汉中，孙权就在东边打合淝；后来夏侯渊死在定军山，张辽在逍遥津成了名。（第 67、71 回）"
+      "story": "曹操在西边取汉中，孙权就在东边打合淝；后来夏侯渊死在定军山，张辽在逍遥津成了名。（第 67、71 回）",
+      "person": "张辽"
     },
     {
       "id": "t-qishan-luoyang",
       "from": "qishan",
       "to": "luoyang",
       "points": 9,
-      "story": "《出师表》里写的：兴复汉室，还于旧都。旧都是洛阳，孔明只走到祁山。（第 91–92 回）"
+      "story": "《出师表》里写的：兴复汉室，还于旧都。旧都是洛阳，孔明只走到祁山。（第 91–92 回）",
+      "person": "诸葛亮"
     },
     {
       "id": "t-chengdu-changan",
       "from": "chengdu",
       "to": "changan",
       "points": 8,
-      "story": "魏延献计：给他五千精兵，出子午谷，十天可到长安。孔明没有用。（第 92 回）"
+      "story": "魏延献计：给他五千精兵，出子午谷，十天可到长安。孔明没有用。（第 92 回）",
+      "person": "魏延"
     },
     {
       "id": "t-qishan-chengdu",
       "from": "qishan",
       "to": "chengdu",
       "points": 6,
-      "story": "孔明出祁山正占上风，后主在成都听了流言，下诏叫他回来；下一次又被李严一封假书骗回。（第 100–101 回）"
+      "story": "孔明出祁山正占上风，后主在成都听了流言，下诏叫他回来；下一次又被李严一封假书骗回。（第 100–101 回）",
+      "person": "诸葛亮"
     },
     {
       "id": "t-yinkengdong-baidicheng",
       "from": "yinkengdong",
       "to": "baidicheng",
       "points": 7,
-      "story": "刘备在白帝城一死，南中就反了。孔明先和了东吴，再去收孟获。（第 85–87 回）"
+      "story": "刘备在白帝城一死，南中就反了。孔明先和了东吴，再去收孟获。（第 85–87 回）",
+      "person": "孟获"
     },
     {
       "id": "t-dingjunshan-baidicheng",
       "from": "dingjunshan",
       "to": "baidicheng",
       "points": 6,
-      "story": "定军山一战，刘备得了汉中，进位汉中王；没过几年，他病死在白帝城。（第 71–73、85 回）"
+      "story": "定军山一战，刘备得了汉中，进位汉中王；没过几年，他病死在白帝城。（第 71–73、85 回）",
+      "person": "黄忠"
     },
     {
       "id": "t-lushui-qishan",
       "from": "lushui",
       "to": "qishan",
       "points": 8,
-      "story": "渡泸水是为了没有后顾之忧，出祁山才是孔明想做的事。（第 88、92 回）"
+      "story": "渡泸水是为了没有后顾之忧，出祁山才是孔明想做的事。（第 88、92 回）",
+      "person": "诸葛亮"
     }
   ]
 }
