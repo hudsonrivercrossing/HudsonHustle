@@ -46,7 +46,7 @@
 - 英文的站名在 `names.json`，英文的说明和引句在 `stories.json`，脚本不碰这两个文件。
 - 桌面上的名词用本图自己的叫法（源表里的 `vocabulary`，只改显示）：车厢叫 **兵马**，机车牌叫 **锦囊**（第 54 回孔明交给赵云的三个锦囊），车票叫 **军令状**（第 49 回关公、第 95 回马谡都立过），玩家建的车站叫 **营寨**。八种牌都是两个字：赤兔（红）、虎符（金）、青梅（绿）、青釭（蓝）、锦袍（紫）、蛇矛（黑）、羽扇（白）、桃花（粉）。
 - 占埋伏线路时翻牌的弹窗也是中文（`vocabulary.tunnelMoment`）：翻出同色牌或锦囊就是「中伏」，要多付。
-- 底图由 `scripts/config/sanguo-basemap.mjs` 画出（要先 `pnpm --filter @hudson-hustle/game-data build`）。加 `--preview out.png` 会把线路和站名画在上面，用来检查小景和地名有没有被压住。小景的位置是对着预览图摆的，没有自动检查：挪了站点或线路要重新看一遍。
+- 底图由 `scripts/config/sanguo-basemap.mjs` 画出（要先 `pnpm --filter @hudson-hustle/game-data build`）。加 `--preview out.png` 会把线路和站名画在上面，用来检查小景和地名有没有被压住。小景的位置是对着预览图摆的，没有自动检查：挪了站点或线路要重新看一遍。底图在线上被缓存一年、不再向服务器询问，所以**画面一变就要换文件名**（现在是 `sanguo-v2.webp`）：脚本里的 `outPath` 和 `visuals.json` 里的 `href` 一起改。头两次改图没有换名，打开过这张图的浏览器一直显示旧图。
 - 加了站名或底图地名里的新字，要重切字体：`node scripts/config/sanguo-font-subset.mjs <Regular.ttf> <Medium.ttf>`，把它打印的 `unicode-range` 贴进 `apps/web/src/styles/fonts.css` 里三国图的两条规则，再运行 `node scripts/config/font-versions.mjs`。改了说明或引句，要重切界面的故事字体：`node scripts/config/ui-font-subset.mjs`。
 - 改完跑 `pnpm --filter @hudson-hustle/game-data test`。版面测试要求线路之间不能交叉、站名不压线。
 

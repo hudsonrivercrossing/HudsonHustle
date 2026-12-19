@@ -4,7 +4,7 @@
 // roofs and flags in the colour of the kingdom that holds it. It is meant to look unlike the other sheets, which are all
 // warm paper with painted hills.
 //   pnpm --filter @hudson-hustle/game-data build
-//   node scripts/config/sanguo-basemap.mjs                   writes apps/web/public/basemaps/sanguo-v1.webp
+//   node scripts/config/sanguo-basemap.mjs                   writes apps/web/public/basemaps/sanguo-v2.webp
 //   node scripts/config/sanguo-basemap.mjs --preview out.png also draws the routes on top, to check by eye
 // Nothing here is surveyed geography. The kingdoms lie as the novel has them: Wei the north, Shu the
 // south-west behind the Qinling, Wu the south-east behind the Yangtze, Jingzhou bare paper in the
@@ -16,7 +16,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const outPath = path.join(rootDir, "apps/web/public/basemaps/sanguo-v1.webp");
+// Basemaps are served to be kept for a year and never asked for again (vercel.json), so a changed
+// picture must have a new name: raise the number here and in the snapshot's visuals.json together.
+const outPath = path.join(rootDir, "apps/web/public/basemaps/sanguo-v2.webp");
 /** The names on the sheet are set in LXGW WenKai, from the subset the app serves (see sanguo-font-subset.mjs). */
 const fontPath = path.join(rootDir, "apps/web/public/fonts/lxgw-wenkai-sanguo-medium.woff2");
 /** The title is written in Ma Shan Zheng, from the subset the app serves for the name seals (see people-font-subset.mjs). */
