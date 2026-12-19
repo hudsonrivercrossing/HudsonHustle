@@ -1,6 +1,6 @@
-import { memo, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { getCityName, type MapConfig } from "@hudson-hustle/game-core";
-import { LABEL_SUB_LINE_HEIGHT, labelAnchorPoint, pathLength, pathNormal, pointAlong, routePath, routeSpaces, type BoardBackdrop, type BoardPoint2, type SnapshotVisuals } from "@hudson-hustle/game-data";
+import { LABEL_SUB_LINE_HEIGHT, labelAnchorPoint, pathLength, pointAlong, routePath, routeSpaces, type BoardBackdrop, type BoardPoint2, type SnapshotVisuals } from "@hudson-hustle/game-data";
 import { ColorMark, colorMarkInk } from "./ColorMark";
 import { useMapWords } from "./mapWords";
 import { TRACK_CELLS, TRACK_MARGIN, placeTokens, trackCell } from "./scoreTrack";
@@ -8,6 +8,15 @@ import { TRACK_CELLS, TRACK_MARGIN, placeTokens, trackCell } from "./scoreTrack"
 function buildPathD(points: BoardPoint2[], closed = false): string {
   const path = points.map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`).join(" ");
   return closed ? `${path} Z` : path;
+}
+
+/** Dashes for a tunnel tile's fill: whole stripes that start and end on a stripe, then nothing. */
+function tunnelStripes(length: number): string {
+  const stripe = 3;
+  const gap = 2;
+  const count = Math.max(2, Math.round((length + gap) / (stripe + gap)));
+  const fitted = (length - gap * (count - 1)) / count;
+  return [...Array.from({ length: count - 1 }, () => `${fitted} ${gap}`), `${fitted} 99999`].join(" ");
 }
 
 interface BoardMapProps {
@@ -148,7 +157,7 @@ export const BoardMap = memo(function BoardMap({
   const frame = scores ? TRACK_MARGIN : 0;
   const tokens = scores ? placeTokens(scores, boardWidth, boardHeight) : [];
 
-  // Routes claimed since this board was first drawn: their trains are set down one by one.
+  // Routes claimed since this board was first drawn: their line fades in.
   // Claims already on the board when it appears are not replayed.
   const knownClaims = useRef<Set<string> | null>(null);
   const [freshRouteIds, setFreshRouteIds] = useState<string[]>([]);
@@ -323,160 +332,59 @@ export const BoardMap = memo(function BoardMap({
           const pathPoints = routePath(route, config);
           const pathD = buildPathD(pathPoints);
           const totalLength = pathLength(pathPoints);
-          const segments = routeSpaces(route, config).map((space) => ({ pathD: buildPathD(space.points), midPoint: space.mid, jointPoint: space.joint }));
+          const spaces = routeSpaces(route, config);
           const claim = game.routeClaims.find((item) => item.routeId === route.id);
           const claimedByViewer = claim?.playerId === claimViewerPlayerId;
           const claimingPlayer = claim ? game.players.find((player) => player.id === claim.playerId) : null;
-          const stroke = claim
-            ? playerPalette[game.players.find((player) => player.id === claim.playerId)?.color ?? "harbor-blue"]
-            : route.color === "gray"
-              ? "#7e7463"
-              : cardPalette[route.color];
+          // The owner's colour once claimed, else the colour of the card the route asks for; a route for any colour has none.
+          const routeColor = claim ? playerPalette[claimingPlayer?.color ?? "harbor-blue"] : route.color === "gray" ? undefined : cardPalette[route.color];
           const selected = selectedRouteId === route.id;
           const middlePoint = pointAlong(pathPoints, totalLength / 2);
-          const direction = pathNormal(pathPoints, totalLength / 2);
-          const markerX = middlePoint.x + direction.nx * 18;
-          const markerY = middlePoint.y + direction.ny * 18;
-          const fillOpacity = claim ? 0.95 : 0.9;
-          // An open route of a named colour carries that colour's shape on every space.
-          const marked = !claim && route.color !== "gray";
-          const ownerBadge = claimingPlayer?.name.trim().charAt(0).toUpperCase() ?? "";
-          // V5 Sector Cable: dark jacket → color core → inner dark hairline → brass rivets between segments
-          const jacketStroke = claim ? (claimedByViewer ? "rgba(40,32,22,0.9)" : "rgba(40,30,22,0.7)") : "rgba(40,30,22,0.55)";
-          const innerHairlineStroke = "rgba(20,15,10,0.4)";
-          const claimStitchStroke = claimedByViewer ? "rgba(255, 251, 236, 0.98)" : "rgba(255, 247, 236, 0.22)";
-          const claimStitchWidth = claimedByViewer ? 4.6 : 3;
-          const claimStitchDasharray = claimedByViewer ? "3.4 5.6" : "2 8.2";
-          const claimStitchDashoffset = claimedByViewer ? 0 : 1.4;
-          const tieCount = claim ? Math.floor(totalLength / 10) : 0;
+          const lineClass = ["route-line", claimedByViewer ? "route-line--mine" : "", freshRouteIds.includes(route.id) ? "route-line--landing" : ""].filter(Boolean).join(" ");
 
           return (
-            <g key={route.id} data-route-id={route.id}>
+            <g key={route.id} data-route-id={route.id} style={routeColor ? ({ "--route-color": routeColor } as CSSProperties) : undefined}>
               {selected ? (
                 <path d={pathD} className="route-selection" fill="none" />
               ) : null}
 
-              <path
-                d={pathD}
-                fill="none"
-                className="route-railbed"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-
-              {segments.map((segment, index) => (
-                <g
-                  key={`${route.id}-${index}`}
-                  className={freshRouteIds.includes(route.id) ? "route-car route-car--landing" : "route-car"}
-                  style={freshRouteIds.includes(route.id) ? { animationDelay: `${index * 45}ms` } : undefined}
-                >
-                  {/* Pale halo, so a dark route still reads on a dark part of the map */}
-                  {claim ? null : <path d={segment.pathD} fill="none" className="route-halo" strokeLinecap="round" strokeLinejoin="round" />}
-                  {/* Outer dark cable jacket */}
-                  <path
-                    d={segment.pathD}
-                    fill="none"
-                    stroke={jacketStroke}
-                    strokeWidth={14}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  {/* Color core */}
-                  <path
-                    d={segment.pathD}
-                    fill="none"
-                    stroke={stroke}
-                    strokeWidth={10}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    opacity={fillOpacity}
-                  />
-                  {marked ? (
-                    <g
-                      transform={`translate(${segment.midPoint.x} ${segment.midPoint.y}) scale(0.82)`}
-                      className={`route-mark route-mark--${colorMarkInk(route.color)}`}
-                    >
-                      <ColorMark color={route.color} />
-                    </g>
-                  ) : (
-                    <path d={segment.pathD} fill="none" stroke={innerHairlineStroke} strokeWidth={1.8} strokeLinecap="butt" />
-                  )}
-                  {claim ? (
-                    <path
-                      d={segment.pathD}
-                      fill="none"
-                      stroke={claimStitchStroke}
-                      strokeWidth={claimStitchWidth}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeDasharray={claimStitchDasharray}
-                      strokeDashoffset={claimStitchDashoffset}
-                    />
-                  ) : null}
-                  {/* Brass rivet between this segment and the next */}
-                  {segment.jointPoint ? (
-                    <g>
-                      <circle
-                        cx={segment.jointPoint.x}
-                        cy={segment.jointPoint.y}
-                        r={3.6}
-                        fill="#3a2e22"
-                        stroke="#9a8060"
-                        strokeWidth={1}
-                      />
-                      <circle
-                        cx={segment.jointPoint.x - 0.8}
-                        cy={segment.jointPoint.y - 0.8}
-                        r={1.1}
-                        fill="rgba(220, 200, 160, 0.55)"
-                      />
-                    </g>
-                  ) : null}
-                </g>
-              ))}
-
               {claim ? (
-                Array.from({ length: tieCount }, (_, i) => {
-                  const dist = 6 + i * 10;
-                  if (dist > totalLength - 6) return null;
-                  const pt = pointAlong(pathPoints, dist);
-                  const dir = pathNormal(pathPoints, dist);
-                  const tieLen = 14;
+                <g className={lineClass} data-testid={`route-claim-${route.id}`}>
+                  <path d={pathD} fill="none" className="route-line__casing" />
+                  <path d={pathD} fill="none" className="route-line__core" />
+                  {claimedByViewer ? <path d={pathD} fill="none" className="route-line__seam" /> : null}
+                  {spaces.map((space, index) =>
+                    space.joint ? <circle key={index} cx={space.joint.x} cy={space.joint.y} r={claimedByViewer ? 2.2 : 1.6} className="route-line__joint" /> : null
+                  )}
+                </g>
+              ) : (
+                spaces.map((space, index) => {
+                  const spaceD = buildPathD(space.points);
                   return (
-                    <line
-                      key={`tie-${route.id}-${i}`}
-                      x1={pt.x + dir.nx * tieLen / 2}
-                      y1={pt.y + dir.ny * tieLen / 2}
-                      x2={pt.x - dir.nx * tieLen / 2}
-                      y2={pt.y - dir.ny * tieLen / 2}
-                      className="route-cross-tie"
-                    />
+                    <g key={index} className="route-tile">
+                      <path d={spaceD} fill="none" className="route-tile__edge" />
+                      {/* The fill stops short of both ends, so the edge shows all the way round. A tunnel's fill is
+                          striped: the edge colour shows through the gaps, like the mouth of a tunnel seen from above. */}
+                      <path
+                        d={spaceD}
+                        fill="none"
+                        className="route-tile__fill"
+                        strokeDasharray={route.type === "tunnel" ? tunnelStripes(space.length - 2) : `${Math.max(1, space.length - 2)} 99999`}
+                        strokeDashoffset={-1}
+                      />
+                      {route.color === "gray" ? null : (
+                        <g transform={`translate(${space.mid.x} ${space.mid.y}) scale(0.6)`} className={`route-mark route-mark--${colorMarkInk(route.color)}`}>
+                          <ColorMark color={route.color} />
+                        </g>
+                      )}
+                    </g>
                   );
                 })
-              ) : null}
-
-              {route.type === "tunnel" && !claim ? (
-                <g className="route-tunnel-marker" transform={`translate(${middlePoint.x} ${middlePoint.y})`}>
-                  <rect x="-6" y="-3" width="12" height="6" rx="3" fill="none" stroke="rgba(100, 80, 60, 0.25)" strokeWidth="1.5" strokeDasharray="2 2" />
-                </g>
-              ) : null}
+              )}
 
               {route.type === "ferry" && !claim ? (
                 <g className="route-ferry-marker" transform={`translate(${middlePoint.x} ${middlePoint.y})`}>
                   <path d="M -5 0 Q 0 -4, 5 0 Q 0 4, -5 0 Z" fill="none" stroke="rgba(80, 130, 160, 0.35)" strokeWidth="1.5" />
-                </g>
-              ) : null}
-
-              {claim ? (
-                <g transform={`translate(${markerX} ${markerY - 18})`} data-testid={`route-claim-${route.id}`}>
-                  <circle
-                    r="11"
-                    className="claim-badge"
-                    fill={claimingPlayer ? playerPalette[claimingPlayer.color] : "#f0d78e"}
-                  />
-                  <text textAnchor="middle" dy="4" className="claim-badge__label">
-                    {ownerBadge}
-                  </text>
                 </g>
               ) : null}
               <path
