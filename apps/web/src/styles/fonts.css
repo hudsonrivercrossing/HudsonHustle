@@ -244,11 +244,11 @@
    exactly the characters listed; the list is printed by scripts/config/people-font-subset.mjs. */
 @font-face {
   font-family: "Ma Shan Zheng";
-  src: url("/fonts/ma-shan-zheng-people.woff2?v=d1b79d8d01") format("woff2");
+  src: url("/fonts/ma-shan-zheng-people.woff2?v=5865cdd645") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+4E91, U+4EAE, U+5173, U+5218, U+53F8, U+5415, U+5468, U+5609, U+5907, U+59DC, U+5B5F, U+5E03, U+5E9E, U+5EF6, U+5F20, U+5FE0, U+64CD, U+6597, U+66F9, U+708E, U+745C, U+7ECD, U+7EDF, U+7EF4, U+7FBD, U+817E, U+829D, U+83B7, U+845B, U+8499, U+8881, U+8BF8, U+8C21, U+8D75, U+8D85, U+8FBD, U+9093, U+90ED, U+963F, U+98DE, U+9A6C, U+9B4F, U+9EC4;
+  unicode-range: U+4E09, U+4E0B, U+4E49, U+4E91, U+4EAE, U+5173, U+5206, U+5218, U+53F8, U+5415, U+5434, U+5468, U+5609, U+56FD, U+5907, U+5929, U+59DC, U+5B5F, U+5DDE, U+5E03, U+5E9E, U+5EF6, U+5F20, U+5FE0, U+64CD, U+6597, U+66F9, U+6F14, U+708E, U+745C, U+7ECD, U+7EDF, U+7EF4, U+7FBD, U+817E, U+829D, U+8346, U+83B7, U+845B, U+8499, U+8700, U+8881, U+8BF8, U+8C21, U+8D75, U+8D85, U+8FBD, U+9093, U+90ED, U+963F, U+98DE, U+9A6C, U+9B4F, U+9EC4;
 }
 
 /* The Chinese interface itself, in LXGW WenKai: headings in the Medium weight, reading text (the rulebook,

@@ -1,5 +1,5 @@
 // Cuts Ma Shan Zheng (马善政毛笔楷书), a brush regular script, down to the names cut in the seals on
-// the Three Kingdoms tickets, and prints the unicode-range its @font-face rule in fonts.css must list.
+// the Three Kingdoms tickets and the title written on its basemap, and prints the unicode-range its @font-face rule in fonts.css must list.
 //   node scripts/config/people-font-subset.mjs <MaShanZheng-Regular.ttf>
 //   node scripts/config/people-font-subset.mjs --range        only print the range, to check fonts.css
 // Run it again after naming a new person on a ticket, paste the range into the rule, then run
@@ -11,10 +11,13 @@ import { readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { subsetCharacters } from "./lib/font-subset.mjs";
+import { names, realmMarks, sheetSubtitle, sheetTitle } from "./sanguo-basemap.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const tickets = JSON.parse(readFileSync(path.join(rootDir, "configs/hudson-hustle/releases/sanguo/tickets.json"), "utf8"));
-export const peopleCharacters = subsetCharacters([...tickets.long, ...tickets.regular].map((ticket) => ticket.person ?? "").join(""));
+// The title, the three kingdoms' names and Jingzhou on the basemap are written in the same face, so their characters are cut in too; the basemap
+// script reads this file when it draws the sheet.
+export const peopleCharacters = subsetCharacters([...tickets.long, ...tickets.regular].map((ticket) => ticket.person ?? "").join("") + sheetTitle + sheetSubtitle + realmMarks.map((mark) => mark.text).join("") + names.filter((name) => name.brush).map((name) => name.text).join(""));
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [source] = process.argv.slice(2);

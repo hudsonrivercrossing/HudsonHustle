@@ -19,6 +19,8 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.
 const outPath = path.join(rootDir, "apps/web/public/basemaps/sanguo-v1.webp");
 /** The names on the sheet are set in LXGW WenKai, from the subset the app serves (see sanguo-font-subset.mjs). */
 const fontPath = path.join(rootDir, "apps/web/public/fonts/lxgw-wenkai-sanguo-medium.woff2");
+/** The title is written in Ma Shan Zheng, from the subset the app serves for the name seals (see people-font-subset.mjs). */
+const brushFontPath = path.join(rootDir, "apps/web/public/fonts/ma-shan-zheng-people.woff2");
 const WIDTH = 1200;
 const HEIGHT = 900;
 const SCALE = 4 / 3; // rendered at 1600 x 1200
@@ -48,13 +50,17 @@ function smoothPath(points, closed = false) {
 }
 
 const PAPER = "#f4ecd8";
+/** How strongly the hills, woods and pictures are printed: an under-print, not a second board. */
+const UNDERPRINT = 0.42;
 const INK = "#33291f";
 // One block of colour per kingdom, and a darker pressing of the same colour for what is printed on it.
+// The blocks are kept pale, and everything drawn on them is printed faintly (see `UNDERPRINT`): the
+// sheet lies under the routes, and a route tile has to be the strongest colour wherever it sits.
 const blocks = {
-  wei: { fill: "#b7cde2", deep: "#5f86ad" },
-  shu: { fill: "#bcd9b1", deep: "#5d9460" },
-  wu: { fill: "#f0bcab", deep: "#c2604a" },
-  outside: { fill: "#d8d2c3", deep: "#8a8375" }
+  wei: { fill: "#dde7ef", deep: "#5f86ad" },
+  shu: { fill: "#deead7", deep: "#5d9460" },
+  wu: { fill: "#f6e0d8", deep: "#c2604a" },
+  outside: { fill: "#e9e5da", deep: "#8a8375" }
 };
 
 // The blocks, each a closed outline. They overlap a little under the rivers and the paper gaps, which
@@ -78,29 +84,24 @@ const rivers = [
 
 // Hills, cut as plain triangles in two pressings. A line of them is scattered around each `line`.
 const ranges = [
-  { realm: "shu", spread: 9, count: 20, size: 15, line: [[40, 338], [150, 342], [260, 336], [360, 332], [452, 340]] }, // 秦岭
-  { realm: "shu", spread: 14, count: 11, size: 15, line: [[50, 480], [84, 540], [62, 600], [58, 670]] }, // 蜀道西侧
-  { realm: "shu", spread: 12, count: 7, size: 14, line: [[258, 590], [300, 626], [296, 668]] }, // 巴山
-  { realm: "shu", spread: 10, count: 7, size: 14, line: [[412, 540], [428, 600], [436, 664]] }, // 巫山
-  { realm: "wei", spread: 12, count: 6, size: 14, line: [[694, 50], [684, 96], [676, 140]] }, // 太行
-  { realm: "wei", spread: 10, count: 5, size: 13, line: [[880, 498], [920, 514]] }, // 大别山
-  { realm: "outside", spread: 14, count: 8, size: 17, line: [[1050, 44], [1150, 52], [1184, 128]] }, // 白狼山
-  { realm: "outside", spread: 14, count: 8, size: 17, line: [[36, 40], [70, 96], [176, 40]] }, // 祁连
-  { realm: "outside", spread: 8, count: 9, size: 12, line: [[300, 888], [520, 890], [770, 888]] }, // 南荒
-  { realm: "wu", spread: 12, count: 9, size: 13, line: [[870, 860], [1000, 866], [1150, 800], [1176, 726]] } // 江南丘陵
+  { realm: "shu", spread: 9, count: 12, size: 15, line: [[40, 338], [150, 342], [260, 336], [360, 332], [452, 340]] }, // 秦岭
+  { realm: "shu", spread: 14, count: 7, size: 15, line: [[50, 480], [84, 540], [62, 600], [58, 670]] }, // 蜀道西侧
+  { realm: "shu", spread: 12, count: 4, size: 14, line: [[258, 590], [300, 626], [296, 668]] }, // 巴山
+  { realm: "shu", spread: 10, count: 4, size: 14, line: [[412, 540], [428, 600], [436, 664]] }, // 巫山
+  { realm: "wei", spread: 12, count: 4, size: 14, line: [[694, 50], [684, 96], [676, 140]] }, // 太行
+  { realm: "wei", spread: 10, count: 3, size: 13, line: [[880, 498], [920, 514]] }, // 大别山
+  { realm: "outside", spread: 14, count: 5, size: 17, line: [[1050, 44], [1150, 52], [1184, 128]] }, // 白狼山
+  { realm: "outside", spread: 14, count: 5, size: 17, line: [[36, 40], [70, 96], [176, 40]] }, // 祁连
+  { realm: "outside", spread: 8, count: 5, size: 12, line: [[300, 888], [520, 890], [770, 888]] }, // 南荒
+  { realm: "wu", spread: 12, count: 5, size: 13, line: [[870, 860], [1000, 866], [1150, 800], [1176, 726]] } // 江南丘陵
 ];
 
 // Woods, each a patch of trees: the Sichuan basin, the south bank, the plain.
 const forests = [
-  { realm: "shu", at: [330, 500], rx: 46, ry: 22, count: 16 },
-  { realm: "shu", at: [84, 800], rx: 40, ry: 12, count: 9 },
-  { realm: "shu", at: [200, 630], rx: 26, ry: 16, count: 8 },
-  { realm: "wu", at: [1040, 690], rx: 34, ry: 18, count: 10 },
-  { realm: "wu", at: [900, 700], rx: 22, ry: 14, count: 6 },
-  { realm: "wei", at: [1160, 300], rx: 20, ry: 14, count: 6 },
-  { realm: "wei", at: [1000, 180], rx: 30, ry: 12, count: 7 },
-  { realm: "wei", at: [1150, 470], rx: 22, ry: 14, count: 6 },
-  { realm: "outside", at: [150, 150], rx: 24, ry: 12, count: 5 }
+  { realm: "shu", at: [330, 500], rx: 40, ry: 18, count: 8 },
+  { realm: "shu", at: [84, 800], rx: 36, ry: 10, count: 5 },
+  { realm: "wu", at: [1040, 690], rx: 30, ry: 16, count: 6 },
+  { realm: "wei", at: [1000, 180], rx: 28, ry: 10, count: 5 }
 ];
 
 // Names written on the sheet. Kept clear of routes and station names; `--preview` shows any that are not.
@@ -113,7 +114,7 @@ export const realmMarks = [
   { text: "吴", realm: "wu", x: 1092, y: 838, size: 124, sub: "孙氏 · 据江东" }
 ];
 export const names = [
-  { text: "荆 州", x: 612, y: 566, size: 30, rotate: 0, tone: "jing" },
+  { text: "荆 州", x: 606, y: 568, size: 36, rotate: 0, tone: "jing", brush: true },
   { text: "三家必争", x: 616, y: 586, size: 12, rotate: 0, tone: "jing" },
   { text: "西 凉", x: 24, y: 180, size: 17, rotate: 0, tone: "outside" },
   { text: "乌 桓", x: 1132, y: 168, size: 17, rotate: 0, tone: "outside" },
@@ -133,10 +134,10 @@ export const names = [
 ];
 
 const tones = {
-  jing: { fill: "#6a5c48", opacity: 0.55 },
+  jing: { fill: "#6a5c48", opacity: 0.36 },
   outside: { fill: blocks.outside.deep, opacity: 0.95 },
-  water: { fill: "#5f7f93", opacity: 0.9 },
-  sight: { fill: INK, opacity: 0.6 }
+  water: { fill: "#5f7f93", opacity: 0.6 },
+  sight: { fill: INK, opacity: 0.38 }
 };
 
 const ink = (d, width = 1.2, extra = "") => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
@@ -385,12 +386,15 @@ function scenes() {
   return out.join("");
 }
 
+/** The face of the title, the three kingdoms' names and Jingzhou: what is written large is written with a brush. */
+const BRUSH = "'Ma Shan Zheng','LXGW WenKai',serif";
+
 function nameMarks() {
   return names
     .map((name) => {
       const tone = tones[name.tone];
       const dot = name.tone === "sight" ? `<rect x="${name.x - 10}" y="${name.y - name.size * 0.62}" width="4.4" height="4.4" fill="${tone.fill}" opacity="${tone.opacity}" transform="rotate(45 ${name.x - 7.8} ${name.y - name.size * 0.62 + 2.2})"/>` : "";
-      return `${dot}<text x="${name.x}" y="${name.y}" font-size="${name.size}" fill="${tone.fill}" opacity="${tone.opacity}" transform="rotate(${name.rotate} ${name.x} ${name.y})">${name.text}</text>`;
+      return `${dot}<text x="${name.x}" y="${name.y}" font-size="${name.size}"${name.brush ? ` font-family="${BRUSH}"` : ""} fill="${tone.fill}" opacity="${tone.opacity}" transform="rotate(${name.rotate} ${name.x} ${name.y})">${name.text}</text>`;
     })
     .join("");
 }
@@ -400,34 +404,19 @@ function realmNames() {
   return realmMarks
     .map((mark) => {
       const deep = blocks[mark.realm].deep;
-      return `<text x="${mark.x}" y="${mark.y}" font-size="${mark.size}" text-anchor="middle" fill="${deep}" opacity="0.42">${mark.text}</text><text x="${mark.x}" y="${mark.y + 22}" font-size="14" letter-spacing="2" text-anchor="middle" fill="${deep}" opacity="0.9">${mark.sub}</text>`;
+      return `<text x="${mark.x}" y="${mark.y}" font-size="${mark.size}" font-family="${BRUSH}" text-anchor="middle" fill="${deep}" opacity="0.24">${mark.text}</text><text x="${mark.x}" y="${mark.y + 22}" font-size="14" letter-spacing="2" text-anchor="middle" fill="${deep}" opacity="0.6">${mark.sub}</text>`;
     })
     .join("");
 }
 
 /**
- * The title, with no frame round it: a bronze ding on its three legs, one leg in each kingdom's colour
- * (鼎足三分 is the novel's own figure for the three kingdoms), the name written large beside it, and
- * the four characters of the subtitle cut in a red seal.
+ * The title, with no frame and no emblem: the name written with a brush (Ma Shan Zheng, the face of the
+ * name seals on the tickets), and the four characters of the subtitle cut in a red seal beside it.
  */
 function titleMark() {
-  const bronze = "#7d8f78";
-  const ding =
-    // the two ears, the bowl with its band, and the three legs
-    shape("M-19,-34 V-46 H-11 V-34 M-17,-36 V-43 H-13 V-36 Z", bronze, 1.3) +
-    shape("M11,-34 V-46 H19 V-34 M13,-36 V-43 H17 V-36 Z", bronze, 1.3) +
-    shape("M-28,-34 H28 Q30,-12 14,-4 H-14 Q-30,-12 -28,-34 Z", bronze, 1.5) +
-    shape("M-31,-37 H31 V-32 H-31 Z", "#93a58c", 1.3) +
-    ink("M-25,-25 H25 M-23,-18 H23", 0.9) +
-    ink("M-18,-25 v7 h6 v-4 h-3 M-3,-25 v7 h6 v-4 h-3 M12,-25 v7 h6 v-4 h-3", 0.9) +
-    shape("M-19,-7 H-11 L-13,20 H-20 Z", blocks.wei.deep, 1.3) +
-    shape("M-4,-4 H4 L3,24 H-3 Z", blocks.shu.deep, 1.3) +
-    shape("M11,-7 H19 L20,20 H13 Z", blocks.wu.deep, 1.3);
-  return `<g transform="translate(408 112)">
-    ${at(0, 0, 1.15, ding)}
-    <text x="44" y="-4" font-size="40" letter-spacing="3" fill="${INK}">${sheetTitle}</text>
-    <path d="M46,8 H212" stroke="${INK}" stroke-width="2.2"/><path d="M46,12.5 H212" stroke="${INK}" stroke-width="0.7"/>
-    <g transform="translate(222 -46)"><rect width="24" height="76" fill="${RED}"/>${[...sheetSubtitle].map((character, index) => `<text x="12" y="${17 + index * 18}" font-size="15" text-anchor="middle" fill="${PAPER}">${character}</text>`).join("")}</g>
+  return `<g transform="translate(378 112)" font-family="${BRUSH}">
+    <text x="0" y="0" font-size="56" letter-spacing="6" fill="${INK}" opacity="0.86">${sheetTitle}</text>
+    <g transform="translate(258 -50)"><rect width="24" height="68" fill="${RED}" opacity="0.88"/>${[...sheetSubtitle].map((character, index) => `<text x="12" y="${16 + index * 16}" font-size="15" text-anchor="middle" fill="${PAPER}">${character}</text>`).join("")}</g>
   </g>`;
 }
 
@@ -438,30 +427,29 @@ export function basemapSvg() {
   const riverMarks = rivers
     .map((river) => {
       const d = smoothPath(river.line);
-      return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${river.width + 2.2}" stroke-linecap="round" opacity="0.5"/><path d="${d}" fill="none" stroke="${PAPER}" stroke-width="${river.width}" stroke-linecap="round"/>`;
+      return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${river.width + 1.4}" stroke-linecap="round" opacity="0.16"/><path d="${d}" fill="none" stroke="${PAPER}" stroke-width="${river.width}" stroke-linecap="round"/>`;
     })
     .join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH * SCALE}" height="${HEIGHT * SCALE}" font-family="'LXGW WenKai','Kaiti SC','STKaiti','KaiTi','Songti SC',serif">
   <defs>
-    <style>@font-face { font-family: "LXGW WenKai"; src: url("data:font/woff2;base64,${readFileSync(fontPath).toString("base64")}") format("woff2"); }</style>
+    <style>@font-face { font-family: "LXGW WenKai"; src: url("data:font/woff2;base64,${readFileSync(fontPath).toString("base64")}") format("woff2"); } @font-face { font-family: "Ma Shan Zheng"; src: url("data:font/woff2;base64,${readFileSync(brushFontPath).toString("base64")}") format("woff2"); }</style>
     <filter id="press" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="grain"/>
       <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.93  0 0 0 0 0.85  0 0 0 0.62 -0.2" result="speck"/>
       <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="speck"/></feMerge>
     </filter>
-    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(8)"><path d="M0,3 H6" stroke="${INK}" stroke-width="0.5" opacity="0.07"/></pattern>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(8)"><path d="M0,3 H6" stroke="${INK}" stroke-width="0.5" opacity="0.035"/></pattern>
   </defs>
   <rect width="${WIDTH}" height="${HEIGHT}" fill="${PAPER}"/>
   <g filter="url(#press)">
     ${blockMarks}
     ${gaps}
     <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#grain)"/>
-    ${peaks()}
-    ${woods()}
+    <g opacity="${UNDERPRINT}">${peaks()}${woods()}</g>
     ${realmNames()}
   </g>
   ${riverMarks}
-  ${scenes()}
+  <g opacity="${UNDERPRINT + 0.1}">${scenes()}</g>
   ${nameMarks()}
   ${titleMark()}
   <path fill-rule="evenodd" d="M0,0 H${WIDTH} V${HEIGHT} H0 Z M14,14 V${HEIGHT - 14} H${WIDTH - 14} V14 Z" fill="${PAPER}"/>
