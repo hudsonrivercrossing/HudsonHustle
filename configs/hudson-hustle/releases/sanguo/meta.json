@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "sanguo",
+  "gameId": "hudson-hustle",
+  "version": "v1",
+  "status": "released",
+  "basedOn": null,
+  "createdAt": "2026-12-19",
+  "updatedAt": "2026-12-19T00:00:00.000Z",
+  "summary": "The world of the Ming novel Romance of the Three Kingdoms: Wei across the north, Shu behind its mountain roads in the south-west, Wu behind the Yangtze in the south-east, Jingzhou in the middle that all three fight over, and three places outside the three kingdoms at three corners.",
+  "designGoals": [
+    "Follow the novel, not the histories: a place is on the board because something in the novel happens there, and it need not be a city.",
+    "Make it the hardest map of the set, at least a quarter harder than Journey to the West by the share of tickets the simulator's bot fails to finish.",
+    "Get that difficulty from the shape of the country: three roads into Shu, six crossings of the Yangtze, Jingzhou as the one middle, no double routes, and tickets that cross two kingdoms.",
+    "Give every station, route and ticket a line of its story, and every station and route a line of the novel's own text.",
+    "Look unlike the other sheets: a three-colour woodblock print, one flat block of colour for each kingdom.",
+    "Reuse the standard rules unchanged; only the number of trains per player is set for this map."
+  ],
+  "changeSummary": [
+    "First version: 34 stations, 47 routes (10 Natural Barrier routes that need the wild card, one of them two; 9 Ambush routes; no double routes), 8 long and 39 regular tickets, 26 trains per player.",
+    "map.json and tickets.json are written by scripts/config/sanguo-map-source.mjs; a ticket is worth the fewest spaces between its two stations.",
+    "The basemap is drawn by scripts/config/sanguo-basemap.mjs."
+  ],
+  "playtestFocus": [
+    "Whether people, who can build camps to borrow a route, fail as many tickets as the bot, which never builds one.",
+    "Whether the three roads into Shu are too easy to shut with four players.",
+    "Whether Maicheng, a dead end, is worth going to for anything but its tickets.",
+    "Whether 26 trains makes the two-player game end too soon."
+  ]
+}

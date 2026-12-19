@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "map": {
+    "en": "Three Kingdoms · A Realm in Three"
+  },
+  "stations": {
+    "xiliang": {
+      "en": {
+        "name": "Xiliang",
+        "labelAnchor": "start",
+        "labelDx": 16,
+        "labelDy": 6
+      }
+    },
+    "bailangshan": {
+      "en": {
+        "name": "White Wolf Mountain",
+        "labelAnchor": "middle",
+        "labelDx": 0,
+        "labelDy": -18
+      }
+    },
+    "yinkengdong": {
+      "en": {
+        "name": "Silver Pit Cave",
+        "labelAnchor": "middle",
+        "labelDx": 0,
+        "labelDy": -18
+      }
+    },
+    "changan": {
+      "en": {
+        "name": "Chang'an",
+        "labelAnchor": "start",
+        "labelDx": 14,
+        "labelDy": 28
+      }
+    },
+    "tongguan": {
+      "en": {
+        "name": "Tong Pass",
+        "labelAnchor": "middle",
+        "labelDx": 0,
+        "labelDy": -18
+      }
+    },
+    "luoyang": {
+      "en": {
+        "name": "Luoyang",
+        "labelAnchor": "start",
+        "labelDx": 14,
+        "labelDy": 28
+      }
+    },
+    "hulaoguan": {
+      "en": {
+        "name": "Hulao Pass",
+        "labelAnchor": "middle",
+        "labelDx": 0,
+        "labelDy": -18
+      }
+    },
+    "guandu": {
+      "en": {
+        "name": "Guandu",
+        "labelAnchor": "start",
+        "labelDx": 14,
+        "labelDy": 28
+      }
+    },
+    "tongquetai": {
+      "en": {
+        "name": "Bronze Sparrow Terrace",
+        "labelAnchor": "middle",
+        "labelDx": 0,
+        "labelDy": -18
+      }
+    },
+    "taoyuan": {
+      "en": {
+        "name": "Peach Garden",
+        "labelAnchor": "middle",
+        "labelDx": 0,
+        "labelDy": -18
+      }
+    },
+    "xuzhou": {
+      "en": {
+        "name": "Xuzhou",
+        "labelAnchor": "start",
+        "labelDx": 16,
+        "labelDy": 6
+      }
+    },
+    "baimenlou": {
+      "en": {
+        "name": "White Gate",
+        "labelAnchor": "end",
+        "labelDx": -20,
+        "labelDy": -4
+      }
+    },
+    "xuchang": {
+      "en": {
+        "name": "Xuchang",
+        "labelAnchor": "middle",
+        "labelDx": 0,
+        "labelDy": 34
+      }
+    },
+    "xiaoyaojin": {
+      "en": {
+        "name": "Xiaoyao Ford",
+        "labelAnchor": "end",
+        "labelDx": -14,
+        "labelDy": 28
+      }
+    },
+    "jieting": {
+      "en": {
+        "name": "Jieting",
+        "labelAnchor": "end",
+        "labelDx": -16,
+        "labelDy": 6
+      }
+    },
+    "qishan": {
+      "en": {
+        "name": "Mount Qi",
+        "labelAnchor": "start",
+        "labelDx": 14,
+        "labelDy": -14
+      }
+    },
+    "wuzhangyuan": {
+      "en": {
+        "name": "Wuzhang Plains",
+        "labelAnchor": "start",
+        "labelDx": 16,
+        "labelDy": 6
+      }
+    },
+    "dingjunshan": {
+      "en": {
+        "name": "Mount Dingjun",
+        "labelAnchor": "start",
+        "labelDx": 16,
+        "labelDy": 6
+      }
+    },
+    "jiange": {
+      "en": {
+        "name": "Sword Gate",
+        "labelAnchor": "end",
+        "labelDx": -16,
+        "labelDy": 6
+      }
+    },
+    "luofengpo": {
+      "en": {
+        "name": "Fallen Phoenix",
+        "labelAnchor": "middle",
+        "labelDx": 0,
+        "labelDy": 34
+      }
+    },
+    "chengdu": {
+      "en": {
+        "name": "Chengdu",
+        "labelAnchor": "end",
+        "labelDx": -14,
+        "labelDy": 28
+      }
+    },
+    "baidicheng": {
+      "en": {
+        "name": "Baidi City",
+        "labelAnchor": "start",
+        "labelDx": 16,
+        "labelDy": 6
+      }
+    },
+    "lushui": {
+      "en": {
+        "name": "River Lu",
+        "labelAnchor": "start",
+        "labelDx": 14,
+        "labelDy": -14
+      }
+    },
+    "xinye": {
+      "en": {
+        "name": "Xinye",
+        "labelAnchor": "end",
+        "labelDx": -14,
+        "labelDy": 6
+      }
+    },
+    "longzhong": {
+      "en": {
+        "name": "Longzhong",
+        "labelAnchor": "end",
+        "labelDx": -14,
+        "labelDy": 6
+      }
+    },
+    "changbanpo": {
+      "en": {
+        "name": "Changban Slope",
+        "labelAnchor": "end",
+        "labelDx": -14,
+        "labelDy": -14
+      }
+    },
+    "maicheng": {
+      "en": {
+        "name": "Maicheng",
+        "labelAnchor": "start",
+        "labelDx": 16,
+        "labelDy": 6
+      }
+    },
+    "jingzhou": {
+      "en": {
+        "name": "Jingzhou",
+        "labelAnchor": "start",
+        "labelDx": 14,
+        "labelDy": 28
+      }
+    },
+    "huarongdao": {
+      "en": {
+        "name": "Huarong Trail",
+        "labelAnchor": "middle",
+        "labelDx": 0,
+        "labelDy": 34
+      }
+    },
+    "yiling": {
+      "en": {
+        "name": "Yiling",
+        "labelAnchor": "middle",
+        "labelDx": -6,
+        "labelDy": 34
+      }
+    },
+    "chibi": {
+      "en": {
+        "name": "Red Cliffs",
+        "labelAnchor": "end",
+        "labelDx": -14,
+        "labelDy": -14
+      }
+    },
+    "chaisang": {
+      "en": {
+        "name": "Chaisang",
+        "labelAnchor": "middle",
+        "labelDx": 0,
+        "labelDy": 34
+      }
+    },
+    "ruxukou": {
+      "en": {
+        "name": "Ruxu",
+        "labelAnchor": "start",
+        "labelDx": 14,
+        "labelDy": -14
+      }
+    },
+    "jianye": {
+      "en": {
+        "name": "Jianye",
+        "labelAnchor": "start",
+        "labelDx": 16,
+        "labelDy": 6
+      }
+    }
+  }
+}

@@ -80,6 +80,13 @@ const namesByConfigId: Record<string, BotNameSet> = {
     hard: ["二郎神", "太上老君", "托塔天王"],
     expert: ["如来佛祖", "观音菩萨", "弥勒佛"]
   },
+  // Men the novel laughs at, steady captains, generals who held a front alone, the three great strategists.
+  sanguo: {
+    easy: ["蒋干", "潘凤", "邢道荣"],
+    standard: ["鲁肃", "黄盖", "许褚"],
+    hard: ["张辽", "赵云", "陆逊"],
+    expert: ["司马懿", "周瑜", "诸葛亮"]
+  },
   "western-regions": silkRoadNames,
   "eurasia-ring": silkRoadNames
 };
@@ -206,7 +213,19 @@ export const botNameTranslations: Record<string, Partial<Record<NameLanguage, st
   托塔天王: { en: "Pagoda King" },
   如来佛祖: { en: "Buddha" },
   观音菩萨: { en: "Guanyin" },
-  弥勒佛: { en: "Maitreya" }
+  弥勒佛: { en: "Maitreya" },
+
+  蒋干: { en: "Jiang Gan" },
+  潘凤: { en: "Pan Feng" },
+  邢道荣: { en: "Xing Daorong" },
+  鲁肃: { en: "Lu Su" },
+  黄盖: { en: "Huang Gai" },
+  许褚: { en: "Xu Chu" },
+  张辽: { en: "Zhang Liao" },
+  赵云: { en: "Zhao Yun" },
+  陆逊: { en: "Lu Xun" },
+  司马懿: { en: "Sima Yi" },
+  周瑜: { en: "Zhou Yu" }
 };
 
 /**

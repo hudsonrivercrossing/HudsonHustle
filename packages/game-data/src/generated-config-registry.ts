@@ -40,6 +40,13 @@ import releaseJapanRules from "../../../configs/hudson-hustle/releases/japan/rul
 import releaseJapanTickets from "../../../configs/hudson-hustle/releases/japan/tickets.json" with { type: "json" };
 import releaseJapanVisuals from "../../../configs/hudson-hustle/releases/japan/visuals.json" with { type: "json" };
 import releaseJapanNames from "../../../configs/hudson-hustle/releases/japan/names.json" with { type: "json" };
+import releaseSanguoMap from "../../../configs/hudson-hustle/releases/sanguo/map.json" with { type: "json" };
+import releaseSanguoMeta from "../../../configs/hudson-hustle/releases/sanguo/meta.json" with { type: "json" };
+import releaseSanguoRules from "../../../configs/hudson-hustle/releases/sanguo/rules.json" with { type: "json" };
+import releaseSanguoTickets from "../../../configs/hudson-hustle/releases/sanguo/tickets.json" with { type: "json" };
+import releaseSanguoVisuals from "../../../configs/hudson-hustle/releases/sanguo/visuals.json" with { type: "json" };
+import releaseSanguoNames from "../../../configs/hudson-hustle/releases/sanguo/names.json" with { type: "json" };
+import releaseSanguoStories from "../../../configs/hudson-hustle/releases/sanguo/stories.json" with { type: "json" };
 import releaseV03AtlanticHobokenMap from "../../../configs/hudson-hustle/releases/v0.3-atlantic-hoboken/map.json" with { type: "json" };
 import releaseV03AtlanticHobokenMeta from "../../../configs/hudson-hustle/releases/v0.3-atlantic-hoboken/meta.json" with { type: "json" };
 import releaseV03AtlanticHobokenRules from "../../../configs/hudson-hustle/releases/v0.3-atlantic-hoboken/rules.json" with { type: "json" };
@@ -140,6 +147,18 @@ export const generatedHudsonHustleConfigRegistry: Record<string, RegisteredConfi
     rules: releaseJapanRules as SnapshotRules,
     visuals: releaseJapanVisuals as SnapshotVisuals,
     names: releaseJapanNames as SnapshotNames
+  },
+  "sanguo": {
+    configId: "sanguo",
+    configPath: "configs/hudson-hustle/releases/sanguo",
+    mode: "release",
+    meta: releaseSanguoMeta as SnapshotMeta,
+    map: releaseSanguoMap as SnapshotMap,
+    tickets: releaseSanguoTickets as SnapshotTickets,
+    rules: releaseSanguoRules as SnapshotRules,
+    visuals: releaseSanguoVisuals as SnapshotVisuals,
+    names: releaseSanguoNames as SnapshotNames,
+    stories: releaseSanguoStories as SnapshotStories
   },
   "v0.3-atlantic-hoboken": {
     configId: "v0.3-atlantic-hoboken",

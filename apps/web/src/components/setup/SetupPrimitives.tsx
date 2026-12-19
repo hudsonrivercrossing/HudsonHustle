@@ -315,6 +315,12 @@ const mapThumbnails = {
     water: "M0 162 C70 152 150 168 232 158 C272 152 294 112 298 0 L320 0 L320 180 L0 180 Z",
     routes: ["M42 132 C84 120 130 100 177 92 C214 86 250 104 279 128", "M42 132 C70 96 116 62 158 43 C200 30 250 32 286 41", "M89 151 C120 140 150 116 177 92 C174 76 168 60 158 43"]
   },
+  sanguo: {
+    shortLabel: "三国",
+    // The Yangtze, left as a band across the lower half.
+    water: "M0 128 C48 136 92 108 138 122 C186 136 232 112 320 96 L320 110 C236 126 188 150 138 136 C94 124 50 150 0 142 Z",
+    routes: ["M42 60 C92 44 140 52 177 60 C214 68 250 52 286 41", "M58 150 C82 120 96 96 104 70 C140 96 160 126 177 140", "M177 60 C182 92 180 118 177 140 C214 150 250 140 286 128"]
+  },
   westernRegions: {
     shortLabel: "西域",
     // Not water here: the basin of sand the three roads go round.
@@ -346,6 +352,7 @@ export const mapThumbnailKindByConfigId: Record<string, keyof typeof mapThumbnai
   china: "china",
   japan: "japan",
   xiyou: "xiyou",
+  sanguo: "sanguo",
   "eighty-days": "eightyDays",
   "western-regions": "westernRegions",
   "eurasia-ring": "eurasiaRing"

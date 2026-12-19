@@ -19,6 +19,7 @@ A map appears in the map picker when its `meta.json` says `"status": "released"`
 | `china` | China · Rivers and Mountains | released |
 | `japan` | Japan 1988 | released |
 | `xiyou` | Journey to the West | released |
+| `sanguo` | Romance of the Three Kingdoms | released |
 | `western-regions` | The Western Regions · 732 | released |
 | `eurasia-ring` | The Silk Road · Land and Sea | released |
 | `eighty-days` | Eighty Days · 1872 | released |
