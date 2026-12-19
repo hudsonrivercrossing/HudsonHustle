@@ -341,10 +341,6 @@ text.board-label.board-label-sub {
   stroke-width: 10.5;
 }
 
-.route-tile--tunnel .route-tile__edge {
-  stroke-dasharray: 3 2.5;
-}
-
 .route-tile__fill {
   stroke: var(--route-color, oklch(76.5% 0.035 85));
   stroke-width: 8.5;

@@ -10,6 +10,15 @@ function buildPathD(points: BoardPoint2[], closed = false): string {
   return closed ? `${path} Z` : path;
 }
 
+/** Dashes for a tunnel tile's fill: whole stripes that start and end on a stripe, then nothing. */
+function tunnelStripes(length: number): string {
+  const stripe = 3;
+  const gap = 2;
+  const count = Math.max(2, Math.round((length + gap) / (stripe + gap)));
+  const fitted = (length - gap * (count - 1)) / count;
+  return [...Array.from({ length: count - 1 }, () => `${fitted} ${gap}`), `${fitted} 99999`].join(" ");
+}
+
 interface BoardMapProps {
   config: MapConfig;
   backdrop: BoardBackdrop;
@@ -352,10 +361,17 @@ export const BoardMap = memo(function BoardMap({
                 spaces.map((space, index) => {
                   const spaceD = buildPathD(space.points);
                   return (
-                    <g key={index} className={route.type === "tunnel" ? "route-tile route-tile--tunnel" : "route-tile"}>
+                    <g key={index} className="route-tile">
                       <path d={spaceD} fill="none" className="route-tile__edge" />
-                      {/* The fill stops short of both ends, so the edge shows all the way round. */}
-                      <path d={spaceD} fill="none" className="route-tile__fill" strokeDasharray={`${Math.max(1, space.length - 2)} 99999`} strokeDashoffset={-1} />
+                      {/* The fill stops short of both ends, so the edge shows all the way round. A tunnel's fill is
+                          striped: the edge colour shows through the gaps, like the mouth of a tunnel seen from above. */}
+                      <path
+                        d={spaceD}
+                        fill="none"
+                        className="route-tile__fill"
+                        strokeDasharray={route.type === "tunnel" ? tunnelStripes(space.length - 2) : `${Math.max(1, space.length - 2)} 99999`}
+                        strokeDashoffset={-1}
+                      />
                       {route.color === "gray" ? null : (
                         <g transform={`translate(${space.mid.x} ${space.mid.y}) scale(0.6)`} className={`route-mark route-mark--${colorMarkInk(route.color)}`}>
                           <ColorMark color={route.color} />
