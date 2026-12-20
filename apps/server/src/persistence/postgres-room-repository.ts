@@ -1,11 +1,11 @@
 import { fileURLToPath } from "node:url";
-import { eq, inArray, lt } from "drizzle-orm";
+import { and, eq, inArray, lt, ne, or } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
 import { restoreGameState, type GameState } from "@hudson-hustle/game-core";
 import { gameSnapshotsTable, roomsTable, roomSeatsTable } from "../db/schema.js";
-import type { RoomRepository, StoredRoomRecord } from "./types.js";
+import type { RoomDeletionCutoffs, RoomRepository, StoredRoomRecord } from "./types.js";
 
 /** `drizzle/` sits beside `src/` in development and beside `dist/` once built. */
 const migrationsFolder = fileURLToPath(new URL("../../drizzle", import.meta.url));
@@ -168,11 +168,20 @@ export class PostgresRoomRepository implements RoomRepository {
     };
   }
 
-  async deleteRoomsUnchangedSince(cutoffIso: string): Promise<number> {
+  async deleteRoomsUnchangedSince(cutoffs: RoomDeletionCutoffs): Promise<number> {
     await this.ready;
+    const keep = new Set(cutoffs.keep ?? []);
     return this.db.transaction(async (tx) => {
-      const stale = await tx.select({ roomCode: roomsTable.roomCode }).from(roomsTable).where(lt(roomsTable.updatedAt, new Date(cutoffIso)));
-      const roomCodes = stale.map((room) => room.roomCode);
+      const stale = await tx
+        .select({ roomCode: roomsTable.roomCode })
+        .from(roomsTable)
+        .where(
+          or(
+            lt(roomsTable.updatedAt, new Date(cutoffs.finishedBefore)),
+            and(ne(roomsTable.status, "finished"), lt(roomsTable.updatedAt, new Date(cutoffs.unfinishedBefore)))
+          )
+        );
+      const roomCodes = stale.map((room) => room.roomCode).filter((roomCode) => !keep.has(roomCode));
       if (roomCodes.length === 0) {
         return 0;
       }

@@ -357,11 +357,17 @@ export class RoomService {
   }
 
   /**
-   * Deletes rooms nobody has changed for `maxAgeMs` from storage for good. A room in memory was used
-   * within the hour, so only rooms long out of memory can be that old.
+   * Deletes rooms nobody has changed for a long time from storage for good: a finished game after
+   * `finishedMs`, a lobby or a game nobody finished after `unfinishedMs`. A room the server has open
+   * stays, however old: someone is sitting in it.
    */
-  deleteAbandonedRooms(maxAgeMs: number): Promise<number> {
-    return this.repository.deleteRoomsUnchangedSince(new Date(Date.now() - maxAgeMs).toISOString());
+  deleteAbandonedRooms(maxAge: { finishedMs: number; unfinishedMs: number }): Promise<number> {
+    const now = Date.now();
+    return this.repository.deleteRoomsUnchangedSince({
+      finishedBefore: new Date(now - maxAge.finishedMs).toISOString(),
+      unfinishedBefore: new Date(now - maxAge.unfinishedMs).toISOString(),
+      keep: [...this.rooms.keys()]
+    });
   }
 
   /** Cancels every pending turn timer so the process can exit. */
