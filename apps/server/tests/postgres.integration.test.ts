@@ -164,7 +164,8 @@ describe.skipIf(!serverUrl)("PostgresRoomRepository against a real database", ()
     const stale = (await repository.getRoom(old.roomCode))!;
     await repository.saveRoom({ ...stale, updatedAt: new Date(Date.now() - 40 * 24 * 60 * 60 * 1000).toISOString() });
 
-    expect(await repository.deleteRoomsUnchangedSince(new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString())).toBe(1);
+    const monthAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+    expect(await repository.deleteRoomsUnchangedSince({ finishedBefore: monthAgo, unfinishedBefore: monthAgo })).toBe(1);
     expect(await repository.getRoom(old.roomCode)).toBeNull();
     expect((await repository.getRoom(recent.roomCode))?.game).toBeTruthy();
 

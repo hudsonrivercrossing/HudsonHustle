@@ -68,8 +68,10 @@ function escapeRegexForPattern(input: string) {
 const MAX_REQUEST_BYTES = 16 * 1024;
 const ROOM_IDLE_MS = 60 * 60 * 1000;
 const ROOM_SWEEP_INTERVAL_MS = 10 * 60 * 1000;
-/** A room nobody has touched for this long is deleted from storage. */
-const ROOM_KEPT_MS = 30 * 24 * 60 * 60 * 1000;
+/** A finished game nobody has touched for this long is deleted from storage. */
+const FINISHED_ROOM_KEPT_MS = 30 * 24 * 60 * 60 * 1000;
+/** A lobby, or a game nobody finished, goes sooner: after a day untouched nobody is coming back to it. */
+const UNFINISHED_ROOM_KEPT_MS = 24 * 60 * 60 * 1000;
 
 /**
  * Allows `limit` events per `windowMs` for each key, in memory.
@@ -462,10 +464,10 @@ export async function createServerApp() {
     roomRequestLimiter.sweep();
     socketEventLimiter.sweep();
     void roomService
-      .deleteAbandonedRooms(ROOM_KEPT_MS)
+      .deleteAbandonedRooms({ finishedMs: FINISHED_ROOM_KEPT_MS, unfinishedMs: UNFINISHED_ROOM_KEPT_MS })
       .then((deleted) => {
         if (deleted > 0) {
-          app.log.info({ deleted }, "Deleted rooms nobody has used for a month");
+          app.log.info({ deleted }, "Deleted rooms nobody came back to");
         }
       })
       .catch((error: unknown) => app.log.error({ err: error }, "Could not delete abandoned rooms"));

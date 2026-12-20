@@ -1,4 +1,4 @@
-import type { RoomRepository, StoredRoomRecord } from "./types.js";
+import type { RoomDeletionCutoffs, RoomRepository, StoredRoomRecord } from "./types.js";
 
 export class MemoryRoomRepository implements RoomRepository {
   private readonly rooms = new Map<string, StoredRoomRecord>();
@@ -12,10 +12,12 @@ export class MemoryRoomRepository implements RoomRepository {
     return room ? structuredClone(room) : null;
   }
 
-  async deleteRoomsUnchangedSince(cutoffIso: string): Promise<number> {
+  async deleteRoomsUnchangedSince(cutoffs: RoomDeletionCutoffs): Promise<number> {
+    const keep = new Set(cutoffs.keep ?? []);
     let deleted = 0;
     for (const [roomCode, room] of this.rooms) {
-      if (room.updatedAt < cutoffIso) {
+      const cutoff = room.status === "finished" ? cutoffs.finishedBefore : cutoffs.unfinishedBefore;
+      if (!keep.has(roomCode) && room.updatedAt < cutoff) {
         this.rooms.delete(roomCode);
         deleted += 1;
       }
