@@ -16,14 +16,14 @@
     "@hudson-hustle/game-core": "workspace:*",
     "@hudson-hustle/game-data": "workspace:*",
     "drizzle-orm": "^0.45.4",
-    "fastify": "^5.12.9",
+    "fastify": "^5.12.10",
     "postgres": "^3.4.5",
     "socket.io": "^4.8.4"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
     "drizzle-kit": "^0.31.11",
-    "tsx": "^4.19.2",
+    "tsx": "^4.23.16",
     "typescript": "^5.6.3",
     "vitest": "^2.1.8"
   }

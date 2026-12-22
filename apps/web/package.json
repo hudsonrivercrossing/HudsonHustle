@@ -19,7 +19,7 @@
     "socket.io-client": "^4.8.4"
   },
   "devDependencies": {
-    "@playwright/test": "^1.49.1",
+    "@playwright/test": "^1.66.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16",
     "@types/node": "^22.10.2",
