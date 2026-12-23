@@ -7,7 +7,7 @@
   "boardLabelMode": "station-only",
   "backdrop": {
     "image": {
-      "href": "/basemaps/sanguo-v1.webp",
+      "href": "/basemaps/sanguo-v2.webp",
       "opacity": 1,
       "preserveAspectRatio": "none"
     },
@@ -45,6 +45,7 @@
     }
   },
   "notes": [
-    "The basemap is one image. Regenerate it with node scripts/config/sanguo-basemap.mjs after moving stations."
+    "The basemap is one image. Regenerate it with node scripts/config/sanguo-basemap.mjs after moving stations.",
+    "Browsers keep a basemap for a year under its address. When the picture changes, give the file a new name (v2, v3) here and in the script."
   ]
 }
