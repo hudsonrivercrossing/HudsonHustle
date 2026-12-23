@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { EndgameBreakdown } from "./EndgameBreakdown";
 import type { EndgameLedger } from "./endgameLedger";
 import { useMapWords } from "./mapWords";

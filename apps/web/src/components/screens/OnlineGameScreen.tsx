@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { JSX } from "react";
 import { fromPlayerView, type RoomSnapshot } from "@hudson-hustle/game-core";
 import { getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";
 import { useNames, useTableInLanguage } from "../../app/namesInLanguage";

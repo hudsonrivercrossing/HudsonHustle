@@ -2,6 +2,7 @@ import { useLanguage } from "../../app/language";
 import type { SiteSay } from "../../app/siteMessages";
 import { useNames } from "../../app/namesInLanguage";
 import { useState } from "react";
+import type { JSX } from "react";
 import type { RoomSummary, RoomSeatSummary, TimerUpdate } from "@hudson-hustle/game-core";
 import { hudsonHustleReleasedConfigs } from "@hudson-hustle/game-data";
 import { GuidebookScreen } from "./lazyScreens";

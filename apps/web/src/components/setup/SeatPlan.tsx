@@ -1,5 +1,5 @@
 import { useLanguage } from "../../app/language";
-import type { ReactNode } from "react";
+import type { ReactNode, JSX } from "react";
 
 export interface SeatRow {
   id: string;

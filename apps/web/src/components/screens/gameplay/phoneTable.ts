@@ -47,7 +47,7 @@ export function buzzFor(action: GameAction): void {
  * On a phone held upright the board is wider than the screen. When a route is claimed, by anyone,
  * the board slides so that route is in view: a move the player cannot see did not happen for them.
  */
-export function useBoardFollow(board: RefObject<HTMLElement>, events: GameState["events"]): void {
+export function useBoardFollow(board: RefObject<HTMLElement | null>, events: GameState["events"]): void {
   const lastClaim = [...events].reverse().find((event) => event.type === "route_claimed");
   const routeId = lastClaim?.type === "route_claimed" ? lastClaim.routeId : null;
   const seq = lastClaim?.seq ?? null;
@@ -69,7 +69,7 @@ export function useBoardFollow(board: RefObject<HTMLElement>, events: GameState[
 }
 
 /** True until the player has moved the board once on this device; then the hint is never shown again. */
-export function usePanHint(board: RefObject<HTMLElement>): boolean {
+export function usePanHint(board: RefObject<HTMLElement | null>): boolean {
   const [show, setShow] = useState(() => storageGet(PAN_HINT_KEY) === null && window.matchMedia(PHONE_TABLE).matches);
 
   useEffect(() => {

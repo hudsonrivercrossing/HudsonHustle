@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 interface TicketPersonProps {
   /** The name as the reader's language writes it. */
   name: string;

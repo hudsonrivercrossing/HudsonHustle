@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { useLanguage, type Language } from "../../app/language";
 
 const choices: Array<{ value: Language; label: string; name: string }> = [

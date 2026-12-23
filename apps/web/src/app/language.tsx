@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import type { JSX } from "react";
 import { storageGet, storageSet } from "../components/shared/safeStorage";
 import { siteChinese } from "./siteChinese";
 import { siteMessages, type SiteSay } from "./siteMessages";

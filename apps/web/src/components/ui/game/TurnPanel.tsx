@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { Button } from "../primitives/Button";
 import { useMapWords } from "./mapWords";
 import type { TableMessage } from "./tableMessages";

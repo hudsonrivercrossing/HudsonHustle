@@ -1,4 +1,5 @@
 import { useEffect, useRef, type HTMLAttributes, type ReactNode } from "react";
+import type { JSX } from "react";
 import { useDialogFocus } from "./useDialogFocus";
 import { useQuietExit } from "./useQuietExit";
 

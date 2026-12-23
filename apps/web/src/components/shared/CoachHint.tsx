@@ -1,5 +1,6 @@
 import { useQuietExit } from "../ui/primitives/useQuietExit";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { JSX } from "react";
 import { useMapWords } from "../ui/game";
 import { coachHints, markMomentSeen, readSeenMoments, turnOffTips, type CoachMoment } from "./coachHints";
 

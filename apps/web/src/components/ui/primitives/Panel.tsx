@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import type { HTMLAttributes, ReactNode, JSX } from "react";
 
 export const panelVariants = ["neutral", "info", "private", "danger"] as const;
 export type PanelVariant = (typeof panelVariants)[number];

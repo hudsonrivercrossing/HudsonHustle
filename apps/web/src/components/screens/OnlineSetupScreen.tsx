@@ -3,6 +3,7 @@ import { savedRoomCode, type PendingRequest } from "../online/useOnlineRoom";
 import { storageGet, storageSet } from "../shared/safeStorage";
 import { Button } from "../ui/primitives/Button";
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { JSX } from "react";
 import { hudsonHustleCurrentConfigId, type HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
 import type { BotDifficulty, ReconnectState, RoomSummary } from "@hudson-hustle/game-core";
 import { useNames } from "../../app/namesInLanguage";

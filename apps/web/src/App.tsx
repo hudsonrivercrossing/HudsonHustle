@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { JSX } from "react";
 import { getHudsonHustleMapByConfigId } from "@hudson-hustle/game-data";
 import { useLanguage } from "./app/language";
 import { useRoute } from "./app/routes";

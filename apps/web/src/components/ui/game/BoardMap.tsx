@@ -1,4 +1,5 @@
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import type { JSX } from "react";
 import { getCityName, type MapConfig } from "@hudson-hustle/game-core";
 import { LABEL_SUB_LINE_HEIGHT, labelAnchorPoint, pathLength, pointAlong, routePath, routeSpaces, type BoardBackdrop, type BoardPoint2, type SnapshotVisuals } from "@hudson-hustle/game-data";
 import { ColorMark, colorMarkInk } from "./ColorMark";

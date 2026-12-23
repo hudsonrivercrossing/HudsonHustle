@@ -1,5 +1,6 @@
 import { readLanguage } from "../../app/language";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { JSX } from "react";
 import { getCurrentPlayer, minimumTicketsToKeep } from "@hudson-hustle/game-core";
 import { useNames, useTableInLanguage } from "../../app/namesInLanguage";
 import { botName, hudsonHustleCurrentConfigId, hudsonHustleReleasedConfigs, getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";

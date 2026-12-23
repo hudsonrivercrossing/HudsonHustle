@@ -1,6 +1,7 @@
 import { useLanguage } from "../../app/language";
 import { useNames } from "../../app/namesInLanguage";
 import { useMemo, useState } from "react";
+import type { JSX } from "react";
 import {
   BotDifficultyField,
   estimatedMinutes,

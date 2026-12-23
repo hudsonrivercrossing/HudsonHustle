@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import type { TrainCard } from "@hudson-hustle/game-core";
 import { useMapWords } from "./mapWords";
 import { LOCOMOTIVE_COLOR, TrainCardFace } from "./TrainCardFace";

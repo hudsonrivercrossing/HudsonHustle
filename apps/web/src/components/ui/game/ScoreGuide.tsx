@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import type { JSX } from "react";
 import { ROUTE_POINTS } from "@hudson-hustle/game-core";
 import { Button } from "../primitives/Button";
 import { useMapWords } from "./mapWords";

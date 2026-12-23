@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 /** Card colours that are light enough to need dark ink on top of them. */
 const LIGHT_COLORS = new Set(["ivory", "amber", "rose"]);
 

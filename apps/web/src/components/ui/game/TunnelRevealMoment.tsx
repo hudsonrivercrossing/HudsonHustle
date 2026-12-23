@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { JSX } from "react";
 import { tunnelSurcharge, type TrainCardColor, type TrainCardFace as Face, type TunnelMomentPhrases } from "@hudson-hustle/game-core";
 import { useMapWords } from "./mapWords";
 import { tableMessage, type TableLine } from "./tableMessages";

@@ -1,6 +1,7 @@
 import { useLanguage } from "../../app/language";
 import { useNames } from "../../app/namesInLanguage";
 import { useEffect, useRef } from "react";
+import type { JSX } from "react";
 import type { RoomSummary } from "@hudson-hustle/game-core";
 import { FormField } from "../ui/primitives/FormField";
 import { Button } from "../ui/primitives/Button";

@@ -1,5 +1,5 @@
 import { useLanguage } from "../../../app/language";
-import type { ReactNode } from "react";
+import type { ReactNode, JSX } from "react";
 
 /** How a state is weighted: a plain fact, something happening, something awaited, a caution, a failure. */
 export type StateSurfaceTone = "neutral" | "active" | "waiting" | "warning" | "danger";
