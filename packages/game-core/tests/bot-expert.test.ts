@@ -198,7 +198,8 @@ describe("expert bot", () => {
       state = playAction(state, player.id, action, map);
     }
     expect(checked).toBe(25);
-  });
+    // Seventy-five look-aheads: about five seconds on a slow machine, which is the default limit.
+  }, 20_000);
 
   it("thinks within its budget, which outranks its minimum of worlds down to the two any comparison needs", () => {
     const state = startGame(map, { playerNames: ["A", "B"], seed: 41 });
