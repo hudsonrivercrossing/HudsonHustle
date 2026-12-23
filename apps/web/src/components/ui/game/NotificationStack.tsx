@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { useMapWords } from "./mapWords";
 import type { TableLine } from "./tableMessages";
 

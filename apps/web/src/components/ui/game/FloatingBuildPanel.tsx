@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import type { JSX } from "react";
 import { useDialogFocus } from "../primitives/useDialogFocus";
 import { useQuietExit } from "../primitives/useQuietExit";
 import { useMapWords } from "./mapWords";

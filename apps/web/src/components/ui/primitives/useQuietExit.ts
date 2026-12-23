@@ -31,7 +31,7 @@ function leaveGhost(element: HTMLElement, parent: Node, before: Node | null): vo
  * component is unmounted or because the component stops rendering it. With reduced motion there is
  * no copy at all.
  */
-export function useQuietExit(ref: RefObject<HTMLElement>): void {
+export function useQuietExit(ref: RefObject<HTMLElement | null>): void {
   const seen = useRef<{ element: HTMLElement; parent: Node; next: Node | null } | null>(null);
 
   // After every render: if the element that was here is gone, leave its copy where it stood.

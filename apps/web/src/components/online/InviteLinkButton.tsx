@@ -1,5 +1,6 @@
 import { useLanguage } from "../../app/language";
 import { useEffect, useState } from "react";
+import type { JSX } from "react";
 import { routePath } from "../../app/routes";
 import { Button } from "../ui/primitives/Button";
 

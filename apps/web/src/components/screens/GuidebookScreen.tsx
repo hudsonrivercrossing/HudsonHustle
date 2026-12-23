@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import type { JSX } from "react";
 import { ROUTE_POINTS, type MapConfig } from "@hudson-hustle/game-core";
 import { hudsonHustleMap } from "@hudson-hustle/game-data";
 import { useLanguage } from "../../app/language";

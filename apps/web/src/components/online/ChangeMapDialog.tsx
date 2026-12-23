@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { JSX } from "react";
 import type { HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
 import { estimatedMinutes, MapThumbnail } from "../setup";
 import { useMapWords } from "../ui/game";

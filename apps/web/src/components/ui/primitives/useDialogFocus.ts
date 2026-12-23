@@ -16,7 +16,7 @@ interface DialogFocusOptions {
  * or to the element marked `data-focus-fallback` when that is no longer on the page.
  * With `trap`, Tab cycles inside the dialog, so the page behind cannot be reached by keyboard.
  */
-export function useDialogFocus(containerRef: RefObject<HTMLElement>, { trap = false, onEscape }: DialogFocusOptions = {}): void {
+export function useDialogFocus(containerRef: RefObject<HTMLElement | null>, { trap = false, onEscape }: DialogFocusOptions = {}): void {
   useEffect(() => {
     const container = containerRef.current;
     if (!container) {

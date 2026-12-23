@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { DepartureBoardTile } from "../setup";
 
 interface OnlineGatewayProps {

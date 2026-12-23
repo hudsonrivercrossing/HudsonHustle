@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { JSX } from "react";
 import type { MapConfig, PlaceQuote, PlaceRecordRow, TrainCardColor } from "@hudson-hustle/game-core";
 import { ChoiceChipButton } from "../primitives/ChoiceChipButton";
 import { SurfaceCard } from "../primitives/SurfaceCard";

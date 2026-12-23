@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import type { TrainCardFace as Face } from "@hudson-hustle/game-core";
 import { ColorMark, colorMarkInk } from "./ColorMark";
 

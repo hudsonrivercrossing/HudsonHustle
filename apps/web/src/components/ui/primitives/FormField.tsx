@@ -1,5 +1,5 @@
 import { useLanguage } from "../../../app/language";
-import type { HTMLAttributes, ReactNode } from "react";
+import type { HTMLAttributes, ReactNode, JSX } from "react";
 
 interface FormFieldProps extends HTMLAttributes<HTMLElement> {
   as?: "label" | "div";

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, JSX } from "react";
 import { useLanguage } from "../../app/language";
 import type { SiteSay } from "../../app/siteMessages";
 import { LanguageSwitch } from "../shared/LanguageSwitch";

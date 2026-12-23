@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { useLanguage } from "../../app/language";
 import { botDifficulties, type BotDifficulty } from "@hudson-hustle/game-core";
 import { FormField } from "../ui/primitives/FormField";

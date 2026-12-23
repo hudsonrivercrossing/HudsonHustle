@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { signed, type EndgameLedger } from "./endgameLedger";
 import { useMapWords } from "./mapWords";
 

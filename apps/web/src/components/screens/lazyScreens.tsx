@@ -1,4 +1,5 @@
 import { lazy, Suspense, type ComponentProps } from "react";
+import type { JSX } from "react";
 
 // The rulebook and the replay are pages most visits never open, so their code is fetched when they
 // are. While it arrives each shows its own empty shell, so the page does not jump when it does.

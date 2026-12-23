@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import type { JSX } from "react";
 import type { PlaceQuote } from "@hudson-hustle/game-core";
 import { useMapWords } from "./mapWords";
 

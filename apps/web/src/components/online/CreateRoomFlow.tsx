@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { useLanguage } from "../../app/language";
 import { useNames } from "../../app/namesInLanguage";
 import type { BotDifficulty } from "@hudson-hustle/game-core";

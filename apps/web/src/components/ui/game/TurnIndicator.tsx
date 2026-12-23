@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import type { HTMLAttributes, JSX } from "react";
 
 interface TurnIndicatorProps extends HTMLAttributes<HTMLDivElement> {
   /** Whose turn it is, from the viewer's side: "Your turn", "Waiting for Beau", "Ava's turn". */

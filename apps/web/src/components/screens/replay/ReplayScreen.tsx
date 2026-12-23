@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import type { JSX } from "react";
 import type { GameState, MapConfig } from "@hudson-hustle/game-core";
 import type { getHudsonHustleVisualsByConfigId } from "@hudson-hustle/game-data";
 import { BoardMap, mapFaceProps, useMapWords } from "../../ui/game";

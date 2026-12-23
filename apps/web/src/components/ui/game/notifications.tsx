@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, JSX } from "react";
 import { GameOverPanel } from "./GameOverPanel";
 import { NotificationStack, type GameplayNotification } from "./NotificationStack";
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { JSX } from "react";
 import { SectionHeader } from "../primitives/SectionHeader";
 import { useMapWords } from "./mapWords";
 

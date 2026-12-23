@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import type { MapConfig, RouteDef, TrainCardColor } from "@hudson-hustle/game-core";
 import { getCityName, routePoints } from "@hudson-hustle/game-core";
 import { ChoiceChipButton } from "../primitives/ChoiceChipButton";

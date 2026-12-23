@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { useLanguage } from "../../app/language";
 import type { HudsonHustleReleasedConfigSummary } from "@hudson-hustle/game-data";
 import { MapThumbnail, SetupSummaryRow } from "../setup";

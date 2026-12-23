@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { Button } from "../ui/primitives/Button";
 import { ModalShell } from "../ui/primitives/ModalShell";
 import { SectionHeader } from "../ui/primitives/SectionHeader";

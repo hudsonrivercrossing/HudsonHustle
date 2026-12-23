@@ -1,5 +1,5 @@
 import { useLanguage } from "../../../app/language";
-import type { HTMLAttributes, ReactNode } from "react";
+import type { HTMLAttributes, ReactNode, JSX } from "react";
 
 export type BadgeTone = "neutral" | "info" | "success" | "warning" | "danger";
 

@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { useLanguage } from "../../../app/language";
 import { Button } from "./Button";
 

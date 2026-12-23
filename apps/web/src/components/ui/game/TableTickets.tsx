@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { getCityName, type MapConfig, type TicketDef, type TicketProgress } from "@hudson-hustle/game-core";
 import { useMapWords } from "./mapWords";
 import { TicketPerson } from "./TicketPerson";

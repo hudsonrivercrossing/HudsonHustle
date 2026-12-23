@@ -1,5 +1,5 @@
 import { useLanguage } from "../../../app/language";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode, JSX } from "react";
 
 type ButtonVariant = "primary" | "secondary" | "ghost" | "link";
 
