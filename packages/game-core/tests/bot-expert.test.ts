@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { chooseExpertAction, expertTuning as shippedTuning, type ExpertTuning } from "../src/bot-expert";
 import { chooseHardAction } from "../src/bot-hard";
 import { findShortestPath, type BotDecisionContext } from "../src/bot-shared";
@@ -7,6 +7,9 @@ import { playAction, toPrivateState, toPublicGameState } from "../src/projection
 import type { GameState, RouteDef, TicketDef, TrainCard, TrainCardColor } from "../src/types";
 import { cards, claimFor, playToEnd, quickExpertTuning as expertTuning, scenario, ticket } from "./bot-test-helpers";
 import { getHudsonHustleMapByConfigId, hudsonHustleMap } from "../../game-data/src";
+
+// These tests play out look-aheads, and several take four to eight seconds on a slow machine: over the default five.
+vi.setConfig({ testTimeout: 30_000 });
 
 const map = hudsonHustleMap;
 const plain = (route: RouteDef) => route.type === "normal" && route.color !== "gray" && !route.locomotiveCost && !route.twinGroup;
@@ -198,8 +201,7 @@ describe("expert bot", () => {
       state = playAction(state, player.id, action, map);
     }
     expect(checked).toBe(25);
-    // Seventy-five look-aheads: about five seconds on a slow machine, which is the default limit.
-  }, 20_000);
+  });
 
   it("thinks within its budget, which outranks its minimum of worlds down to the two any comparison needs", () => {
     const state = startGame(map, { playerNames: ["A", "B"], seed: 41 });
