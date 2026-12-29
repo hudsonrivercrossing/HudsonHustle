@@ -12,7 +12,7 @@
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
-    "@fastify/cors": "^10.1.0",
+    "@fastify/cors": "^11.4.3",
     "@hudson-hustle/game-core": "workspace:*",
     "@hudson-hustle/game-data": "workspace:*",
     "drizzle-orm": "^0.45.4",
